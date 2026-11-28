@@ -5949,3 +5949,41 @@ body.dark-mode[data-aw-palette="royal-blue-silver-gold"] {
     --aw-shadow-card: 0 14px 32px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(226, 232, 240, 0.16);
     --aw-gloss-opacity: 1;
 }
+
+/* === AW_UNIFIED_LINE_SPACING_START === */
+:root {
+  --aw-unified-lh: 3.2;
+}
+body .dua-entry,
+body .arabic-text,
+body .quran-ayat,
+body .urdu-text,
+body .urdu-text p,
+body .malfooz-text,
+body .translation-text,
+body .section-heading,
+body .section-heading.urdu-heading,
+body .muqaddima-subhead,
+body .rule-header,
+body .rule-desc,
+body .rule-body,
+body .ruled-text,
+body .continuous-inner p,
+body .continuous-inner li,
+body .continuous-inner td,
+body .continuous-inner th,
+body table td,
+body table th,
+body .shajara-table td,
+body .shajara-table th,
+body .intro-box,
+body .intro-box p,
+body .title-main,
+body .title-sub {
+  line-height: var(--aw-unified-lh) !important;
+}
+/* Keep compact UI bars, buttons & badges unaffected */
+header, nav, .bottom-nav, .nav-bar, .top-bar, button, .btn, .badge, input, select {
+  line-height: normal;
+}
+/* === AW_UNIFIED_LINE_SPACING_END === */
