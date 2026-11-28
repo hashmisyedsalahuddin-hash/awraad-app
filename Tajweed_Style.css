@@ -5987,3 +5987,40 @@ header, nav, .bottom-nav, .nav-bar, .top-bar, button, .btn, .badge, input, selec
   line-height: normal;
 }
 /* === AW_UNIFIED_LINE_SPACING_END === */
+
+/* === AW_DYNAMIC_TJ_LEGEND_CSS_START === */
+:root {
+  --aw-sc-blue: #1565C0;
+  --aw-sc-gray: #616161;
+  --aw-sc-pink: #D81B60;
+}
+body.dark-mode, html.dark-mode {
+  --aw-sc-blue: #64B5F6;
+  --aw-sc-gray: #B0BEC5;
+  --aw-sc-pink: #FF80AB;
+}
+.badge-red, .iqlaab-meem {
+  color: var(--aw-sc-red, #B71C1C) !important;
+  font-weight: 700;
+}
+.badge-green {
+  color: var(--aw-sc-green, #146C2E) !important;
+  font-weight: 700;
+}
+.badge-purple {
+  color: var(--aw-sc-purple, #5E1789) !important;
+  font-weight: 700;
+}
+.badge-blue {
+  color: var(--aw-sc-blue, #1565C0) !important;
+  font-weight: 700;
+}
+.badge-gray {
+  color: var(--aw-sc-gray, #616161) !important;
+  font-weight: 700;
+}
+.badge-pink, .noon-qutni {
+  color: var(--aw-sc-pink, #D81B60) !important;
+  font-weight: 700;
+}
+/* === AW_DYNAMIC_TJ_LEGEND_CSS_END === */
