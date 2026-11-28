@@ -1783,3 +1783,191 @@ function getSequencePaletteIndex(now) {
         boot();
     }
 })();
+
+/* === AW_DYNAMIC_TJ_LEGEND_JS_START === */
+(function(){
+  var HEX_NAMES = {
+    '#F8E18E': ['Gold', 'سنہری'],
+    '#F6C98E': ['Gold', 'سنہری'],
+    '#72F2A1': ['Green', 'سبز'],
+    '#84F5B4': ['Green', 'سبز'],
+    '#0B5E36': ['Green', 'سبز'],
+    '#146C2E': ['Green', 'سبز'],
+    '#FF949E': ['Pink', 'گلابی'],
+    '#FFA09E': ['Pink', 'گلابی'],
+    '#FF8A95': ['Pink', 'گلابی'],
+    '#FF80AB': ['Pink', 'گلابی'],
+    '#D81B60': ['Pink', 'گلابی'],
+    '#D4C2FF': ['Purple', 'جامنی'],
+    '#D0BAFF': ['Purple', 'جامنی'],
+    '#541880': ['Purple', 'جامنی'],
+    '#5E1789': ['Purple', 'جامنی'],
+    '#9CEBFF': ['Sky Blue', 'آسمانی نیلا'],
+    '#64B5F6': ['Blue', 'نیلا'],
+    '#1565C0': ['Blue', 'نیلا'],
+    '#0E2D63': ['Navy Blue', 'گہرا نیلا'],
+    '#EEF5FC': ['White', 'سفید'],
+    '#6B3B00': ['Brown', 'بھورا'],
+    '#A61626': ['Red', 'سرخ'],
+    '#B71C1C': ['Red', 'سرخ'],
+    '#616161': ['Gray', 'سرمئی'],
+    '#B0BEC5': ['Gray', 'سرمئی']
+  };
+  var DEFAULTS = {
+    red: ['Red', 'سرخ'],
+    green: ['Green', 'سبز'],
+    purple: ['Purple', 'جامنی'],
+    blue: ['Blue', 'نیلا'],
+    gray: ['Gray', 'سرمئی'],
+    pink: ['Pink', 'گلابی']
+  };
+  function normHex(v){
+    v = (v || '').trim().toUpperCase();
+    if (v.charAt(0) === '#') return v;
+    var m = v.match(/rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+    if (!m) return '';
+    return '#' + [1,2,3].map(function(i){ return ('0' + parseInt(m[i],10).toString(16)).slice(-2); }).join('').toUpperCase();
+  }
+  window.awSyncTajweedLegend = function(){
+    var els = document.querySelectorAll('[data-tj-color]');
+    if (!els.length) return;
+    var cs = getComputedStyle(document.documentElement);
+    var map = {};
+    ['red','green','purple','blue','gray','pink'].forEach(function(k){
+      var hx = normHex(cs.getPropertyValue('--aw-sc-' + k));
+      map[k] = HEX_NAMES[hx] || DEFAULTS[k];
+    });
+    for (var i = 0; i < els.length; i++){
+      var el = els[i];
+      var k = el.getAttribute('data-tj-color');
+      var fmt = el.getAttribute('data-tj-fmt') || 'en';
+      var pair = map[k] || DEFAULTS[k];
+      if (!pair) continue;
+      if (fmt === 'ur-en') el.textContent = pair[1] + ' رنگ (' + pair[0] + ')';
+      else if (fmt === 'ur') el.textContent = pair[1];
+      else el.textContent = pair[0];
+    }
+  };
+  var orig = window.awApplySmartContrast;
+  if (typeof orig === 'function' && !orig.__awLegendWrapped){
+    window.awApplySmartContrast = function(){
+      var res = orig.apply(this, arguments);
+      setTimeout(window.awSyncTajweedLegend, 0);
+      return res;
+    };
+    window.awApplySmartContrast.__awLegendWrapped = true;
+  }
+  document.addEventListener('DOMContentLoaded', function(){ setTimeout(window.awSyncTajweedLegend, 50); });
+  window.addEventListener('pageshow', function(){ setTimeout(window.awSyncTajweedLegend, 50); });
+})();
+/* === AW_DYNAMIC_TJ_LEGEND_JS_END === */
+
+/* === AWRAAD_7_UPDATES_JS_START === */
+(function() {
+  // 5. Deduplicate PALETTES array if accessible globally
+  if (typeof PALETTES !== 'undefined' && Array.isArray(PALETTES)) {
+    var seen = new Set();
+    var unique = [];
+    for (var i = 0; i < PALETTES.length; i++) {
+      var p = PALETTES[i];
+      var key = (p && p.name ? String(p.name) : JSON.stringify(p)).trim().toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        unique.push(p);
+      }
+    }
+    PALETTES.length = 0;
+    Array.prototype.push.apply(PALETTES, unique);
+  }
+
+  // 1. Allah & Huzoor Sacred Name Color Toggle (Default OFF in Modern UI)
+  var SACRED_KEY = 'awraad_sacred_name_color';
+  function applySacredState() {
+    var isOn = localStorage.getItem(SACRED_KEY) === 'on';
+    document.body.classList.toggle('aw-sacred-off', !isOn);
+    var chk = document.getElementById('awSacredColorToggle');
+    if (chk) chk.checked = isOn;
+  }
+
+  function injectSettingsControls() {
+    // Inject Sacred Name Color Toggle in Settings
+    var settingsTarget = document.querySelector('.aw-cat-body, #settingsModal, .settings-panel, [id*="settings" i]');
+    if (settingsTarget && !document.getElementById('awSacredToggleWrap')) {
+      var wrap = document.createElement('div');
+      wrap.id = 'awSacredToggleWrap';
+      wrap.className = 'aw-setting-row';
+      wrap.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(128,128,128,0.2);';
+      wrap.innerHTML = '<span style="font-size:14px;">Allah & Huzoor Name Color</span>' +
+        '<label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">' +
+        '<input type="checkbox" id="awSacredColorToggle"> <span id="awSacredLabel">OFF</span></label>';
+      settingsTarget.prepend(wrap);
+
+      var chk = document.getElementById('awSacredColorToggle');
+      var lbl = document.getElementById('awSacredLabel');
+      var isOn = localStorage.getItem(SACRED_KEY) === 'on';
+      chk.checked = isOn;
+      lbl.textContent = isOn ? 'ON' : 'OFF';
+
+      chk.addEventListener('change', function() {
+        localStorage.setItem(SACRED_KEY, chk.checked ? 'on' : 'off');
+        lbl.textContent = chk.checked ? 'ON' : 'OFF';
+        applySacredState();
+      });
+    }
+
+    // 6. Line Spacing Slider Default Checkbox
+    var ranges = document.querySelectorAll('input[type="range"]');
+    ranges.forEach(function(slider) {
+      var idStr = ((slider.id || '') + ' ' + (slider.name || '') + ' ' + (slider.getAttribute('aria-label') || '')).toLowerCase();
+      var parentText = (slider.parentElement ? slider.parentElement.textContent : '').toLowerCase();
+      if ((idStr.includes('line') || idStr.includes('spacing') || parentText.includes('line spacing')) && !document.getElementById('awLineSpacingDefault')) {
+        var DEFAULT_VAL = 2.2;
+        var wrapper = document.createElement('div');
+        wrapper.className = 'aw-spacing-wrap';
+        slider.parentNode.insertBefore(wrapper, slider);
+        wrapper.appendChild(slider);
+
+        var lbl = document.createElement('label');
+        lbl.className = 'aw-default-chk';
+        lbl.innerHTML = '<input type="checkbox" id="awLineSpacingDefault"> Default';
+        wrapper.appendChild(lbl);
+
+        var defChk = document.getElementById('awLineSpacingDefault');
+        defChk.checked = Math.abs(parseFloat(slider.value) - DEFAULT_VAL) < 0.05;
+
+        defChk.addEventListener('change', function() {
+          if (defChk.checked) {
+            slider.value = DEFAULT_VAL;
+            slider.dispatchEvent(new Event('input', { bubbles: true }));
+            slider.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+        });
+
+        slider.addEventListener('input', function() {
+          defChk.checked = Math.abs(parseFloat(slider.value) - DEFAULT_VAL) < 0.05;
+        });
+      }
+    });
+  }
+
+  // 3. Sync Theme Colors to Tasbeeh Overlay
+  function syncTasbeehTheme() {
+    var cs = getComputedStyle(document.documentElement);
+    var bg = cs.getPropertyValue('--card-bg').trim() || cs.getPropertyValue('--bg-color').trim();
+    var txt = cs.getPropertyValue('--text-color').trim();
+    var acc = cs.getPropertyValue('--accent-color').trim() || '#8c6d23';
+    if (bg) {
+      localStorage.setItem('awraad_tasbeeh_theme', JSON.stringify({ bg: bg, text: txt, accent: acc }));
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    applySacredState();
+    injectSettingsControls();
+    syncTasbeehTheme();
+    setTimeout(injectSettingsControls, 800);
+  });
+
+  window.addEventListener('storage', syncTasbeehTheme);
+})();
+/* === AWRAAD_7_UPDATES_JS_END === */
