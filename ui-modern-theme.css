@@ -1011,37 +1011,3 @@ body.awraad-modern-ui .aw-lh-default-lbl {
   cursor: pointer;
 }
 /* === AWRAAD_7_UPDATES_CSS_END === */
-
-/* === AWRAAD_POINT3_CSS_START === */
-/* Point 3: Arabic Golden (#8c6d23 Day / #D4AF37 Night) */
-body.awraad-modern-ui:not(.custom-text-active) .dua-entry,
-body.awraad-modern-ui:not(.custom-text-active) .ruled-text,
-body.awraad-modern-ui:not(.custom-text-active) .burdah-line,
-body.awraad-modern-ui:not(.custom-text-active) .malfooz-ayat,
-body.awraad-modern-ui #settingsPreviewBox .preview-arabic-line {
-  color: #8c6d23 !important;
-}
-
-html.dark-mode body.awraad-modern-ui:not(.custom-text-active) .dua-entry,
-html.dark-mode body.awraad-modern-ui:not(.custom-text-active) .ruled-text,
-html.dark-mode body.awraad-modern-ui:not(.custom-text-active) .burdah-line,
-html.dark-mode body.awraad-modern-ui:not(.custom-text-active) .malfooz-ayat,
-html.dark-mode body.awraad-modern-ui #settingsPreviewBox .preview-arabic-line,
-body.awraad-modern-ui.dark-mode:not(.custom-text-active) .dua-entry,
-body.awraad-modern-ui.dark-mode:not(.custom-text-active) .ruled-text,
-body.awraad-modern-ui.dark-mode:not(.custom-text-active) .burdah-line,
-body.awraad-modern-ui.dark-mode:not(.custom-text-active) .malfooz-ayat {
-  color: #D4AF37 !important;
-}
-
-/* Point 3: Urdu Text (Malfoozat Box Style) */
-body.awraad-modern-ui:not(.custom-text-active) .urdu-text,
-body.awraad-modern-ui:not(.custom-text-active) .urdu-text p,
-body.awraad-modern-ui:not(.custom-text-active) .muqaddima-urdu,
-body.awraad-modern-ui:not(.custom-text-active) .muqaddima-urdu p,
-body.awraad-modern-ui:not(.custom-text-active) .malfooz-text,
-body.awraad-modern-ui:not(.custom-text-active) .malfooz-note,
-body.awraad-modern-ui:not(.custom-text-active) .translation {
-  color: var(--aw-text-primary, #333333) !important;
-}
-/* === AWRAAD_POINT3_CSS_END === */
