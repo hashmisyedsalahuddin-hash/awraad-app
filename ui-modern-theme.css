@@ -895,3 +895,119 @@ body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .rule-desc
   border: 1px solid rgba(128,128,128,0.45);
 }
 /* === AW_MODERN_FONT_COLORS_END === */
+
+/* === AWRAAD_7_UPDATES_CSS_START === */
+
+/* 1. Allah & Huzoor Name Color Toggle (OFF by default in Modern UI) */
+body.awraad-modern-ui.aw-sacred-off .allah-name,
+body.awraad-modern-ui.aw-sacred-off .prophet-name,
+body.awraad-modern-ui.aw-sacred-off .asma-nabi-grid .name-card,
+body.awraad-modern-ui.aw-sacred-off .asma-nabi-grid .name-card .salawat,
+body.awraad-modern-ui.aw-sacred-off .names-grid:not(.asma-nabi-grid) .name-card {
+  color: inherit !important;
+}
+
+/* 2. Modern UI Arabic (Malfoozat Heading Golden #8c6d23) & Urdu (Malfoozat Box Text) */
+body.awraad-modern-ui {
+  --aw-text-arabic: #8c6d23 !important;
+}
+body.awraad-modern-ui.dark-mode,
+html.dark-mode body.awraad-modern-ui {
+  --aw-text-arabic: #D4AF37 !important;
+}
+body.awraad-modern-ui .arabic-text,
+body.awraad-modern-ui .ruled-text,
+body.awraad-modern-ui .burdah-line,
+body.awraad-modern-ui .arabic,
+body.awraad-modern-ui [lang="ar"] {
+  color: var(--aw-text-arabic) !important;
+}
+body.awraad-modern-ui .urdu-text,
+body.awraad-modern-ui .urdu,
+body.awraad-modern-ui .translation,
+body.awraad-modern-ui .malfooz-card,
+body.awraad-modern-ui [lang="ur"] {
+  color: var(--aw-text-primary, #333333) !important;
+}
+
+/* 3. Tasbeeh (In-App Modal + Floating Overlay/Minimized) Theme Sync */
+body.awraad-modern-ui #tasbeehModal .tasbeeh-modal-content,
+body.awraad-modern-ui #tasbeehModal .modal-content,
+body.awraad-modern-ui #tasbeehModal > div,
+body.awraad-modern-ui #tasbeehMinimized {
+  background: var(--aw-surface-modal, var(--aw-surface-card)) !important;
+  color: var(--aw-text-primary) !important;
+  border: 1.5px solid var(--aw-border-gold) !important;
+}
+body.awraad-modern-ui #tasbeehModal button,
+body.awraad-modern-ui #tasbeehMinimized button {
+  border-color: var(--aw-border-gold) !important;
+}
+
+/* 4. Light & Fast Zero-Lag Scrolling + Daily Palette Scroll Fix */
+body.awraad-modern-ui *,
+body.awraad-modern-ui *::before,
+body.awraad-modern-ui *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.awraad-modern-ui {
+  background-attachment: scroll !important;
+  -webkit-overflow-scrolling: touch;
+}
+body.awraad-modern-ui .aw-settings-cat-card,
+body.awraad-modern-ui .settings-body {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+body.awraad-modern-ui .aw-palette-list,
+body.awraad-modern-ui .aw-palette-grid,
+body.awraad-modern-ui .aw-palette-chips,
+body.awraad-modern-ui [class*="palette-grid"],
+body.awraad-modern-ui [class*="palette-list"] {
+  max-height: 46vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y !important;
+  overscroll-behavior: contain !important;
+}
+
+/* 6 & 7. Settings Reasonable Gaps + Line Spacing Default Checkbox */
+body.awraad-modern-ui .settings-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  padding: 14px !important;
+}
+body.awraad-modern-ui .aw-settings-cat-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  padding: 14px !important;
+  margin-bottom: 4px !important;
+}
+body.awraad-modern-ui .settings-awake-row,
+body.awraad-modern-ui .settings-colors-row {
+  padding: 8px 4px !important;
+  gap: 12px !important;
+  margin-bottom: 6px !important;
+}
+body.awraad-modern-ui .settings-range-slider {
+  margin: 8px 0 !important;
+}
+body.awraad-modern-ui .aw-lh-default-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  margin: 6px 0 10px 0 !important;
+}
+body.awraad-modern-ui .aw-lh-default-lbl {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 13px !important;
+  white-space: nowrap !important;
+  cursor: pointer;
+}
+/* === AWRAAD_7_UPDATES_CSS_END === */
