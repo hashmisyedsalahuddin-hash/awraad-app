@@ -173,7 +173,7 @@
             var amiriLink = document.createElement('link');
             amiriLink.id = 'awraad-amiri-font-link';
             amiriLink.rel = 'stylesheet';
-            amiriLink.href = 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&display=swap';
+            amiriLink.href = './local-fonts.css';
             document.head.appendChild(amiriLink);
         }
     } catch (e) {}
@@ -3540,19 +3540,19 @@
     let settingsModalInitialized = false;
     const loadedFonts = { "'Amiri', serif": true };
 
-    const NOTO_NASTALIQ_URL = "https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap";
-    const GULZAR_URL = "https://fonts.googleapis.com/css2?family=Gulzar&display=swap";
-    const NOTO_NASKH_URL = "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;700&display=swap";
+    const NOTO_NASTALIQ_URL = "./local-fonts.css";
+    const GULZAR_URL = "./local-fonts.css";
+    const NOTO_NASKH_URL = "./local-fonts.css";
 
     const FONT_STYLESHEETS = {
-        "'Amiri Quran', serif": "https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap",
-        "'Scheherazade New', serif": "https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap",
-        "'Lateef', serif": "https://fonts.googleapis.com/css2?family=Lateef:wght@400;700&display=swap",
+        "'Amiri Quran', serif": "./local-fonts.css",
+        "'Scheherazade New', serif": "./local-fonts.css",
+        "'Lateef', serif": "./local-fonts.css",
         "'Noto Naskh Arabic', serif": NOTO_NASKH_URL,
-        "'Aref Ruqaa', serif": "https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap",
-        "'Harmattan', sans-serif": "https://fonts.googleapis.com/css2?family=Harmattan:wght@400;700&display=swap",
-        "'Reem Kufi', sans-serif": "https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&display=swap",
-        "'Mirza', serif": "https://fonts.googleapis.com/css2?family=Mirza:wght@400;700&display=swap",
+        "'Aref Ruqaa', serif": "./local-fonts.css",
+        "'Harmattan', sans-serif": "./local-fonts.css",
+        "'Reem Kufi', sans-serif": "./local-fonts.css",
+        "'Mirza', serif": "./local-fonts.css",
         "'Siasat Noori Nastaleeq', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif": NOTO_NASTALIQ_URL,
         "'Munsif Noori Kasheeda', 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif": NOTO_NASTALIQ_URL,
         "'Faiz Lahori Nastaleeq', 'Jameel Noori Nastaleeq', 'Gulzar', 'Noto Nastaliq Urdu', serif": [GULZAR_URL, NOTO_NASTALIQ_URL],
@@ -11037,3 +11037,202 @@
         bootUnifiedMobileState();
     }
 })();
+
+/* === AW_SMART_TAJWEED_AND_DYNAMIC_EXPLAIN_START === */
+(function(){
+  try {
+    function applyTajweedState(enabled) {
+      try {
+        localStorage.setItem('app_tajweed_colors', enabled ? 'true' : 'false');
+        document.documentElement.classList.toggle('tajweed-colors-off', !enabled);
+        if (document.body) document.body.classList.toggle('tajweed-colors-off', !enabled);
+        var cb = document.getElementById('tajweedColorsToggle') || document.querySelector('input[data-setting="tajweed"], input[id*="tajweed" i]');
+        if (cb && cb.type === 'checkbox') cb.checked = !!enabled;
+      } catch(e){}
+    }
+
+    // Intercept app_custom_bg changes so Modern UI -> Tajweed OFF, Custom BG -> Tajweed ON
+    if (!window.__awSmartTjHooked && window.Storage && Storage.prototype) {
+      window.__awSmartTjHooked = true;
+      var origSet = Storage.prototype.setItem;
+      var origRem = Storage.prototype.removeItem;
+      Storage.prototype.setItem = function(k, v) {
+        var r = origSet.apply(this, arguments);
+        if (this === window.localStorage && k === 'app_custom_bg' && v) {
+          applyTajweedState(true);
+        }
+        return r;
+      };
+      Storage.prototype.removeItem = function(k) {
+        var r = origRem.apply(this, arguments);
+        if (this === window.localStorage && k === 'app_custom_bg') {
+          applyTajweedState(false);
+        }
+        return r;
+      };
+    }
+
+    // Dynamic Tajweed Color & Name Sync (runs ONLY on Tajweed_Explanation & Bashair_ul_Khairaat)
+    function rgbToNames(rgbStr) {
+      var m = (rgbStr || '').match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+      if (!m) return { en: 'Theme Color', ur: 'موجودہ رنگ' };
+      var r = +m[1], g = +m[2], b = +m[3];
+      var max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+      var l = (max + min) / 510;
+      if (d < 22) {
+        if (l < 0.25) return { en: 'Black', ur: 'سیاہ' };
+        if (l > 0.82) return { en: 'White', ur: 'سفید' };
+        return { en: 'Gray', ur: 'سرمئی' };
+      }
+      var h = 0;
+      if (max === r) h = ((g - b) / d) % 6;
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h = Math.round(h * 60);
+      if (h < 0) h += 360;
+
+      if (h < 15 || h >= 345) return l > 0.62 ? { en: 'Pink', ur: 'گلابی' } : { en: 'Red', ur: 'سرخ' };
+      if (h < 42) return l < 0.42 ? { en: 'Brown', ur: 'بھورا' } : { en: 'Orange', ur: 'نارنجی' };
+      if (h < 68) return { en: 'Gold', ur: 'سنہری' };
+      if (h < 165) return { en: 'Green', ur: 'سبز' };
+      if (h < 198) return { en: 'Teal', ur: 'فیروزی' };
+      if (h < 258) return { en: 'Blue', ur: 'نیلا' };
+      if (h < 305) return { en: 'Purple', ur: 'جامنی' };
+      return { en: 'Pink', ur: 'گلابی' };
+    }
+
+    function probeLiveTajweedColors() {
+      var classes = [
+        'tajweed-madd-lazim', 'tajweed-madd-muttasil', 'tajweed-madd-munfasil',
+        'tajweed-madd-sila-qasirah', 'tajweed-madd', 'tajweed-ikhfa',
+        'tajweed-ikhfa-shafawi', 'tajweed-idgham-ghunnah', 'tajweed-idgham-no-ghunnah',
+        'tajweed-iqlab', 'tajweed-iqlab-meem', 'tajweed-ghunnah',
+        'tajweed-qalqalah', 'tajweed-ra-pur', 'tajweed-ra-baareek', 'tajweed-mustaliyah'
+      ];
+      var root = document.documentElement, body = document.body;
+      if (!body) return {};
+      var hadR = root.classList.contains('tajweed-colors-off');
+      var hadB = body.classList.contains('tajweed-colors-off');
+      if (hadR) root.classList.remove('tajweed-colors-off');
+      if (hadB) body.classList.remove('tajweed-colors-off');
+
+      var box = document.createElement('div');
+      box.style.cssText = 'position:fixed;left:-9999px;top:-9999px;visibility:hidden;pointer-events:none;';
+      var map = {};
+      for (var i = 0; i < classes.length; i++) {
+        var sp = document.createElement('span');
+        sp.className = classes[i];
+        sp.textContent = 'ا';
+        box.appendChild(sp);
+      }
+      body.appendChild(box);
+      for (var j = 0; j < classes.length; j++) {
+        var cs = window.getComputedStyle(box.children[j]).color;
+        map[classes[j]] = { rgb: cs, names: rgbToNames(cs) };
+      }
+      body.removeChild(box);
+
+      if (hadR) root.classList.add('tajweed-colors-off');
+      if (hadB) body.classList.add('tajweed-colors-off');
+      return map;
+    }
+
+    function guessRuleClass(cardText, origColor) {
+      var t = cardText || '';
+      if (/مد\s*لازم|Madd\s*Lazim/i.test(t)) return 'tajweed-madd-lazim';
+      if (/مد\s*متصل|Madd\s*Muttasil/i.test(t)) return 'tajweed-madd-muttasil';
+      if (/مد\s*منفصل|Madd\s*Munfasil/i.test(t)) return 'tajweed-madd-munfasil';
+      if (/مد\s*صلہ|Sila/i.test(t)) return 'tajweed-madd-sila-qasirah';
+      if (/مد|Madd/i.test(t)) return 'tajweed-madd';
+      if (/اخفاء\s*شفوی|Ikhfa\s*Shafawi/i.test(t)) return 'tajweed-ikhfa-shafawi';
+      if (/اخفاء|Ikhfa/i.test(t)) return 'tajweed-ikhfa';
+      if (/ادغام\s*بلا\s*غنہ|Without\s*Ghunnah/i.test(t)) return 'tajweed-idgham-no-ghunnah';
+      if (/ادغام|Idgham/i.test(t)) return 'tajweed-idgham-ghunnah';
+      if (/اقلاب|Iqlab/i.test(t)) return 'tajweed-iqlab';
+      if (/غُنّ?ہ|Ghunnah/i.test(t)) return 'tajweed-ghunnah';
+      if (/قلقلہ|Qalqal/i.test(t)) return 'tajweed-qalqalah';
+      if (/را\s*باریک|Barik/i.test(t)) return 'tajweed-ra-baareek';
+      if (/را\s*پُر|را\s*پر|Ra\s*Pur/i.test(t)) return 'tajweed-ra-pur';
+      if (/مستعلیہ|Mustali/i.test(t)) return 'tajweed-mustaliyah';
+      var c = (origColor || '').toLowerCase();
+      if (c.indexOf('800080') !== -1) return 'tajweed-madd-lazim';
+      if (c.indexOf('0000ff') !== -1) return 'tajweed-ikhfa-shafawi';
+      if (c.indexOf('808080') !== -1) return 'tajweed-idgham-no-ghunnah';
+      if (c.indexOf('ff1493') !== -1 || c.indexOf('e91e63') !== -1) return 'tajweed-ghunnah';
+      if (c.indexOf('red') !== -1 || c.indexOf('ff0000') !== -1) return 'tajweed-madd';
+      return 'tajweed-madd';
+    }
+
+    var EN_RE = /\b(Purple|Blue|Red|Green|Gray|Grey|Pink|Orange|Brown|Teal|Gold|Cyan|Black|White)\b/i;
+    var UR_RE = /(جامنی|نیل[اے]|سرخ|لال|سبز|ہر[اے]|سرمئی|گلابی|نارنجی|بھور[اے]|فیروزی|سنہری)/;
+
+    function syncDynamicLegend() {
+      var cards = document.querySelectorAll('.rule-card');
+      var isBashair = /bashair/i.test(location.pathname || '') || document.title.indexOf('بشائر') !== -1;
+      if (!cards.length && !isBashair) return;
+
+      var live = probeLiveTajweedColors();
+
+      // 1. Update Tajweed_Explanation.html rule cards
+      for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+        var header = card.querySelector('.rule-header') || card;
+        var spans = card.querySelectorAll('span[style*="color"], span[data-tj-cls]');
+        for (var s = 0; s < spans.length; s++) {
+          var sp = spans[s];
+          var txt = (sp.textContent || '').trim();
+          var cls = sp.getAttribute('data-tj-cls');
+          if (!cls) {
+            if (!EN_RE.test(txt) && !UR_RE.test(txt) && txt.length > 3) continue;
+            cls = guessRuleClass(header.textContent, sp.getAttribute('style'));
+            sp.setAttribute('data-tj-cls', cls);
+          }
+          var info = live[cls] || live['tajweed-madd'];
+          if (!info) continue;
+          sp.style.setProperty('color', info.rgb, 'important');
+          if (EN_RE.test(txt)) sp.textContent = info.names.en;
+          else if (UR_RE.test(txt)) sp.textContent = info.names.ur;
+        }
+      }
+
+      // 2. Update Bashair_ul_Khairaat.html Ihtiyaat color references
+      if (isBashair) {
+        var bSpans = document.querySelectorAll('.urdu-text span[style*="color"], .urdu-text span[data-tj-cls]');
+        for (var k = 0; k < bSpans.length; k++) {
+          var bs = bSpans[k];
+          var btxt = (bs.textContent || '').trim();
+          var bcls = bs.getAttribute('data-tj-cls');
+          if (!bcls) {
+            if (!UR_RE.test(btxt) && !EN_RE.test(btxt) && !/color\s*:\s*red/i.test(bs.getAttribute('style') || '')) continue;
+            bcls = guessRuleClass(bs.parentElement ? bs.parentElement.textContent : btxt, bs.getAttribute('style'));
+            bs.setAttribute('data-tj-cls', bcls);
+          }
+          var binfo = live[bcls] || live['tajweed-madd'];
+          if (!binfo) continue;
+          bs.style.setProperty('color', binfo.rgb, 'important');
+          if (UR_RE.test(btxt)) bs.textContent = btxt.replace(UR_RE, binfo.names.ur);
+          else if (EN_RE.test(btxt)) bs.textContent = btxt.replace(EN_RE, binfo.names.en);
+        }
+      }
+    }
+
+    var rafId = 0;
+    function scheduleSync() {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(syncDynamicLegend);
+    }
+
+    function initDynamicSync() {
+      syncDynamicLegend();
+      if (window.MutationObserver) {
+        var mo = new MutationObserver(scheduleSync);
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style'] });
+        if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
+      }
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDynamicSync);
+    else initDynamicSync();
+  } catch(e){}
+})();
+/* === AW_SMART_TAJWEED_AND_DYNAMIC_EXPLAIN_END === */

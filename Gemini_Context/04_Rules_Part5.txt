@@ -1,0 +1,2461 @@
+====================================================================
+FILE: Tajweed_rules.js (Part 5 of 7) | UPDATED: 27/11/2026, 8:53:56 am IST
+====================================================================
+                const h = safeDecode(c.getAttribute('href') || '').toLowerCase();
+                const oc = (c.getAttribute('onclick') || '').toLowerCase();
+                return h.endsWith('#' + sidLower) || oc.includes("'" + sidLower + "'") || oc.includes('"' + sidLower + '"');
+            });
+            if (found) return found;
+        }
+        if (data.triggerCardText) {
+            const wantTxt = normalizeSearchText(data.triggerCardText);
+            const found = cards.find((c) => normalizeSearchText(extractCardTitle(c)) === wantTxt);
+            if (found) return found;
+        }
+        if (typeof data.triggerCardIndex === 'number' && data.triggerCardIndex >= 0 && data.triggerCardIndex < cards.length) {
+            return cards[data.triggerCardIndex];
+        }
+        return null;
+    }
+
+    function ensureTargetSubSectionOpened(data) {
+        if (!data) return false;
+
+        const hrefHash = (data.href && data.href.includes('#')) ? data.href.split('#')[1] : '';
+        const targetId = data.sectionId || hrefHash || '';
+
+        if (targetId && !isMenuElementId(targetId)) {
+            const wantHash = '#' + targetId;
+            if (window.location.hash.toLowerCase() !== wantHash.toLowerCase()) {
+                try { history.replaceState(null, null, wantHash); } catch (e) {}
+            }
+            if (typeof window.showActiveSection === 'function') {
+                window.showActiveSection();
+            }
+        }
+
+        if (isSubIndexView(true)) {
+            const cardEl = findMatchingSubMenuCard(data);
+            if (cardEl) {
+                saveLastSubTrigger({
+                    file: normalizeFileName(getCurrentFileName()),
+                    cardHref: cardEl.getAttribute('href') || '',
+                    cardOnclick: cardEl.getAttribute('onclick') || '',
+                    cardIndex: data.triggerCardIndex,
+                    cardTitle: data.triggerCardText || extractCardTitle(cardEl),
+                    sectionId: targetId
+                });
+                cardEl.click();
+            }
+        }
+
+        if (targetId && !isMenuElementId(targetId)) {
+            const targetEl = document.getElementById(targetId);
+            if (targetEl && !isElementVisible(targetEl)) {
+                document.querySelectorAll('.hizb-section, .shijra-section, .index-section, #index-menu, #sub-menu').forEach((m) => {
+                    if (m !== targetEl && m.parentElement === targetEl.parentElement) {
+                        m.classList.remove('active');
+                        if (!hasVisibleMenuCards(m)) m.style.display = 'none';
+                    }
+                });
+                const parent = targetEl.parentElement;
+                if (parent) {
+                    Array.from(parent.children).forEach((sib) => {
+                        if (sib !== targetEl && sib.nodeType === 1 && (sib.classList.contains('hizb-section') || sib.classList.contains('shijra-section') || sib.classList.contains('index-section') || hasVisibleMenuCards(sib))) {
+                            sib.classList.remove('active');
+                            sib.style.display = 'none';
+                        }
+                    });
+                }
+                targetEl.style.display = 'block';
+                targetEl.classList.add('active');
+                if (typeof window.applyTajweedToContainer === 'function') {
+                    window.applyTajweedToContainer(targetEl, false);
+                }
+            }
+        }
+
+        invalidateLayoutCaches();
+        return !isSubIndexView(true);
+    }
+
+    let resumeRestoreActive = false;
+    let userInteractedSinceLoad = false;
+    let activeResumeData = null;
+    let resumeTimers = [];
+
+    function cancelActiveResumeTimers() {
+        for (let i = 0; i < resumeTimers.length; i++) clearTimeout(resumeTimers[i]);
+        resumeTimers = [];
+        resumeRestoreActive = false;
+        activeResumeData = null;
+    }
+
+    function markUserInteraction() {
+        userInteractedSinceLoad = true;
+        if (resumeRestoreActive) {
+            cancelActiveResumeTimers();
+            clearPendingResume();
+        }
+    }
+
+    function applyPendingResumeNow() {
+        if (!resumeRestoreActive || !activeResumeData || userInteractedSinceLoad) return;
+        if (isSubIndexView(true)) {
+            ensureTargetSubSectionOpened(activeResumeData);
+            if (isSubIndexView(true)) return;
+        }
+        const targetY = resolveTargetScrollY(activeResumeData);
+        if (targetY > 0 && Math.abs(getCurrentScrollY() - targetY) > 6) {
+            window.scrollTo(0, targetY);
+        }
+    }
+
+    function tryRestorePendingScroll() {
+        const data = loadPendingResume();
+        if (!data) {
+            resumeRestoreActive = false;
+            return;
+        }
+
+        const currFileOnly = normalizeFileName(getCurrentFileName());
+        const targetFileOnly = data.file || normalizeFileName(data.href);
+        if (targetFileOnly !== currFileOnly) return;
+
+        try {
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        } catch (e) {}
+
+        cancelActiveResumeTimers();
+        userInteractedSinceLoad = false;
+        resumeRestoreActive = true;
+        activeResumeData = data;
+
+        if (data.triggerCardText || data.triggerCardIndex >= 0 || data.sectionId) {
+            saveLastSubTrigger({
+                file: currFileOnly,
+                cardHref: data.triggerCardHref || '',
+                cardOnclick: data.triggerCardOnclick || '',
+                cardIndex: typeof data.triggerCardIndex === 'number' ? data.triggerCardIndex : -1,
+                cardTitle: data.triggerCardText || '',
+                sectionId: data.sectionId || ''
+            });
+        }
+
+        ensureTargetSubSectionOpened(data);
+        applyPendingResumeNow();
+        [70, 220, 480, 900, 1350].forEach((ms) => {
+            resumeTimers.push(setTimeout(applyPendingResumeNow, ms));
+        });
+
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                if (resumeRestoreActive && !userInteractedSinceLoad) applyPendingResumeNow();
+            }).catch(() => {});
+        }
+
+        resumeTimers.push(setTimeout(() => {
+            if (resumeRestoreActive && !userInteractedSinceLoad) applyPendingResumeNow();
+            cancelActiveResumeTimers();
+            clearPendingResume();
+            refreshContinueViews();
+        }, 1650));
+    }
+
+    // -----------------------------------------
+    // A. SINGLE IMMEDIATE LAST VISITED STORAGE (ONLY 1 RECORD — OLD RECORDS OVERWRITTEN/DELETED!)
+    // -----------------------------------------
+    function loadLastVisited() {
+        try {
+            const raw = localStorage.getItem(LAST_VISITED_KEY);
+            if (!raw) return null;
+            const data = JSON.parse(raw);
+            if (!data || !data.href) return null;
+            return data;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function saveLastVisited(entryObj) {
+        try {
+            if (!entryObj) {
+                localStorage.removeItem(LAST_VISITED_KEY);
+                lastSavedSignature = '';
+                return;
+            }
+            const sig = `${entryObj.uniqueKey}|${entryObj.pct}|${entryObj.anchorIndex}|${Math.round((entryObj.scrollY || 0) / 10)}`;
+            if (sig === lastSavedSignature) return;
+            localStorage.setItem(LAST_VISITED_KEY, JSON.stringify(entryObj));
+            lastSavedSignature = sig;
+        } catch (e) {}
+    }
+
+    function clearLastVisited() {
+        saveLastVisited(null);
+    }
+
+    function getNormalizedPageKey(href, extraId) {
+        let base = safeDecode(href || getCurrentPageHref()).toLowerCase().replace(/^\.\//, '');
+        if (!base.includes('#') && extraId) {
+            base += '#' + String(extraId).toLowerCase();
+        }
+        return base;
+    }
+
+    function getActiveSubSectionDescriptor() {
+        const activeSec = getActiveContentSectionEl();
+        const trig = loadLastSubTriggerForCurrentFile();
+        let sectionId = (activeSec && activeSec.id) ? activeSec.id : '';
+        if (!sectionId) {
+            const h = getCleanHash();
+            if (h && h.length > 1 && !isMenuElementId(h.slice(1))) {
+                sectionId = h.slice(1);
+            } else if (trig && trig.sectionId) {
+                sectionId = trig.sectionId;
+            }
+        }
+        if (!sectionId) {
+            const visIdx = document.querySelector('.index-section.active');
+            if (visIdx && visIdx.id && !isMenuElementId(visIdx.id) && isElementVisible(visIdx) && !hasVisibleMenuCards(visIdx)) {
+                sectionId = visIdx.id;
+            }
+        }
+        const href = './' + getCurrentFileName() + (sectionId ? ('#' + sectionId) : '');
+        const uniqueKey = sectionId
+            ? getNormalizedPageKey(href)
+            : getNormalizedPageKey(href, (trig && typeof trig.cardIndex === 'number' && trig.cardIndex >= 0) ? ('card_' + trig.cardIndex) : '');
+
+        return {
+            href,
+            file: normalizeFileName(getCurrentFileName()),
+            sectionId,
+            uniqueKey,
+            triggerCardIndex: (trig && typeof trig.cardIndex === 'number') ? trig.cardIndex : -1,
+            triggerCardText: (trig && trig.cardTitle) ? trig.cardTitle : '',
+            triggerCardHref: (trig && trig.cardHref) ? trig.cardHref : '',
+            triggerCardOnclick: (trig && trig.cardOnclick) ? trig.cardOnclick : ''
+        };
+    }
+
+    let progressTimer = null;
+    function syncSubSectionReadingProgress(forceWrite) {
+        if (isMainIndexPage() || isSubIndexView(Boolean(forceWrite))) return;
+        if (resumeRestoreActive && !userInteractedSinceLoad) return;
+
+        const secKey = detectParentSectionKey();
+        if (!secKey) return;
+
+        const desc = getActiveSubSectionDescriptor();
+        const pctFloat = getScrollPercentageFloat();
+        const pct = Math.round(pctFloat);
+        const currY = getCurrentScrollY();
+        const existing = loadLastVisited();
+        const sameAsSaved = Boolean(existing && (
+            existing.uniqueKey === desc.uniqueKey ||
+            getNormalizedPageKey(existing.href) === getNormalizedPageKey(desc.href)
+        ));
+
+        // Reached the end of this sub-section -> clear Continue Reading record cleanly
+        if (pct >= END_THRESHOLD_PCT) {
+            if (sameAsSaved) clearLastVisited();
+            return;
+        }
+
+        // If user re-opened the SAME sub-section at top (scrollY ~ 0) without scrolling yet, preserve its saved progress
+        if (sameAsSaved && !userInteractedSinceLoad && currY <= 20 && ((existing.scrollY || 0) > 20 || (existing.pct || 0) > 0)) {
+            return;
+        }
+
+        // Rule 3: If user opened a NEW/DIFFERENT sub-section, immediately replace previous Last Visited record (even at 0%)
+        // If user is on the SAME sub-section and has scrolled, update its latest reading position
+        if (!sameAsSaved || userInteractedSinceLoad || forceWrite || pct > 0 || currY > 15) {
+            const cat = getSectionCatalogEntry(secKey, desc.href, getCurrentSubSectionTitle());
+            const anchor = captureReadingAnchor() || {};
+            const payload = {
+                sectionKey: secKey,
+                sectionLabel: cat ? cat.label : getCurrentSubSectionTitle(),
+                sectionLabelUr: cat ? cat.labelUr : getCurrentSubSectionTitle(),
+                uniqueKey: desc.uniqueKey,
+                href: desc.href,
+                file: desc.file,
+                sectionId: desc.sectionId,
+                triggerCardIndex: desc.triggerCardIndex,
+                triggerCardText: desc.triggerCardText,
+                triggerCardHref: desc.triggerCardHref,
+                triggerCardOnclick: desc.triggerCardOnclick,
+                anchorIndex: typeof anchor.anchorIndex === 'number' ? anchor.anchorIndex : -1,
+                anchorId: anchor.anchorId || '',
+                anchorSnippet: anchor.anchorSnippet || '',
+                anchorOffsetRatio: typeof anchor.anchorOffsetRatio === 'number' ? anchor.anchorOffsetRatio : 0,
+                subTitle: getCurrentSubSectionTitle(),
+                scrollY: currY,
+                pct: pct,
+                pctFloat: +pctFloat.toFixed(2),
+                ts: Date.now()
+            };
+            // Single record only: completely overwrites/deletes any previous Last Visited record
+            saveLastVisited(payload);
+        }
+    }
+
+    // Idle debounce (450ms after scroll stops) so ZERO heavy work happens while finger is scrolling!
+    function scheduleSyncReadingProgress() {
+        if (progressTimer) clearTimeout(progressTimer);
+        progressTimer = setTimeout(() => syncSubSectionReadingProgress(false), 450);
+    }
+
+    // Centralized flush API called by ALL navigation methods (Navbar Back/Forward, Phone Back, Hash Switch, Sidebar)
+    window.awraadFlushReadingProgress = function() {
+        if (progressTimer) {
+            clearTimeout(progressTimer);
+            progressTimer = null;
+        }
+        lastSavedSignature = '';
+        syncSubSectionReadingProgress(true);
+    };
+
+    function buildMainIndexContinueSectionCard() {
+        const last = loadLastVisited();
+        if (!last || !last.href) return null;
+
+        const pct = Math.min(99, Math.max(0, parseInt(last.pct, 10) || 0));
+
+        const cat = getSectionCatalogEntry(last.sectionKey, last.href, last.sectionLabel);
+        const sectionTitle = (cat && cat.label) || last.sectionLabel || last.subTitle || 'Last Visited';
+        const subTitle = last.subTitle || sectionTitle;
+        const sameTitle = normalizeSearchText(subTitle) === normalizeSearchText(sectionTitle) ||
+            (cat && normalizeSearchText(subTitle) === normalizeSearchText(cat.labelUr));
+        const detailText = sameTitle
+            ? `Continue from ${pct}%`
+            : `Continue: ${subTitle} (${pct}%)`;
+
+        const I = window.AWRAAD_SVG;
+        const wrap = document.createElement('div');
+        wrap.id = 'mainIndexContinueSection';
+        wrap.className = 'continue-reading-card main-continue-section-card print-none no-smart-break';
+        wrap.innerHTML = `
+            <div class="continue-icon-circle">${I.play}</div>
+            <div class="continue-meta">
+                <div class="continue-kicker">Continue Reading • Last Visited</div>
+                <div class="continue-page-title" dir="auto">${escapeHtml(sectionTitle)}</div>
+                <div class="bookmark-item-meta" dir="auto" style="margin-top:2px;">${escapeHtml(detailText)}</div>
+                <div class="continue-progress-row">
+                    <div class="continue-progress-bar-bg">
+                        <div class="continue-progress-bar-fill" style="width:${Math.max(4, pct)}%;"></div>
+                    </div>
+                    <span class="continue-pct-label">${pct}%</span>
+                </div>
+            </div>
+            <button type="button" id="clearMainContinueBtn" class="continue-dismiss-btn" title="Clear" aria-label="Clear">&times;</button>
+        `;
+
+        wrap.addEventListener('click', (e) => {
+            if (e.target.closest('#clearMainContinueBtn')) {
+                e.stopPropagation();
+                clearLastVisited();
+                refreshContinueViews();
+                showQuickToast('Continue Reading clear ho gayi');
+                return;
+            }
+            navigateWithScroll(last.href, last.scrollY || 0, last);
+        });
+
+        return wrap;
+    }
+
+    function buildSubSectionPageContinueCard() {
+        if (resumeRestoreActive) return null;
+
+        const saved = loadLastVisited();
+        if (!saved || !saved.href) return null;
+
+        const desc = getActiveSubSectionDescriptor();
+        const isSameSubSection = (saved.uniqueKey === desc.uniqueKey) ||
+            (getNormalizedPageKey(saved.href) === getNormalizedPageKey(desc.href));
+        if (!isSameSubSection) return null;
+
+        const pct = Math.min(99, Math.max(0, parseInt(saved.pct, 10) || 0));
+        const targetY = resolveTargetScrollY(saved);
+        if (pct <= 0 || pct >= END_THRESHOLD_PCT || targetY <= 25) return null;
+        if (getCurrentScrollY() >= targetY - 35) return null;
+
+        const I = window.AWRAAD_SVG;
+        const card = document.createElement('div');
+        card.id = 'continueReadingCard';
+        card.className = 'continue-reading-card subsection-continue-card print-none no-smart-break';
+        card.innerHTML = `
+            <div class="continue-icon-circle">${I.play}</div>
+            <div class="continue-meta">
+                <div class="continue-kicker">Continue Reading</div>
+                <div class="continue-page-title" dir="auto">${escapeHtml(saved.subTitle || getCurrentSubSectionTitle())}</div>
+                <div class="continue-progress-row">
+                    <div class="continue-progress-bar-bg">
+                        <div class="continue-progress-bar-fill" style="width:${Math.max(4, pct)}%;"></div>
+                    </div>
+                    <span class="continue-pct-label">${pct}%</span>
+                </div>
+            </div>
+            <button type="button" class="continue-dismiss-btn subsection-continue-dismiss" title="Clear" aria-label="Clear">&times;</button>
+        `;
+
+        card.addEventListener('click', (e) => {
+            if (e.target.closest('.subsection-continue-dismiss')) {
+                e.stopPropagation();
+                clearLastVisited();
+                card.remove();
+                showQuickToast('Continue Reading clear ho gayi');
+                return;
+            }
+            userInteractedSinceLoad = true;
+            cancelActiveResumeTimers();
+            card.remove();
+            const freshY = resolveTargetScrollY(saved);
+            window.scrollTo({ top: freshY, behavior: 'smooth' });
+        });
+
+        return card;
+    }
+
+    function refreshContinueViews() {
+        document.querySelectorAll('#mainIndexContinueSection, #continueReadingCard, .section-resume-banner, .subindex-continue-card, .subsection-continue-card').forEach((el) => el.remove());
+
+        if (isMainIndexPage()) {
+            const mainCard = buildMainIndexContinueSectionCard();
+            if (mainCard) {
+                const navGrid = document.querySelector('#main-menu .index-nav-grid, .index-nav-grid');
+                const dailyMalfooz = document.getElementById('injected-daily-malfooz') || document.querySelector('.daily-malfooz-container');
+                if (navGrid && navGrid.parentNode) {
+                    navGrid.parentNode.insertBefore(mainCard, navGrid);
+                } else if (dailyMalfooz && dailyMalfooz.parentNode) {
+                    dailyMalfooz.insertAdjacentElement('afterend', mainCard);
+                }
+            }
+            return;
+        }
+
+        if (isSubIndexView(true)) return;
+
+        const subCard = buildSubSectionPageContinueCard();
+        if (!subCard) return;
+
+        const activeSec = getActiveContentSectionEl();
+        if (activeSec) {
+            const secTitle = activeSec.querySelector('.title-box, .section-heading, .hizb-title, h1, h2');
+            if (secTitle && secTitle.parentNode) {
+                secTitle.insertAdjacentElement('afterend', subCard);
+            } else {
+                activeSec.insertAdjacentElement('afterbegin', subCard);
+            }
+            return;
+        }
+
+        const anchor = document.querySelector('.continuous-inner .title-box, .continuous-inner .screen-header, .screen-header');
+        if (anchor && anchor.parentNode) {
+            anchor.insertAdjacentElement('afterend', subCard);
+        }
+    }
+
+    // -----------------------------------------
+    // B. BOOKMARKS / FAVORITES
+    // -----------------------------------------
+    function loadBookmarks() {
+        try {
+            const arr = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]');
+            return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveBookmarks(list) {
+        try {
+            localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(list));
+        } catch (e) {}
+        refreshBookmarkIndicators();
+    }
+
+    function getCurrentPageBookmarkId() {
+        return 'page:' + getCurrentPageHref().toLowerCase();
+    }
+
+    function refreshBookmarkIndicators() {
+        const list = loadBookmarks();
+        const badge = document.getElementById('drawerBookmarkCount');
+        if (badge) badge.textContent = String(list.length);
+
+        const navBmBtn = document.getElementById('navBookmarkBtn');
+        if (navBmBtn) {
+            const isSaved = list.some((b) => b.id === getCurrentPageBookmarkId());
+            navBmBtn.classList.toggle('bookmarked', isSaved);
+            navBmBtn.title = isSaved ? 'Remove Bookmark' : 'Bookmark Page';
+        }
+
+        document.querySelectorAll('.malfooz-bm-btn[data-malfooz-bm-id]').forEach((btn) => {
+            const mid = 'malfooz:' + btn.getAttribute('data-malfooz-bm-id');
+            const isSaved = list.some((b) => b.id === mid);
+            btn.classList.toggle('saved', isSaved);
+            const sp = btn.querySelector('span');
+            if (sp) sp.textContent = isSaved ? 'Bookmarked' : 'Bookmark';
+        });
+    }
+    window.awraadRefreshBookmarkBadge = refreshBookmarkIndicators;
+
+    function toggleCurrentPageBookmark() {
+        const id = getCurrentPageBookmarkId();
+        const list = loadBookmarks();
+        const idx = list.findIndex((b) => b.id === id);
+        if (idx !== -1) {
+            list.splice(idx, 1);
+            saveBookmarks(list);
+            showQuickToast('Bookmark hata diya gaya');
+        } else {
+            list.unshift({
+                id,
+                type: 'page',
+                href: getCurrentPageHref(),
+                title: getCurrentSubSectionTitle(),
+                scrollY: Math.round(window.scrollY || 0),
+                pct: getScrollPercentage(),
+                ts: Date.now()
+            });
+            saveBookmarks(list);
+            showQuickToast('★ Page Bookmark ho gaya!');
+        }
+    }
+
+    function toggleMalfoozBookmark(malfoozId, arabicNum, plainText) {
+        const id = 'malfooz:' + String(malfoozId);
+        const list = loadBookmarks();
+        const idx = list.findIndex((b) => b.id === id);
+        if (idx !== -1) {
+            list.splice(idx, 1);
+            saveBookmarks(list);
+            showQuickToast('Malfooz bookmark hata diya gaya');
+        } else {
+            list.unshift({
+                id,
+                type: 'malfooz',
+                malfoozId: String(malfoozId),
+                title: `مَلْفُوْظَاتِ شَيْخ #${arabicNum || malfoozId}`,
+                snippet: String(plainText || '').replace(/\s+/g, ' ').trim().slice(0, 220),
+                ts: Date.now()
+            });
+            saveBookmarks(list);
+            showQuickToast('★ Malfooz Bookmark ho gaya!');
+        }
+    }
+
+    let bookmarksModalBuilt = false;
+    function openBookmarksModal() {
+        if (typeof window.awraadCloseDrawer === 'function') window.awraadCloseDrawer();
+        if (!bookmarksModalBuilt && !document.getElementById('bookmarksModal')) {
+            bookmarksModalBuilt = true;
+            const I = window.AWRAAD_SVG;
+            document.body.insertAdjacentHTML('beforeend', `
+                <div id="bookmarksModal" class="ux-modal print-none">
+                    <div class="ux-modal-card">
+                        <div class="ux-modal-header">
+                            <span class="ux-modal-header-title">${I.star}<span>Bookmarks &amp; Favorites</span></span>
+                            <button type="button" id="closeBookmarksBtn" class="ux-modal-close" title="Close">&times;</button>
+                        </div>
+                        <div id="bookmarksModalBody" class="ux-modal-body"></div>
+                    </div>
+                </div>
+            `);
+            const modal = document.getElementById('bookmarksModal');
+            document.getElementById('closeBookmarksBtn').addEventListener('click', () => modal.classList.remove('show'));
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('show');
+            });
+        }
+        renderBookmarksModalBody();
+        const modal = document.getElementById('bookmarksModal');
+        if (modal) modal.classList.add('show');
+    }
+
+    function renderBookmarksModalBody() {
+        const body = document.getElementById('bookmarksModalBody');
+        if (!body) return;
+        const list = loadBookmarks();
+        const I = window.AWRAAD_SVG;
+
+        if (!list.length) {
+            body.innerHTML = `
+                <div class="bookmark-empty-state">
+                    <div style="margin-bottom:8px; color:#c59b27;">${I.star}</div>
+                    Abhi koi Bookmark save nahi hai.<br>
+                    Kisi bhi Dua, Hizb ya Shajara page par upar <strong>★ Star</strong> icon tap karke save kar sakte hain.
+                </div>
+            `;
+            return;
+        }
+
+        body.innerHTML = list.map((b, i) => `
+            <div class="bookmark-item-card" data-bm-index="${i}">
+                <div class="bookmark-item-main" data-bm-open="${i}">
+                    <div class="bookmark-item-title" dir="auto">${escapeHtml(b.title)}</div>
+                    ${b.snippet ? `<div class="bookmark-item-snippet" dir="rtl">${escapeHtml(b.snippet)}</div>` : ''}
+                    <div class="bookmark-item-meta">
+                        ${b.type === 'malfooz' ? 'Malfooz-e-Shaykh' : `Saved at ${b.pct || 0}% reading position`}
+                    </div>
+                </div>
+                <button type="button" class="bookmark-delete-btn" data-bm-del="${i}" title="Remove">${I.trashSm}</button>
+            </div>
+        `).join('');
+
+        body.querySelectorAll('[data-bm-open]').forEach((el) => {
+            el.addEventListener('click', () => {
+                const idx = parseInt(el.getAttribute('data-bm-open'), 10);
+                const item = loadBookmarks()[idx];
+                if (!item) return;
+                const modal = document.getElementById('bookmarksModal');
+                if (modal) modal.classList.remove('show');
+                if (item.type === 'page' && item.href) {
+                    navigateWithScroll(item.href, item.scrollY || 0);
+                }
+            });
+        });
+
+        body.querySelectorAll('[data-bm-del]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const idx = parseInt(btn.getAttribute('data-bm-del'), 10);
+                const cur = loadBookmarks();
+                cur.splice(idx, 1);
+                saveBookmarks(cur);
+                renderBookmarksModalBody();
+            });
+        });
+    }
+
+    // -----------------------------------------
+    // C. HANDS-FREE AUTO-SCROLL MODE
+    // -----------------------------------------
+    let autoScrollBarBuilt = false;
+    let autoScrollRunning = false;
+    let autoScrollRaf = null;
+    let autoScrollLastTs = 0;
+    let autoScrollCarry = 0;
+    let autoScrollSpeed = Math.min(10, Math.max(1, parseInt(localStorage.getItem(AUTOSCROLL_SPEED_KEY) || '3', 10) || 3));
+
+    function syncAutoScrollUI() {
+        const playBtn = document.getElementById('autoScrollPlayPauseBtn');
+        const speedLbl = document.getElementById('autoScrollSpeedLabel');
+        const fabBtn = document.getElementById('fabAutoScrollBtn');
+        const I = window.AWRAAD_SVG;
+        if (playBtn) playBtn.innerHTML = autoScrollRunning ? I.pause : I.play;
+        if (speedLbl) speedLbl.textContent = 'Speed ' + autoScrollSpeed + 'x';
+        if (fabBtn) fabBtn.classList.toggle('fab-active', autoScrollRunning);
+    }
+
+    function stopAutoScroll() {
+        autoScrollRunning = false;
+        if (autoScrollRaf) {
+            cancelAnimationFrame(autoScrollRaf);
+            autoScrollRaf = null;
+        }
+        autoScrollLastTs = 0;
+        autoScrollCarry = 0;
+        syncAutoScrollUI();
+    }
+    window.awraadStopAutoScroll = stopAutoScroll;
+
+    function autoScrollStep(ts) {
+        if (!autoScrollRunning) return;
+        if (!autoScrollLastTs) autoScrollLastTs = ts;
+        const dtSec = Math.min(0.1, (ts - autoScrollLastTs) / 1000);
+        autoScrollLastTs = ts;
+
+        const pxPerSec = 14 + autoScrollSpeed * 9.5;
+        autoScrollCarry += pxPerSec * dtSec;
+        const stepPx = Math.floor(autoScrollCarry);
+        if (stepPx >= 1) {
+            autoScrollCarry -= stepPx;
+            const maxScroll = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+            if (window.scrollY >= maxScroll - 2) {
+                stopAutoScroll();
+                showQuickToast('Page mukammal ho gaya');
+                return;
+            }
+            window.scrollBy(0, stepPx);
+        }
+        autoScrollRaf = requestAnimationFrame(autoScrollStep);
+    }
+
+    function startAutoScroll() {
+        if (autoScrollRunning) return;
+        autoScrollRunning = true;
+        autoScrollLastTs = 0;
+        autoScrollCarry = 0;
+        syncAutoScrollUI();
+        autoScrollRaf = requestAnimationFrame(autoScrollStep);
+    }
+
+    function openAutoScrollBar(autoStart) {
+        if (typeof window.awraadCloseDrawer === 'function') window.awraadCloseDrawer();
+        if (!autoScrollBarBuilt && !document.getElementById('autoScrollBar')) {
+            autoScrollBarBuilt = true;
+            const I = window.AWRAAD_SVG;
+            document.body.insertAdjacentHTML('beforeend', `
+                <div id="autoScrollBar" class="autoscroll-bar print-none" role="region" aria-label="Auto Scroll Controls">
+                    <button type="button" id="autoScrollPlayPauseBtn" class="autoscroll-btn play-primary" title="Play / Pause">${I.play}</button>
+                    <button type="button" id="autoScrollSlowerBtn" class="autoscroll-btn" title="Slower">&minus;</button>
+                    <span id="autoScrollSpeedLabel" class="autoscroll-speed-label">Speed 3x</span>
+                    <button type="button" id="autoScrollFasterBtn" class="autoscroll-btn" title="Faster">+</button>
+                    <button type="button" id="autoScrollCloseBtn" class="autoscroll-btn" title="Close">${I.close}</button>
+                </div>
+            `);
+
+            document.getElementById('autoScrollPlayPauseBtn').addEventListener('click', () => {
+                if (autoScrollRunning) stopAutoScroll();
+                else startAutoScroll();
+            });
+            document.getElementById('autoScrollSlowerBtn').addEventListener('click', () => {
+                autoScrollSpeed = Math.max(1, autoScrollSpeed - 1);
+                localStorage.setItem(AUTOSCROLL_SPEED_KEY, String(autoScrollSpeed));
+                syncAutoScrollUI();
+            });
+            document.getElementById('autoScrollFasterBtn').addEventListener('click', () => {
+                autoScrollSpeed = Math.min(10, autoScrollSpeed + 1);
+                localStorage.setItem(AUTOSCROLL_SPEED_KEY, String(autoScrollSpeed));
+                syncAutoScrollUI();
+            });
+            document.getElementById('autoScrollCloseBtn').addEventListener('click', () => {
+                stopAutoScroll();
+                const bar = document.getElementById('autoScrollBar');
+                if (bar) bar.classList.remove('show');
+            });
+
+            window.addEventListener('touchstart', (e) => {
+                if (autoScrollRunning && !e.target.closest('#autoScrollBar')) {
+                    stopAutoScroll();
+                }
+            }, { passive: true });
+        }
+
+        const bar = document.getElementById('autoScrollBar');
+        if (bar) bar.classList.add('show');
+        syncAutoScrollUI();
+        if (autoStart) startAutoScroll();
+    }
+
+    // -----------------------------------------
+    // D. QUICK SEARCH MODAL
+    // -----------------------------------------
+    let searchModalBuilt = false;
+    let activeSearchFilter = 'all';
+
+    function harvestIndexDirectoryIfOnIndex() {
+        const cards = document.querySelectorAll('.nav-card[href], .sub-nav-card[href]');
+        if (!cards.length) return;
+        const map = {};
+        DEFAULT_PAGES_DIRECTORY.forEach((p) => { map[p.href.toLowerCase()] = p; });
+        cards.forEach((a) => {
+            let href = a.getAttribute('href') || '';
+            if (!href || href === '#' || href.startsWith('javascript:')) return;
+            if (!href.startsWith('./') && !href.startsWith('#') && !href.startsWith('http')) {
+                href = './' + href;
+            }
+            if (href.startsWith('#')) href = './' + getCurrentFileName() + href;
+            const subEl = a.querySelector('.urdu-sub');
+            const subTxt = subEl ? (subEl.textContent || '').trim() : '';
+            const fullTxt = (a.textContent || '').replace(subTxt, '').replace(/\s+/g, ' ').trim();
+            map[href.toLowerCase()] = {
+                title: fullTxt || href,
+                titleUr: subTxt,
+                href: href,
+                tag: 'Page'
+            };
+        });
+        try {
+            localStorage.setItem(PAGES_DIR_KEY, JSON.stringify(Object.values(map)));
+        } catch (e) {}
+    }
+
+    function getSearchPagesDirectory() {
+        try {
+            const cached = JSON.parse(localStorage.getItem(PAGES_DIR_KEY) || 'null');
+            if (Array.isArray(cached) && cached.length) return cached;
+        } catch (e) {}
+        return DEFAULT_PAGES_DIRECTORY;
+    }
+
+    function renderSearchResults(rawQuery) {
+        const listEl = document.getElementById('quickSearchResults');
+        if (!listEl) return;
+        const q = normalizeSearchText(rawQuery);
+        const results = [];
+
+        if (activeSearchFilter === 'all' || activeSearchFilter === 'pages') {
+            const pages = getSearchPagesDirectory();
+            pages.forEach((p) => {
+                const hay = normalizeSearchText(`${p.title} ${p.titleUr || ''} ${p.tag || ''} ${p.href}`);
+                if (!q || hay.includes(q)) {
+                    results.push({
+                        kind: 'page',
+                        title: p.title,
+                        subUr: p.titleUr || '',
+                        tag: p.tag || 'Page',
+                        href: p.href
+                    });
+                }
+            });
+        }
+
+        if (q.length >= 2 && (activeSearchFilter === 'all' || activeSearchFilter === 'thispage')) {
+            const activeSec = document.querySelector('.hizb-section.active, .index-section.active, .shijra-section.active');
+            const scope = activeSec || document;
+            const nodes = scope.querySelectorAll('.section-heading, .dua-entry, .malfooz-card, .shijra-table tr');
+            let pageHits = 0;
+            for (let i = 0; i < nodes.length && pageHits < 10; i++) {
+                const el = nodes[i];
+                if (el.offsetParent === null) continue;
+                const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                if (!txt || txt.length < 3) continue;
+                if (normalizeSearchText(txt).includes(q)) {
+                    pageHits++;
+                    results.push({
+                        kind: 'dom',
+                        title: 'Match on this page',
+                        subUr: txt.slice(0, 140) + (txt.length > 140 ? '…' : ''),
+                        tag: 'This Page',
+                        domNode: el
+                    });
+                }
+            }
+        }
+
+        if (q.length >= 1 && (activeSearchFilter === 'all' || activeSearchFilter === 'urs')) {
+            const ursList = typeof window.awraadGetAllUrsEvents === 'function' ? window.awraadGetAllUrsEvents() : [];
+            let ursHits = 0;
+            for (let i = 0; i < ursList.length && ursHits < 15; i++) {
+                const u = ursList[i];
+                const hay = normalizeSearchText(`${u.titleUr || ''} ${u.title || ''} ${u.silsila || ''} ${u.silsilaUr || ''} ${u.silsilaNumber || ''} ${u.location || ''}`);
+                if (hay.includes(q)) {
+                    ursHits++;
+                    const numBadge = u.silsilaNumberAr ? ` • نمبر: ${u.silsilaNumberAr}` : '';
+                    results.push({
+                        kind: 'urs',
+                        title: `${u.silsilaUr || u.silsila || 'Shajara'}${numBadge}`,
+                        subUr: u.titleUr || u.title,
+                        tag: 'Urs',
+                        href: './Shajara_e_Alaviyya.html' + (u.shajaraHash || '#qadriya')
+                    });
+                }
+            }
+        }
+
+        if (q.length >= 1 && (activeSearchFilter === 'all' || activeSearchFilter === 'malfooz')) {
+            const malfList = Array.isArray(window.AWRAAD_MALFOOZAT_LIST) ? window.AWRAAD_MALFOOZAT_LIST : [];
+            const numQuery = q.replace(/^#/, '');
+            const isNumOnly = /^\d+$/.test(numQuery);
+            let mHits = 0;
+            for (let i = 0; i < malfList.length && mHits < 15; i++) {
+                const m = malfList[i];
+                const plain = String(m.text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+                const matched = isNumOnly
+                    ? String(m.id) === numQuery
+                    : (normalizeSearchText(plain).includes(q) || String(m.id) === numQuery);
+                if (matched) {
+                    mHits++;
+                    results.push({
+                        kind: 'malfooz',
+                        title: `Malfooz #${m.id}`,
+                        subUr: plain.slice(0, 180) + (plain.length > 180 ? '…' : ''),
+                        tag: 'Malfooz',
+                        malfoozId: m.id,
+                        plainText: plain
+                    });
+                }
+            }
+        }
+
+        if (!results.length) {
+            listEl.innerHTML = `<div class="bookmark-empty-state">Koi result nahi mila. Dua, Hizb, Shaykh ka naam ya Malfooz number (masalan <code>25</code>) type karein.</div>`;
+            return;
+        }
+
+        listEl.innerHTML = results.slice(0, 35).map((r, idx) => `
+            <div class="search-result-item" data-sr-idx="${idx}">
+                <div class="search-result-head">
+                    <span class="search-result-title">${escapeHtml(r.title)}</span>
+                    <span class="search-result-tag">${escapeHtml(r.tag)}</span>
+                </div>
+                ${r.subUr ? `<div class="search-result-ur" dir="rtl">${escapeHtml(r.subUr)}</div>` : ''}
+            </div>
+        `).join('');
+
+        const shown = results.slice(0, 35);
+        listEl.querySelectorAll('.search-result-item').forEach((el) => {
+            el.addEventListener('click', () => {
+                const idx = parseInt(el.getAttribute('data-sr-idx'), 10);
+                const r = shown[idx];
+                if (!r) return;
+                const modal = document.getElementById('quickSearchModal');
+                if (r.kind === 'dom' && r.domNode) {
+                    if (modal) modal.classList.remove('show');
+                    r.domNode.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    r.domNode.classList.remove('search-jump-highlight');
+                    void r.domNode.offsetWidth;
+                    r.domNode.classList.add('search-jump-highlight');
+                } else if (r.kind === 'malfooz') {
+                    toggleMalfoozBookmark(r.malfoozId, r.malfoozId, r.plainText);
+                } else if (r.href) {
+                    if (modal) modal.classList.remove('show');
+                    navigateWithScroll(r.href, 0);
+                }
+            });
+        });
+    }
+
+    function openQuickSearchModal() {
+        if (typeof window.awraadCloseDrawer === 'function') window.awraadCloseDrawer();
+        if (typeof window.awraadEnsureUrsLoaded === 'function') window.awraadEnsureUrsLoaded();
+
+        if (!searchModalBuilt && !document.getElementById('quickSearchModal')) {
+            searchModalBuilt = true;
+            const I = window.AWRAAD_SVG;
+            document.body.insertAdjacentHTML('beforeend', `
+                <div id="quickSearchModal" class="ux-modal print-none">
+                    <div class="ux-modal-card">
+                        <div class="ux-modal-header">
+                            <span class="ux-modal-header-title">${I.search}<span>Quick Search</span></span>
+                            <button type="button" id="closeQuickSearchBtn" class="ux-modal-close" title="Close">&times;</button>
+                        </div>
+                        <div class="ux-modal-body">
+                            <div class="search-input-wrap">
+                                ${I.search}
+                                <input type="text" id="quickSearchInput" class="search-input-field" placeholder="Search Dua, Hizb, Shaykh, Malfooz #...">
+                                <button type="button" id="quickSearchClearBtn" class="search-clear-btn" title="Clear">&times;</button>
+                            </div>
+                            <div class="search-filter-chips">
+                                <button type="button" class="search-chip active" data-sf="all">All</button>
+                                <button type="button" class="search-chip" data-sf="pages">Pages &amp; Duas</button>
+                                <button type="button" class="search-chip" data-sf="urs">Shajara Urs</button>
+                                <button type="button" class="search-chip" data-sf="malfooz">Malfoozat</button>
+                                <button type="button" class="search-chip" data-sf="thispage">This Page</button>
+                            </div>
+                            <div id="quickSearchResults"></div>
+                        </div>
+                    </div>
+                </div>
+            `);
+
+            const modal = document.getElementById('quickSearchModal');
+            const input = document.getElementById('quickSearchInput');
+            const clearBtn = document.getElementById('quickSearchClearBtn');
+
+            document.getElementById('closeQuickSearchBtn').addEventListener('click', () => modal.classList.remove('show'));
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('show');
+            });
+            input.addEventListener('input', () => renderSearchResults(input.value));
+            clearBtn.addEventListener('click', () => {
+                input.value = '';
+                renderSearchResults('');
+                input.focus();
+            });
+            modal.querySelectorAll('.search-chip').forEach((chip) => {
+                chip.addEventListener('click', () => {
+                    activeSearchFilter = chip.getAttribute('data-sf') || 'all';
+                    modal.querySelectorAll('.search-chip').forEach((c) => c.classList.toggle('active', c === chip));
+                    renderSearchResults(input.value);
+                });
+            });
+        }
+
+        const modal = document.getElementById('quickSearchModal');
+        const input = document.getElementById('quickSearchInput');
+        if (modal) modal.classList.add('show');
+        renderSearchResults(input ? input.value : '');
+        setTimeout(() => { if (input) input.focus(); }, 120);
+    }
+
+    // -----------------------------------------
+    // E. PROGRESS BAR + FLOATING SCROLL-TO-TOP / AUTO-SCROLL FABS (ZERO-LAG SCROLL LOOP)
+    // -----------------------------------------
+    function initReadingChrome() {
+        const I = window.AWRAAD_SVG;
+
+        if (!document.getElementById('readingProgressTrack')) {
+            document.body.insertAdjacentHTML('afterbegin', `
+                <div id="readingProgressTrack" class="reading-progress-track print-none">
+                    <div id="readingProgressFill" class="reading-progress-fill"></div>
+                </div>
+            `);
+        }
+
+        if (!document.getElementById('floatingReadingFabs')) {
+            document.body.insertAdjacentHTML('beforeend', `
+                <div id="floatingReadingFabs" class="floating-reading-fab-group print-none">
+                    ${isMainIndexPage() ? '' : `<button type="button" id="fabAutoScrollBtn" class="floating-fab-btn visible" title="Hands-Free Auto-Scroll" aria-label="Auto Scroll">${I.autoscroll}</button>`}
+                    <button type="button" id="scrollToTopBtn" class="floating-fab-btn" title="Back to Top" aria-label="Back to Top">${I.up}</button>
+                </div>
+            `);
+        }
+
+        const progressFill = document.getElementById('readingProgressFill');
+        const scrollTopBtn = document.getElementById('scrollToTopBtn');
+        const fabAutoScroll = document.getElementById('fabAutoScrollBtn');
+        const navbar = document.getElementById('injected-app-navbar');
+
+        if (scrollTopBtn) {
+            scrollTopBtn.addEventListener('click', () => {
+                stopAutoScroll();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+        if (fabAutoScroll) {
+            fabAutoScroll.addEventListener('click', () => {
+                const bar = document.getElementById('autoScrollBar');
+                if (bar && bar.classList.contains('show')) {
+                    if (autoScrollRunning) stopAutoScroll();
+                    else startAutoScroll();
+                } else {
+                    openAutoScrollBar(true);
+                }
+            });
+        }
+
+        let rafTicking = false;
+        let lastTopBtnVisible = false;
+
+        function onScrollFrame() {
+            rafTicking = false;
+            const currY = getCurrentScrollY();
+            if (cachedMaxScrollY <= 0) {
+                cachedMaxScrollY = Math.max(0, Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - window.innerHeight);
+            }
+            const pct = cachedMaxScrollY > 20 ? Math.min(100, Math.max(0, (currY / cachedMaxScrollY) * 100)) : 0;
+
+            if (progressFill) progressFill.style.width = pct.toFixed(1) + '%';
+            const showTop = currY > 360;
+            if (scrollTopBtn && showTop !== lastTopBtnVisible) {
+                lastTopBtnVisible = showTop;
+                scrollTopBtn.classList.toggle('visible', showTop);
+            }
+            if (navbar && navbar.classList.contains('navbar-hidden')) {
+                navbar.classList.remove('navbar-hidden');
+            }
+
+            if (!resumeRestoreActive || userInteractedSinceLoad) {
+                scheduleSyncReadingProgress();
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!rafTicking) {
+                rafTicking = true;
+                requestAnimationFrame(onScrollFrame);
+            }
+        }, { passive: true });
+    }
+
+    // -----------------------------------------
+    // F. BOOT PART 17 & WIRE ALL CLICK HANDLERS
+    // -----------------------------------------
+    function bootReadingUXSuite() {
+        purgeLegacyContinueStorage();
+        harvestSectionRegistryFromIndex();
+        harvestIndexDirectoryIfOnIndex();
+        invalidateLayoutCaches();
+
+        initReadingChrome();
+        tryRestorePendingScroll();
+        if (!isMainIndexPage() && !isSubIndexView(true) && !resumeRestoreActive) {
+            syncSubSectionReadingProgress(false);
+        }
+        refreshContinueViews();
+        refreshBookmarkIndicators();
+
+        document.querySelectorAll('.malfooz-card').forEach((card, i) => {
+            if (card.querySelector('.malfooz-bm-btn')) return;
+            const numEl = card.querySelector('.malfooz-num');
+            const txtEl = card.querySelector('.malfooz-text');
+            if (!txtEl) return;
+            const numRaw = numEl ? (numEl.textContent || '').trim() : String(i + 1);
+            const numAscii = normalizeSearchText(numRaw).replace(/[^\d]/g, '') || String(i + 1);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'malfooz-bm-btn';
+            btn.setAttribute('data-malfooz-bm-id', numAscii);
+            btn.setAttribute('data-malfooz-bm-ar', numRaw);
+            btn.innerHTML = `${window.AWRAAD_SVG.starSm}<span>Bookmark</span>`;
+            txtEl.appendChild(btn);
+        });
+        refreshBookmarkIndicators();
+
+        window.addEventListener('load', () => {
+            invalidateLayoutCaches();
+            if (resumeRestoreActive && !userInteractedSinceLoad) {
+                applyPendingResumeNow();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            invalidateLayoutCaches();
+        }, { passive: true });
+
+        window.addEventListener('awraad:tajweeddone', () => {
+            invalidateLayoutCaches();
+            if (resumeRestoreActive && !userInteractedSinceLoad) {
+                applyPendingResumeNow();
+            }
+        });
+
+        // Capture clicks on any Sub-Index Menu card (works for href links and inline JS onclick switchers)
+        document.addEventListener('click', (e) => {
+            if (isMainIndexPage()) return;
+            const cards = getMenuCardsList();
+            if (!cards.length) return;
+            const clickedCard = cards.find((c) => c === e.target || c.contains(e.target));
+            if (clickedCard && isElementVisible(clickedCard)) {
+                const idx = cards.indexOf(clickedCard);
+                const cHref = clickedCard.getAttribute('href') || '';
+                const cOnclick = clickedCard.getAttribute('onclick') || '';
+                const cTitle = extractCardTitle(clickedCard);
+                const fileNow = normalizeFileName(getCurrentFileName());
+                saveLastSubTrigger({
+                    file: fileNow,
+                    cardHref: cHref,
+                    cardOnclick: cOnclick,
+                    cardIndex: idx,
+                    cardTitle: cTitle,
+                    sectionId: (cHref.includes('#') ? cHref.split('#')[1] : '')
+                });
+                setTimeout(() => {
+                    invalidateLayoutCaches();
+                    if (!isSubIndexView(true)) {
+                        const activeSec = getActiveContentSectionEl();
+                        const curTrig = loadLastSubTriggerForCurrentFile();
+                        if (activeSec && activeSec.id && curTrig) {
+                            curTrig.sectionId = activeSec.id;
+                            saveLastSubTrigger(curTrig);
+                        }
+                        userInteractedSinceLoad = false;
+                        refreshBookmarkIndicators();
+                        refreshContinueViews();
+                    }
+                }, 140);
+            }
+        }, true);
+
+        function onSectionSwitched() {
+            setTimeout(() => {
+                invalidateLayoutCaches();
+                if (!isMainIndexPage() && !isSubIndexView(true) && !resumeRestoreActive) {
+                    syncSubSectionReadingProgress(false);
+                }
+                refreshBookmarkIndicators();
+                refreshContinueViews();
+            }, 120);
+        }
+
+        window.addEventListener('awraad:sectionchange', onSectionSwitched);
+
+        window.addEventListener('hashchange', () => {
+            onSectionSwitched();
+        });
+
+        window.addEventListener('touchstart', markUserInteraction, { passive: true });
+        window.addEventListener('pointerdown', (e) => {
+            if (!e.target.closest('#awraadExitToast')) markUserInteraction();
+        }, { passive: true });
+        window.addEventListener('wheel', markUserInteraction, { passive: true });
+        window.addEventListener('keydown', (e) => {
+            if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', 'Home', 'End', ' '].includes(e.key)) {
+                markUserInteraction();
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchend', () => {
+            if (userInteractedSinceLoad && !isMainIndexPage() && !isSubIndexView(false)) {
+                syncSubSectionReadingProgress(true);
+            }
+        }, { passive: true });
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('a[href], button, .nav-btn, .drawer-item')) {
+                if (!isMainIndexPage() && !isSubIndexView(false) && (!resumeRestoreActive || userInteractedSinceLoad)) {
+                    syncSubSectionReadingProgress(true);
+                }
+            }
+        }, true);
+
+        window.addEventListener('pageshow', (e) => {
+            invalidateLayoutCaches();
+            if (e.persisted || loadPendingResume()) {
+                tryRestorePendingScroll();
+            }
+            refreshBookmarkIndicators();
+            refreshContinueViews();
+        });
+
+        window.addEventListener('focus', () => {
+            if (isMainIndexPage() || isSubIndexView(true)) {
+                refreshContinueViews();
+            }
+        });
+
+        window.addEventListener('pagehide', () => {
+            if (!isMainIndexPage() && !isSubIndexView(false)) {
+                syncSubSectionReadingProgress(true);
+            }
+        });
+
+        window.addEventListener('beforeunload', () => {
+            if (!isMainIndexPage() && !isSubIndexView(false)) {
+                syncSubSectionReadingProgress(true);
+            }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden' && !isMainIndexPage() && !isSubIndexView(false)) {
+                syncSubSectionReadingProgress(true);
+            } else if (document.visibilityState === 'visible') {
+                refreshBookmarkIndicators();
+                refreshContinueViews();
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('#navBookmarkBtn')) {
+                e.preventDefault();
+                toggleCurrentPageBookmark();
+                return;
+            }
+            if (e.target.closest('#openBookmarksBtn')) {
+                e.preventDefault();
+                openBookmarksModal();
+                return;
+            }
+            if (e.target.closest('#navSearchBtn') || e.target.closest('#openQuickSearchDrawerBtn')) {
+                e.preventDefault();
+                openQuickSearchModal();
+                return;
+            }
+            if (e.target.closest('#openAutoScrollBtn')) {
+                e.preventDefault();
+                openAutoScrollBar(false);
+                return;
+            }
+            const mBmBtn = e.target.closest('.malfooz-bm-btn[data-malfooz-bm-id]');
+            if (mBmBtn) {
+                e.preventDefault();
+                const mid = mBmBtn.getAttribute('data-malfooz-bm-id');
+                const mar = mBmBtn.getAttribute('data-malfooz-bm-ar') || mid;
+                const container = mBmBtn.closest('.daily-malfooz-container, .malfooz-card');
+                const txtNode = container ? container.querySelector('#dailyMalfoozText, .daily-malfooz-text, .malfooz-text') : null;
+                let plain = txtNode ? txtNode.textContent : '';
+                plain = plain.replace(/Bookmarked|Bookmark/g, '').trim();
+                toggleMalfoozBookmark(mid, mar, plain);
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootReadingUXSuite);
+    } else {
+        bootReadingUXSuite();
+    }
+})();
+
+// ==========================================
+// PART 18: LEFT-TO-RIGHT SWIPE SIDEBAR SHORTCUT ICON RAIL (LAZY + ZERO-LAG)
+// ==========================================
+(function() {
+    let railBuilt = false;
+    let railOpen = false;
+    let activeFlyoutKey = null;
+
+    function injectRailStylesOnce() {
+        if (document.getElementById('awraad-shortcut-rail-styles')) return;
+        const st = document.createElement('style');
+        st.id = 'awraad-shortcut-rail-styles';
+        st.textContent = `
+            .shortcut-rail-backdrop {
+                position: fixed;
+                inset: 0;
+                background: rgba(15, 23, 42, 0.22);
+                z-index: 9990;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.2s ease;
+            }
+            .shortcut-rail-backdrop.open {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .shortcut-icon-rail {
+                position: fixed;
+                left: 0;
+                top: 56px;
+                max-height: calc(100vh - 70px);
+                width: 64px;
+                z-index: 9995;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 4px;
+                padding: 8px 5px;
+                background: var(--auto-card-bg, #fdf5e6);
+                border: 2px solid var(--auto-border, #c59b27);
+                border-left: none;
+                border-radius: 0 16px 16px 0;
+                box-shadow: 4px 8px 24px rgba(0, 0, 0, 0.22);
+                overflow-y: auto;
+                overscroll-behavior: contain;
+                scrollbar-width: none;
+                transform: translateX(-115%);
+                transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+                box-sizing: border-box;
+                direction: ltr;
+            }
+            .shortcut-icon-rail::-webkit-scrollbar { display: none; }
+            .shortcut-icon-rail.open {
+                transform: translateX(0);
+            }
+            .shortcut-rail-btn {
+                position: relative;
+                width: 52px;
+                min-height: 46px;
+                padding: 5px 2px 4px;
+                margin: 0;
+                border: 1px solid transparent;
+                border-radius: 10px;
+                background: transparent;
+                color: var(--auto-card-text, #1a365d);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2px;
+                text-decoration: none;
+                cursor: pointer;
+                flex-shrink: 0;
+                box-sizing: border-box;
+                transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .shortcut-rail-btn .svg-ic {
+                width: 20px;
+                height: 20px;
+                stroke: currentColor;
+                fill: none;
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+            .shortcut-rail-lbl {
+                font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+                font-size: 9px;
+                font-weight: 700;
+                line-height: 1.1;
+                letter-spacing: 0.1px;
+                max-width: 50px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                color: inherit;
+            }
+            .shortcut-rail-btn:active,
+            .shortcut-rail-btn.active {
+                background: #1a365d;
+                color: #fdf5e6;
+                border-color: #c59b27;
+            }
+            .shortcut-rail-sep {
+                width: 34px;
+                height: 1px;
+                background: rgba(197, 155, 39, 0.45);
+                margin: 2px 0;
+                flex-shrink: 0;
+            }
+            .shortcut-rail-sub-dot {
+                position: absolute;
+                right: 4px;
+                top: 5px;
+                font-size: 8px;
+                line-height: 1;
+                color: #c59b27;
+                font-weight: 900;
+            }
+            .shortcut-rail-btn.active .shortcut-rail-sub-dot {
+                color: #ffd86b;
+            }
+            .shortcut-rail-badge {
+                position: absolute;
+                right: 3px;
+                top: 2px;
+                min-width: 15px;
+                height: 15px;
+                padding: 0 3px;
+                border-radius: 999px;
+                background: #c59b27;
+                color: #111111;
+                font-family: system-ui, -apple-system, sans-serif;
+                font-size: 9px;
+                font-weight: 800;
+                line-height: 15px;
+                text-align: center;
+                display: none;
+                box-sizing: border-box;
+            }
+            .shortcut-rail-badge.has-count { display: inline-block; }
+
+            .shortcut-flyout-card {
+                position: fixed;
+                left: 72px;
+                top: 110px;
+                z-index: 9998;
+                width: fit-content;
+                min-width: 185px;
+                max-width: calc(100vw - 84px);
+                background: var(--auto-card-bg, #fdf5e6);
+                border: 2px solid var(--auto-border, #c59b27);
+                border-radius: 12px;
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+                padding: 8px;
+                display: none;
+                flex-direction: column;
+                gap: 4px;
+                direction: ltr;
+                box-sizing: border-box;
+                animation: awraadFlyoutIn 0.16s ease-out;
+            }
+            .shortcut-flyout-card.open { display: flex; }
+            @keyframes awraadFlyoutIn {
+                from { opacity: 0; transform: translateX(-8px) scale(0.97); }
+                to { opacity: 1; transform: translateX(0) scale(1); }
+            }
+            .shortcut-flyout-title {
+                font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+                font-size: 11px;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.45px;
+                color: #8c6d23;
+                padding: 4px 8px 6px;
+                border-bottom: 1px solid rgba(197, 155, 39, 0.4);
+                margin-bottom: 2px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+            }
+            .shortcut-flyout-link {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 8px 10px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+                font-size: 13px;
+                font-weight: 600;
+                color: var(--auto-card-text, #1a365d);
+                background: rgba(197, 155, 39, 0.08);
+                border: 1px solid transparent;
+                transition: background-color 0.14s ease, color 0.14s ease;
+            }
+            .shortcut-flyout-link:active,
+            .shortcut-flyout-link:hover {
+                background: #1a365d;
+                color: #ffffff;
+                border-color: #c59b27;
+            }
+
+            /* Dark mode & Custom Dark Background overrides */
+            body.dark-mode .shortcut-icon-rail,
+            body.custom-bg-dark .shortcut-icon-rail,
+            body.dark-mode .shortcut-flyout-card,
+            body.custom-bg-dark .shortcut-flyout-card {
+                background: var(--auto-card-bg, #1f242d);
+                border-color: var(--auto-border, #c59b27);
+                box-shadow: 4px 10px 28px rgba(0, 0, 0, 0.52);
+            }
+            body.dark-mode .shortcut-rail-btn,
+            body.custom-bg-dark .shortcut-rail-btn {
+                color: var(--auto-card-text, #f5f6fa);
+            }
+            body.dark-mode .shortcut-rail-btn:active,
+            body.dark-mode .shortcut-rail-btn.active,
+            body.custom-bg-dark .shortcut-rail-btn:active,
+            body.custom-bg-dark .shortcut-rail-btn.active {
+                background: #c59b27;
+                color: #111111;
+                border-color: #f3d273;
+            }
+            body.dark-mode .shortcut-flyout-title,
+            body.custom-bg-dark .shortcut-flyout-title {
+                color: #e6c667;
+            }
+            body.dark-mode .shortcut-flyout-link,
+            body.custom-bg-dark .shortcut-flyout-link {
+                color: var(--auto-card-text, #f5f6fa);
+                background: rgba(255, 255, 255, 0.06);
+            }
+            body.dark-mode .shortcut-flyout-link:active,
+            body.dark-mode .shortcut-flyout-link:hover,
+            body.custom-bg-dark .shortcut-flyout-link:active,
+            body.custom-bg-dark .shortcut-flyout-link:hover {
+                background: #c59b27;
+                color: #111111;
+            }
+            @media print {
+                .shortcut-rail-backdrop,
+                .shortcut-icon-rail,
+                .shortcut-flyout-card {
+                    display: none !important;
+                }
+            }
+        `;
+        document.head.appendChild(st);
+    }
+
+    function getSubmenuGroups() {
+        const isShajara = window.location.pathname.toLowerCase().endsWith('shajara_e_alaviyya.html');
+        const shajaraBase = isShajara ? '' : './Shajara_e_Alaviyya.html';
+        return {
+            shajara: {
+                title: 'Shajara e Shareef',
+                items: [
+                    { label: 'Silsila e Qadriya', href: shajaraBase + '#qadriya' },
+                    { label: 'Silsila e Chishtiya', href: shajaraBase + '#chishtiyya' },
+                    { label: 'Silsila e Akbariya', href: shajaraBase + '#akbariya' },
+                    { label: 'Asnad e Dalail-ul-Khairat', href: shajaraBase + '#asnaad' }
+                ]
+            },
+            awraad: {
+                title: 'Awraad o Wazaef',
+                items: [
+                    { label: 'Rozana', href: shajaraBase + '#rozana' },
+                    { label: 'Fajr / Maghrib', href: shajaraBase + '#fajr-maghrib' },
+                    { label: 'Har Namaaz', href: shajaraBase + '#har-namaz' },
+                    { label: 'Haftwaar', href: shajaraBase + '#haftawari' }
+                ]
+            }
+        };
+    }
+
+    function closeFlyout() {
+        activeFlyoutKey = null;
+        const flyout = document.getElementById('awraadShortcutFlyout');
+        if (flyout) flyout.classList.remove('open');
+        document.querySelectorAll('#awraadShortcutRail .shortcut-rail-btn.active').forEach((b) => b.classList.remove('active'));
+    }
+
+    function closeShortcutRail() {
+        railOpen = false;
+        closeFlyout();
+        const rail = document.getElementById('awraadShortcutRail');
+        const backdrop = document.getElementById('awraadShortcutBackdrop');
+        if (rail) rail.classList.remove('open');
+        if (backdrop) backdrop.classList.remove('open');
+    }
+
+    function openFlyoutFor(groupKey, anchorBtn) {
+        const groups = getSubmenuGroups();
+        const grp = groups[groupKey];
+        const flyout = document.getElementById('awraadShortcutFlyout');
+        if (!grp || !flyout) return;
+
+        if (activeFlyoutKey === groupKey && flyout.classList.contains('open')) {
+            closeFlyout();
+            return;
+        }
+
+        closeFlyout();
+        activeFlyoutKey = groupKey;
+        if (anchorBtn) anchorBtn.classList.add('active');
+
+        flyout.innerHTML =
+            `<div class="shortcut-flyout-title"><span>${grp.title}</span></div>` +
+            grp.items.map((it) =>
+                `<a href="${it.href}" class="shortcut-flyout-link"><span>${it.label}</span><span style="opacity:0.65;">›</span></a>`
+            ).join('');
+
+        flyout.classList.add('open');
+
+        // Position flyout cleanly beside the selected icon button (clamped within viewport)
+        requestAnimationFrame(() => {
+            const btnRect = anchorBtn ? anchorBtn.getBoundingClientRect() : { top: 120 };
+            const flyH = flyout.offsetHeight || 190;
+            const minTop = 58;
+            const maxTop = Math.max(minTop, window.innerHeight - flyH - 14);
+            const targetTop = Math.min(maxTop, Math.max(minTop, btnRect.top - 8));
+            flyout.style.top = targetTop + 'px';
+        });
+    }
+
+    function triggerSidebarButton(btnId) {
+        closeShortcutRail();
+        const targetBtn = document.getElementById(btnId);
+        if (targetBtn) {
+            targetBtn.click();
+        }
+    }
+
+    function syncRailBookmarkBadge() {
+        if (typeof window.awraadRefreshBookmarkBadge === 'function') {
+            window.awraadRefreshBookmarkBadge();
+        }
+        const srcBadge = document.getElementById('drawerBookmarkCount');
+        const railBadge = document.getElementById('railBookmarkBadge');
+        if (!railBadge) return;
+        const countNum = srcBadge ? (parseInt(srcBadge.textContent, 10) || 0) : 0;
+        if (countNum > 0) {
+            railBadge.textContent = countNum > 99 ? '99+' : String(countNum);
+            railBadge.classList.add('has-count');
+        } else {
+            railBadge.textContent = '';
+            railBadge.classList.remove('has-count');
+        }
+    }
+
+    function buildShortcutRailOnce() {
+        if (railBuilt && document.getElementById('awraadShortcutRail')) return;
+        railBuilt = true;
+        injectRailStylesOnce();
+
+        const pathLower = window.location.pathname.toLowerCase();
+        const isIndex = pathLower.endsWith('index.html') || pathLower.endsWith('/') || pathLower === '';
+        const indexPath = isIndex ? '#main-menu' : './index.html#main-menu';
+        const I = window.AWRAAD_SVG;
+
+        const html = `
+            <div id="awraadShortcutBackdrop" class="shortcut-rail-backdrop print-none"></div>
+            <nav id="awraadShortcutRail" class="shortcut-icon-rail print-none" dir="ltr" aria-label="Quick Sidebar Shortcuts">
+                <a href="${indexPath}" class="shortcut-rail-btn" data-rail-nav="home" title="Main Menu" aria-label="Main Menu">
+                    ${I.home}<span class="shortcut-rail-lbl">Home</span>
+                </a>
+                <button type="button" class="shortcut-rail-btn" data-rail-trigger="openQuickSearchDrawerBtn" title="Quick Search" aria-label="Quick Search">
+                    ${I.search}<span class="shortcut-rail-lbl">Search</span>
+                </button>
+                <button type="button" class="shortcut-rail-btn" data-rail-trigger="openBookmarksBtn" title="Bookmarks & Favorites" aria-label="Bookmarks">
+                    ${I.star}<span id="railBookmarkBadge" class="shortcut-rail-badge"></span><span class="shortcut-rail-lbl">Saved</span>
+                </button>
+                <div class="shortcut-rail-sep"></div>
+                <button type="button" class="shortcut-rail-btn" data-rail-flyout="shajara" title="Shajara e Shareef" aria-label="Shajara e Shareef">
+                    <span class="shortcut-rail-sub-dot">▸</span>${I.scroll}<span class="shortcut-rail-lbl">Shajara</span>
+                </button>
+                <button type="button" class="shortcut-rail-btn" data-rail-flyout="awraad" title="Awraad o Wazaef" aria-label="Awraad o Wazaef">
+                    <span class="shortcut-rail-sub-dot">▸</span>${I.book}<span class="shortcut-rail-lbl">Awraad</span>
+                </button>
+                <div class="shortcut-rail-sep"></div>
+                <button type="button" class="shortcut-rail-btn" data-rail-trigger="openLiveSessionBtn" title="Live Session (Meet)" aria-label="Live Session">
+                    ${I.video}<span class="shortcut-rail-lbl">Live</span>
+                </button>
+                <button type="button" class="shortcut-rail-btn" data-rail-trigger="openEventsCalendarBtn" title="Calendar & Urs Alerts" aria-label="Calendar & Urs">
+                    ${I.calendar}<span class="shortcut-rail-lbl">Urs</span>
+                </button>
+                <button type="button" class="shortcut-rail-btn" data-rail-trigger="openTasbeehBtn" title="Tasbeeh Counter" aria-label="Tasbeeh Counter">
+                    ${I.beads}<span class="shortcut-rail-lbl">Tasbeeh</span>
+                </button>
+                <button type="button" class="shortcut-rail-btn" data-rail-trigger="openAutoScrollBtn" title="Auto-Scroll Reading" aria-label="Auto-Scroll">
+                    ${I.autoscroll}<span class="shortcut-rail-lbl">Scroll</span>
+                </button>
+                <button type="button" class="shortcut-rail-btn" data-rail-trigger="openPrayerTimesBtn" title="Prayer Times" aria-label="Prayer Times">
+                    ${I.mosque}<span class="shortcut-rail-lbl">Namaz</span>
+                </button>
+                <div class="shortcut-rail-sep"></div>
+                <button type="button" class="shortcut-rail-btn" data-rail-trigger="openSettingsBtn" title="Display & Font Settings" aria-label="Settings">
+                    ${I.settings}<span class="shortcut-rail-lbl">Settings</span>
+                </button>
+                <button type="button" class="shortcut-rail-btn" data-rail-full-drawer="1" title="Full Sidebar Menu" aria-label="Full Menu">
+                    ${I.menu}<span class="shortcut-rail-lbl">Full</span>
+                </button>
+            </nav>
+            <div id="awraadShortcutFlyout" class="shortcut-flyout-card print-none" dir="ltr" role="menu"></div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', html);
+
+        const backdrop = document.getElementById('awraadShortcutBackdrop');
+        const rail = document.getElementById('awraadShortcutRail');
+        const flyout = document.getElementById('awraadShortcutFlyout');
+
+        if (backdrop) {
+            backdrop.addEventListener('click', closeShortcutRail);
+        }
+
+        if (rail) {
+            rail.addEventListener('click', (e) => {
+                const fullBtn = e.target.closest('[data-rail-full-drawer]');
+                if (fullBtn) {
+                    e.preventDefault();
+                    closeShortcutRail();
+                    if (typeof window.awraadOpenDrawer === 'function') window.awraadOpenDrawer();
+                    return;
+                }
+
+                const flyBtn = e.target.closest('[data-rail-flyout]');
+                if (flyBtn) {
+                    e.preventDefault();
+                    openFlyoutFor(flyBtn.getAttribute('data-rail-flyout'), flyBtn);
+                    return;
+                }
+
+                const trigBtn = e.target.closest('[data-rail-trigger]');
+                if (trigBtn) {
+                    e.preventDefault();
+                    triggerSidebarButton(trigBtn.getAttribute('data-rail-trigger'));
+                    return;
+                }
+
+                const navLink = e.target.closest('a[data-rail-nav]');
+                if (navLink) {
+                    try {
+                        if (typeof window.awraadFlushReadingProgress === 'function') {
+                            window.awraadFlushReadingProgress();
+                        }
+                    } catch (err) {}
+                    closeShortcutRail();
+                }
+            });
+        }
+
+        if (flyout) {
+            flyout.addEventListener('click', (e) => {
+                const link = e.target.closest('a.shortcut-flyout-link');
+                if (link) {
+                    try {
+                        if (typeof window.awraadFlushReadingProgress === 'function') {
+                            window.awraadFlushReadingProgress();
+                        }
+                    } catch (err) {}
+                    closeShortcutRail();
+                }
+            });
+        }
+    }
+
+    function openShortcutRail() {
+        buildShortcutRailOnce();
+        syncRailBookmarkBadge();
+        const rail = document.getElementById('awraadShortcutRail');
+        const backdrop = document.getElementById('awraadShortcutBackdrop');
+        if (!rail || !backdrop) return;
+        const navEl = document.getElementById('injected-app-navbar');
+        const navBottom = navEl ? Math.max(48, Math.round(navEl.getBoundingClientRect().bottom)) : 54;
+        rail.style.top = (navBottom + 4) + 'px';
+        rail.style.maxHeight = `calc(100vh - ${navBottom + 16}px)`;
+
+        railOpen = true;
+        backdrop.classList.add('open');
+        // Force a frame so first-time lazy DOM creation animates smoothly from left
+        requestAnimationFrame(() => {
+            rail.classList.add('open');
+        });
+    }
+
+    window.awraadOpenShortcutRail = openShortcutRail;
+    window.awraadCloseShortcutRail = closeShortcutRail;
+
+    function isAnyBlockingOverlayOpen() {
+        if (document.getElementById('awraadSplashScreen')) return true;
+        const sideDrawer = document.getElementById('awraadSideDrawer');
+        if (sideDrawer && sideDrawer.classList.contains('open')) return true;
+        return Boolean(document.querySelector(
+            '#navWarningModal.show, #resetAllConfirmModal.show, .hijri-stepper-modal.show, ' +
+            '.pt-submodal.show, .palette-modal.show, #quickSearchModal.show, #bookmarksModal.show, ' +
+            '.settings-modal.show, .events-modal.show, .prayer-modal.show, #tasbeehModal.show:not(.tasbeeh-compact)'
+        ));
+    }
+
+    function isExcludedSwipeStartTarget(target) {
+        if (!target || target.nodeType !== 1) return false;
+        if (target.closest('input, textarea, select, [contenteditable="true"], #tasbeehModal, #tasbeehMinimized, #autoScrollBar, #injected-app-navbar')) {
+            return true;
+        }
+        const tblWrap = target.closest('.table-scroll-wrap');
+        if (tblWrap && tblWrap.scrollWidth > tblWrap.clientWidth + 8) {
+            return true;
+        }
+        return false;
+    }
+
+    function initLeftToRightSwipeListener() {
+        let startX = 0;
+        let startY = 0;
+        let startTime = 0;
+        let tracking = false;
+        let multiTouch = false;
+
+        window.addEventListener('touchstart', (e) => {
+            if (!e.touches || e.touches.length !== 1) {
+                multiTouch = true;
+                tracking = false;
+                return;
+            }
+            multiTouch = false;
+            const t = e.touches[0];
+
+            // When rail is already open, allow right-to-left swipe anywhere to dismiss it
+            if (railOpen) {
+                startX = t.clientX;
+                startY = t.clientY;
+                startTime = Date.now();
+                tracking = true;
+                return;
+            }
+
+            if (isAnyBlockingOverlayOpen() || isExcludedSwipeStartTarget(e.target)) {
+                tracking = false;
+                return;
+            }
+
+            startX = t.clientX;
+            startY = t.clientY;
+            startTime = Date.now();
+            tracking = true;
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches.length > 1) {
+                multiTouch = true;
+                tracking = false;
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchend', (e) => {
+            if (!tracking || multiTouch || !e.changedTouches || !e.changedTouches.length) {
+                tracking = false;
+                return;
+            }
+            tracking = false;
+
+            const elapsed = Date.now() - startTime;
+            if (elapsed > 650) return;
+
+            const t = e.changedTouches[0];
+            const dx = t.clientX - startX;
+            const dy = Math.abs(t.clientY - startY);
+
+            if (railOpen) {
+                // Right-to-Left swipe closes the shortcut rail smoothly
+                if (dx <= -42 && Math.abs(dx) > dy * 1.35) {
+                    closeShortcutRail();
+                }
+                return;
+            }
+
+            // Left-to-Right horizontal swipe opens the Sidebar Shortcut Icon Rail
+            if (dx >= 58 && dy < 56 && dx > dy * 1.45) {
+                openShortcutRail();
+            }
+        }, { passive: true });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initLeftToRightSwipeListener);
+    } else {
+        initLeftToRightSwipeListener();
+    }
+})();
+
+// ==========================================
+// PART 19: LIGHTWEIGHT GOOGLE ANALYTICS (ANDROID APK + iPHONE PWA)
+// ==========================================
+(function() {
+    const GA_MEASUREMENT_ID = "G-D26FJ05YQZ";
+    const IGNORE_KEY = "awraad_admin_ignore";
+    if (!GA_MEASUREMENT_ID || !GA_MEASUREMENT_ID.startsWith("G-")) return;
+
+    function isNativeCapacitorApp() {
+        try {
+            return Boolean(
+                window.Capacitor &&
+                typeof window.Capacitor.isNativePlatform === "function" &&
+                window.Capacitor.isNativePlatform()
+            );
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function checkAdminOptFlag() {
+        try {
+            const href = String(window.location && window.location.href || "");
+            const explicitDisable = /[?#&]admin_optout=0(?:&|#|$)/i.test(href);
+            const explicitEnable = /[?#&]admin_optout=1(?:&|#|$)/i.test(href);
+
+            if (explicitDisable) {
+                localStorage.removeItem(IGNORE_KEY);
+                if (window.name === "AWR_ADMIN_IGNORE") window.name = "";
+                return false;
+            }
+
+            if (explicitEnable || isNativeCapacitorApp()) {
+                localStorage.setItem(IGNORE_KEY, "1");
+                window.name = "AWR_ADMIN_IGNORE";
+            }
+
+            return localStorage.getItem(IGNORE_KEY) === "1" || window.name === "AWR_ADMIN_IGNORE";
+        } catch (e) {
+            return window.name === "AWR_ADMIN_IGNORE" || isNativeCapacitorApp();
+        }
+    }
+
+    function initAwraadAnalytics() {
+        try {
+            if (checkAdminOptFlag()) return;
+            if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+            if (window.__awraadGaLoaded) return;
+            window.__awraadGaLoaded = true;
+
+            const isStandalonePwa = Boolean((window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true);
+            const appMode = isNativeCapacitorApp() ? "android_apk" : (isStandalonePwa ? "iphone_or_pwa" : "web_browser");
+
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){ window.dataLayer.push(arguments); }
+            window.gtag = gtag;
+
+            gtag("js", new Date());
+            gtag("config", GA_MEASUREMENT_ID, {
+                app_mode: appMode,
+                anonymize_ip: true
+            });
+
+            const s = document.createElement("script");
+            s.async = true;
+            s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_MEASUREMENT_ID);
+            (document.head || document.body).appendChild(s);
+        } catch (e) {}
+    }
+
+    if (document.readyState === "complete") {
+        setTimeout(initAwraadAnalytics, 1500);
+    } else {
+        window.addEventListener("load", function() {
+            setTimeout(initAwraadAnalytics, 1500);
+        });
+    }
+})();
+
+// ==========================================
+// PART 20: SMART TV UNIFIED REMOTE NAVIGATION SYSTEM (TIMER + PAGE SCROLL + MENU BAR + TOP-RIGHT CONTROLS + ALL EXISTING FIXES)
+// ==========================================
+(function() {
+    function isSmartTvDevice() {
+        var ua = navigator.userAgent || "";
+        var isTvUA = /\b(TV|Android TV|GoogleTV|SMART-TV|SmartTV|BRAVIA|AFT[A-Z0-9]+|MIBOX|SHIELD|Leanback|CrKey)\b/i.test(ua);
+        var w = window.innerWidth || 0;
+        var h = window.innerHeight || 0;
+        var shortSide = Math.min(w, h);
+        var hasTouch = (navigator.maxTouchPoints || 0) > 0;
+
+        if (hasTouch && shortSide < 460 && !isTvUA) return false;
+        if (isTvUA) return true;
+        return w > h && w >= 850 && h >= 460 && !hasTouch;
+    }
+
+    if (!isSmartTvDevice()) return;
+
+    function isIndexPage() {
+        var p = (window.location.pathname || "").toLowerCase();
+        var clean = p.replace(/\/+$/, "");
+        var lastSeg = clean.split("/").pop() || "";
+        if (!lastSeg || lastSeg === "index.html") return true;
+        if (lastSeg.indexOf(".html") === -1) return true;
+        if (document.getElementById("main-menu") || document.getElementById("menu-shijara") || document.querySelector(".index-nav-grid")) {
+            return true;
+        }
+        return false;
+    }
+
+    function isShajaraMultiSectionPage() {
+        return !!document.querySelector(".shijra-section");
+    }
+
+    function updateNavbarHeightVar() {
+        var nav = document.querySelector(".app-navbar");
+        var navH = 54;
+        if (nav) {
+            var r = nav.getBoundingClientRect();
+            navH = Math.max(44, Math.ceil(r.height > 0 ? r.height : 54));
+        }
+        document.documentElement.style.setProperty("--tv-nav-h", navH + "px");
+    }
+
+    // Persistent TV Navigation State (preserves active Shajara section, scroll position & page focus when entering/leaving Menu Bar or Top-Right Controls)
+    var tvNavState = {
+        lastPageFocusEl: null,
+        savedScrollTop: 0,
+        savedSectionId: "",
+        savedSidebarBtn: null,
+        wasModalOpen: false
+    };
+
+    // ------------------------------------------
+    // 1. LIVE AUTO-REFRESH & CACHE CLEAR ENGINE (OPEN OR CLOSED)
+    // ------------------------------------------
+    var TV_BUILD_STAMP = "1795647787672";
+    var lastCacheCheckAt = 0;
+
+    function runTvAutoCacheClear(forceNow) {
+        if (!navigator.onLine) return;
+        var now = Date.now();
+        if (!forceNow && now - lastCacheCheckAt < 25000) return;
+        lastCacheCheckAt = now;
+
+        try {
+            var prevStamp = localStorage.getItem("awraad_tv_js_stamp");
+            if (prevStamp && prevStamp !== TV_BUILD_STAMP && window.caches) {
+                caches.keys().then(function(keys) {
+                    return Promise.all(keys.map(function(k) { return caches.delete(k); }));
+                }).catch(function() {});
+            }
+            localStorage.setItem("awraad_tv_js_stamp", TV_BUILD_STAMP);
+        } catch (e) {}
+
+        Promise.all([
+            fetch("./sw.js?tv_chk=" + now, { cache: "no-store" })
+                .then(function(res) {
+                    if (!res.ok) return "";
+                    var etag = res.headers.get("etag") || res.headers.get("last-modified") || "";
+                    return res.text().then(function(txt) {
+                        var m = txt.match(/CACHE_NAME\s*=\s*["']([^"']+)["']/);
+                        return (m ? m[1] : ("len_" + txt.length)) + "|" + etag;
+                    });
+                })
+                .catch(function() { return ""; }),
+            fetch("./Tajweed_rules.js?tv_chk=" + now, { method: "HEAD", cache: "no-store" })
+                .then(function(res) {
+                    if (!res.ok) return "";
+                    return (res.headers.get("etag") || "") + "|" + (res.headers.get("last-modified") || "") + "|" + (res.headers.get("content-length") || "");
+                })
+                .catch(function() { return ""; })
+        ]).then(function(parts) {
+            var liveVer = (parts[0] + "::" + parts[1]).replace(/^:+|:+$/g, "");
+            if (!liveVer || liveVer === "|::||") return;
+
+            var savedVer = "";
+            var reloadedVer = "";
+            try {
+                savedVer = localStorage.getItem("awraad_tv_live_ver") || "";
+                reloadedVer = sessionStorage.getItem("awraad_tv_reloaded_ver") || "";
+            } catch (e) {}
+
+            if (!savedVer) {
+                try { localStorage.setItem("awraad_tv_live_ver", liveVer); } catch (e) {}
+                return;
+            }
+
+            if (savedVer !== liveVer && reloadedVer !== liveVer) {
+                try {
+                    localStorage.setItem("awraad_tv_live_ver", liveVer);
+                    sessionStorage.setItem("awraad_tv_reloaded_ver", liveVer);
+                } catch (e) {}
+
+                var toast = document.createElement("div");
+                toast.textContent = "New update detected — Refreshing...";
+                toast.style.cssText = "position:fixed;top:16px;right:18px;z-index:2147483600;background:#0c3b2e;color:#fbe59b;border:1.5px solid #e5c158;padding:8px 16px;border-radius:10px;font:700 13px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,0.45);";
+                if (document.body) document.body.appendChild(toast);
+
+                var tasks = [];
+                if (window.caches) {
+                    tasks.push(
+                        caches.keys().then(function(keys) {
+                            return Promise.all(keys.map(function(k) { return caches.delete(k); }));
+                        }).catch(function() {})
+                    );
+                }
+                if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+                    tasks.push(
+                        navigator.serviceWorker.getRegistrations().then(function(regs) {
+                            return Promise.all(regs.map(function(r) { return r.unregister(); }));
+                        }).catch(function() {})
+                    );
+                }
+
+                Promise.all(tasks).then(function() {
+                    return Promise.all([
+                        fetch(window.location.href, { cache: "reload" }).catch(function() {}),
+                        fetch("./Tajweed_Style.css", { cache: "reload" }).catch(function() {}),
+                        fetch("./Tajweed_rules.js", { cache: "reload" }).catch(function() {})
+                    ]);
+                }).then(function() {
+                    window.location.reload();
+                }).catch(function() {
+                    window.location.reload();
+                });
+            }
+        }).catch(function() {});
+    }
+
+    runTvAutoCacheClear(true);
+    setInterval(function() {
+        if (document.visibilityState === "visible") runTvAutoCacheClear(false);
+    }, 30000);
+    window.addEventListener("online", function() { runTvAutoCacheClear(true); });
+    document.addEventListener("visibilitychange", function() {
+        if (document.visibilityState === "visible") runTvAutoCacheClear(true);
+    });
+
+    // ------------------------------------------
+    // 2. HOME GREEN SPLASH SCREEN (HIDES ALL NAV CARDS UNTIL SIDEBAR SELECTION)
+    // ------------------------------------------
+    function hideAllHomeNavCards() {
+        if (!isIndexPage()) return;
+        document.querySelectorAll("#menu-shijara, #menu-dalail, #menu-bashair, .index-nav-grid, .shijra-grid, .nav-card, .nav-cards, .card-grid").forEach(function(el) {
+            el.classList.add("tv-hide-nav-cards");
+        });
+        document.querySelectorAll(".index-section").forEach(function(sec) {
+            sec.classList.add("tv-hide-nav-cards");
+        });
+        var mainMenu = document.getElementById("main-menu");
+        if (mainMenu) mainMenu.classList.add("tv-hide-nav-cards");
+    }
+
+    function ensureGreenSplashScreen() {
+        if (!isIndexPage()) return;
+        updateNavbarHeightVar();
+        hideAllHomeNavCards();
+
+        var splash = document.getElementById("tvHomeSplash");
+        if (!splash) {
+            splash = document.createElement("section");
+            splash.id = "tvHomeSplash";
+            splash.className = "print-none";
+            splash.setAttribute("aria-label", "Awraad e Alaviya Splash Screen");
+            splash.innerHTML =
+                '<div class="tv-splash-inner">' +
+                    '<div class="tv-splash-bismillah">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيمِ</div>' +
+                    '<div class="tv-splash-emblem">' +
+                        '<img id="tvSplashLogoImg" src="./icon.png" alt="Awraad e Alaviya">' +
+                    '</div>' +
+                    '<h1 class="tv-splash-ar">أَوْرَادِ عَلَوِيَّه</h1>' +
+                    '<div class="tv-splash-en">Awraad e Alaviya</div>' +
+                    '<div class="tv-splash-divider"></div>' +
+                    '<button type="button" id="tvSplashStartBtn" class="tv-splash-hint">' +
+                        '<span class="tv-splash-hint-dot"></span>' +
+                        '<span>Select an option from Main Menu to view content</span>' +
+                    '</button>' +
+                '</div>';
+            document.body.appendChild(splash);
+
+            var logoImg = document.getElementById("tvSplashLogoImg");
+            if (logoImg) {
+                logoImg.addEventListener("error", function() {
+                    if (logoImg.dataset.fb !== "1") {
+                        logoImg.dataset.fb = "1";
+                        logoImg.src = "./apple-touch-icon.png";
+                    } else {
+                        logoImg.style.display = "none";
+                    }
+                });
+            }
+
+            var hintBtn = document.getElementById("tvSplashStartBtn");
+            if (hintBtn) {
+                hintBtn.addEventListener("click", function() {
+                    var mainBtn = document.getElementById("tvSbMainMenu");
+                    if (mainBtn) openStartMenu("main", mainBtn, true);
+                });
+            }
+        }
+
+        var rawHash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+        var isHomeDefault = !rawHash || rawHash === "main-menu" || rawHash.indexOf("menu-") === 0;
+        if (isHomeDefault) {
+            document.body.classList.add("tv-home-splash");
+            document.body.classList.remove("tv-book-active");
+            document.body.classList.remove("tv-section-mode");
+        } else {
+            document.body.classList.remove("tv-home-splash");
+        }
+    }
+
+    // ------------------------------------------
+    // 3. SURGICAL OVERLAY QUARANTINE + BOTTOM NAMAAZ/FORBIDDEN BAR
+    // ------------------------------------------
+    var lastBadgeFallback = { isForbidden: false, prayer: "", remSecs: -1 };
+    var cachedAstroKey = "";
+    var cachedAstroSched = null;
+
+    function ensureBottomBar() {
+        var bar = document.getElementById("tvBottomBar");
+        if (bar) return bar;
+
+        bar = document.createElement("div");
+        bar.id = "tvBottomBar";
+        bar.className = "print-none";
+        bar.innerHTML =
+            '<div id="tvNamazStatus">' +
+                '<span id="tvNextNamazLabel" class="tv-nmz-pill">Next Namaaz: --</span>' +
+                '<span id="tvRemainingNamazLabel" class="tv-nmz-pill tv-nmz-rem">Remaining --</span>' +
+            '</div>' +
+            '<div id="tvPageControlsWrap">' +
+                '<button type="button" id="tvPgLeftBtn" class="tv-pg-btn" tabindex="-1">&#9664; Left</button>' +
+                '<span id="tvPageCounter">Page 1 / 1</span>' +
+                '<button type="button" id="tvPgRightBtn" class="tv-pg-btn" tabindex="-1">Right &#9654;</button>' +
+                '<span id="tvPageHint">&#9664; &#9654; Page &nbsp;|&nbsp; &#9650; Controls &nbsp;|&nbsp; Back Menu</span>' +
+            '</div>' +
+            '<div id="tvSectionHintWrap">' +
+                '<span>&#9650;&#9660; Scroll &nbsp;|&nbsp; &#9664;&#9654; Reset / Start / Min / Sec &nbsp;|&nbsp; &#9664; Reset = Menu</span>' +
+            '</div>';
+        document.body.appendChild(bar);
+
+        document.getElementById("tvPgLeftBtn").addEventListener("click", function() {
+            turnPageByDirection("left");
+        });
+        document.getElementById("tvPgRightBtn").addEventListener("click", function() {
+            turnPageByDirection("right");
+        });
+        return bar;
+    }
+
+    function todayDateKey() {
+        var d = new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function normalizeFardName(raw) {
+        var s = String(raw || "").toLowerCase().trim();
+        if (/fajr/.test(s)) return "Fajr";
+        if (/dhuhr|zuhr|zohr|duhr/.test(s)) return "Zuhr";
+        if (/asr/.test(s)) return "Asr";
+        if (/maghrib|magrib/.test(s)) return "Maghrib";
+        if (/isha|esha/.test(s)) return "Isha";
+        return "";
+    }
+
+    function parseClockToSecs(timeStr, hintKey) {
+        if (typeof timeStr === "number" && isFinite(timeStr)) {
+            if (timeStr >= 0 && timeStr < 86400) return Math.round(timeStr);
+            return null;
+        }
+        var m = String(timeStr || "").match(/(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*([AP]M))?/i);
+        if (!m) return null;
+        var hh = parseInt(m[1], 10);
+        var mm = parseInt(m[2], 10);
+        var ss = m[3] ? parseInt(m[3], 10) : 0;
+        var ap = (m[4] || "").toUpperCase();
+        if (ap === "PM" && hh < 12) hh += 12;
+        if (ap === "AM" && hh === 12) hh = 0;
+        if (!ap && hintKey) {
+            var hk = hintKey.toLowerCase();
+            if ((hk === "asr" || hk === "sunset" || hk === "maghrib" || hk === "isha") && hh < 12) hh += 12;
+            if ((hk === "zuhr" || hk === "zawal") && hh < 11) hh += 12;
+        }
+        if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+        return hh * 3600 + mm * 60 + ss;
+    }
+
+    function formatSecs12h(secs) {
+        if (!isFinite(secs) || secs === null) return "";
+        var totalMins = Math.floor(((secs % 86400) + 86400) % 86400 / 60);
+        var h24 = Math.floor(totalMins / 60);
+        var m = totalMins % 60;
+        var ap = h24 >= 12 ? "PM" : "AM";
+        var h12 = h24 % 12;
+        if (h12 === 0) h12 = 12;
+        return h12 + ":" + String(m).padStart(2, "0") + " " + ap;
+    }
+
+    function formatRemainingHuman(totalSecs) {
+        if (!isFinite(totalSecs) || totalSecs < 0) return "--";
+        if (totalSecs < 60) return "1 min";
+        var totalMins = Math.ceil(totalSecs / 60);
+        var hrs = Math.floor(totalMins / 60);
+        var mins = totalMins % 60;
+        if (hrs > 0 && mins > 0) return hrs + (hrs === 1 ? " hr, " : " hrs, ") + mins + " min";
+        if (hrs > 0) return hrs + (hrs === 1 ? " hr" : " hrs");
+        return mins + " min";
+    }
+
+    function parseDurationTextToSecs(str) {
+        var s = String(str || "").trim();
+        if (!s) return -1;
+        var hms = s.match(/(\d{1,2}):(\d{2}):(\d{2})/);
+        if (hms) return parseInt(hms[1], 10) * 3600 + parseInt(hms[2], 10) * 60 + parseInt(hms[3], 10);
+        var hm = s.match(/(\d{1,2}):(\d{2})/);
+        if (hm && !/am|pm/i.test(s)) return parseInt(hm[1], 10) * 3600 + parseInt(hm[2], 10) * 60;
+        var hrsM = s.match(/(\d+)\s*(?:hrs?|hours?|h)\b/i);
+        var minM = s.match(/(\d+)\s*(?:mins?|minutes?|m)\b/i);
+        var secM = s.match(/(\d+)\s*(?:secs?|seconds?|s)\b/i);
+        if (hrsM || minM || secM) {
+            return (hrsM ? parseInt(hrsM[1], 10) * 3600 : 0) +
+                   (minM ? parseInt(minM[1], 10) * 60 : 0) +
+                   (secM ? parseInt(secM[1], 10) : 0);
+        }
+        return -1;
+    }
+
+    function extractScheduleDeep(obj, out, depth) {
+        if (!obj || typeof obj !== "object" || depth > 4) return;
+        var keyMap = [
+            { target: "fajr", rx: /^fajr$/i },
+            { target: "sunrise", rx: /^(sunrise|shuruq|shurooq|tulu)$/i },
+            { target: "ishraq", rx: /^ishraq$/i },
+            { target: "zawal", rx: /^(zawal|istiwa|midday)$/i },
+            { target: "zuhr", rx: /^(dhuhr|zuhr|zohr|duhr)$/i },
+            { target: "asr", rx: /^asr$/i },
+            { target: "sunset", rx: /^(sunset|ghurub)$/i },
+            { target: "maghrib", rx: /^(maghrib|magrib)$/i },
+            { target: "isha", rx: /^(isha|esha)$/i }
+        ];
+        var keys = Object.keys(obj);
+        for (var i = 0; i < keys.length; i++) {
+            var k = keys[i];
+            var v = obj[k];
+            if (typeof v === "string" || typeof v === "number") {
+                for (var j = 0; j < keyMap.length; j++) {
+                    if (keyMap[j].rx.test(k) && out[keyMap[j].target] == null) {
+                        var secs = parseClockToSecs(v, keyMap[j].target);
+                        if (secs !== null) out[keyMap[j].target] = secs;
+                    }
+                }
+            } else if (v && typeof v === "object" && !Array.isArray(v)) {
+                extractScheduleDeep(v, out, depth + 1);
+            }
+        }
+    }
+
+    function extractCoordsDeep(obj, out, depth) {
+        if (!obj || typeof obj !== "object" || depth > 3) return;
+        var keys = Object.keys(obj);
+        for (var i = 0; i < keys.length; i++) {
+            var k = keys[i];
+            var v = obj[k];
+            var num = typeof v === "number" ? v : parseFloat(v);
+            if (/^(lat|latitude)$/i.test(k) && isFinite(num) && Math.abs(num) <= 90 && out.lat === null) out.lat = num;
+            else if (/^(lng|lon|long|longitude)$/i.test(k) && isFinite(num) && Math.abs(num) <= 180 && out.lng === null) out.lng = num;
+            else if (v && typeof v === "object" && !Array.isArray(v)) extractCoordsDeep(v, out, depth + 1);
+        }
+    }
+
+    function computeAstronomicalSchedule(lat, lng, dateObj) {
+        var D2R = Math.PI / 180;
+        var R2D = 180 / Math.PI;
+        var y = dateObj.getFullYear();
+        var m = dateObj.getMonth() + 1;
+        var d = dateObj.getDate();
+        if (m <= 2) { y -= 1; m += 12; }
+        var A = Math.floor(y / 100);
+        var B = 2 - A + Math.floor(A / 4);
+        var jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5 - (lng / 360);
+
+        var D = jd - 2451545.0;
+        var g = (357.529 + 0.98560028 * D) % 360;
+        if (g < 0) g += 360;
+        var q = (280.459 + 0.98564736 * D) % 360;
+        if (q < 0) q += 360;
+        var L = (q + 1.915 * Math.sin(g * D2R) + 0.020 * Math.sin(2 * g * D2R)) % 360;
+        if (L < 0) L += 360;
+        var e = 23.439 - 0.00000036 * D;
+        var RA = Math.atan2(Math.cos(e * D2R) * Math.sin(L * D2R), Math.cos(L * D2R)) * R2D / 15;
+        RA = ((RA % 24) + 24) % 24;
+        var decl = Math.asin(Math.sin(e * D2R) * Math.sin(L * D2R)) * R2D;
+        var eqT = (q / 15) - RA;
+        if (eqT > 12) eqT -= 24;
+        if (eqT < -12) eqT += 24;
+
+        var tz = -dateObj.getTimezoneOffset() / 60;
+        var noon = 12 + tz - (lng / 15) - eqT;
+
+        function hourAngle(altDeg) {
+            var cosH = (Math.sin(altDeg * D2R) - Math.sin(lat * D2R) * Math.sin(decl * D2R)) /
+                       (Math.cos(lat * D2R) * Math.cos(decl * D2R));
+            if (cosH > 1) return 0;
+            if (cosH < -1) return 12;
+            return Math.acos(cosH) * R2D / 15;
+        }
+
+        var sunriseH = noon - hourAngle(-0.833);
+        var sunsetH = noon + hourAngle(-0.833);
+        var fajrH = noon - hourAngle(-18);
+        var ishaH = noon + hourAngle(-18);
+        var asrAlt = Math.atan(1 / (2 + Math.tan(Math.abs(lat - decl) * D2R))) * R2D;
+        var asrH = noon + hourAngle(asrAlt);
+
+        function hToSecs(h) {
+            return Math.round((((h % 24) + 24) % 24) * 3600);
+        }
+
+        return {
+            fajr: hToSecs(fajrH),
+            sunrise: hToSecs(sunriseH),
+            ishraq: hToSecs(sunriseH) + 15 * 60,
+            zawal: hToSecs(noon) - 10 * 60,
+            zuhr: hToSecs(noon) + 60,
+            asr: hToSecs(asrH),
+            sunset: hToSecs(sunsetH) - 15 * 60,
+            maghrib: hToSecs(sunsetH),
+            isha: hToSecs(ishaH)
+        };
+    }
+
+    function readPrayerSchedule() {
+        var sched = {};
+        var coords = { lat: null, lng: null };
+
+        var ptModal = document.getElementById("prayerTimesModal");
+        if (ptModal) {
+            var rows = ptModal.querySelectorAll("tr, .pt-row, .prayer-row, [data-prayer], li, div");
+            var labelMap = [
+                { key: "fajr", rx: /\bfajr\b/i },
+                { key: "sunrise", rx: /\b(sunrise|shuruq|tulu)\b/i },
+                { key: "ishraq", rx: /\bishraq\b/i },
+                { key: "zawal", rx: /\b(zawal|istiwa)\b/i },
+                { key: "zuhr", rx: /\b(dhuhr|zuhr|zohr)\b/i },
+                { key: "asr", rx: /\basr\b/i },
+                { key: "sunset", rx: /\b(sunset|ghurub)\b/i },
+                { key: "maghrib", rx: /\b(maghrib|magrib)\b/i },
+                { key: "isha", rx: /\b(isha|esha)\b/i }
+            ];
+            for (var r = 0; r < rows.length; r++) {
+                var row = rows[r];
+                if (row.children && row.children.length > 6) continue;
+                var txt = (row.textContent || "").replace(/\s+/g, " ").trim();
+                if (!txt || txt.length > 90) continue;
+                var tMatch = txt.match(/(\d{1,2}:\d{2}(?:\s*[AP]M)?)/i);
+                if (!tMatch) continue;
+                for (var j = 0; j < labelMap.length; j++) {
+                    if (labelMap[j].rx.test(txt) && sched[labelMap[j].key] == null) {
+                        var secs = parseClockToSecs(tMatch[1], labelMap[j].key);
+                        if (secs !== null) sched[labelMap[j].key] = secs;
+                    }
+                }
+            }
+        }
+
+        try {
+            var todayKey = todayDateKey();
+            var ownCached = JSON.parse(localStorage.getItem("awraad_tv_prayer_sched_v1") || "null");
+            if (ownCached && ownCached.date === todayKey && ownCached.sched) {
+                Object.keys(ownCached.sched).forEach(function(k) {
+                    if (sched[k] == null) sched[k] = ownCached.sched[k];
+                });
+            }
+            for (var lsIdx = 0; lsIdx < localStorage.length; lsIdx++) {
+                var lsKey = localStorage.key(lsIdx) || "";
+                if (lsKey.indexOf("awraad_tv_start_menu") === 0) continue;
+                var rawVal = localStorage.getItem(lsKey);
+                if (!rawVal) continue;
+                if (rawVal.charAt(0) === "{") {
+                    try {
+                        var parsed = JSON.parse(rawVal);
+                        if (sched.fajr == null || sched.maghrib == null) extractScheduleDeep(parsed, sched, 0);
+                        if (coords.lat === null || coords.lng === null) extractCoordsDeep(parsed, coords, 0);
+                    } catch (e2) {}
+                } else {
+                    var nVal = parseFloat(rawVal);
+                    if (/lat/i.test(lsKey) && isFinite(nVal) && Math.abs(nVal) <= 90 && coords.lat === null) coords.lat = nVal;
+                    if (/(lng|lon)/i.test(lsKey) && isFinite(nVal) && Math.abs(nVal) <= 180 && coords.lng === null) coords.lng = nVal;
+                }
+            }
+        } catch (e) {}
+
+        if (sched.fajr != null && sched.zuhr != null && sched.asr != null && sched.maghrib != null && sched.isha != null) {
+            try {
+                localStorage.setItem("awraad_tv_prayer_sched_v1", JSON.stringify({ date: todayDateKey(), sched: sched }));
+            } catch (e) {}
+            return sched;
+        }
+
+        var useLat = coords.lat !== null ? coords.lat : 17.3850;
+        var useLng = coords.lng !== null ? coords.lng : 78.4867;
+        var aKey = todayDateKey() + "_" + useLat.toFixed(3) + "_" + useLng.toFixed(3);

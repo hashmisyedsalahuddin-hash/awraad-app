@@ -1,4 +1,4 @@
-const CACHE_NAME = "awraad-live-v122";
+const CACHE_NAME = "awraad-live-v123";
 const CORE_ASSETS = [
   "./",
   "./Asma_Un_Nabi.html",
@@ -9,7 +9,6 @@ const CORE_ASSETS = [
   "./Dua_Iftitah.html",
   "./Dua_Yuqrau_Aqeeb_Alaviyya.html",
   "./Friday_Hizb_Locked.html",
-  "./Index.html",
   "./Malfoozaat_e_Bahrul_Irfan.html",
   "./Monday_Hizb1.html",
   "./Monday_Hizb8.html",
@@ -83,6 +82,7 @@ const CORE_ASSETS = [
   "./index.html",
   "./local-fonts.css",
   "./manifest.json",
+  "./nav-manifest.json",
   "./pwa-init.js",
   "./theme-preload.js",
   "./ui-modern-theme.css",

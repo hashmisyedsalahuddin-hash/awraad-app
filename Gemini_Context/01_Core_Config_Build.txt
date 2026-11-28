@@ -1,0 +1,1149 @@
+====================================================================
+PROJECT MASTER CONTEXT (CORE): AWRAAD E ALAVIYA NOORIYA
+LAST UPDATED: 27/11/2026, 8:53:56 am IST
+====================================================================
+RULES FOR GEMINI:
+1. Mobile-first workflow: Android Termux + GitHub Actions CI/CD.
+2. Strict separation: HTML mein sirf HTML tags, CSS Tajweed_Style.css mein, JS external files mein.
+3. Line-break protection ke liye hardcoded HTML tags prefer kiye jate hain.
+4. Stack: HTML5, CSS3, Vanilla JS, Capacitor 6, Gradle, GitHub Pages PWA, GitHub Releases APK.
+5. Build pipeline: termux-build.sh (local Termux zip builder) + Build.yml (GitHub Actions CI/CD).
+6. Sensitive files (debug.keystore, keystore_b64.txt) intentionally excluded hain.
+====================================================================
+
+CONTEXT BUNDLE FILES (Gemini_Context/):
+- 01_Core_Config_Build.txt (THIS FILE: events-config.js, Build.yml, termux-build.sh, theme-preload.js)
+- 02_Index_HTML.txt (81.8 KB)
+- 03_Style_Part1.txt (105.2 KB)
+- 03_Style_Part2.txt (105.2 KB)
+- 03_Style_Part3.txt (12.3 KB)
+- 04_Rules_Part1.txt (105.2 KB)
+- 04_Rules_Part2.txt (105.1 KB)
+- 04_Rules_Part3.txt (105.2 KB)
+- 04_Rules_Part4.txt (105.2 KB)
+- 04_Rules_Part5.txt (105.2 KB)
+- 04_Rules_Part6.txt (105.2 KB)
+- 04_Rules_Part7.txt (7.9 KB)
+
+TAJWEED_RULES.JS SECTION MAP (Kaunsa PART kis file mein hai):
+- PART 0. CRISP INLINE SVG ICON LIBRARY (0 KB BINARY OVERHEAD)  -->  04_Rules_Part1.txt
+- PART 1. IMMEDIATE EARLY THEME SYNC (ZERO-FLASH FALLBACK)  -->  04_Rules_Part1.txt
+- PART 2. GLOBAL SCREEN HEADER (AUTO-INJECT AT VERY TOP)  -->  04_Rules_Part1.txt
+- PART 3. DAILY MALFOOZAT LOGIC  -->  04_Rules_Part1.txt
+- PART 4: CENTRALIZED NAVBAR & LAZY TASBEEH COUNTER  -->  04_Rules_Part1.txt
+- PART 5: FAST LAZY TAJWEED RULES PROCESSING (PER-SECTION + CHUNKED)  -->  04_Rules_Part2.txt
+- PART 6: UI & DYNAMIC PRINT PAGINATION (PRINT-ONLY, ZERO SCREEN LAG)  -->  04_Rules_Part2.txt
+- PART 7: GLOBAL ZIKR TIMER (MOBILE UPPER/LOWER BUTTONS + 3X ALLAH.MP3 WEB AUDIO ENGINE)  -->  04_Rules_Part2.txt
+- PART 8: FAST HASH NAVIGATION (INSTANT SECTION TOGGLE + LAZY TAJWEED)  -->  04_Rules_Part2.txt
+- PART 9: LANGUAGE TOGGLE SYSTEM (URDU / ENGLISH)  -->  04_Rules_Part2.txt
+- PART 10: LAZY DISPLAY SETTINGS SYSTEM (ON-DEMAND FONTS, BRIGHTNESS, TAJWEED TOGGLE, ADAPTIVE THEME, PALETTE, HIJRI CORRECTION)  -->  04_Rules_Part2.txt
+- PART 11: AUTO LOCATION-BASED HIJRI DATE (CACHED GPS + MAGHRIB ROLLOVER + MANUAL CORRECTION)  -->  04_Rules_Part3.txt
+- PART 12: LAZY PRAYER TIMES SYSTEM (METHODS, PRECAUTIONS, ASR & HIGH-LATITUDE)  -->  04_Rules_Part3.txt
+- PART 13: DOUBLE-TAP BACK TO EXIT & MODAL BACK HANDLER (PURE JS + CSS)  -->  04_Rules_Part3.txt
+- PART 14: AUTO RESPONSIVE TABLE WRAPPER (ZERO PAGE OVERFLOW)  -->  04_Rules_Part3.txt
+- PART 15: FULL-SCREEN 10-SECOND LAUNCH SPLASH SCREEN  -->  04_Rules_Part3.txt
+- PART 16: LIVE SESSION (GOOGLE MEET), DUAL HIJRI CALENDAR, SHAJARA MASHAYKHEEN URS & INDIVIDUAL URDU NOTIFICATIONS  -->  04_Rules_Part3.txt
+- PART 17: ULTRA-FAST UNIVERSAL READING UX SUITE (SINGLE IMMEDIATE LAST VISITED + ZERO-LAG)  -->  04_Rules_Part4.txt
+- PART 18: LEFT-TO-RIGHT SWIPE SIDEBAR SHORTCUT ICON RAIL (LAZY + ZERO-LAG)  -->  04_Rules_Part5.txt
+- PART 19: LIGHTWEIGHT GOOGLE ANALYTICS (ANDROID APK + iPHONE PWA)  -->  04_Rules_Part5.txt
+- PART 20: SMART TV UNIFIED REMOTE NAVIGATION SYSTEM (TIMER + PAGE SCROLL + MENU BAR + TOP-RIGHT CONTROLS + ALL EXISTING FIXES)  -->  04_Rules_Part5.txt
+
+ALL HTML PAGES IN /Internal storage/Awraad/ (Attach individually only when editing that page):
+- Asma_ul_Husna.html (12.5 KB) | أَسْمَآءُ اللّٰهِ الْحُسْنٰى
+- Asma_Un_Nabi.html (41.4 KB) | أَسْمَآءُ النَّبِيِّ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ
+- Bashair_ul_Khairaat.html (59.7 KB) | بَشَآئِرِ الْخَيْرَاتِ - Bashair ul Khairaat | Sections: #bashair-fazael, #bashair-ehtiyat, #bashair-salaat, #default-view
+- Daily.html (3.7 KB) | الْأَوْرَادُ الْيَوْمِيَّةُ - Daily
+- Dua_Bada_Dalail-ul-Khairaat.html (4.0 KB) | دُعَآءُ بَدْءِ دَلَآئِلِ الْخَيْرَاتِ
+- Dua_Iftitah.html (4.8 KB) | دُعَآءُ الِافْتِتَاحِ
+- Dua_Yuqrau_Aqeeb_Alaviyya.html (10.0 KB) | هٰذَا الدُّعَآءُ يُقْرَأُ عَقِيْبَ أَوْرَادِ الْعَلَوِيَّةِ
+- Friday_Hizb_Locked.html (47.6 KB) | الْحِزْبُ الْخَامِسُ فِي يَوْمِ الْجُمُعَةِ
+- index.html (81.8 KB) | أَوْرَادُ الْعَلَوِيَّةِ - الفهرس (Index) | Sections: #main-menu, #menu-intro, #menu-shijara, #menu-dalail, #dalail-intro, #menu-bashair
+- Malfoozaat_e_Bahrul_Irfan.html (103.3 KB) | اللُّؤْلُؤُ وَالْمَرْجَانُ مِنْ بَحْرِ الْعِرْفَانِ
+- Monday_Hizb1.html (34.6 KB) | الْحِزْبُ الْأَوَّلُ فِيْ يَوْمِ الْإِثْنَيْنِ
+- Monday_Hizb8.html (24.2 KB) | الْحِزْبُ الثَّامِنُ فِيْ يَوْمِ الْإِثْنَيْنِ
+- Saturday_Hizb_Locked.html (43.7 KB) | الْحِزْبُ السَّادِسُ فِي يَوْمِ السَّبْتِ
+- Shajara_e_Alaviyya.html (132.3 KB) | شَجَرَه عَلَوِيَّه | Sections: #index-menu, #main-intro, #fazeelat-tareeqa, #qadriya, #chishtiyya, #akbariya, #asnaad, #har-namaz, #fajr-maghrib, #rozana, #haftawari, #irshadaat, #khidmat, #salaam
+- Sunday_Hizb_Locked.html (43.1 KB) | الْحِزْبُ السَّابِعُ فِي يَوْمِ الْأَحَدِ
+- Tajweed_Explanation.html (62.3 KB) | تَفْصِيْلُ قَوَاعِدِ التَّجْوِيْدِ - Tajweed Rules Guide
+- Tareeqa_Faatiha.html (4.6 KB) | طَرِيْقَةُ الْفَاتِحَةِ
+- Thursday_Hizb_Locked.html (45.7 KB) | الْحِزْبُ الرَّابِعُ فِي يَوْمِ الْخَمِيسِ
+- Tuesday_Hizb_Locked.html (50.6 KB) | الْحِزْبُ الثَّانِي فِي يَوْمِ الثُّلَاثَاءِ
+- Usboo_e_Shareef.html (41.1 KB) | أَوْرَادُ أُسْبُوْعِ الشَّرِيْفِ | Sections: #index-menu, #day-sunday, #day-monday, #day-tuesday, #day-wednesday, #day-thursday, #day-friday, #day-saturday
+- Wednesday_Hizb_Locked.html (42.2 KB) | الْحِزْبُ الثَّالِثُ فِي يَوْمِ الْأَرْبِعَاءِ
+
+
+==================== FILE START: events-config.js ====================
+// =========================================================================
+// AWRAAD E ALAVIYA NOORIYA — LIVE SESSION (GOOGLE MEET), EVENTS & URS CONFIG
+// =========================================================================
+// Is file ko jab chahein edit karke naya Google Meet link, Calendar link,
+// regular events, monthly Hijri reminders ya Urs dates add kar sakte hain.
+// Shajara_e_Alaviyya.html ke tables se Mashaykheen ke Urs dates khud-ba-khud
+// (automatically) Calendar aur Events list mein load ho jate hain!
+// =========================================================================
+
+window.AWRAAD_EVENTS_CONFIG = {
+    autoLoadShajaraUrs: true,
+
+    // 1. LIVE SESSION (PRIMARY)
+    liveSession: {
+        id: "weekly-tuesday-session",
+        title: "Weekly Online Session - Tafseer Ul Quran [ONLY For Ladies]",
+        titleUr: "",
+        host: "Conducted by: Hazrath Qibla",
+        sessionMode: "Session Mode: Online [Google Meet]",
+        description: "",
+        meetUrl: "",
+        isRecurringWeekly: true,
+        intervalWeeks: 1,
+        dayOfWeek: 2,         // Every Tuesday
+        startHour: 11,        // 11:00 AM
+        startMinute: 0,
+        durationMinutes: 60,  // 11:00 AM to 12:00 PM IST (60 mins)
+        showEndTime: true,
+        timezoneLabel: "IST",
+        location: "Online [Google Meet]",
+        customStartISO: ""
+    },
+
+    // 1B. LIVE EVENTS LIST (Live Session tab mein sabhi recurring sessions show honge)
+    liveSessions: [
+        {
+            id: "weekly-tuesday-session",
+            title: "Weekly Online Session - Tafseer Ul Quran [ONLY For Ladies]",
+            titleUr: "",
+            host: "Conducted by: Hazrath Qibla",
+            sessionMode: "Session Mode: Online [Google Meet]",
+            description: "",
+            meetUrl: "",
+            isRecurringWeekly: true,
+            intervalWeeks: 1,
+            dayOfWeek: 2,         // Every Tuesday
+            startHour: 11,        // 11:00 AM
+            startMinute: 0,
+            durationMinutes: 60,
+            showEndTime: true,
+            timezoneLabel: "IST",
+            location: "Online [Google Meet]",
+            customStartISO: ""
+        },
+        {
+            id: "weekly-sunday-halqa",
+            title: "Halqa e Zikr o Taalemaat",
+            titleUr: "حلقۂ ذکر و تعلیمات",
+            host: "",
+            sessionMode: "",
+            description: "",
+            meetUrl: "",
+            isRecurringWeekly: true,
+            intervalWeeks: 1,
+            dayOfWeek: 0,         // Every Sunday
+            startHour: 16,        // 4:40 PM
+            startMinute: 40,
+            durationMinutes: 60,
+            showEndTime: false,
+            timezoneLabel: "IST",
+            location: "Khankhaa e Alaviya Nooriya, Saadaat Nagar",
+            customStartISO: ""
+        },
+        {
+            id: "weekly-saturday-taleemaat",
+            title: "Khusoosi Taleemaat Session [For Ahle Silsila]",
+            titleUr: "",
+            host: "Conducted by: Sajjaad e Sahab",
+            sessionMode: "",
+            description: "",
+            meetUrl: "",
+            isRecurringWeekly: true,
+            intervalWeeks: 1,
+            dayOfWeek: 6,         // Every Saturday
+            startHour: 7,         // 7:00 AM
+            startMinute: 0,
+            durationMinutes: 60,
+            showEndTime: false,
+            timezoneLabel: "IST",
+            location: "Khankha e Alaviya Nooriya",
+            customStartISO: ""
+        },
+        {
+            id: "biweekly-saturday-ladies",
+            title: "Khusoosi Taaleemaat Session [ONLY For Ladies of Ahle Silsila]",
+            titleUr: "",
+            host: "Conducted by: Abid Mulsaab",
+            sessionMode: "",
+            description: "",
+            meetUrl: "",
+            isRecurringWeekly: true,
+            intervalWeeks: 2,          // Every Alternate Saturday
+            anchorDate: "2026-11-28",  // Agar agle Saturday se cycle ho to "2026-12-05" kar dein
+            dayOfWeek: 6,              // Saturday
+            startHour: 18,             // Maghrib approx (6:15 PM)
+            startMinute: 15,
+            durationMinutes: 60,
+            showEndTime: false,
+            customTimeLabel: "After Maghrib",
+            timezoneLabel: "IST",
+            location: "",
+            customStartISO: ""
+        }
+    ],
+
+    // 2. PUBLIC GOOGLE CALENDAR EMBED URL (Optional)
+    googleCalendarEmbedUrl: "",
+
+    // 3. REGULAR / GREGORIAN EVENTS LIST (Calendar & Upcoming tab)
+    events: [
+        {
+            id: "weekly-tuesday-session",
+            title: "Weekly Online Session - Tafseer Ul Quran [ONLY For Ladies]",
+            titleUr: "",
+            isRecurringWeekly: true,
+            intervalWeeks: 1,
+            dayOfWeek: 2,         // Every Tuesday
+            startHour: 11,
+            startMinute: 0,
+            durationMinutes: 60,
+            location: "Online [Google Meet]",
+            description: "Conducted by: Hazrath Qibla • Session Mode: Online [Google Meet] • 11:00 AM to 12:00 PM IST (60 mins)",
+            meetUrl: ""
+        },
+        {
+            id: "weekly-sunday-halqa",
+            title: "Halqa e Zikr o Taalemaat",
+            titleUr: "حلقۂ ذکر و تعلیمات",
+            isRecurringWeekly: true,
+            intervalWeeks: 1,
+            dayOfWeek: 0,         // Every Sunday
+            startHour: 16,        // 4:40 PM
+            startMinute: 40,
+            durationMinutes: 60,
+            location: "Khankhaa e Alaviya Nooriya, Saadaat Nagar",
+            description: "Every Sunday @ 4:40 PM — Halqa e Zikr o Taalemaat @ Khankhaa e Alaviya Nooriya, Saadaat Nagar.",
+            meetUrl: ""
+        },
+        {
+            id: "weekly-saturday-taleemaat",
+            title: "Khusoosi Taleemaat Session [For Ahle Silsila]",
+            titleUr: "",
+            isRecurringWeekly: true,
+            intervalWeeks: 1,
+            dayOfWeek: 6,         // Every Saturday
+            startHour: 7,         // 7:00 AM
+            startMinute: 0,
+            durationMinutes: 60,
+            location: "Khankha e Alaviya Nooriya",
+            description: "Conducted by: Sajjaad e Sahab • Every Saturday @ 7:00 AM @ Khankha e Alaviya Nooriya.",
+            meetUrl: ""
+        },
+        {
+            id: "biweekly-saturday-ladies",
+            title: "Khusoosi Taaleemaat Session [ONLY For Ladies of Ahle Silsila]",
+            titleUr: "",
+            isRecurringWeekly: true,
+            intervalWeeks: 2,          // Every Alternate Saturday
+            anchorDate: "2026-11-28",  // Agar agle Saturday se cycle ho to "2026-12-05" kar dein
+            dayOfWeek: 6,              // Saturday
+            startHour: 18,
+            startMinute: 15,
+            durationMinutes: 60,
+            customTimeLabel: "After Maghrib",
+            location: "",
+            description: "Conducted by: Abid Mulsaab • Every Alternate Saturday — After Maghrib.",
+            meetUrl: ""
+        },
+        {
+            id: "thursday-khatm",
+            title: "Shab-e-Jumu'ah Awraad & Durood Gathering",
+            titleUr: "شبِ جمعہ محفلِ درود و اوراد",
+            isRecurringWeekly: true,
+            intervalWeeks: 1,
+            dayOfWeek: 4,         // Every Thursday
+            startHour: 21,        // 9:00 PM
+            startMinute: 0,
+            durationMinutes: 45,
+            location: "Online / Home",
+            description: "Shab-e-Jumu'ah mein Dalail-ul-Khairat aur khas Durood Shareef ka ihtimam.",
+            meetUrl: ""
+        }
+    ],
+
+    // 3B. MONTHLY HIJRI RECURRING REMINDERS (Har Islami Mahine ki muqarrar taareeq par)
+    monthlyHijriEvents: [
+        {
+            id: "monthly-gyarhween-fatiha",
+            title: "Har Chaand ki 11 Taareeq - Gyaarwii ki Faatiha Ka Ihtemaam Kare",
+            titleUr: "ہر چاند کی ۱۱ تاریخ — گیارہویں کی فاتحہ کا اہتمام کریں",
+            hijriDay: 11,
+            description: "Har Chaand ki 11 Taareeq ko Gyaarwii ki Faatiha aur Isaal-e-Sawab ka ihtemaam karein."
+        }
+    ],
+
+    // 4. EXTRA / CUSTOM HIJRI & URS EVENTS (Optional)
+    hijriEvents: [
+        {
+            id: "urs-ghaus-e-azam",
+            type: "urs",
+            title: "Urs-e-Ghaus-e-Azam (R.A.) — Gyarhween Shareef",
+            titleUr: "عرسِ غوثِ اعظم حضرت شیخ عبدالقادر جیلانی رضی اللہ عنہ",
+            hijriDay: 11,
+            hijriMonth: 4,      // 11 Rabi-us-Sani
+            silsila: "Silsila e Qadriya",
+            wisaalYear: "561ھ",
+            location: "Baghdad Shareef",
+            description: "Gyarhween Shareef — Fatiha, Khatm-e-Qadriya aur Isaal-e-Sawab.",
+            shajaraHash: "#qadriya"
+        },
+        {
+            id: "urs-khwaja-gharib-nawaz",
+            type: "urs",
+            title: "Urs-e-Khwaja Gharib Nawaz (R.A.) — Chhati Shareef",
+            titleUr: "عرسِ حضرت خواجہ معین الدین چشتی اجمیری رحمۃ اللہ علیہ",
+            hijriDay: 6,
+            hijriMonth: 7,      // 6 Rajab
+            silsila: "Silsila e Chishtiya",
+            wisaalYear: "633ھ",
+            location: "Ajmer Shareef",
+            description: "Chhati Shareef — Khatm-e-Khwajgan aur Fatiha Khwani.",
+            shajaraHash: "#chishtiyya"
+        }
+    ]
+};
+==================== FILE END: events-config.js ====================
+
+
+==================== FILE START: Build.yml ====================
+name: Build Auto-Updating APK & Deploy iPhone Web App
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  pages: write
+  id-token: write
+  contents: write
+
+jobs:
+  check-bundle:
+    runs-on: ubuntu-latest
+    outputs:
+      exists: ${{ steps.check.outputs.exists }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v5
+
+      - name: Check awraad-project.zip
+        id: check
+        run: |
+          if [ -s "awraad-project.zip" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "✅ awraad-project.zip found. Starting build..."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "ℹ️ awraad-project.zip not found or empty. Skipping build cleanly."
+          fi
+
+  build-and-deploy:
+    needs: check-bundle
+    if: needs.check-bundle.outputs.exists == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Extract Project Bundle & Restore Core Capacitor Files
+        run: |
+          unzip -o awraad-project.zip
+
+          if [ ! -f "package.json" ] || [ ! -f "capacitor.config.json" ] || [ ! -d "assets" ]; then
+            echo "ℹ️ Lightweight zip detected. Restoring core Capacitor files from git history..."
+            for commit in $(git log -n 50 --format="%H" -- awraad-project.zip); do
+              git show "${commit}:awraad-project.zip" > /tmp/prev_bundle.zip 2>/dev/null || continue
+              if unzip -l /tmp/prev_bundle.zip 2>/dev/null | grep -q "package.json"; then
+                echo "✅ Core files found in commit $commit"
+                [ -f "package.json" ] || unzip -o /tmp/prev_bundle.zip "package.json" 2>/dev/null || true
+                [ -f "capacitor.config.json" ] || unzip -o /tmp/prev_bundle.zip "capacitor.config.json" 2>/dev/null || true
+                [ -d "assets" ] || unzip -o /tmp/prev_bundle.zip "assets/*" 2>/dev/null || true
+                rm -f /tmp/prev_bundle.zip
+                break
+              fi
+            done
+            rm -f /tmp/prev_bundle.zip
+          fi
+
+          if [ ! -f "package.json" ]; then
+            echo "⚠️ Creating fallback Capacitor 6 package.json..."
+            cat << 'PKG_EOF' > package.json
+          {
+            "name": "awraad-e-alaviya-nooriya",
+            "version": "1.0.0",
+            "private": true,
+            "dependencies": {
+              "@capacitor/android": "^6.0.0",
+              "@capacitor/core": "^6.0.0",
+              "@capacitor/local-notifications": "^6.0.0"
+            },
+            "devDependencies": {
+              "@capacitor/assets": "^3.0.5",
+              "@capacitor/cli": "^6.0.0"
+            }
+          }
+          PKG_EOF
+          fi
+
+          if [ ! -f "capacitor.config.json" ]; then
+            echo "⚠️ Creating fallback capacitor.config.json..."
+            cat << 'CAP_EOF' > capacitor.config.json
+          {
+            "appId": "com.alaviyanooriya.awraad",
+            "appName": "Awraad e Alaviya Nooriya",
+            "webDir": "www"
+          }
+          CAP_EOF
+          fi
+
+          ls -la package.json capacitor.config.json
+
+      - name: Ensure Uncropped App Icon & Delete Old Native Splashes
+        run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
+
+          rm -f assets/full_splash.png assets/splash.png assets/splash-dark.png
+
+          if [ -f "assets/original_icon.png" ]; then
+            convert assets/original_icon.png -resize 760x760 -background "#0c3b2e" -gravity center -extent 1024x1024 assets/icon.png
+          fi
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install Capacitor Dependencies
+        run: |
+          npm install
+
+      - name: Prepare 2-in-1 Web App (iPhone PWA + Android Live Sync)
+        run: |
+          touch www/.nojekyll
+
+          SOURCE_ICON=""
+          if [ -f "assets/original_icon.png" ]; then
+            SOURCE_ICON="assets/original_icon.png"
+          elif [ -f "assets/icon.png" ]; then
+            SOURCE_ICON="assets/icon.png"
+          fi
+
+          if [ -n "$SOURCE_ICON" ]; then
+            convert "$SOURCE_ICON" -resize 150x150 -background "#0c3b2e" -gravity center -extent 180x180 -alpha remove -alpha off www/apple-touch-icon.png
+            convert "$SOURCE_ICON" -resize 160x160 -background "#0c3b2e" -gravity center -extent 192x192 -alpha remove -alpha off www/icon-192.png
+            convert "$SOURCE_ICON" -resize 420x420 -background "#0c3b2e" -gravity center -extent 512x512 -alpha remove -alpha off www/icon-512.png
+            cp www/icon-512.png www/icon.png
+          fi
+
+          if [ ! -f "www/manifest.json" ]; then
+            cat << 'EOF' > www/manifest.json
+          {
+            "name": "Awraad e Alaviya Nooriya",
+            "short_name": "Awraad",
+            "description": "Awraad e Alaviya Nooriya Web & Mobile App",
+            "start_url": "./index.html",
+            "scope": "./",
+            "display": "standalone",
+            "orientation": "portrait",
+            "background_color": "#f6f8f4",
+            "theme_color": "#0c3b2e",
+            "icons": [
+              {
+                "src": "./icon-192.png",
+                "sizes": "192x192",
+                "type": "image/png",
+                "purpose": "any maskable"
+              },
+              {
+                "src": "./icon-512.png",
+                "sizes": "512x512",
+                "type": "image/png",
+                "purpose": "any maskable"
+              }
+            ]
+          }
+          EOF
+          fi
+
+          if [ ! -s "www/theme-preload.js" ]; then
+            cat << 'EOF' > www/theme-preload.js
+          (function() {
+            try {
+              var root = document.documentElement;
+              var head = document.head || root;
+              try {
+                if (!sessionStorage.getItem('awraad_splash_shown')) {
+                  root.classList.add('awraad-splash-pending');
+                  if (head) {
+                    var sp = document.createElement('style');
+                    sp.id = 'awraad-splash-preload-style';
+                    sp.textContent = '@media screen{html.awraad-splash-pending::before{content:"";position:fixed;inset:0;background:#f6f8f4 !important;z-index:2147483646;pointer-events:auto;}}';
+                    head.appendChild(sp);
+                  }
+                  setTimeout(function() { root.classList.remove('awraad-splash-pending'); }, 11000);
+                }
+              } catch (e) {}
+            } catch (e) {}
+          })();
+          EOF
+          fi
+
+          cat << EOF > www/version.json
+          {"build":"${{ github.run_number }}","sha":"${{ github.sha }}","ts":$(date +%s)}
+          EOF
+
+          cat << 'EOF' > www/pwa-init.js
+          if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+            const hadController = Boolean(navigator.serviceWorker.controller);
+            let refreshing = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+              if (hadController && !refreshing) {
+                refreshing = true;
+                window.location.reload();
+              }
+            });
+            window.addEventListener('load', () => {
+              navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+                reg.update();
+                setInterval(() => { reg.update().catch(() => {}); }, 25000);
+              }).catch(() => {});
+            });
+          }
+          EOF
+
+          cat << 'SW_GEN_EOF' > /tmp/gen_sw.js
+          const fs = require("fs");
+          const path = require("path");
+          function walk(dir, base = "") {
+            let out = [];
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const rel = base ? base + "/" + entry.name : entry.name;
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) out = out.concat(walk(full, rel));
+              else if (/\.(html|css|js|json|woff2|ttf|mp3|m4a|wav|ogg)$/i.test(entry.name) && entry.name !== "sw.js" && entry.name !== "version.json") {
+                out.push("./" + rel);
+              }
+            }
+            return out;
+          }
+          const allAssets = Array.from(new Set(["./", ...walk("www")]));
+          const buildNum = process.env.BUILD_NUM || "1";
+          const swLines = [
+            "const CACHE_NAME = \"awraad-live-v" + buildNum + "\";",
+            "const CORE_ASSETS = " + JSON.stringify(allAssets, null, 2) + ";",
+            "",
+            "self.addEventListener(\"install\", (event) => {",
+            "  event.waitUntil(",
+            "    caches.open(CACHE_NAME).then((cache) =>",
+            "      Promise.all(CORE_ASSETS.map((url) =>",
+            "        fetch(url, { cache: \"reload\" })",
+            "          .then((res) => (res && res.status === 200 ? cache.put(url, res) : null))",
+            "          .catch(() => {})",
+            "      ))",
+            "    )",
+            "  );",
+            "  self.skipWaiting();",
+            "});",
+            "",
+            "self.addEventListener(\"activate\", (event) => {",
+            "  event.waitUntil(",
+            "    caches.keys().then((keys) =>",
+            "      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))",
+            "    )",
+            "  );",
+            "  self.clients.claim();",
+            "});",
+            "",
+            "self.addEventListener(\"fetch\", (event) => {",
+            "  if (event.request.method !== \"GET\") return;",
+            "  const url = new URL(event.request.url);",
+            "",
+            "  if (url.origin !== self.location.origin) return;",
+            "  if (/googletagmanager|google-analytics|analytics\\.google/i.test(url.hostname + url.pathname)) return;",
+            "",
+            "  if (url.pathname.endsWith(\"/version.json\") || url.pathname.endsWith(\"version.json\")) {",
+            "    event.respondWith(fetch(event.request, { cache: \"no-store\" }));",
+            "    return;",
+            "  }",
+            "",
+            "  event.respondWith(",
+            "    fetch(event.request, { cache: \"no-store\" })",
+            "      .then((response) => {",
+            "        if (response && response.status === 200) {",
+            "          const copy = response.clone();",
+            "          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));",
+            "        }",
+            "        return response;",
+            "      })",
+            "      .catch(() => caches.match(event.request, { ignoreSearch: true }))",
+            "  );",
+            "});"
+          ];
+          fs.writeFileSync("www/sw.js", swLines.join("\n") + "\n", "utf8");
+          SW_GEN_EOF
+          BUILD_NUM="${{ github.run_number }}" node /tmp/gen_sw.js
+
+          cat << 'HTML_INJECT_EOF' > /tmp/inject_html.js
+          const fs = require("fs");
+          const path = require("path");
+          const buildNum = process.env.BUILD_NUM || String(Date.now());
+
+          function applyZoomLockViewport(html) {
+            const lockContent = "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover";
+            if (/<meta\b[^>]*name=["']viewport["'][^>]*>/i.test(html)) {
+              return html.replace(/<meta\b[^>]*name=["']viewport["'][^>]*>/i, '<meta name="viewport" content="' + lockContent + '">');
+            }
+            const vpTag = '  <meta name="viewport" content="' + lockContent + '">';
+            return /<head\b[^>]*>/i.test(html)
+              ? html.replace(/(<head\b[^>]*>)/i, "$1\n" + vpTag)
+              : vpTag + "\n" + html;
+          }
+
+          function getAllHtmlFiles(dir, depth = 0) {
+            let results = [];
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) {
+                results = results.concat(getAllHtmlFiles(full, depth + 1));
+              } else if (entry.name.toLowerCase().endsWith(".html")) {
+                results.push({ fullPath: full, prefix: depth === 0 ? "./" : "../".repeat(depth) });
+              }
+            }
+            return results;
+          }
+
+          for (const { fullPath, prefix } of getAllHtmlFiles("www")) {
+            let html = fs.readFileSync(fullPath, "utf8");
+            html = applyZoomLockViewport(html);
+
+            html = html.replace(/[ \t]*<meta\b[^>]*name=["']awraad-build["'][^>]*>\r?\n?/gi, "");
+            const buildMeta = '  <meta name="awraad-build" content="' + buildNum + '">';
+
+            const iosMeta = [
+              "  <meta name=\"apple-mobile-web-app-capable\" content=\"yes\">",
+              "  <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">",
+              "  <meta name=\"apple-mobile-web-app-title\" content=\"Awraad\">",
+              "  <meta name=\"theme-color\" content=\"#0c3b2e\">",
+              "  <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"" + prefix + "apple-touch-icon.png\">",
+              "  <link rel=\"manifest\" href=\"" + prefix + "manifest.json\">",
+              "  <script src=\"" + prefix + "pwa-init.js?v=" + buildNum + "\" defer></script>"
+            ].join("\n");
+
+            html = html.replace(/[ \t]*<script[^>]+theme-preload\.js[^>]*><\/script>\r?\n?/gi, "");
+            const preloadTag = "  <script src=\"" + prefix + "theme-preload.js?v=" + buildNum + "\"></script>";
+            if (/<head\b[^>]*>/i.test(html)) {
+              html = html.replace(/(<head\b[^>]*>)/i, "$1\n" + buildMeta + "\n" + preloadTag);
+            } else {
+              html = buildMeta + "\n" + preloadTag + "\n" + html;
+            }
+
+            if (!html.includes("apple-mobile-web-app-capable")) {
+              if (/<\/head>/i.test(html)) {
+                html = html.replace(/<\/head>/i, iosMeta + "\n</head>");
+              } else {
+                html = iosMeta + "\n" + html;
+              }
+            }
+
+            html = html.replace(
+              /(href|src)=["']([^"']*?(?:Tajweed_Style\.css|Tajweed_rules\.js|theme-preload\.js|pwa-init\.js|events-config\.js))(?:\?[^"']*)?["']/gi,
+              '$1="$2?v=' + buildNum + '"'
+            );
+
+            fs.writeFileSync(fullPath, html, "utf8");
+          }
+          HTML_INJECT_EOF
+          BUILD_NUM="${{ github.run_number }}" node /tmp/inject_html.js
+
+      - name: Connect Android APK to Live GitHub Pages URL (Zero-Reinstall Updates)
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          REPO="${{ github.event.repository.name }}"
+          REPO_LOWER=$(echo "$REPO" | tr '[:upper:]' '[:lower:]')
+
+          if [ "$REPO_LOWER" = "${OWNER}.github.io" ]; then
+            PAGES_URL="https://${OWNER}.github.io/"
+          else
+            PAGES_URL="https://${OWNER}.github.io/${REPO}/"
+          fi
+
+          echo "Live Auto-Update URL: $PAGES_URL"
+
+          cat << 'CAP_CFG_EOF' > /tmp/update_cap.js
+          const fs = require("fs");
+          const url = process.env.PAGES_URL;
+          const host = new URL(url).hostname;
+
+          if (fs.existsSync("capacitor.config.json")) {
+            const cfg = JSON.parse(fs.readFileSync("capacitor.config.json", "utf8"));
+            delete cfg.bundledWebRuntime;
+            cfg.backgroundColor = "#f6f8f4";
+            cfg.android = { ...(cfg.android || {}), backgroundColor: "#f6f8f4" };
+            cfg.server = {
+              ...(cfg.server || {}),
+              url: url,
+              cleartext: false,
+              errorPath: "index.html",
+              allowNavigation: [host]
+            };
+            fs.writeFileSync("capacitor.config.json", JSON.stringify(cfg, null, 2));
+          }
+          CAP_CFG_EOF
+          PAGES_URL="$PAGES_URL" node /tmp/update_cap.js
+
+      - name: Generate Native Android Project & Hide Android 12+ Default Icon Splash
+        run: |
+          [ -d "android" ] || npx cap add android
+
+          rm -f assets/full_splash.png assets/splash.png assets/splash-dark.png
+          npx @capacitor/assets generate --android --iconBackgroundColor "#0c3b2e"
+          npx cap sync android
+
+          sed -i "s/versionCode [0-9]\+/versionCode ${{ github.run_number }}/g" android/app/build.gradle
+
+          rm -rf android/app/src/main/res/drawable-port-*
+          rm -rf android/app/src/main/res/drawable-land-*
+          find android/app/src/main/res -type f -iname "*splash*.png" -delete
+
+          mkdir -p android/app/src/main/res/drawable
+          cat << 'EOF' > android/app/src/main/res/drawable/splash_transparent.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="@android:color/transparent" />
+              <size android:width="1dp" android:height="1dp" />
+          </shape>
+          EOF
+
+          cat << 'EOF' > android/app/src/main/res/drawable/launch_splash.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android"
+              android:shape="rectangle">
+              <solid android:color="#f6f8f4" />
+          </shape>
+          EOF
+
+          mkdir -p android/app/src/main/res/values android/app/src/main/res/values-night
+          cat << 'EOF' > android/app/src/main/res/values/styles.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+                  <item name="colorPrimary">#0c3b2e</item>
+                  <item name="colorPrimaryDark">#0c3b2e</item>
+                  <item name="colorAccent">#d4af37</item>
+              </style>
+              <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+                  <item name="windowActionBar">false</item>
+                  <item name="windowNoTitle">true</item>
+                  <item name="android:background">@null</item>
+              </style>
+              <style name="AppTheme.NoActionBarLaunch" parent="Theme.AppCompat.Light.NoActionBar">
+                  <item name="android:windowBackground">@drawable/launch_splash</item>
+                  <item name="android:windowFullscreen">true</item>
+                  <item name="android:statusBarColor">#f6f8f4</item>
+                  <item name="android:navigationBarColor">#f6f8f4</item>
+              </style>
+          </resources>
+          EOF
+          cp android/app/src/main/res/values/styles.xml android/app/src/main/res/values-night/styles.xml
+
+          mkdir -p android/app/src/main/res/values-v31 android/app/src/main/res/values-night-v31
+          cat << 'EOF' > android/app/src/main/res/values-v31/styles.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="AppTheme.NoActionBarLaunch" parent="Theme.AppCompat.Light.NoActionBar">
+                  <item name="android:windowBackground">@drawable/launch_splash</item>
+                  <item name="android:windowSplashScreenBackground">#f6f8f4</item>
+                  <item name="android:windowSplashScreenIconBackgroundColor">#f6f8f4</item>
+                  <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_transparent</item>
+                  <item name="android:windowSplashScreenAnimationDuration">0</item>
+                  <item name="android:windowFullscreen">true</item>
+                  <item name="android:statusBarColor">#f6f8f4</item>
+                  <item name="android:navigationBarColor">#f6f8f4</item>
+                  <item name="android:windowLightStatusBar">true</item>
+                  <item name="android:windowLightNavigationBar">true</item>
+              </style>
+          </resources>
+          EOF
+          cp android/app/src/main/res/values-v31/styles.xml android/app/src/main/res/values-night-v31/styles.xml
+
+      - name: Generate Android TV Banner & Leanback Manifest Support
+        run: |
+          if ! command -v convert >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y imagemagick
+          fi
+
+          SRC_TV_ICON=""
+          for candidate in assets/original_icon.png assets/icon.png www/icon-512.png www/icon.png icon.jpg icon.png; do
+            if [ -f "$candidate" ]; then
+              SRC_TV_ICON="$candidate"
+              break
+            fi
+          done
+
+          if [ -z "$SRC_TV_ICON" ]; then
+            echo "❌ No source icon found for TV banner!"
+            exit 1
+          fi
+
+          echo "✅ Using TV banner source: $SRC_TV_ICON"
+          mkdir -p android/app/src/main/res/drawable android/app/src/main/res/drawable-xhdpi
+          convert "$SRC_TV_ICON" -resize 168x168 -background "#0c3b2e" -gravity center -extent 320x180 -alpha remove -alpha off android/app/src/main/res/drawable-xhdpi/tv_banner.png
+          cp android/app/src/main/res/drawable-xhdpi/tv_banner.png android/app/src/main/res/drawable/tv_banner.png
+
+          cat << 'TV_MAN_EOF' > /tmp/patch_tv_manifest.js
+          const fs = require("fs");
+          const p = "android/app/src/main/AndroidManifest.xml";
+          if (!fs.existsSync(p)) { console.error("Manifest missing"); process.exit(1); }
+          let xml = fs.readFileSync(p, "utf8");
+
+          if (!xml.includes('xmlns:tools="http://schemas.android.com/tools"')) {
+            xml = xml.replace("<manifest", '<manifest xmlns:tools="http://schemas.android.com/tools"');
+          }
+
+          if (!xml.includes("android.software.leanback")) {
+            xml = xml.replace(
+              "<application",
+              '    <uses-feature android:name="android.software.leanback" android:required="false" />\n    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />\n    <application'
+            );
+          }
+
+          if (/android:banner="[^"]*"/.test(xml)) {
+            xml = xml.replace(/android:banner="[^"]*"/g, 'android:banner="@drawable/tv_banner"');
+          } else {
+            xml = xml.replace(/<application\b([^>]*)>/, '<application$1 android:banner="@drawable/tv_banner">');
+          }
+
+          xml = xml.replace(/<activity\b([^>]*MainActivity[^>]*)>/, (m, attrs) => {
+            return /android:banner=/.test(attrs) ? m : '<activity' + attrs + ' android:banner="@drawable/tv_banner">';
+          });
+
+          if (!xml.includes("android.intent.category.LEANBACK_LAUNCHER")) {
+            xml = xml.replace(
+              /(<category android:name="android\.intent\.category\.LAUNCHER"\s*\/>)/,
+              '$1\n                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />'
+            );
+          }
+
+          fs.writeFileSync(p, xml, "utf8");
+          TV_MAN_EOF
+          node /tmp/patch_tv_manifest.js
+          grep -q "LEANBACK_LAUNCHER" android/app/src/main/AndroidManifest.xml && echo "✅ LEANBACK_LAUNCHER verified in Manifest"
+          ls -lh android/app/src/main/res/drawable-xhdpi/tv_banner.png
+
+      - name: Add Android Notification Permissions (Urs & Fatiha Alerts)
+        run: |
+          cat << 'PERM_EOF' > /tmp/add_perms.js
+          const fs = require("fs");
+          const p = "android/app/src/main/AndroidManifest.xml";
+          let xml = fs.readFileSync(p, "utf8");
+          const perms = [
+            "android.permission.POST_NOTIFICATIONS",
+            "android.permission.SCHEDULE_EXACT_ALARM"
+          ];
+          for (const perm of perms) {
+            if (!xml.includes(perm)) {
+              xml = xml.replace(
+                "<application",
+                "    <uses-permission android:name=\"" + perm + "\" />\n    <application"
+              );
+            }
+          }
+          fs.writeFileSync(p, xml, "utf8");
+          PERM_EOF
+          node /tmp/add_perms.js
+
+      - name: Compile Android APK
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            mkdir -p ~/.android
+            echo "$KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+          fi
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "../Awraad-e-Alaviya-Nooriya.apk"
+          ls -lh "../Awraad-e-Alaviya-Nooriya.apk"
+
+      - name: Deploy 2-in-1 Live Web App to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./www
+          keep_files: false
+
+      - name: Clear Old Release & Publish Permanent Android APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest --yes --cleanup-tag >/dev/null 2>&1 || true
+          gh api -X DELETE "repos/${{ github.repository }}/git/refs/tags/latest" >/dev/null 2>&1 || true
+          sleep 2
+
+          gh release create latest "Awraad-e-Alaviya-Nooriya.apk" \
+            --target "${{ github.sha }}" \
+            --title "Awraad e Alaviya Nooriya (Latest APK)" \
+            --notes "**Permanent Auto-Updating Android APK (Build #${{ github.run_number }})**
+          Lightweight build — launches directly into 10-second Powered By Silsila e Alaviya Nooriya splash screen." \
+            --latest
+==================== FILE END: Build.yml ====================
+
+
+==================== FILE START: theme-preload.js ====================
+(function() {
+  try {
+    var root = document.documentElement;
+    var head = document.head || root;
+    // 0ms Full-Screen Splash Cover on Fresh App Launch (once per session)
+    try {
+      if (!sessionStorage.getItem('awraad_splash_shown')) {
+        root.classList.add('awraad-splash-pending');
+        if (head) {
+          var sp = document.getElementById('awraad-splash-preload-style');
+          if (!sp) {
+            sp = document.createElement('style');
+            sp.id = 'awraad-splash-preload-style';
+            head.appendChild(sp);
+          }
+          sp.textContent = '@media screen{html.awraad-splash-pending::before{content:"";position:fixed;inset:0;background:#f6f8f4 !important;z-index:2147483646;pointer-events:auto;}}';
+        }
+        setTimeout(function() {
+          root.classList.remove('awraad-splash-pending');
+        }, 11000);
+      }
+    } catch (e) {}
+
+    var isDark = localStorage.getItem('theme') === 'dark';
+    var savedBg = localStorage.getItem('app_custom_bg');
+    var savedText = localStorage.getItem('app_custom_text');
+    var savedArabicSize = localStorage.getItem('app_arabic_font_size') || localStorage.getItem('app_font_size');
+    var savedUrduSize = localStorage.getItem('app_urdu_font_size');
+    var savedLineHeight = localStorage.getItem('app_line_height');
+    var savedArabicFont = localStorage.getItem('app_arabic_font') || localStorage.getItem('app_content_font');
+    var rawUrduFont = localStorage.getItem('app_urdu_font');
+    var savedUrduFont = rawUrduFont === "'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif"
+      ? "'Siasat Noori Nastaleeq', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif"
+      : rawUrduFont;
+    var rawAppFont = localStorage.getItem('app_ui_font');
+    var savedAppFont = rawAppFont === "'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif"
+      ? "'Siasat Noori Nastaleeq', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif"
+      : rawAppFont;
+    var tajweedOff = localStorage.getItem('app_tajweed_colors') === 'false';
+
+    if (isDark) root.classList.add('dark-mode');
+    if (tajweedOff) root.classList.add('tajweed-colors-off');
+
+    var lockCss = '';
+
+    if (savedBg && /^#[0-9a-fA-F]{6}$/.test(savedBg)) {
+      var r = parseInt(savedBg.substring(1, 3), 16);
+      var g = parseInt(savedBg.substring(3, 5), 16);
+      var b = parseInt(savedBg.substring(5, 7), 16);
+      var r1 = r / 255, g1 = g / 255, b1 = b / 255;
+      var max = Math.max(r1, g1, b1), min = Math.min(r1, g1, b1);
+      var h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        var d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r1) h = (g1 - b1) / d + (g1 < b1 ? 6 : 0);
+        else if (max === g1) h = (b1 - r1) / d + 2;
+        else h = (r1 - g1) / d + 4;
+        h *= 60;
+      }
+      h = Math.round(h); s = Math.round(s * 100); l = Math.round(l * 100);
+      var toLin = function(c) { var v = c / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      var lum = 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+      var isDarkBg = lum < 0.28;
+      var isNeutral = s < 10;
+
+      var t;
+      if (!isDarkBg) {
+        var cardL = l > 94 ? l - 4 : Math.min(l + 6, 98);
+        var navL = Math.max(l - 5, 76);
+        var borderL = Math.max(l - 34, 28);
+        t = {
+          text: isNeutral ? '#111111' : 'hsl(' + h + ',' + Math.min(s, 45) + '%,14%)',
+          cardBg: isNeutral ? 'hsl(0,0%,' + cardL + '%)' : 'hsl(' + h + ',' + Math.min(s, 42) + '%,' + cardL + '%)',
+          cardText: isNeutral ? '#1a365d' : 'hsl(' + h + ',' + Math.min(s, 65) + '%,18%)',
+          cardSubtext: isNeutral ? '#555555' : 'hsl(' + h + ',' + Math.min(s, 38) + '%,34%)',
+          cardHoverBg: isNeutral ? '#1a365d' : 'hsl(' + h + ',' + Math.min(s + 10, 68) + '%,30%)',
+          cardHoverText: '#ffffff',
+          border: isNeutral ? '#9a7b2c' : 'hsl(' + h + ',' + Math.min(s + 10, 65) + '%,' + borderL + '%)',
+          ruledBorder: isNeutral ? 'rgba(120,130,145,0.45)' : 'hsla(' + h + ',' + Math.min(s, 45) + '%,' + borderL + '%,0.45)',
+          navBg: isNeutral ? 'hsl(0,0%,' + navL + '%)' : 'hsl(' + h + ',' + Math.min(s, 35) + '%,' + navL + '%)',
+          tableHeadBg: isNeutral ? '#1a365d' : 'hsl(' + h + ',' + Math.min(s + 5, 60) + '%,26%)',
+          tableHeadText: '#ffffff'
+        };
+      } else {
+        var cardL2 = Math.min(l + 9, 34);
+        var navL2 = Math.max(l - 4, 8);
+        var borderL2 = Math.min(l + 32, 74);
+        t = {
+          text: isNeutral ? '#f5f6fa' : 'hsl(' + h + ',' + Math.min(s, 25) + '%,95%)',
+          cardBg: isNeutral ? 'hsl(0,0%,' + cardL2 + '%)' : 'hsl(' + h + ',' + Math.min(s, 38) + '%,' + cardL2 + '%)',
+          cardText: isNeutral ? '#ffffff' : 'hsl(' + h + ',' + Math.min(s, 32) + '%,96%)',
+          cardSubtext: isNeutral ? '#c8ccd4' : 'hsl(' + h + ',' + Math.min(s, 30) + '%,78%)',
+          cardHoverBg: isNeutral ? '#c59b27' : 'hsl(' + h + ',' + Math.min(s + 12, 70) + '%,' + Math.min(l + 26, 68) + '%)',
+          cardHoverText: '#111111',
+          border: isNeutral ? '#c59b27' : 'hsl(' + h + ',' + Math.min(s + 15, 70) + '%,' + borderL2 + '%)',
+          ruledBorder: isNeutral ? 'rgba(220,225,235,0.30)' : 'hsla(' + h + ',' + Math.min(s, 45) + '%,' + borderL2 + '%,0.38)',
+          navBg: isNeutral ? 'hsl(0,0%,' + navL2 + '%)' : 'hsl(' + h + ',' + Math.min(s, 35) + '%,' + navL2 + '%)',
+          tableHeadBg: isNeutral ? '#2d3748' : 'hsl(' + h + ',' + Math.min(s + 8, 55) + '%,' + Math.min(l + 16, 40) + '%)',
+          tableHeadText: '#ffffff'
+        };
+      }
+
+      root.style.backgroundColor = savedBg;
+      root.style.setProperty('--user-bg-color', savedBg);
+      root.style.setProperty('--auto-text', t.text);
+      root.style.setProperty('--auto-card-bg', t.cardBg);
+      root.style.setProperty('--auto-card-text', t.cardText);
+      root.style.setProperty('--auto-card-subtext', t.cardSubtext);
+      root.style.setProperty('--auto-card-hover-bg', t.cardHoverBg);
+      root.style.setProperty('--auto-card-hover-text', t.cardHoverText);
+      root.style.setProperty('--auto-border', t.border);
+      root.style.setProperty('--auto-ruled-border', t.ruledBorder);
+      root.style.setProperty('--auto-nav-bg', t.navBg);
+      root.style.setProperty('--auto-table-head-bg', t.tableHeadBg);
+      root.style.setProperty('--auto-table-head-text', t.tableHeadText);
+      root.classList.add('custom-bg-active');
+      if (isDarkBg) root.classList.add('custom-bg-dark');
+
+      lockCss =
+        '@media screen{' +
+        'html,body,.continuous-frame,.continuous-inner{background:' + savedBg + ' !important;background-color:' + savedBg + ' !important;}' +
+        '.app-navbar{background-color:' + t.navBg + ' !important;border-bottom-color:' + t.border + ' !important;}' +
+        '.nav-card,.sub-nav-card,.daily-malfooz-container,.malfooz-card,.shijra-table,.name-card,.timer-card{background-color:' + t.cardBg + ' !important;border-color:' + t.border + ' !important;}' +
+        '}';
+    } else if (isDark) {
+      root.style.backgroundColor = '#121212';
+      lockCss =
+        '@media screen{' +
+        'html,body{background:#121212 !important;background-color:#121212 !important;color:#f5f6fa !important;}' +
+        '.continuous-frame,.continuous-inner{background:#1e1e1e !important;background-color:#1e1e1e !important;}' +
+        '.app-navbar{background-color:#2a2a2a !important;}' +
+        '}';
+    }
+
+    if (lockCss && head) {
+      var st = document.getElementById('awraad-preload-lock');
+      if (!st) {
+        st = document.createElement('style');
+        st.id = 'awraad-preload-lock';
+        head.appendChild(st);
+      }
+      st.textContent = lockCss;
+    }
+
+    if (savedText) {
+      root.style.setProperty('--user-text-color', savedText);
+      root.classList.add('custom-text-active');
+    }
+    if (savedArabicSize) {
+      root.style.setProperty('--user-arabic-size', savedArabicSize + 'px');
+      root.classList.add('custom-arabic-size-active');
+    }
+    if (savedUrduSize) {
+      root.style.setProperty('--user-urdu-size', savedUrduSize + 'px');
+      root.classList.add('custom-urdu-size-active');
+    }
+    if (savedLineHeight) {
+      var lhNum = parseFloat(savedLineHeight);
+      if (!isNaN(lhNum) && lhNum >= 1.6 && lhNum <= 4.5) {
+        root.style.setProperty('--user-line-height', String(lhNum));
+        root.style.setProperty('--user-urdu-line-height', String(Math.max(1.75, +(lhNum * 0.72).toFixed(2))));
+        root.classList.add('custom-line-height-active');
+      }
+    }
+
+    var notoNastaliq = "https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap";
+    var gulzarUrl = "https://fonts.googleapis.com/css2?family=Gulzar&display=swap";
+    var notoNaskh = "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;700&display=swap";
+    var fontUrls = {
+      "'Amiri Quran', serif": "https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap",
+      "'Scheherazade New', serif": "https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap",
+      "'Lateef', serif": "https://fonts.googleapis.com/css2?family=Lateef:wght@400;700&display=swap",
+      "'Noto Naskh Arabic', serif": notoNaskh,
+      "'Aref Ruqaa', serif": "https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap",
+      "'Harmattan', sans-serif": "https://fonts.googleapis.com/css2?family=Harmattan:wght@400;700&display=swap",
+      "'Reem Kufi', sans-serif": "https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&display=swap",
+      "'Mirza', serif": "https://fonts.googleapis.com/css2?family=Mirza:wght@400;700&display=swap",
+      "'Siasat Noori Nastaleeq', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif": notoNastaliq,
+      "'Munsif Noori Kasheeda', 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif": notoNastaliq,
+      "'Faiz Lahori Nastaleeq', 'Jameel Noori Nastaleeq', 'Gulzar', 'Noto Nastaliq Urdu', serif": [gulzarUrl, notoNastaliq],
+      "'Mehr Nastaliq Web', 'Noto Nastaliq Urdu', serif": notoNastaliq,
+      "'AlQalam Taj Nastaleeq', 'Noto Nastaliq Urdu', serif": notoNastaliq,
+      "'Alvi Nastaleeq', 'Noto Nastaliq Urdu', serif": notoNastaliq,
+      "'Noto Nastaliq Urdu', serif": notoNastaliq,
+      "'Gulzar', serif": gulzarUrl,
+      "'Nafees Web Naskh', 'Noto Naskh Arabic', serif": notoNaskh
+    };
+    var loadedPreUrls = {};
+    var loadPreFont = function(f) {
+      if (!f || !head || !fontUrls[f]) return;
+      var entry = fontUrls[f];
+      var urls = Array.isArray(entry) ? entry : [entry];
+      for (var i = 0; i < urls.length; i++) {
+        if (loadedPreUrls[urls[i]]) continue;
+        loadedPreUrls[urls[i]] = true;
+        var fl2 = document.createElement('link');
+        fl2.rel = 'stylesheet';
+        fl2.href = urls[i];
+        head.appendChild(fl2);
+      }
+    };
+
+    if (savedArabicFont) {
+      root.style.setProperty('--user-arabic-font', savedArabicFont);
+      root.classList.add('custom-arabic-font-active');
+      loadPreFont(savedArabicFont);
+    }
+    if (savedUrduFont) {
+      root.style.setProperty('--user-urdu-font', savedUrduFont);
+      root.classList.add('custom-urdu-font-active');
+      if (savedUrduFont.indexOf('Nastaliq') !== -1 || savedUrduFont.indexOf('Nastaleeq') !== -1 || savedUrduFont.indexOf('Gulzar') !== -1) {
+        root.classList.add('urdu-nastaliq-active');
+      }
+      if (savedUrduFont.indexOf('Siasat') !== -1) root.classList.add('urdu-style-siasat');
+      else if (savedUrduFont.indexOf('Munsif') !== -1) root.classList.add('urdu-style-munsif');
+      else if (savedUrduFont.indexOf('Faiz') !== -1) root.classList.add('urdu-style-faiz');
+      else if (savedUrduFont.indexOf('Mehr') !== -1) root.classList.add('urdu-style-mehr');
+      else if (savedUrduFont.indexOf('Nafees') !== -1) root.classList.add('urdu-style-nafees');
+      loadPreFont(savedUrduFont);
+    }
+    if (savedAppFont) {
+      root.style.setProperty('--user-app-font', savedAppFont);
+      root.classList.add('custom-app-font-active');
+      loadPreFont(savedAppFont);
+    }
+
+    // Load Amiri Google Font non-blockingly so CSS never stalls on network
+    if (head && !document.getElementById('awraad-amiri-font-link')) {
+      var fl = document.createElement('link');
+      fl.id = 'awraad-amiri-font-link';
+      fl.rel = 'stylesheet';
+      fl.href = 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&display=swap';
+      head.appendChild(fl);
+    }
+  } catch (e) {}
+})();
+==================== FILE END: theme-preload.js ====================
+
