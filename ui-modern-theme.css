@@ -1019,3 +1019,42 @@ body.awraad-modern-ui .settings-colors-row {
   margin-bottom: 8px !important;
 }
 /* === AWRAAD_7_UPDATES_CSS_END === */
+
+/* === AWRAAD_STEP_3_2_CSS_START === */
+
+/* Point 2: Allah & Huzoor Name Color Toggle (OFF by default in Modern UI) */
+html.aw-sacred-off body.awraad-modern-ui .allah-name,
+html.aw-sacred-off body.awraad-modern-ui .prophet-name,
+html.aw-sacred-off body.awraad-modern-ui .repeat-three,
+html.aw-sacred-off body.awraad-modern-ui .asma-nabi-repeat-heading,
+html.aw-sacred-off body.awraad-modern-ui .asma-nabi-grid .name-card,
+html.aw-sacred-off body.awraad-modern-ui .asma-nabi-grid .name-card .salawat,
+html.aw-sacred-off body.awraad-modern-ui .names-grid:not(.asma-nabi-grid) .name-card {
+  color: inherit !important;
+}
+
+/* Point 3: Arabic Golden (#8c6d23 Day / #D4AF37 Night) & Urdu Text */
+body.awraad-modern-ui {
+  --aw-text-arabic: #8c6d23 !important;
+}
+html.dark-mode body.awraad-modern-ui,
+body.awraad-modern-ui.dark-mode {
+  --aw-text-arabic: #D4AF37 !important;
+}
+body.awraad-modern-ui .dua-entry,
+body.awraad-modern-ui .ruled-text,
+body.awraad-modern-ui .burdah-line,
+body.awraad-modern-ui .arabic-text,
+body.awraad-modern-ui .arabic,
+body.awraad-modern-ui [lang="ar"] {
+  color: var(--aw-text-arabic) !important;
+}
+body.awraad-modern-ui .urdu-text,
+body.awraad-modern-ui .urdu,
+body.awraad-modern-ui .translation,
+body.awraad-modern-ui .malfooz-card,
+body.awraad-modern-ui [lang="ur"] {
+  color: var(--aw-text-primary, #333333) !important;
+}
+
+/* === AWRAAD_STEP_3_2_CSS_END === */

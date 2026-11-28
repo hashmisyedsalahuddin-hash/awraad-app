@@ -1932,3 +1932,52 @@ function getSequencePaletteIndex(now) {
   setTimeout(ensureControls, 500);
 })();
 /* === AWRAAD_7_UPDATES_JS_END === */
+
+/* === AWRAAD_STEP_3_2_JS_START === */
+(function() {
+  var SACRED_KEY = 'awraad_sacred_name_color';
+
+  function applySacredState() {
+    var isOn = localStorage.getItem(SACRED_KEY) === 'on';
+    document.documentElement.classList.toggle('aw-sacred-off', !isOn);
+    var chk = document.getElementById('awSacredColorToggle');
+    var txt = document.getElementById('awSacredTxt');
+    if (chk) chk.checked = isOn;
+    if (txt) txt.textContent = isOn ? 'ON' : 'OFF';
+  }
+
+  function injectSacredToggle() {
+    applySacredState();
+    if (document.getElementById('awSacredColorToggle')) return;
+    var tjChk = document.getElementById('tajweedToggleCheckbox');
+    if (!tjChk) return;
+    var tjRow = tjChk.closest('.settings-awake-row') || tjChk.parentElement;
+    if (!tjRow || !tjRow.parentNode) return;
+
+    var row = document.createElement('div');
+    row.className = 'settings-awake-row';
+    row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:8px 4px;';
+    row.innerHTML = '<span style="font-size:14px;font-weight:600;">Allah &amp; Huzoor Name Color</span>' +
+      '<label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">' +
+      '<input type="checkbox" id="awSacredColorToggle"> <span id="awSacredTxt">OFF</span></label>';
+    tjRow.parentNode.insertBefore(row, tjRow);
+
+    var chk = document.getElementById('awSacredColorToggle');
+    chk.addEventListener('change', function() {
+      localStorage.setItem(SACRED_KEY, chk.checked ? 'on' : 'off');
+      applySacredState();
+    });
+    applySacredState();
+  }
+
+  applySacredState();
+  document.addEventListener('DOMContentLoaded', injectSacredToggle);
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.closest && e.target.closest('#openSettingsBtn, [data-trigger="openSettingsBtn"], #awTbSettingsBtn')) {
+      setTimeout(injectSacredToggle, 120);
+    }
+  });
+  setTimeout(injectSacredToggle, 600);
+  setTimeout(injectSacredToggle, 1500);
+})();
+/* === AWRAAD_STEP_3_2_JS_END === */
