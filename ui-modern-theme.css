@@ -898,128 +898,111 @@ body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .rule-desc
 
 /* === AWRAAD_7_UPDATES_CSS_START === */
 
-/* 1. Allah & Huzoor Sacred Name Color OFF by default in Modern UI */
-body.aw-sacred-off .sacred-name,
-body.aw-sacred-off .allah-name,
-body.aw-sacred-off .nabi-name,
-body.aw-sacred-off [data-sacred="true"],
-body.aw-sacred-off span[data-aw-sacred] {
+/* 1. Allah & Huzoor Name Color Toggle (OFF by default in Modern UI) */
+body.awraad-modern-ui.aw-sacred-off .allah-name,
+body.awraad-modern-ui.aw-sacred-off .prophet-name,
+body.awraad-modern-ui.aw-sacred-off .asma-nabi-grid .name-card,
+body.awraad-modern-ui.aw-sacred-off .asma-nabi-grid .name-card .salawat,
+body.awraad-modern-ui.aw-sacred-off .names-grid:not(.asma-nabi-grid) .name-card {
   color: inherit !important;
-  text-shadow: none !important;
 }
 
-/* 2. Modern UI Arabic (Malfoozat Heading Golden) & Urdu (Malfoozat Box Text) */
-:root {
-  --aw-arabic-gold-day: #8c6d23;    /* Malfoozat heading golden color */
-  --aw-arabic-gold-night: #D4AF37;  /* Golden for dark mode readability */
-  --aw-urdu-text-day: #333333;      /* Malfoozat box Urdu text color */
-  --aw-urdu-text-night: #F5EFE6;    /* Dark mode Urdu text color */
+/* 2. Modern UI Arabic (Malfoozat Heading Golden #8c6d23) & Urdu (Malfoozat Box Text) */
+body.awraad-modern-ui {
+  --aw-text-arabic: #8c6d23 !important;
+}
+body.awraad-modern-ui.dark-mode,
+html.dark-mode body.awraad-modern-ui {
+  --aw-text-arabic: #D4AF37 !important;
+}
+body.awraad-modern-ui .arabic-text,
+body.awraad-modern-ui .ruled-text,
+body.awraad-modern-ui .burdah-line,
+body.awraad-modern-ui .arabic,
+body.awraad-modern-ui [lang="ar"] {
+  color: var(--aw-text-arabic) !important;
+}
+body.awraad-modern-ui .urdu-text,
+body.awraad-modern-ui .urdu,
+body.awraad-modern-ui .translation,
+body.awraad-modern-ui .malfooz-card,
+body.awraad-modern-ui [lang="ur"] {
+  color: var(--aw-text-primary, #333333) !important;
 }
 
-body .arabic-text,
-body .ruled-text,
-body .burdah-line,
-body [lang="ar"],
-body .arabic {
-  color: var(--aw-arabic-gold-day) !important;
+/* 3. Tasbeeh (In-App Modal + Floating Overlay/Minimized) Theme Sync */
+body.awraad-modern-ui #tasbeehModal .tasbeeh-modal-content,
+body.awraad-modern-ui #tasbeehModal .modal-content,
+body.awraad-modern-ui #tasbeehModal > div,
+body.awraad-modern-ui #tasbeehMinimized {
+  background: var(--aw-surface-modal, var(--aw-surface-card)) !important;
+  color: var(--aw-text-primary) !important;
+  border: 1.5px solid var(--aw-border-gold) !important;
+}
+body.awraad-modern-ui #tasbeehModal button,
+body.awraad-modern-ui #tasbeehMinimized button {
+  border-color: var(--aw-border-gold) !important;
 }
 
-body.dark-mode .arabic-text,
-body.dark-mode .ruled-text,
-body.dark-mode .burdah-line,
-body.dark-mode [lang="ar"],
-body.dark-mode .arabic,
-[data-theme="dark"] .arabic-text,
-[data-theme="dark"] .ruled-text,
-[data-theme="dark"] .burdah-line {
-  color: var(--aw-arabic-gold-night) !important;
-}
-
-body .urdu-text,
-body [lang="ur"],
-body .urdu,
-body .translation {
-  color: var(--text-color, var(--aw-urdu-text-day)) !important;
-}
-
-body.dark-mode .urdu-text,
-body.dark-mode [lang="ur"],
-body.dark-mode .urdu,
-[data-theme="dark"] .urdu-text {
-  color: var(--text-color, var(--aw-urdu-text-night)) !important;
-}
-
-/* 3. Tasbeeh (In-App + Overlay) Theme Color Sync */
-[id*="tasbeeh" i],
-[class*="tasbeeh" i],
-.tasbeeh-modal,
-.tasbeeh-overlay,
-#tasbeehOverlay {
-  background-color: var(--card-bg, var(--bg-color, #ffffff)) !important;
-  color: var(--text-color, #333333) !important;
-  border-color: var(--accent-color, #8c6d23) !important;
-}
-
-/* 4. Fast Zero-Lag Scrolling & Daily Dynamic Palette Scroll Fix */
-* {
+/* 4. Light & Fast Zero-Lag Scrolling + Daily Palette Scroll Fix */
+body.awraad-modern-ui *,
+body.awraad-modern-ui *::before,
+body.awraad-modern-ui *::after {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-
-body, html {
+body.awraad-modern-ui {
   background-attachment: scroll !important;
   -webkit-overflow-scrolling: touch;
 }
-
-.aw-palette-strip,
-.palette-scroll-container,
-[class*="palette-list"],
-[class*="palette-grid"] {
-  max-height: 55vh !important;
+body.awraad-modern-ui .aw-settings-cat-card,
+body.awraad-modern-ui .settings-body {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+body.awraad-modern-ui .aw-palette-list,
+body.awraad-modern-ui .aw-palette-grid,
+body.awraad-modern-ui .aw-palette-chips,
+body.awraad-modern-ui [class*="palette-grid"],
+body.awraad-modern-ui [class*="palette-list"] {
+  max-height: 46vh !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
   -webkit-overflow-scrolling: touch !important;
   touch-action: pan-y !important;
   overscroll-behavior: contain !important;
-  padding-bottom: 16px !important;
 }
 
 /* 6 & 7. Settings Reasonable Gaps + Line Spacing Default Checkbox */
-.aw-cat-body,
-.settings-panel,
-.settings-group,
-[id*="settings" i] .card,
-[class*="settings" i] {
-  display: flex;
-  flex-direction: column;
-  gap: 14px !important;
+body.awraad-modern-ui .settings-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  padding: 14px !important;
 }
-
-.aw-setting-row,
-[class*="settings" i] label,
-[class*="settings" i] .row {
-  margin-bottom: 8px !important;
-  line-height: 1.5 !important;
+body.awraad-modern-ui .aw-settings-cat-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  padding: 14px !important;
+  margin-bottom: 4px !important;
 }
-
-[class*="settings" i] input[type="range"] {
+body.awraad-modern-ui .settings-awake-row,
+body.awraad-modern-ui .settings-colors-row {
+  padding: 8px 4px !important;
+  gap: 12px !important;
+  margin-bottom: 6px !important;
+}
+body.awraad-modern-ui .settings-range-slider {
   margin: 8px 0 !important;
 }
-
-[class*="settings" i] button {
-  margin-top: 8px !important;
-  padding: 10px 14px !important;
-}
-
-.aw-spacing-wrap {
+body.awraad-modern-ui .aw-lh-default-wrap {
   display: flex !important;
   align-items: center !important;
   gap: 12px !important;
-  width: 100%;
-  margin: 6px 0 12px 0 !important;
+  width: 100% !important;
+  margin: 6px 0 10px 0 !important;
 }
-
-.aw-default-chk {
+body.awraad-modern-ui .aw-lh-default-lbl {
   display: inline-flex !important;
   align-items: center !important;
   gap: 6px !important;
