@@ -899,28 +899,25 @@ body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .rule-desc
 /* === AWRAAD_7_UPDATES_CSS_START === */
 
 /* 1. Allah & Huzoor Name Color Toggle (OFF by default in Modern UI) */
-html.aw-sacred-off body.awraad-modern-ui .allah-name,
-html.aw-sacred-off body.awraad-modern-ui .prophet-name,
-html.aw-sacred-off body.awraad-modern-ui .repeat-three,
-html.aw-sacred-off body.awraad-modern-ui .asma-nabi-repeat-heading,
-html.aw-sacred-off body.awraad-modern-ui .asma-nabi-grid .name-card,
-html.aw-sacred-off body.awraad-modern-ui .asma-nabi-grid .name-card .salawat,
-html.aw-sacred-off body.awraad-modern-ui .names-grid:not(.asma-nabi-grid) .name-card {
+body.awraad-modern-ui.aw-sacred-off .allah-name,
+body.awraad-modern-ui.aw-sacred-off .prophet-name,
+body.awraad-modern-ui.aw-sacred-off .asma-nabi-grid .name-card,
+body.awraad-modern-ui.aw-sacred-off .asma-nabi-grid .name-card .salawat,
+body.awraad-modern-ui.aw-sacred-off .names-grid:not(.asma-nabi-grid) .name-card {
   color: inherit !important;
 }
 
-/* 2. Modern UI Arabic (Malfoozat Golden #8c6d23 / #D4AF37) & Urdu Text */
+/* 2. Modern UI Arabic (Malfoozat Heading Golden #8c6d23) & Urdu (Malfoozat Box Text) */
 body.awraad-modern-ui {
   --aw-text-arabic: #8c6d23 !important;
 }
-html.dark-mode body.awraad-modern-ui,
-body.awraad-modern-ui.dark-mode {
+body.awraad-modern-ui.dark-mode,
+html.dark-mode body.awraad-modern-ui {
   --aw-text-arabic: #D4AF37 !important;
 }
-body.awraad-modern-ui .dua-entry,
+body.awraad-modern-ui .arabic-text,
 body.awraad-modern-ui .ruled-text,
 body.awraad-modern-ui .burdah-line,
-body.awraad-modern-ui .arabic-text,
 body.awraad-modern-ui .arabic,
 body.awraad-modern-ui [lang="ar"] {
   color: var(--aw-text-arabic) !important;
@@ -933,7 +930,7 @@ body.awraad-modern-ui [lang="ur"] {
   color: var(--aw-text-primary, #333333) !important;
 }
 
-/* 3. Tasbeeh (In-App Modal + Floating Overlay Pill #tasbeehMinimized) */
+/* 3. Tasbeeh (In-App Modal + Floating Overlay/Minimized) Theme Sync */
 body.awraad-modern-ui #tasbeehModal .tasbeeh-modal-content,
 body.awraad-modern-ui #tasbeehModal .modal-content,
 body.awraad-modern-ui #tasbeehModal > div,
@@ -942,16 +939,12 @@ body.awraad-modern-ui #tasbeehMinimized {
   color: var(--aw-text-primary) !important;
   border: 1.5px solid var(--aw-border-gold) !important;
 }
-body.awraad-modern-ui #tasbeehMinimized *,
-body.awraad-modern-ui #tasbeehModal .tasbeeh-count {
-  color: var(--aw-text-primary) !important;
-}
 body.awraad-modern-ui #tasbeehModal button,
 body.awraad-modern-ui #tasbeehMinimized button {
   border-color: var(--aw-border-gold) !important;
 }
 
-/* 4. Light & Fast Scrolling + Daily Palette Scroll Fix */
+/* 4. Light & Fast Zero-Lag Scrolling + Daily Palette Scroll Fix */
 body.awraad-modern-ui *,
 body.awraad-modern-ui *::before,
 body.awraad-modern-ui *::after {
@@ -961,6 +954,10 @@ body.awraad-modern-ui *::after {
 body.awraad-modern-ui {
   background-attachment: scroll !important;
   -webkit-overflow-scrolling: touch;
+}
+body.awraad-modern-ui .aw-settings-cat-card,
+body.awraad-modern-ui .settings-body {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
 }
 body.awraad-modern-ui .aw-palette-list,
 body.awraad-modern-ui .aw-palette-grid,
@@ -975,86 +972,42 @@ body.awraad-modern-ui [class*="palette-list"] {
   overscroll-behavior: contain !important;
 }
 
-/* 6. Line Spacing Slider Vertical Default Marker Line (3.2 = 58.33%) */
-.aw-lh-track-wrap {
-  position: relative !important;
-  width: 100% !important;
-  padding-top: 14px !important;
-  margin: 4px 0 10px 0 !important;
-}
-.aw-lh-default-marker {
-  position: absolute !important;
-  left: 58.33% !important;
-  top: 10px !important;
-  bottom: 2px !important;
-  width: 2.5px !important;
-  background: #D4AF37 !important;
-  pointer-events: none !important;
-  z-index: 2 !important;
-  border-radius: 2px !important;
-}
-.aw-lh-default-marker::before {
-  content: "Default";
-  position: absolute;
-  top: -13px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 9px;
-  font-weight: 700;
-  color: #8c6d23;
-  white-space: nowrap;
-}
-html.dark-mode .aw-lh-default-marker::before {
-  color: #D4AF37;
-}
-
-/* 7. Safe Settings Spacing */
-body.awraad-modern-ui .aw-settings-cat-card {
-  margin-bottom: 14px !important;
+/* 6 & 7. Settings Reasonable Gaps + Line Spacing Default Checkbox */
+body.awraad-modern-ui .settings-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
   padding: 14px !important;
+}
+body.awraad-modern-ui .aw-settings-cat-card {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  padding: 14px !important;
+  margin-bottom: 4px !important;
 }
 body.awraad-modern-ui .settings-awake-row,
 body.awraad-modern-ui .settings-colors-row {
   padding: 8px 4px !important;
-  margin-bottom: 8px !important;
+  gap: 12px !important;
+  margin-bottom: 6px !important;
+}
+body.awraad-modern-ui .settings-range-slider {
+  margin: 8px 0 !important;
+}
+body.awraad-modern-ui .aw-lh-default-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  margin: 6px 0 10px 0 !important;
+}
+body.awraad-modern-ui .aw-lh-default-lbl {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 13px !important;
+  white-space: nowrap !important;
+  cursor: pointer;
 }
 /* === AWRAAD_7_UPDATES_CSS_END === */
-
-/* === AWRAAD_STEP_3_2_CSS_START === */
-
-/* Point 2: Allah & Huzoor Name Color Toggle (OFF by default in Modern UI) */
-html.aw-sacred-off body.awraad-modern-ui .allah-name,
-html.aw-sacred-off body.awraad-modern-ui .prophet-name,
-html.aw-sacred-off body.awraad-modern-ui .repeat-three,
-html.aw-sacred-off body.awraad-modern-ui .asma-nabi-repeat-heading,
-html.aw-sacred-off body.awraad-modern-ui .asma-nabi-grid .name-card,
-html.aw-sacred-off body.awraad-modern-ui .asma-nabi-grid .name-card .salawat,
-html.aw-sacred-off body.awraad-modern-ui .names-grid:not(.asma-nabi-grid) .name-card {
-  color: inherit !important;
-}
-
-/* Point 3: Arabic Golden (#8c6d23 Day / #D4AF37 Night) & Urdu Text */
-body.awraad-modern-ui {
-  --aw-text-arabic: #8c6d23 !important;
-}
-html.dark-mode body.awraad-modern-ui,
-body.awraad-modern-ui.dark-mode {
-  --aw-text-arabic: #D4AF37 !important;
-}
-body.awraad-modern-ui .dua-entry,
-body.awraad-modern-ui .ruled-text,
-body.awraad-modern-ui .burdah-line,
-body.awraad-modern-ui .arabic-text,
-body.awraad-modern-ui .arabic,
-body.awraad-modern-ui [lang="ar"] {
-  color: var(--aw-text-arabic) !important;
-}
-body.awraad-modern-ui .urdu-text,
-body.awraad-modern-ui .urdu,
-body.awraad-modern-ui .translation,
-body.awraad-modern-ui .malfooz-card,
-body.awraad-modern-ui [lang="ur"] {
-  color: var(--aw-text-primary, #333333) !important;
-}
-
-/* === AWRAAD_STEP_3_2_CSS_END === */
