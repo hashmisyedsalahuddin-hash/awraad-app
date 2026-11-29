@@ -1,0 +1,1749 @@
+====================================================================
+FILE: Tajweed_rules.js (Part 1 of 7) | UPDATED: 27/11/2026, 8:53:56 am IST
+====================================================================
+// =========================================================
+// PART 0. CRISP INLINE SVG ICON LIBRARY (0 KB BINARY OVERHEAD)
+// =========================================================
+(function() {
+    function svg(paths, cls) {
+        return '<svg class="svg-ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + paths + '</svg>';
+    }
+    window.AWRAAD_SVG = {
+        menu: svg('<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>'),
+        search: svg('<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>'),
+        star: svg('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'),
+        starSm: svg('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>', 'svg-ic-sm'),
+        moon: svg('<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'),
+        sun: svg('<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'),
+        sunLow: svg('<circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="4.5"/><line x1="12" y1="19.5" x2="12" y2="21"/><line x1="3" y1="12" x2="4.5" y2="12"/><line x1="19.5" y1="12" x2="21" y2="12"/>', 'svg-ic-sm'),
+        home: svg('<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>'),
+        scroll: svg('<path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/>'),
+        book: svg('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'),
+        video: svg('<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>'),
+        videoSm: svg('<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>', 'svg-ic-sm'),
+        calendar: svg('<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>'),
+        calendarSm: svg('<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>', 'svg-ic-sm'),
+        beads: svg('<circle cx="12" cy="5" r="2"/><circle cx="18" cy="8.5" r="2"/><circle cx="18" cy="15.5" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="6" cy="15.5" r="2"/><circle cx="6" cy="8.5" r="2"/>'),
+        mosque: svg('<path d="M12 3c2.5 2.2 4 4.2 4 6.5V21H8V9.5C8 7.2 9.5 5.2 12 3z"/><path d="M4 21v-8a2 2 0 0 1 4 0v8"/><path d="M16 21v-8a2 2 0 0 1 4 0v8"/><line x1="2" y1="21" x2="22" y2="21"/>'),
+        settings: svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'),
+        autoscroll: svg('<polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/>'),
+        close: svg('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'),
+        chevronDown: svg('<polyline points="6 9 12 15 18 9"/>', 'svg-ic-sm'),
+        play: svg('<polygon points="6 4 20 12 6 20 6 4"/>', 'svg-ic-fill'),
+        pause: svg('<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>', 'svg-ic-fill'),
+        up: svg('<polyline points="18 15 12 9 6 15"/>'),
+        copySm: svg('<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>', 'svg-ic-sm'),
+        bellSm: svg('<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>', 'svg-ic-sm'),
+        clockSm: svg('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>', 'svg-ic-sm'),
+        pinSm: svg('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>', 'svg-ic-sm'),
+        scrollSm: svg('<path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/>', 'svg-ic-sm'),
+        refreshSm: svg('<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>', 'svg-ic-sm'),
+        trashSm: svg('<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/>', 'svg-ic-sm')
+    };
+})();
+
+// =========================================================
+// PART 1. IMMEDIATE EARLY THEME SYNC (ZERO-FLASH FALLBACK)
+// =========================================================
+(function() {
+    try {
+        var root = document.documentElement;
+        var body = document.body;
+        var isDark = localStorage.getItem('theme') === 'dark';
+        var savedBg = localStorage.getItem('app_custom_bg');
+        var savedText = localStorage.getItem('app_custom_text');
+        var savedArabicSize = localStorage.getItem('app_arabic_font_size') || localStorage.getItem('app_font_size');
+        var savedUrduSize = localStorage.getItem('app_urdu_font_size');
+        var savedLineHeight = localStorage.getItem('app_line_height');
+        var tajweedOff = localStorage.getItem('app_tajweed_colors') === 'false';
+
+        if (isDark) {
+            root.classList.add('dark-mode');
+            if (body) body.classList.add('dark-mode');
+        }
+        if (tajweedOff) {
+            root.classList.add('tajweed-colors-off');
+            if (body) body.classList.add('tajweed-colors-off');
+        }
+
+        if (savedBg && /^#[0-9a-fA-F]{6}$/.test(savedBg)) {
+            var r = parseInt(savedBg.substring(1, 3), 16);
+            var g = parseInt(savedBg.substring(3, 5), 16);
+            var b = parseInt(savedBg.substring(5, 7), 16);
+            var r1 = r / 255, g1 = g / 255, b1 = b / 255;
+            var max = Math.max(r1, g1, b1), min = Math.min(r1, g1, b1);
+            var h = 0, s = 0, l = (max + min) / 2;
+            if (max !== min) {
+                var d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                if (max === r1) h = (g1 - b1) / d + (g1 < b1 ? 6 : 0);
+                else if (max === g1) h = (b1 - r1) / d + 2;
+                else h = (r1 - g1) / d + 4;
+                h *= 60;
+            }
+            h = Math.round(h); s = Math.round(s * 100); l = Math.round(l * 100);
+            var toLin = function(c) { var v = c / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+            var lum = 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+            var isDarkBg = lum < 0.28;
+            var isNeutral = s < 10;
+
+            var t;
+            if (!isDarkBg) {
+                var cardL = l > 94 ? l - 4 : Math.min(l + 6, 98);
+                var navL = Math.max(l - 5, 76);
+                var borderL = Math.max(l - 34, 28);
+                t = {
+                    text: isNeutral ? '#111111' : 'hsl(' + h + ',' + Math.min(s, 45) + '%,14%)',
+                    cardBg: isNeutral ? 'hsl(0,0%,' + cardL + '%)' : 'hsl(' + h + ',' + Math.min(s, 42) + '%,' + cardL + '%)',
+                    cardText: isNeutral ? '#1a365d' : 'hsl(' + h + ',' + Math.min(s, 65) + '%,18%)',
+                    cardSubtext: isNeutral ? '#555555' : 'hsl(' + h + ',' + Math.min(s, 38) + '%,34%)',
+                    cardHoverBg: isNeutral ? '#1a365d' : 'hsl(' + h + ',' + Math.min(s + 10, 68) + '%,30%)',
+                    cardHoverText: '#ffffff',
+                    border: isNeutral ? '#9a7b2c' : 'hsl(' + h + ',' + Math.min(s + 10, 65) + '%,' + borderL + '%)',
+                    ruledBorder: isNeutral ? 'rgba(120,130,145,0.45)' : 'hsla(' + h + ',' + Math.min(s, 45) + '%,' + borderL + '%,0.45)',
+                    navBg: isNeutral ? 'hsl(0,0%,' + navL + '%)' : 'hsl(' + h + ',' + Math.min(s, 35) + '%,' + navL + '%)',
+                    tableHeadBg: isNeutral ? '#1a365d' : 'hsl(' + h + ',' + Math.min(s + 5, 60) + '%,26%)',
+                    tableHeadText: '#ffffff'
+                };
+            } else {
+                var cardL2 = Math.min(l + 9, 34);
+                var navL2 = Math.max(l - 4, 8);
+                var borderL2 = Math.min(l + 32, 74);
+                t = {
+                    text: isNeutral ? '#f5f6fa' : 'hsl(' + h + ',' + Math.min(s, 25) + '%,95%)',
+                    cardBg: isNeutral ? 'hsl(0,0%,' + cardL2 + '%)' : 'hsl(' + h + ',' + Math.min(s, 38) + '%,' + cardL2 + '%)',
+                    cardText: isNeutral ? '#ffffff' : 'hsl(' + h + ',' + Math.min(s, 32) + '%,96%)',
+                    cardSubtext: isNeutral ? '#c8ccd4' : 'hsl(' + h + ',' + Math.min(s, 30) + '%,78%)',
+                    cardHoverBg: isNeutral ? '#c59b27' : 'hsl(' + h + ',' + Math.min(s + 12, 70) + '%,' + Math.min(l + 26, 68) + '%)',
+                    cardHoverText: '#111111',
+                    border: isNeutral ? '#c59b27' : 'hsl(' + h + ',' + Math.min(s + 15, 70) + '%,' + borderL2 + '%)',
+                    ruledBorder: isNeutral ? 'rgba(220,225,235,0.30)' : 'hsla(' + h + ',' + Math.min(s, 45) + '%,' + borderL2 + '%,0.38)',
+                    navBg: isNeutral ? 'hsl(0,0%,' + navL2 + '%)' : 'hsl(' + h + ',' + Math.min(s, 35) + '%,' + navL2 + '%)',
+                    tableHeadBg: isNeutral ? '#2d3748' : 'hsl(' + h + ',' + Math.min(s + 8, 55) + '%,' + Math.min(l + 16, 40) + '%)',
+                    tableHeadText: '#ffffff'
+                };
+            }
+
+            root.style.backgroundColor = savedBg;
+            root.style.setProperty('--user-bg-color', savedBg);
+            root.style.setProperty('--auto-text', t.text);
+            root.style.setProperty('--auto-card-bg', t.cardBg);
+            root.style.setProperty('--auto-card-text', t.cardText);
+            root.style.setProperty('--auto-card-subtext', t.cardSubtext);
+            root.style.setProperty('--auto-card-hover-bg', t.cardHoverBg);
+            root.style.setProperty('--auto-card-hover-text', t.cardHoverText);
+            root.style.setProperty('--auto-border', t.border);
+            root.style.setProperty('--auto-ruled-border', t.ruledBorder);
+            root.style.setProperty('--auto-nav-bg', t.navBg);
+            root.style.setProperty('--auto-table-head-bg', t.tableHeadBg);
+            root.style.setProperty('--auto-table-head-text', t.tableHeadText);
+            root.classList.add('custom-bg-active');
+            root.classList.toggle('custom-bg-dark', isDarkBg);
+            if (body) {
+                body.classList.add('custom-bg-active');
+                body.classList.toggle('custom-bg-dark', isDarkBg);
+            }
+        } else if (isDark) {
+            root.style.backgroundColor = '#121212';
+        }
+
+        if (savedText) {
+            root.style.setProperty('--user-text-color', savedText);
+            root.classList.add('custom-text-active');
+            if (body) body.classList.add('custom-text-active');
+        }
+        if (savedArabicSize) {
+            root.style.setProperty('--user-arabic-size', savedArabicSize + 'px');
+            root.classList.add('custom-arabic-size-active');
+            if (body) body.classList.add('custom-arabic-size-active');
+        }
+        if (savedUrduSize) {
+            root.style.setProperty('--user-urdu-size', savedUrduSize + 'px');
+            root.classList.add('custom-urdu-size-active');
+            if (body) body.classList.add('custom-urdu-size-active');
+        }
+        if (savedLineHeight) {
+            var lhEarly = parseFloat(savedLineHeight);
+            if (!isNaN(lhEarly) && lhEarly >= 1.6 && lhEarly <= 4.5) {
+                root.style.setProperty('--user-line-height', String(lhEarly));
+                root.style.setProperty('--user-urdu-line-height', String(Math.max(1.75, +(lhEarly * 0.72).toFixed(2))));
+                root.classList.add('custom-line-height-active');
+                if (body) body.classList.add('custom-line-height-active');
+            }
+        }
+
+        if (document.head && !document.getElementById('awraad-amiri-font-link')) {
+            var amiriLink = document.createElement('link');
+            amiriLink.id = 'awraad-amiri-font-link';
+            amiriLink.rel = 'stylesheet';
+            amiriLink.href = 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&display=swap';
+            document.head.appendChild(amiriLink);
+        }
+    } catch (e) {}
+})();
+
+// =========================================================
+// PART 2. GLOBAL SCREEN HEADER (AUTO-INJECT AT VERY TOP)
+// =========================================================
+(function() {
+    function injectScreenHeader() {
+        if (document.querySelector('.screen-header')) return; 
+
+        const headerDiv = document.createElement('div');
+        headerDiv.className = 'screen-header';
+        headerDiv.innerHTML = `
+            <div class="screen-header-title">أَوْرَادُ الْعَلَوِيَّةِ</div>
+            <div class="bismillah-header">بِسْمِ <span class="allah-name">اللّٰهِ</span> الرَّحْمٰنِ الرَّحِيْمِ</div>
+        `;
+
+        const continuousInner = document.querySelector('.continuous-inner');
+        if (continuousInner) {
+            continuousInner.insertAdjacentElement('afterbegin', headerDiv); 
+        }
+    }
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', injectScreenHeader);
+    } else {
+        injectScreenHeader();
+    }
+})();
+
+// =========================================================
+// PART 3. DAILY MALFOOZAT LOGIC
+// =========================================================
+(function() {
+    // Yahan maine aapka naya malfooz sahi tags aur quotes ke sath add kar diya hai
+    const malfoozatList = [
+        {
+            id: 1,
+            text: "<span class=\"allah-name\">اللہ</span> کی مدد لینے والے کا <span class=\"allah-name\">اللہ</span> خاص طور پر مددگار بن جاتا ہے۔ <span class=\"malfooz-ayat\">﴿وَكَانَ حَقًّا عَلَيْنَا نَصْرُ الْمُؤْمِنِيْنَ﴾</span> <span class=\"malfooz-note\">(الروم : 47)</span>"
+        },
+        {
+            id: 2,
+            text: "<span class=\"allah-name\">اللہ</span> کے سہارے رہنے والے پر <span class=\"allah-name\">اللہ</span> سہارا بن جاتا ہے۔"
+        },
+        {
+            id: 3,
+            text: "مومن اپنے تعلق کو <span class=\"allah-name\">اللہ</span> سے قوی کرتا ہے تو اس بندے کے ساتھ <span class=\"allah-name\">اللہ</span> کا فضل خصوصی ہو جاتا ہے۔"
+        },
+        {
+            id: 4,
+            text: "جو <span class=\"allah-name\">اللہ</span> سے ڈرتے ہیں پر ہیز گاری اختیار کرتے ہیں، انہی کے لئے قرآن ہدایت ہے <span class=\"malfooz-ayat\">﴿هُدًى لِّلْمُتَّقِيْنَ﴾</span> <span class=\"malfooz-note\">(البقرة:02)</span>"
+        },
+        {
+            id: 6,
+            text: "یہ قرآن انہی لوگوں کے لئے ہدایت ہے ، جو غیب پر ایمان رکھتے ہیں، <span class=\"allah-name\">اللہ</span> کی ذات پر یقین رکھتےہیں، بغیر دیکھے تب کے عذاب پر ایمان رکھتے ہیں، میدان حشر میں جمع ہونے پر یقین رکھتےہیں، <span class=\"allah-name\">اللہ</span> کے سامنے حساب دینے پر یقین رکھتے ہیں، جنت پر ، دوزخ پر، پل صراط پر یقین رکھتے ہیں۔"
+        },
+        {
+            id: 7,
+            text: "جو غیب پر ایمان رکھتے ہیں ، وہی لوگ قرآن سے فائدہ اٹھاتے ہیں، اور جن کو قرآن نے فائدہ دیا انہی کے لئے جنت ہے۔"
+        },
+        {
+            id: 8,
+            text: "للہیت ہمارے اندر ہونا چاہئے <span class=\"malfooz-ayat\">مُخْلِصِيْنَ لَهُ الدِّيْنَ</span>"
+        },
+        {
+            id: 9,
+            text: "دوسروں کو دکھانے کے لئے نیکیاں کرنا منافقین کی علامت ہے۔ جو ایسا کرتا ہے اس کی ساری نیکیاں برباد ہو جاتی ہیں۔"
+        },
+        {
+            id: 10,
+            text: "ہر مشکل میں پہلے <span class=\"allah-name\">اللہ</span> کو پکارنا چاہئے۔ غیر کی مدد کی طرف دیکھنا بھی نہیں چاہئے۔"
+        },
+        {
+            id: 11,
+            text: "کسی بندے کی مدد و نصرت اس کے ایمان کے حساب سے ہوتی ہے۔"
+        },
+        {
+            id: 12,
+            text: "ہر مشکل میں <span class=\"allah-name\">اللہ</span> کو پکارنا ، <span class=\"allah-name\">اللہ</span> سے مدد مانگنا، پھر <span class=\"allah-name\">اللہ</span> کی مدد کو محسوس کرنا چاہئے، اس سے <span class=\"allah-name\">اللہ</span> پر بھروسہ ہونے لگتا ہے۔"
+        },
+        {
+            id: 13,
+            text: "ہر نعمت <span class=\"allah-name\">اللہ</span> کی ہے ۔ اگر کوئی یہ احساس رکھے تو اس کو <span class=\"allah-name\">اللہ</span> سے بڑھ کر کوئی محبوب نہیں ہو سکتا ہے۔"
+        },
+        {
+            id: 14,
+            text: "جو <span class=\"allah-name\">اللہ</span> کا علم ہے وہی تمہارا نظریہ وہی تمہاری نظر بن جانا چاہئے۔ تمہیں زیادہ محنت نہیں کرنی ہے، بس تمہارے باطن کے احساس کو بدلنا ہے۔"
+        },
+        {
+            id: 15,
+            text: "علم کی نظر سے دیکھنے کو بصیرت کہتے ہیں۔ علم کی نظر سے دیکھنا گویا دل کی آنکھ ہے۔"
+        },
+        {
+            id: 16,
+            text: "قرآن میں ذکر علی الدوام کی اہمیت اتنی بیان کی گئی ہے تو اس کے حصول کا طریقہ بھی بتادیا گیا ہے۔ <span class=\"malfooz-ayat\">﴿الرَّحْمٰنُ فَاسْئَلْ بِهٖ خَبِيْرًا﴾</span> <span class=\"malfooz-note\">(الفرقان : ۵۹) (رحمن کے بارے میں کسی با خبر سے پوچھو )</span>"
+        },
+        {
+            id: 17,
+            text: "عارف جب قرآن پڑھتا ہے تو اس پر ایمانی خوشیاں طاری ہوتی ہیں، <span class=\"allah-name\">اللہ</span> کرے ہم سب کے دلوں پر بھی ان خوشیوں کا نزول ہو۔"
+        },
+        {
+            id: 18,
+            text: "کلمہ طیبہ پڑھنے سے دل میں سکون راحت اور ٹھنڈک طاری ہوتی ہے۔"
+        },
+        {
+            id: 19,
+            text: "<span class=\"allah-name\">اللہ</span> کے علم کا کمال ہے کہ چیز دیکھنے سے پہلے دیکھے بغیر، اس چیز کو جانتا ہے اور <span class=\"allah-name\">اللہ</span> ہی بالذات عالم ہے۔"
+        },
+        {
+            id: 20,
+            text: "<span class=\"allah-name\">اللہ</span> تعالیٰ کا شکر ہے کہ اس نے ہم کو علم صحیح کی دولت سے سرفراز فرمایا۔ اب اس علم صحیح کو عمل میں لاکر خوب باطن کو پاک کرو۔"
+        },
+        {
+            id: 21,
+            text: "<span class=\"allah-name\">اللہ</span> تعالیٰ سے دعا ہے کہ جو کچھ تو نے علم صحیح عطا کیا ہے ، اس علم کو محل یقین پر بٹھا ۔ واسطہ <span class=\"prophet-name\">محمد</span> ﷺ کا۔"
+        },
+        {
+            id: 22,
+            text: "حقدار کو حق دینا انصاف کہلاتا ہے۔"
+        },
+        {
+            id: 23,
+            text: "سالکین کا مقصد پہلے سے ہی متعین ہے کہ وہ <span class=\"allah-name\">اللہ</span> والے بننا ۔"
+        },
+        {
+            id: 24,
+            text: "ہم سالکین کا کام ہی یہی ہے کفر، شرک، نفاق، ارتداد سے ظاہر کے ساتھ باطن کو بھی پاک کرے۔"
+        },
+        {
+            id: 25,
+            text: "باطن سے شرک جتنا دور ہو گا اتنی ہی قربت حق ملے گی ۔"
+        },
+        {
+            id: 26,
+            text: "شرک گندگی ہے اور <span class=\"allah-name\">اللہ</span> گندگی کو پسند نہیں کرتا۔"
+        },
+        {
+            id: 27,
+            text: "گندے قلب میں <span class=\"allah-name\">اللہ</span> کی تجلی نہیں ہوتی ۔"
+        },
+        {
+            id: 28,
+            text: "مخلوق کی نفی کرنے والے ملحدین کہلاتے ہیں اور یہ کفر ہے۔"
+        },
+        {
+            id: 29,
+            text: "ہم کسی درجے میں بھی مخلوق کی نفی نہیں کر سکتے ۔"
+        },
+        {
+            id: 30,
+            text: "راہ توحید کے عمل میں ہمیشہ مصروف و مگن رہنا۔"
+        },
+        {
+            id: 31,
+            text: "شرک و نفاق کی گندگیوں کو دور کرنے کے لئے توحید پر عمل پیرا ہونا ضروری ہے۔"
+        },
+        {
+            id: 32,
+            text: "سلوک میں کاہلی و نادانی کی سزا درجات سے محرومی ہے۔"
+        },
+        {
+            id: 28,
+            text: "عزت کسے کہتے ہیں؟ مصداق کیا ہے۔۔؟ کچھ ہونے کا نام عزت ہے۔ نہ ہونے کا نام ذلت ہے۔ <span class=\"malfooz-ayat\">﴿يَآ أَيُّهَا الَّذِيْنَ اٰمَنُوْٓا أَنْتُمُ الْفُقَرَآءُ إِلَى اللّٰهِ﴾</span> <span class=\"malfooz-note\">(القرآن)</span>"
+        },
+        {
+            id: 29,
+            text: "ہمیشہ کے لئے کوئی چیز ہونا ہی حقیقی عزت ہے۔"
+        },
+        {
+            id: 30,
+            text: "مَالِكُ الْمُلْكِ اگر تم کو ائے میرے پیارے کہے تو یہ کتنی بڑی عزت ہے۔۔؟ مفت میں <span class=\"allah-name\">اللہ</span> تعالی یہ نعمتیں سرفراز کر رہا ہے اس کی قدر کرو۔"
+        },
+        {
+            id: 31,
+            text: "<span class=\"allah-name\">اللہ</span> ایسا داتا ایسا جواد ہے بن مانگے ، بے پوچھے ہی دیتا چلا جاتا ہے، نوازتا چلا جاتا ہے۔"
+        },
+        {
+            id: 32,
+            text: "بے قوتی ، بے ثبوتی، بے وجودی ذلت ہے اور اس کا احساس کرنا عبادت ہے۔"
+        },
+        {
+            id: 33,
+            text: "تڑپ کر جو دعا مانگی جاتی ہے فوراً قبول ہوتی ہے۔"
+        },
+        {
+            id: 34,
+            text: "دعا کی قبولیت کی کیا شرائط ہیں۔۔؟<br>۱. استحضار (یعنی جس سے مانگ رہے ہیں اس کو اپنے پاس، اپنے سامنے پانا)<br>۲. اضطرار (تڑپ)<br>۳. واسطہ (وسیلہ)"
+        },
+        {
+            id: 35,
+            text: "اشرف علی تھانوی کہتے ہیں ، اگر مرید دعا میں پیر کا واسطہ دیتا ہے تو اس نے حق میں کبریت احمر سے ( یعنی فوراً قبول ہوتی ہے )"
+        },
+        {
+            id: 36,
+            text: "جب تم <span class=\"allah-name\">اللہ</span> کی پسند کو اہمیت نہیں دو گے تو <span class=\"allah-name\">اللہ</span> تمہاری پسند اور دعا کو کیوں اہمیت دے گا ۔ ؟"
+        },
+        {
+            id: 37,
+            text: "<span class=\"allah-name\">اللہ</span> ہر آن ہم کو زندگی و حیات سے مالا مال کر رہا ہے۔ اس لئے حضور اکرم ﷺ ہم کو یہ دعا سکھائے: <span class=\"malfooz-ayat\">اَلْحَمْدُ لِلّٰهِ الَّذِيْ أَحْيَانَا بَعْدَ مَآ أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ</span>"
+        },
+        {
+            id: 38,
+            text: "خود سے گذر و حق کو پاؤ۔"
+        },
+        {
+            id: 39,
+            text: "کمالات الہی کو پانے میں خود کو گم کرو۔"
+        },
+        {
+            id: 40,
+            text: "اپنے آپ کو خود کرنے والے کے احساس سے آزاد کرو کہ سب کچھ <span class=\"allah-name\">اللہ</span> سے ہے، تب قرب نصیب ہوگا ۔"
+        },
+        {
+            id: 41,
+            text: "جو ظاہر ہے اس کو پاؤ ۔ <span class=\"malfooz-ayat\">﴿هُوَ الظَّاهِرُ﴾</span>"
+        },
+        {
+            id: 42,
+            text: "ہر چیز <span class=\"allah-name\">اللہ</span> کی ہے ہماری نہیں ہے بولنے میں ہمارا کیا جاتا ہے۔<br><span class=\"poetry-lines\">میرا مجھ میں کچھ بھی ناہی ، جو کچھ ہے سو تیرا<br>تیرا تجھ کو سونپا تو کیا جاتا ہے میرا</span>"
+        },
+        {
+            id: 43,
+            text: "مخلوق میں جو بھی خوبی ہے وہ مخلوق کی اپنی نہیں بلکہ <span class=\"allah-name\">اللہ</span> عطا کرتا ہے۔"
+        },
+        {
+            id: 44,
+            text: "<span class=\"allah-name\">اللہ</span> جیسا ہے ویسا ہی پانا ، یہ طریقت میں <span class=\"allah-name\">اللہ</span> کا ہوتا ہے۔ <span class=\"malfooz-ayat\">اٰمَنْتُ بِاللّٰهِ كَمَا هُوَ بِأَسْمَآئِهٖ وَصِفَاتِهٖ</span>"
+        },
+        {
+            id: 45,
+            text: "<span class=\"allah-name\">اللہ</span> ہی کائنات میں نافع وضار ہے جتنا سمجھ پائیں گے، اتنا ہی ایمان مضبوط ہوگا۔"
+        },
+        {
+            id: 46,
+            text: "ہمارے ساتھ آگے کیا ہونے والا ہے ہم کیا کہہ سکتے ہیں ( یعنی <span class=\"allah-name\">اللہ</span> ہی کو غیب کا علم ہے )"
+        },
+        {
+            id: 47,
+            text: "<span class=\"allah-name\">اللہ</span> سے محبت و خوف کا دعوی کرنے والا، تنہائیوں میں اپنے اعمال کو اور قبر کو یاد کر کے روتا ہے۔"
+        },
+        {
+            id: 48,
+            text: "تقابل کر کے دیکھو وہ کون ہے جو تم کو <span class=\"allah-name\">اللہ</span> سے بڑھ کر محبت کرتا ہے؟"
+        },
+        {
+            id: 49,
+            text: "ایک ماں کو جیسا اپنی اولاد کے بارے میں احساس ہے اس سے ستر (70) گنا بڑھ کر <span class=\"allah-name\">اللہ</span> کو اپنے بندوں کا خیال ہے۔"
+        },
+        {
+            id: 50,
+            text: "حضور ﷺ بھی اپنی امت سے شدید محبت کرتے ہیں۔ ایک مرتبہ حضور جنگل میں جا کر پھوٹ پھوٹ کر رونے لگے، <span class=\"allah-name\">اللہ</span> تعالیٰ جبریل علیہ السلام کو بھیجے کہ پوچھو میرے حبیب کیوں رو رہے ہیں؟ حضور ﷺ جبریل کو فرمائے کہ میری امت۔"
+        },
+        {
+            id: 51,
+            text: "<span class=\"allah-name\">اللہ</span> تعالیٰ صاف سنا دیے <span class=\"malfooz-ayat\">﴿اَللّٰهُ وَلِيُّ الَّذِيْنَ اٰمَنُوْا﴾</span> (<span class=\"allah-name\">اللہ</span> ایمان والوں کا دوست ہے) اس کی علامت کیا ہے؟ <span class=\"malfooz-ayat\">﴿يُخْرِجُهُمْ مِّنَ الظُّلُمَاتِ إِلَى النُّوْرِ﴾</span> (وہ ان کو (مومنوں) کو اندھیروں سے نور کی طرف لاتا ہے) یعنی اگر برائی سے اچھائی کی طرف لوٹ رہے ہیں تو بڑی اچھی بات ہے۔"
+        },
+        {
+            id: 52,
+            text: "حضور ﷺ صاف انداز میں بتا دیے <span class=\"malfooz-ayat\">اَنْتَ مَعَ مَنْ أَحْبَبْتَ</span> (قیامت کے دن) تم ان ہی کے ساتھ ہو گے جس سے تم محبت کرتے ہو۔"
+        },
+        {
+            id: 53,
+            text: "تم سو جاتے ہو <span class=\"allah-name\">اللہ</span> تمہاری حفاظت کرتا ہے۔"
+        },
+        {
+            id: 54,
+            text: "<span class=\"allah-name\">اللہ</span> ایسے طریقے سے ہماری حفاظت کرتا ہے ہم کو احساس تک نہیں ہوتا ۔"
+        },
+        {
+            id: 55,
+            text: "<span class=\"allah-name\">اللہ</span> ہمیں چلا رہا ہے، کھلا رہا پلا رہا ہے، ہماری ہر حاجت پوری کر رہا ہے۔"
+        },
+        {
+            id: 56,
+            text: "<span class=\"allah-name\">اللہ</span> یہ جانتا ہے کہ میرے سوا اس بندے کا کوئی نہیں ہے کون ہے جو میرے سوا اس کی حاجات پوری کرے۔۔؟ تو یہ <span class=\"allah-name\">اللہ</span> کی محبت ہے۔"
+        },
+        {
+            id: 57,
+            text: "اپنے باطن کو خود سے خالی اتنا کرو کہ حق کے کمالات کا مکمل ظہور ہو جائے۔"
+        },
+        {
+            id: 58,
+            text: "تمام کمالات <span class=\"allah-name\">اللہ</span> کے ہیں مخلوق کا کچھ بھی نہیں۔ یہ جو ہم اپنے سمجھ رہے ہیں ، یہ جھوٹ ہے، تو جھوٹ سے توبہ کرو۔"
+        },
+        {
+            id: 59,
+            text: "یہ ہمارا جسم پنجرہ ہے اسے کبھی بھی خالی کرنا ہے۔ اب ہم اس پنجرے کو سنوارنے میں پوری توانائیاں صرف کر رہے ہیں۔ مگر باطن کے تعلق سے غافل ہیں۔"
+        },
+        {
+            id: 60,
+            text: "یہ ساری کائنات <span class=\"allah-name\">اللہ</span> کے اسماء وصفات کی آئینہ ہے۔"
+        },
+        {
+            id: 61,
+            text: "<span class=\"allah-name\">اللہ</span> نے ہمارے جسم میں روح پھونکا تو تمام اعضاء و جوارح کام کرنا شروع کر دیئے۔"
+        },
+        {
+            id: 62,
+            text: "روح نہیں تو بات کرنا ، چلنا ، دیکھنا وغیرہ کچھ بھی نہیں ہوتا تو اصلیت ہماری مردہ پن ہے۔"
+        },
+        {
+            id: 63,
+            text: "اپنے آپ کو مردہ بولنے سے یا سمجھنے سے کتراتے کیوں ہو۔۔؟"
+        },
+        {
+            id: 64,
+            text: "سرکار دو جہاں ﷺ ارذل العمری (بڑھاپے) سے <span class=\"allah-name\">اللہ</span> کی پناہ مانگتے تھے۔"
+        },
+        {
+            id: 65,
+            text: "<span class=\"allah-name\">اللہ</span> والے ہمیشہ موت کے لئے تیار رہتے ہیں، توبہ واستغفار کرتے ، <span class=\"allah-name\">اللہ</span> کی محبت میں غرق رہتے ہیں۔"
+        },
+        {
+            id: 66,
+            text: "عزت اچھائیوں کی ہوتی ہے ، کمالات کی ہوتی ہے، تو سارے کمالات رکھنے والا <span class=\"allah-name\">اللہ</span> ہے، اس لئے ساری تعریفیں اس کے لئے ہیں۔"
+        },
+        {
+            id: 67,
+            text: "اپنی ہر حاجت اور ہر معاملہ کو <span class=\"allah-name\">اللہ</span> کے سپرد کرنا چاہئے ۔ <span class=\"malfooz-ayat\">وَاعْتَصِمُوْا بِاللّٰهِ</span>"
+        },
+        {
+            id: 68,
+            text: "سرکار دو عالم ﷺ اپنے ہر امتی کو ہدایت پر دیکھنا پسند فرماتے ہیں۔"
+        },
+        {
+            id: 69,
+            text: "حشر میں ہر کوئی آپ ﷺ کی شان دیکھ کر رشک کرے گا ۔ واہ واہ کیا شان ہے !!"
+        },
+        {
+            id: 70,
+            text: "میدان حشر وہ۔۔ جہاں سرکار اپنی پوری شان کے ساتھ جلوہ گر ہوں گے۔"
+        },
+        {
+            id: 71,
+            text: "صحابہ کرام سرکار کی صحبت میں ایمان سیکھتے تھے۔"
+        },
+        {
+            id: 72,
+            text: "مومن کس کو کہتے ہیں؟ جس کا تعلق <span class=\"allah-name\">اللہ</span> سے درست ہو (وہ مومن ہے)۔"
+        },
+        {
+            id: 73,
+            text: "مومن <span class=\"allah-name\">اللہ</span> پر جیسا اعتماد کرتا ہے، <span class=\"allah-name\">اللہ</span> ویسی ہی شان کے ساتھ مدد کرتا ہے۔"
+        },
+        {
+            id: 74,
+            text: "ہم کو اپنے جیب پر جتنا بھروسہ ہے، <span class=\"allah-name\">اللہ</span> پر اتنا بھروسہ نہیں ہے، الا ماشاء <span class=\"allah-name\">اللہ</span>"
+        },
+        {
+            id: 75,
+            text: "یکسو ہو جاؤ ، <span class=\"allah-name\">اللہ</span> کے ساتھ حنیف ہو جاؤ۔"
+        },
+        {
+            id: 76,
+            text: "کوئی (شخص) صادقین کی صحبت میں بیٹھ کر ایمان سیکھتا ہے تو ایمان میں ترقی ہونے لگتی ہے۔"
+        },
+        {
+            id: 77,
+            text: "ایسے پر بھروسہ کرو جسے موت نہیں ۔ <span class=\"malfooz-ayat\">فَتَوَكَّلْ عَلَى الْحَيِّ الَّذِيْ لَا يَمُوْتُ</span>"
+        },
+        {
+            id: 78,
+            text: "ایمان کی نعمت (ثمرات) یہاں دنیا میں ہم کو ملے تو آخرت میں بھی یقیناً ملے گی۔"
+        },
+        {
+            id: 79,
+            text: "ہم کو ایمان سیکھنے کی ضرورت ہے (ایمان تحقیقی کی ضرورت ہے) کلمہ طیبہ سیکھنے کی ضرورت ہے۔"
+        },
+        {
+            id: 80,
+            text: "کلمہ لَآ إِلٰهَ إِلَّا <span class=\"allah-name\">اللّٰهُ</span> کے اندر علم ہے، جس کو <span class=\"allah-name\">اللہ</span> سکھنے کا حکم دیتا ہے، <span class=\"malfooz-ayat\">﴿فَاعْلَمْ أَنَّهٗ لَآ إِلٰهَ إِلَّا اللّٰهُ﴾</span> (القرآن)"
+        },
+        {
+            id: 81,
+            text: "مشرک مصیبت یا حاجت کے وقت مخلوق سے مدد مانگتا ہے، ظاہر نظر آنے والی طاقت کے سامنے جھک جاتا ہے اور مومن <span class=\"allah-name\">اللہ</span> کا دامن تھامتا ہے۔"
+        },
+        {
+            id: 82,
+            text: "<span class=\"allah-name\">اللہ</span> سے اپنے معاملات کو اتنا استوار کرو کہ چھوٹی چھوٹی ضرورتیں بھی تم کو <span class=\"allah-name\">اللہ</span> سے ملتی ہوئی محسوس کر سکو۔"
+        },
+        {
+            id: 83,
+            text: "<span class=\"allah-name\">اللہ</span> زمین و آسمان کا نور ہے۔ <span class=\"malfooz-ayat\">﴿اَللّٰهُ نُوْرُ السَّمٰوَاتِ وَالْأَرْضِ﴾</span> (القرآن) تو نور کیا ہے۔؟ سمجھو۔۔!!"
+        },
+        {
+            id: 84,
+            text: "خود کو چھپا کر سب کو ظاہر کرتا ہے۔ حق تعالیٰ اگر خود کو دکھانا ہوتا تو پھر کوئی دوسرا نہیں ہوتا۔"
+        },
+        {
+            id: 85,
+            text: "کسی بھی مخلوق کو ہم <span class=\"allah-name\">اللہ</span> نہیں کہہ سکتے مخلوق مخلوق ہے، <span class=\"allah-name\">اللہ</span> <span class=\"allah-name\">اللہ</span> ہے۔"
+        },
+        {
+            id: 86,
+            text: "<span class=\"allah-name\">اللہ</span> فرماتا ہے اے آدم کی اولاد میں نے ہر شئے تیرے لئے پیدا کی ہے اور مجھے پیدا کیا ہے میرے لئے ۔ <span class=\"malfooz-ayat\">يَابْنَ آدَمَ خَلَقْتُ كُلَّ أَشْيَاءَ لِأَجَلِكَ وَخَلَقْتُكَ لِأَجَلِيْ</span>"
+        },
+        {
+            id: 87,
+            text: "جہاں جہاں مخلوق ہے، وہاں وہاں حق تعالیٰ ہونے کا پتہ دے رہے ہیں، <span class=\"malfooz-ayat\">﴿هُوَ الْأَوَّلُ وَالْاٰخِرُ وَالظَّاهِرُ وَالْبَاطِنُ﴾</span> (القرآن) ترجمہ : وہی اول وہی آخر وہی ظاہر و ہی باطن ۔"
+        },
+        {
+            id: 88,
+            text: "حضور ﷺ بھی فرماتے ہیں: <span class=\"malfooz-ayat\">اَللّٰهُمَّ أَنْتَ الْأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، اَللّٰهُمَّ أَنْتَ الْاٰخِرُ فَلَيْسَ بَعْدَكَ شَيْءٌ ، اَللّٰهُمَّ أَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ ، اَللّٰهُمَّ الْبَاطِنُ فَلَيْسَ دُوْنَكَ شَيْءٌ</span><br>ترجمہ : یا <span class=\"allah-name\">اللہ</span> تو ہی اول ہے پس تجھ سے پہلے کوئی نہیں، یا <span class=\"allah-name\">اللہ</span> تو ہی آخر ہے پس تیرے بعد کوئی نہیں، یا <span class=\"allah-name\">اللہ</span> تو ہی ظاہر ہے پس تیرے اوپر کوئی نہیں، یا <span class=\"allah-name\">اللہ</span> تو ہی آخر (باطن) ہے پس تیرے بعد (نیچے) کوئی نہیں۔"
+        },
+        {
+            id: 89,
+            text: "علم ایک سمندر ہے اور علم جب کھلے گا تو باتیں سمجھ میں آتی جائے گی۔"
+        },
+        {
+            id: 90,
+            text: "تم کو تمہاری اصلیت جاننے میں کیا برائی ہے۔۔؟ تمہاری اصلیت کیا ہے۔۔؟ تم خود سے کچھ نہیں ہو۔"
+        },
+        {
+            id: 91,
+            text: "ہرا رنگ نفسِ مطمئنہ کی علامت ہے یا اشارہ ہے۔"
+        },
+        {
+            id: 92,
+            text: "جو <span class=\"allah-name\">اللہ</span> سے مطمئن رہنے کا عادی ہو وہی ہرا رنگ والا ہے۔ وہی قادری ہوا۔ اب چاہے ہری ٹوپی ،شملا ، پہنو نہ پہنو۔۔۔ وہی قادری ہوا۔ <span class=\"malfooz-ayat\">﴿صِبْغَةَ اللّٰهِ وَمَنْ أَحْسَنُ مِنَ اللّٰهِ صِبْغَةً﴾</span> (ترجمہ: <span class=\"allah-name\">اللہ</span> کا رنگ اور <span class=\"allah-name\">اللہ</span> کے رنگ سے حسیں و بہتر کون ہے) (القرآن)"
+        },
+        {
+            id: 93,
+            text: "عارف جس کی نگاہوں سے شفا ملتی ہے، وہ جن نگاہوں سے حق تعالیٰ کو دیکھتا ہے۔"
+        },
+        {
+            id: 94,
+            text: "یا الہی میں مگن رہو، یہ کیفیت دادا سرکار حضور غوث اعظم کے باطن کی ہے۔"
+        },
+        {
+            id: 95,
+            text: "اولیاء <span class=\"allah-name\">اللہ</span> کے پاس فنا فی الشیخ اور تصور شیخ کی بڑی اہمیت ہے۔"
+        },
+        {
+            id: 96,
+            text: "نفس امارہ کی پسندیدہ غذا ذکر الہی نہیں ہے، ہاں نفس مطمئنہ کی ہے۔"
+        },
+        {
+            id: 97,
+            text: "یہ دنیا ہے یہاں اسباب سے سب ہوتا ہے۔"
+        },
+        {
+            id: 98,
+            text: "مجاہدہ کرے تو ہدایت ہے <span class=\"malfooz-ayat\">﴿وَالَّذِيْنَ جَاهَدُوْا فِيْنَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾</span> (ترجمہ: اور وہ لوگ جو ہم میں مجاہدہ کرتے ہیں ہم ضرور بہ ضرور ہدایت کے راستے کھول دیتے ہیں ) ۔ مجاہدہ نہیں تو کچھ بھی نہیں۔"
+        },
+        {
+            id: 99,
+            text: "ہدایت کا مرکز <span class=\"prophet-name\">محمد</span> ﷺ ہیں۔"
+        },
+        {
+            id: 100,
+            text: "اپنے قلب کی حفاظت کرو。"
+        },
+        {
+            id: 101,
+            text: "کسی مومن کا دل مت دکھاؤ کیونکہ مومن کا قلب <span class=\"allah-name\">اللہ</span> کا عرش ہوتا ہے۔"
+        },
+        {
+            id: 102,
+            text: "ہم آپس میں گفتگو کرتے ہیں تو شیطان اور نفس تاک میں رہتے ہیں کہ کچھ نہ کچھ زبان سے ایسا لفظ نکلے کہ آپس میں اختلافات ہو جائیں۔"
+        },
+        {
+            id: 103,
+            text: "مردہ دلوں کو زندہ کرنا یہ حضور غوث اعظم رضی <span class=\"allah-name\">اللہ</span> عنہ کی کرامت ہے۔"
+        },
+        {
+            id: 104,
+            text: "حقیقی کرامت مردے زندہ ہونا نہیں ہے بلکہ دل زندہ ہونا ہے۔"
+        },
+        {
+            id: 105,
+            text: "ذکر دوام کی توفیق بھی <span class=\"allah-name\">اللہ</span> تعالی اس کو دیتا ہے جو اطاعت الہی میں ہمہ تن مصروف رہتا ہے، توبہ واستغفار اس کا شیوہ ہو جاتا ہے۔"
+        },
+        {
+            id: 106,
+            text: "ہر عمل میں اخلاص برقرار رکھو، بغیر اخلاص کے کوئی عمل قابل قبول نہیں۔"
+        },
+        {
+            id: 107,
+            text: "عذاب قبر برحق ہے جو قیامت تک جاری رہتا ہے۔"
+        },
+        {
+            id: 108,
+            text: "نیک اعمال والے بندے کی قبر میں جنت کی کھڑکی کھول دی جاتی ہے۔ بد اعمال والے بندے کی قبر میں دوزخ کی کھڑکی کھول دی جاتی ہے۔ یہ سب عالم برزخ میں ہوتا ہے۔"
+        },
+        {
+            id: 109,
+            text: "عرش کے اوپر سے تحت الثریٰ تک عوالم کو تین حصوں میں تقسیم کیا گیا ہے۔"
+        },
+        {
+            id: 110,
+            text: "عارف کا ایک مرتبہ کلمہ پڑھنا، زاہد عمر بھر کلمہ پڑھنے پر بھی برابری نہیں کر سکتا۔"
+        },
+        {
+            id: 111,
+            text: "کلمہ طیبہ کے ذکر میں مفہوم کو مد نظر رکھنا ضروری ہے۔ بغیر سمجھے بوجھے عمل کرنے سے صحیح فائدہ حاصل نہیں ہوتا ۔"
+        },
+        {
+            id: 112,
+            text: "گھٹلیوں کو کون پھاڑتا ہے۔؟ گھٹلیوں کو پھاڑ کر نرم کونپل باہر نکالنے والا مولا کیا تمہیں چھپر پھاڑ کر نہیں دے سکتا ۔ ۔ ؟ <span class=\"malfooz-ayat\">﴿فَالِقُ الْحَبِّ وَالنَّوٰى﴾</span> (القرآن)"
+        },
+        {
+            id: 113,
+            text: "تم کاروبار کرتے ہو کاروبار میں برکت دینے والا <span class=\"allah-name\">اللہ</span> ہے۔"
+        },
+        {
+            id: 114,
+            text: "ہم دکان کرتے ہیں ، خود سے کہاں سے کرتے ہیں۔۔؟ <span class=\"allah-name\">اللہ</span> کے کرانے سے کرتے ہیں۔"
+        },
+        {
+            id: 115,
+            text: "دھان ، پانی ، ہواؤں کی صورتوں میں <span class=\"allah-name\">اللہ</span> ہی فائدہ دیتا ہے۔"
+        },
+        {
+            id: 116,
+            text: "<span class=\"allah-name\">اللہ</span> کے طالب کو <span class=\"allah-name\">اللہ</span> ملنا چاہئے ۔"
+        },
+        {
+            id: 117,
+            text: "<span class=\"allah-name\">اللہ</span> جو دیتا ہے کون دے سکتا ہے۔"
+        },
+        {
+            id: 118,
+            text: "کرامتوں کے طلبگار نہیں رہنا بلکہ طلب حق میں رہنا چاہیئے۔"
+        },
+        {
+            id: 119,
+            text: "<span class=\"allah-name\">اللہ</span> کا رکھنے والا اگر غیر کا طالب ہو تو اس سے زیادہ ذلیل اور کون ہو سکتا ہے۔"
+        },
+        {
+            id: 120,
+            text: "کسی بھی ذریعے سے <span class=\"allah-name\">اللہ</span> جو دیتا ہے اس پر راضی رہنا چاہیئے ۔"
+        },
+        {
+            id: 121,
+            text: "تم ذکر کرتے ہو تو دیکھنے والوں کی نظر میں تم کاروبار کرنے والے ہو، نوکری کرنے والے ہو، اسباب کو استعمال کر رہے ہو لیکن تم اندر سے <span class=\"allah-name\">اللہ</span> والے ہو۔"
+        },
+        {
+            id: 122,
+            text: "سبب کے طور پر کسی مخلوق کو استعمال کر رہے ہو تو وہ برا نہیں ہے ، بلکہ عین شریعت ہے۔ اسباب چاہے کتنے بھی ہوں دینے والا صرف <span class=\"allah-name\">اللہ</span> ہے۔"
+        },
+        {
+            id: 123,
+            text: "انسان کے اندر زمین ، پہاڑ ، دریا ، جماد و نبات سب ہے گویا ایک عالم اصغر ہے۔ اس میں مکہ اور مدینہ بھی ہے۔"
+        },
+        {
+            id: 124,
+            text: "متبرک راتوں میں جاگنا اس لئے ہے کہ <span class=\"allah-name\">اللہ</span> کو راضی کیا جائے ۔"
+        },
+        {
+            id: 125,
+            text: "بندہ اگر چاہتا ہے تو اہل ایمان کی صحبت میں رہ کر ایمان کے ایک ایک درجے پر ترقی کر سکتا ہے۔"
+        },
+        {
+            id: 126,
+            text: "بندے کو کم از کم ایسا درجہ تو حاصل ہو کہ اسے یہ احساس ہو جائے کہ میرے لئے صرف اور صرف <span class=\"allah-name\">اللہ</span> کافی ہے، مجھے کسی کی ضرورت نہیں۔"
+        },
+        {
+            id: 127,
+            text: "اگر مگر ہمارے اندر سے ختم ہو کر یہ کیفیت حاصل ہو کہ <span class=\"allah-name\">اللہ</span> میرے لئے کافی ہے۔ <span class=\"malfooz-ayat\">حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ</span>"
+        },
+        {
+            id: 128,
+            text: "ہر دم آخرت کی فکر کرو。"
+        },
+        {
+            id: 129,
+            text: "جو لوگوں سے اچھے اخلاق سے پیش آتا ہے اسے اجر ملتا ہے۔ میٹھی گفتگو کرنے سے بھی اجر ملتا ہے۔"
+        },
+        {
+            id: 130,
+            text: "آخرت میں ایک ایک نیکی کو بندہ تڑپ جائے گا۔"
+        },
+        {
+            id: 131,
+            text: "یوں تو عام طور پر لوگ <span class=\"allah-name\">اللہ</span> سے اس لئے نہیں ڈرتے کہ <span class=\"allah-name\">اللہ</span> نظر نہیں آرہا ہے۔ <span class=\"allah-name\">اللہ</span> کی ذات سے ڈرنا مومن کی زندگی کا ایک حصہ ہونا چاہئے ۔"
+        },
+        {
+            id: 132,
+            text: "جو متقی نہیں اس کو سوائے نقصان کے کچھ بھی نہیں ۔"
+        },
+        {
+            id: 133,
+            text: "کائنات کی حرکت <span class=\"allah-name\">اللہ</span> کے حرکت دینے سے ہے۔"
+        },
+        {
+            id: 134,
+            text: "ہماری زندگی کا ہر ہر پہلو اسی کے کرم سے ہے۔"
+        },
+        {
+            id: 135,
+            text: "ہمارے گناہ اسقدر ہیں کہ ہم کو اٹھا کر اس کی رحمت سے دور پھینک دیں۔ <span class=\"malfooz-ayat\">أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ</span>"
+        },
+        {
+            id: 136,
+            text: "<span class=\"allah-name\">اللہ</span> اگر ہم سے ناراض ہوگا تو کیا ہوگا۔۔؟ اس کے محبوبین کے گروہ سے ہم نکل جائیں گے۔"
+        },
+        {
+            id: 137,
+            text: "<span class=\"allah-name\">اللہ</span> کی حفاظت کے دائرے میں ہیں ہم، اس لئے کوئی چیز ہمیں نقصان نہیں پہنچارہی ہے۔"
+        },
+        {
+            id: 138,
+            text: "سچی توبہ اور گناہوں سے بخشے جانے کی یہ علامت ہے کہ اس (بندے) کے دل میں گناہوں سے نفرت پیدا ہوتی ہے۔"
+        },
+        {
+            id: 139,
+            text: "ہم لوگ غفلت میں ہیں ، سستی کر رہے ہیں، عذاب الہی اس کو کہتے ہیں۔"
+        },
+        {
+            id: 140,
+            text: "عذاب الہی سے بچنے کے لئے <span class=\"allah-name\">اللہ</span> کی خشیت، <span class=\"allah-name\">اللہ</span> کا ڈر ہونا چاہئے ۔"
+        },
+        {
+            id: 141,
+            text: "جو دنیا میں ڈر والی زندگی بسر کیا وہ آخرت میں سکون میں رہے گا اور جو دنیا میں بے ڈرے بسر کرے وہ آخرت میں خسارے میں رہے گا۔"
+        },
+        {
+            id: 142,
+            text: "<span class=\"allah-name\">اللہ</span> والوں کے حالات کو دیکھنا اور پھر اپنا محاسبہ کرنا۔"
+        },
+        {
+            id: 143,
+            text: "<span class=\"allah-name\">اللہ</span> تعالی امت <span class=\"prophet-name\">محمدیہ</span> ﷺ کو بخشنے کے جو انتظامات کئے ہیں ، ان میں شب برات ، شب قدر، جمعہ کی شب اور ہر شب کا آخری وقت وغیرہ ہیں۔ اس کی قدر کرنا چاہئے۔"
+        },
+        {
+            id: 144,
+            text: "لوگ جاگتے ہوئے ہوٹلوں میں وقت ضائع کرتے ہیں، اس سے کیا فائدہ ؟ اس سے بہتر ہے سوجائیں۔"
+        },
+        {
+            id: 145,
+            text: "جاگنے سے مراد جاگ کر عبادت کرنا ہے۔"
+        },
+        {
+            id: 146,
+            text: "بندے کے کسی کام کا <span class=\"allah-name\">اللہ</span> ذمہ دار نہیں <span class=\"malfooz-ayat\">﴿لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ﴾</span>"
+        },
+        {
+            id: 147,
+            text: "اس کم مدت چھوٹی دنیا کی چھوٹی خواہش کی خاطر آخرت کو برباد مت کرو۔"
+        },
+        {
+            id: 148,
+            text: "کوشش کرنا کہ ہم <span class=\"allah-name\">اللہ</span> کے ان پسندیدہ بندوں میں شامل رہیں جن کے اندر ہمیشہ ذکر وفکر جاری وساری رہتا ہے۔"
+        },
+        {
+            id: 149,
+            text: "<span class=\"allah-name\">اللہ</span> کی معیت کا احساس ملائکہ کو بھی نہیں ہے۔ یہ <span class=\"allah-name\">اللہ</span> کی مہربانی ہے کہ انسان میں یہ احساس کی کیفیت رکھی ہے۔"
+        },
+        {
+            id: 150,
+            text: "توحید ہمارا سلوک ہے، توحید بندے کا مقام ہے اور بندے کی شان ہے۔"
+        },
+        {
+            id: 151,
+            text: "توحید یعنی <span class=\"allah-name\">اللہ</span> کو ایک ماننا۔ وحدہ سے توحید ہے۔ ایک قرار دینا، ایک کے ساتھ رہو جانا، یہ بندے کی شان ہے۔"
+        },
+        {
+            id: 152,
+            text: "سب میں رہ کر سب سے الگ تھلگ رہنا، جب بھی بلاوا (موت) آئے لبیک کہنا۔ (یعنی اس طرح موت اور آخرت کے لئے تیار رہنا چاہئے)"
+        },
+        {
+            id: 153,
+            text: "ہم اہل طریق ہیں، پوری زندگی شریعت و طریقت پر چلنا چاہئے۔"
+        },
+        {
+            id: 154,
+            text: "<span class=\"allah-name\">اللہ</span> کسی کو دے کر سنبھالتا ہے کسی کو نہ دے کر سنبھالتا ہے، یہ <span class=\"allah-name\">اللہ</span> کی مشیتیں ہیں۔"
+        },
+        {
+            id: 155,
+            text: "ہم اہل باطن ہیں ، <span class=\"allah-name\">اللہ</span> والوں کے ساتھ ہیں۔ جس طرح اہل شرع کی ذمہ داریاں ہیں ہم پر اس کے علاوہ باطن کی بھی ذمہ داریاں ہیں۔"
+        },
+        {
+            id: 156,
+            text: "ہمیشہ اپنے باطن کو توحید ذکر وفکر میں مصروف رکھنا چاہئے ۔"
+        },
+        {
+            id: 157,
+            text: "جتنی شغل کی بساوٹ آئے گی اتنا ہی باطنی بیماریوں سے چھٹکارا ملے گا۔"
+        },
+        {
+            id: 158,
+            text: "<span class=\"allah-name\">اللہ</span> سے <span class=\"allah-name\">اللہ</span> کو مانگو، یہی سب سے بڑی دعا ہے۔"
+        },
+        {
+            id: 159,
+            text: "خدا کو پاؤ، اپنے میں (انفس میں) پا کر خدا کے بندے رہو، اس کے سچے بندے بنو، خدا تو وہ ہے جو ازل سے موجود ہے۔"
+        },
+        {
+            id: 160,
+            text: "مخلوق تو خود بھکاری (محتاج) ہے اس سے کیا مانگتے ہو۔ جو داتا ہے، کسی سے لیتا نہیں ہے، اس سے مانگو۔"
+        },
+        {
+            id: 161,
+            text: "جسم کا قبلہ کعبہ ہے اور قلب کا قبلہ <span class=\"allah-name\">اللہ</span> ہے، جسم کو کعبے کی طرف اور قلب کو حق تعالیٰ کی طرف کرنا چاہیئے ۔"
+        },
+        {
+            id: 162,
+            text: "جسم کعبے کی طرف اور قلب بازاروں میں، گھر میں کہیں اور ہے تو ایسی نماز پڑھنا مسخرہ پن ہے۔"
+        },
+        {
+            id: 163,
+            text: "تکبر انسان کو پورا ڈبو دیتا ہے۔"
+        },
+        {
+            id: 164,
+            text: "کسی بندے کے اس دنیا سے جانے سے کام نہیں رکتا، نظام <span class=\"allah-name\">اللہ</span> کا ہے۔"
+        },
+        {
+            id: 165,
+            text: "ربوبیت <span class=\"allah-name\">اللہ</span> کی ، فاعل وہ ، رازق وہ، اس لئے صرف <span class=\"allah-name\">اللہ</span> ہی پر بھروسہ کرو۔"
+        },
+        {
+            id: 166,
+            text: "<span class=\"allah-name\">اللہ</span> تعالی کی نشانیاں ہمارے ساتھ اس قدر موجود ہیں کہ <span class=\"allah-name\">اللہ</span> تعالیٰ کے ہمارے ساتھ موجود ہونے کا ہمیں یقین دلاتے ہیں۔"
+        },
+        {
+            id: 167,
+            text: "<span class=\"allah-name\">اللہ</span> تعالٰی ہماری ہر چھوٹی بڑی ضرورت کو پورا کرتے ہوئے ہمارے ساتھ ہے۔"
+        },
+        {
+            id: 168,
+            text: "ہر حرف کی شکل میں سیاہی ظاہر ہے ہم صرف حروف کی شکل میں سیاہی کو چھو سکتے ہیں، اسی طرح ہر صورت میں حق تعالی جلوہ گر ہیں۔"
+        },
+        {
+            id: 169,
+            text: "لوگ صورتوں میں اٹک کر رہ جاتے ہیں، اور جو صورت سے گذرا وہ حق کو پالیا۔"
+        },
+        {
+            id: 170,
+            text: "صورت کو قائم رکھنے والا کون ہے، یہ وجود کس کا ہے، یہ دیکھو غور کرو۔<br><span class=\"poetry-lines\">آئینہ خانہ بنا عالم صورت بیدم<br>لطف نظاره جاناناں مبارک باشد</span>"
+        },
+        {
+            id: 171,
+            text: "سچا مرید وہ ہے جو اپنے شیخ کی صورت میں بھی حق کو پائے۔"
+        },
+        {
+            id: 172,
+            text: "اہل <span class=\"allah-name\">اللہ</span> جو دیکھتے ہیں بصیرت سے دیکھتے ہیں، بصیرت سے حق کا مشاہدہ کرتے ہیں۔"
+        },
+        {
+            id: 173,
+            text: "<span class=\"malfooz-ayat\">أَنْ تَعْبُدَ اللّٰهَ كَأَنَّكَ تَرَاهُ</span> کے مصداق حق تعالیٰ کے جلوؤں کے شہود کے ساتھ عبادت کرتے ہیں۔"
+        },
+        {
+            id: 174,
+            text: "لوگ موت سے ڈرتے ہیں حالانکہ موت بہت پیاری چیز ہے، موت کے ساتھ حق تعالٰی کے وصال سے مالا مال ہونے کا موقع ملتا ہے۔ <span class=\"malfooz-ayat\">اَلْمَوْتُ جِسْرٌ يُوْصِلُ الْحَبِيْبَ إِلَى الْحَبِيْبِ</span> (موت ایک پل ہے جو ایک دوست کو دوسرے دوست سے ملاتا ہے)۔"
+        },
+        {
+            id: 175,
+            text: "ہماری اصلیت معدومیت ہے، ہم خود سے کچھ نہیں ۔ بلکہ حق تعالی کی عطا سے سب کچھ ہے۔"
+        },
+        {
+            id: 176,
+            text: "اگر ہم <span class=\"allah-name\">اللہ</span> کے ذکر و فکر سے غافل ہیں تو نفس کے ساتھ ہیں۔"
+        },
+        {
+            id: 177,
+            text: "اگر <span class=\"allah-name\">اللہ</span> کی مرضیات اور احکام سے غافل ہیں تو شیطان کے ساتھ ہیں۔"
+        },
+        {
+            id: 178,
+            text: "اگر گناہوں میں زندگی بسر ہو رہی ہے تو پکے شیطان کے دوست ہیں، سچی توبہ کرنا چاہیے۔"
+        },
+        {
+            id: 179,
+            text: "یہ <span class=\"prophet-name\">محمد</span> رسول <span class=\"allah-name\">اللہ</span> ﷺ کا احسان ہے کہ ہم کلمہ پڑھنے والے ہیں۔"
+        },
+        {
+            id: 180,
+            text: "کلمہ کا مطلب یہ ہے کہ جو کلمے کو پایا، سمجھا گویا وہ اپنے رب کو پایا، دنیا و آخرت کو پالیا۔"
+        },
+        {
+            id: 181,
+            text: "کلمے کے واسطے سے اس کا تعلق اپنے رب سے گہرا ہو جاتا ہے۔"
+        },
+        {
+            id: 182,
+            text: "کلمہ کی تعلیم صحیح معنوں میں جو حاصل کرتا ہے اسی آن وہ <span class=\"allah-name\">اللہ</span> والا بن جاتا ہے۔"
+        },
+        {
+            id: 183,
+            text: "<span class=\"allah-name\">اللہ</span> والا بنا یہ حضور اکرم ﷺ کا فیضان ہے۔"
+        },
+        {
+            id: 184,
+            text: "<span class=\"allah-name\">اللہ</span> تعالی امت کے اولیاء و علماء ربانیین کے ذریعے حضور اکرم ﷺ کے فیضان کو امت میں جاری کئے ہوئے ہیں۔"
+        },
+        {
+            id: 185,
+            text: "اولیاء کا فیضان جو ہم کو ملتا ہے دراصل وہ حضور ﷺ کا ہی فیضان ہے۔"
+        },
+        {
+            id: 186,
+            text: "پوری کائنات حضور ﷺ کے صدقے سے، حضور ﷺ کے نور سے تخلیق پائی ہے اور <span class=\"allah-name\">اللہ</span> تعالی اس تعلق سے قرآن مجید میں اشارہ فرمائے ہیں <span class=\"malfooz-ayat\">﴿وَمَآ أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِيْنَ﴾</span> (انبياء : 107)"
+        },
+        {
+            id: 187,
+            text: "آپ ﷺ <span class=\"allah-name\">اللہ</span> کی جانب سے، <span class=\"allah-name\">اللہ</span> کے بنانے سے کائنات کے لئے رحمت ہیں۔"
+        },
+        {
+            id: 188,
+            text: "آپ ﷺ کے ذریعے سے <span class=\"allah-name\">اللہ</span> نے کائنات کو قائم کیا، کائنات میں ہر ایک کو جو کچھ بھی ملتا ہے، تو آپ ﷺ کے وسیلے اور صدقے سے ملتا ہے۔"
+        },
+        {
+            id: 189,
+            text: "حضور ﷺ کائنات کی وہ واحد شخصیت ہیں کہ آپ کی حیات طیبہ کا ہر ہر پہلو احادیث و تاریخ میں درج و محفوظ ہیں۔"
+        },
+        {
+            id: 190,
+            text: "ہم کو یہ احساس رکھنا چاہئے کہ ہم <span class=\"prophet-name\">محمد</span> رسول <span class=\"allah-name\">اللہ</span> ﷺ کے نور سے ہیں۔ قرآن میں ارشاد ہے <span class=\"malfooz-ayat\">﴿وَاعْلَمُوْٓا أَنَّ فِيْكُمْ رَسُوْلَ اللّٰهِ﴾</span> (الحجرات: 07) (اور جان لو کہ تم میں <span class=\"allah-name\">اللہ</span> کے رسول ہیں)"
+        },
+        {
+            id: 191,
+            text: "<span class=\"allah-name\">اللہ</span> تعالیٰ نے آپ ﷺ کو اپنا ہی مظہر بنایا ہے۔ <span class=\"allah-name\">اللہ</span> ظاہر ہے اور حضور اکرم مظہر ہیں۔"
+        },
+        {
+            id: 192,
+            text: "جہاں جہاں <span class=\"allah-name\">اللہ</span> ظاہر ہے وہاں وہاں حضور اکرم ﷺ <span class=\"allah-name\">اللہ</span> کے مظہر ہیں جس کو فہم ملا ادراک کر سکتا ہے۔"
+        },
+        {
+            id: 193,
+            text: "ایمان سچا رہا، حضور ﷺ سے محبت اور پیروی سچی رہی تو ، قبر میں ہم حضور ﷺ کو پہچان لیں گے۔"
+        },
+        {
+            id: 194,
+            text: "اچھی طرح یاد رکھو! قبر برحق ہے، قبر کا عذاب برحق ہے، <span class=\"allah-name\">اللہ</span> کے نافرمان نہ بنو، تو عذاب سے محفوظ رہو گے۔"
+        },
+        {
+            id: 195,
+            text: "<span class=\"allah-name\">اللہ</span> کی نافرمانی اس کی بہت بڑی ناشکری ہے، <span class=\"allah-name\">اللہ</span> میٹھی نیند یا تو فجر کی نماز قضاء کر کے بہت بڑی ناشکری کرتے ہو۔"
+        },
+        {
+            id: 196,
+            text: "ناشکری والا جانور سانپ ہے، اس لئے ناشکری والا ہر عمل سانپ کی شکل میں قبر میں تم پر مسلط کر دیا جائے گا اسی لئے نمازیں قضاء مت کرو، حق تعالیٰ کی ناشکری مت کرو۔"
+        },
+        {
+            id: 197,
+            text: "جانے انجانے میں جو کچھ غلطیاں اور ناشکری ہوئی ہے اس سے سچے دل سے توبہ کرو۔"
+        },
+        {
+            id: 198,
+            text: "جھوٹ، غیبت نمیمت ، ماں باپ کی نافرمانی جیسے سارے گناہوں سے توبہ کرو۔"
+        },
+        {
+            id: 199,
+            text: "ہر چھوٹے ، بڑے گناہ سے بچو تو قبر جنت کا باغ بن جائے گا ورنہ دوزخ کا گڑھا ہو جائے گی۔"
+        },
+        {
+            id: 200,
+            text: "ایمان کو مضبوط اور پختہ بنانے کے لئے ، (<span class=\"allah-name\">اللہ</span> و رسول کی معرفت) پہچان والوں کے ساتھ رہنا چاہئے ۔"
+        },
+        {
+            id: 201,
+            text: "اپنے پیروں کی صحبت اختیار کرنی چاہئے تا کہ <span class=\"allah-name\">اللہ</span> رسول کی پہچان ملے ۔ اور <span class=\"allah-name\">اللہ</span> کے پسندیدہ بندے بن جائیں۔"
+        },
+        {
+            id: 202,
+            text: "<span class=\"allah-name\">اللہ</span> والوں کی صحبت سے یہی نعمت ملتی ہے کہ صحبت میں رہنے والا بھی <span class=\"allah-name\">اللہ</span> والا بن جاتا ہے۔"
+        },
+        {
+            id: 203,
+            text: "رسول <span class=\"allah-name\">اللہ</span> ﷺ تو ہر وقت ہمارے لئے مغفرت مانگ ہی رہے ہیں، کتنے پیارے رسول ہیں ، احساس کرو۔"
+        },
+        {
+            id: 204,
+            text: "ایمان اس وقت تک کامل نہیں ہوتا جب تک کہ <span class=\"allah-name\">اللہ</span> پر مکمل بھروسہ اور یقین حاصل نہ ہو جائے ۔"
+        },
+        {
+            id: 205,
+            text: "پروردگار عالم بندے کی جان سے بھی بڑھ کر اس کے قریب ہے، کبھی بندے سے دور نہیں ہوتا ۔ <span class=\"malfooz-ayat\">﴿نَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيْدِ﴾</span> (سورة ق : ١٦)"
+        },
+        {
+            id: 206,
+            text: "رب کے بندے کو رب پر اتنا اعتماد ہونا کہ جیسے صحابہ کرام رضی <span class=\"allah-name\">اللہ</span> تعالیٰ عنہم کہتے تھے <span class=\"malfooz-ayat\">حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ</span>"
+        },
+        {
+            id: 207,
+            text: "مومن کبھی پریشان نہیں ہوتا ، اسے فطری طور پر پریشانی آبھی گئی تو ایمان کو بحال کر کے پریشانی سے آزاد ہو جاتا ہے، اس لئے <span class=\"allah-name\">اللہ</span> کہتا ہے <span class=\"malfooz-ayat\">﴿أَلَيْسَ اللّٰهُ بِكَافٍ عَبْدَهٗ﴾</span> (الزمر: ۳۶)"
+        },
+        {
+            id: 208,
+            text: "حق تعالیٰ فرماتے ہیں <span class=\"malfooz-ayat\">﴿يَآ أَيُّهَا الَّذِيْنَ اٰمَنُوا اتَّقُوا اللّٰهَ وَكُوْنُوْا مَعَ الصَّادِقِيْنَ﴾</span> (التوبة : ۱۱۹) (اے ایمان والو !! <span class=\"allah-name\">اللہ</span> سے ڈرو اور سچوں کے ساتھ ہو جاؤ) اس لئے کہ ایمان میں جو سچے ہیں ان کی صحبت سے آپ کے اندر بھی ایمان آجائے گا، <span class=\"allah-name\">اللہ</span> پر بھروسہ کیسا کرنا سمجھ میں آجائے گا۔"
+        },
+        {
+            id: 209,
+            text: "نمازیں اس وقت قبول ہوتی ہیں جب ہمارا یقین <span class=\"allah-name\">اللہ</span> تعالیٰ کے تعلق سے درست ہو جائے۔"
+        },
+        {
+            id: 210,
+            text: "ایمان (تحقیقی) کا حاصل کرنا ہر مسلمان کی اولین ذمہ داری ہے۔"
+        },
+        {
+            id: 211,
+            text: "موت کے وقت ایمان کے سوا کوئی کامیابی کا ذریعہ ہی نہیں۔"
+        },
+        {
+            id: 212,
+            text: "قبر کی زندگی میں بھی ایمان ہی کام آتا ہے۔"
+        },
+        {
+            id: 213,
+            text: "حشر میں حضور ﷺ جو شفاعت کرتے ہیں، جس کے دل میں ذرہ برابر بھی ایمان ہو، اس کی مغفرت کی التجاء کرتے ہیں۔"
+        },
+        {
+            id: 214,
+            text: "بہت سے لوگ مرتے وقت بے ایمان مرتے ہیں، <span class=\"allah-name\">اللہ</span> ہم سب کی حفاظت کرے۔"
+        },
+        {
+            id: 215,
+            text: "<span class=\"allah-name\">اللہ</span> کی ذات پر اتنا اعتماد ہونا کہ کوئی بھی مخلوق ہمارے دل میں <span class=\"allah-name\">اللہ</span> سے بڑھ کر نہیں ہونا چاہئے۔"
+        },
+        {
+            id: 216,
+            text: "شیطان یہ چاہتا ہے کہ تم <span class=\"allah-name\">اللہ</span> سے غافل رہو، <span class=\"allah-name\">اللہ</span> یہ چاہتا ہے کہ بندہ ہمیشہ میرے ساتھ رہے۔"
+        },
+        {
+            id: 217,
+            text: "<span class=\"allah-name\">اللہ</span> فرماتا ہے کہ جب بھی بندہ میرا ذکر کرتا ہے میں اس کے ساتھ ہو جاتا ہوں ، تو جب بندہ <span class=\"allah-name\">اللہ</span> کے ذکر میں رہتا ہے تو <span class=\"allah-name\">اللہ</span> کے ساتھ ہونے (<span class=\"allah-name\">اللہ</span> کی معیت) کی نعمت ملتی ہے۔"
+        },
+        {
+            id: 218,
+            text: "ہمارے سامنے دنیا سے بڑھ کر آخرت کی زندگی ہے، موت کبھی بھی آجائے گی مگر اہم بات یہ ہے کہ ہم موت کے لئے کتنے تیار ہیں۔"
+        },
+        {
+            id: 219,
+            text: "اگر تم کوئی گناہ نہیں کر رہے ہو، <span class=\"allah-name\">اللہ</span> کے ذکر میں لگے رہتے ہو، <span class=\"allah-name\">اللہ</span> کی معیت کے احساس میں رہتے ہو، تو سمجھ لو کہ تم <span class=\"allah-name\">اللہ</span> کی حفاظت میں ہو، اسی لئے <span class=\"allah-name\">اللہ</span> والے فرماتے ہیں، اہل <span class=\"allah-name\">اللہ</span> محفوظ ہوتے ہیں۔"
+        },
+        {
+            id: 220,
+            text: "مرید کو صحبت شیخ کی بے انتہا ضرورت ہوتی ہے۔"
+        },
+        {
+            id: 221,
+            text: "شیخ اور خلفاء سے جب بھی ، جہاں جہاں بھی تعلیم ملتی ہے، وہاں وہاں شریک ہو کر حاصل کرنا اور اپنے ایمان کو تازہ رکھنا چاہئے۔"
+        },
+        {
+            id: 222,
+            text: "اپنے ایمان کو تازہ کرتے رہنا چاہئے ، حضور ﷺ صحابہ سے فرماتے ہیں <span class=\"malfooz-ayat\">جَدِّدُوْا إِيْمَانَكُمْ</span> (تم اپنے ایمان کو تازہ کرو)۔"
+        },
+        {
+            id: 223,
+            text: "گھریلو ذمہ داریوں کی وجہ سے ہمیشہ، ہر کوئی پیر کی صحبت میں نہیں رہ سکتے اس لئے کم سے کم ہفتہ واری حلقوں میں پابندی سے شریک ہونا چاہئے ۔"
+        },
+        {
+            id: 224,
+            text: "حلقوں میں شریک ہونے سے بھی پیرانِ سلاسل کا فیض جاری ہوتا ہے۔"
+        },
+        {
+            id: 225,
+            text: "حلقوں میں جو بھی بیان کرنے والا بیان کرتا ہے اس سے اپنے ایمان میں کچھ نہ کچھ تازگی ملتی ہے۔"
+        },
+        {
+            id: 226,
+            text: "اہل طریق کو چاہئے کہ تہجد گزار بنیں، تمام اہل <span class=\"allah-name\">اللہ</span> تہجد کے پابند ہوتے ہیں۔"
+        },
+        {
+            id: 227,
+            text: "اسمارٹ فون کا صحیح استعمال کرو، بد نظری سے بچو، یہ حرام ہے، بد نظری نظر کا زنا ہے۔"
+        },
+        {
+            id: 228,
+            text: "جو <span class=\"allah-name\">اللہ</span> والوں کی عادتیں ہیں، ان عادتوں کی ہم پیروی کریں تو ہم بھی ان کے ساتھ ہو جائیں گے۔"
+        },
+        {
+            id: 229,
+            text: "ہمیشہ قلب میں <span class=\"allah-name\">اللہ</span> کی یاد کو قائم کرنے کی بھر پور کوشش کرو。"
+        },
+        {
+            id: 230,
+            text: "پاس انفاس کا ہمیشہ خیال رکھو، زندگی اگر ذکر پر گزرے گی تو موت بھی ذکر پر آئے گی۔"
+        },
+        {
+            id: 231,
+            text: "جیسی موت ہوتی ہے ویسے ہی قبر میں کیفیت و احوال ہوں گے۔"
+        },
+        {
+            id: 232,
+            text: "ذکر پاس انفاس، ذکر فعلی، ذکر وصفی، جو بھی ذکر ملا ہوا ہے وہ ذکر میں قائم رہنا اور آگے بڑھنے کے لئے مزید تعلیم حاصل کرنے کی کوشش کرنا، یہ سب سالکین کا کام ہے۔"
+        },
+        {
+            id: 233,
+            text: "آج کل کی جو پیری مریدی ہے، تعویذ ، فلیتوں کے کام ہیں، اس کے سوا کچھ بھی نہیں۔ ہمارا سلوک، ہماری طریقت ایسی نہیں ہے۔"
+        },
+        {
+            id: 234,
+            text: "ہمارا مقصود صرف <span class=\"allah-name\">اللہ</span> تعالیٰ ہے، حق کو پانا ، <span class=\"allah-name\">اللہ</span> صرف بولنا نہیں بلکہ <span class=\"allah-name\">اللہ</span> <span class=\"allah-name\">اللہ</span> یوں کرو کہ رب کو پانا چاہئے، خود کو کم کرنا چاہئے ۔<br><span class=\"poetry-lines\"><span class=\"allah-name\">اللہ</span> <span class=\"allah-name\">اللہ</span> بولنا آتا ہے<br><span class=\"allah-name\">اللہ</span> <span class=\"allah-name\">اللہ</span> بولنے سے رب ملے</span>"
+        },
+        {
+            id: 235,
+            text: "خود سے گزرنا <span class=\"malfooz-ayat\">﴿وَاذْكُرِ اسْمَ رَبِّكَ وَتَبَتَّلْ إِلَيْهِ تَبْتِيْلًا﴾</span> (تم اپنے رب کا نام ایسا ذکر کرو کہ سب سے ٹوٹ کر، حتیٰ کہ خود سے بھی ٹوٹ کر، رب سے جڑ جاؤ) پوری کائنات سے ٹوٹ کر، رب سے جڑے رہنا یہ \"تبتولیت\" ہے۔"
+        },
+        {
+            id: 236,
+            text: "ذکر میں رہنا حضور ﷺ کا اسوہ حسنہ ہے، اہل <span class=\"allah-name\">اللہ</span> کا طریقہ ہے۔"
+        },
+        {
+            id: 237,
+            text: "حضور اکرم ﷺ کے تعلق سے ام المومنین عائشہ صدیقہ رضی <span class=\"allah-name\">اللہ</span> عنہا فرماتی ہیں حضور کا ایک ایک لمحہ <span class=\"allah-name\">اللہ</span> کے ذکر میں گذرتا تھا، ذکر الہی میں غرق رہتے تھے، ظاہر و باطن میں <span class=\"allah-name\">اللہ</span> ہی <span class=\"allah-name\">اللہ</span> کی کیفیت رہتی تھی۔ دادا سرکار فرماتے ہیں:<br><span class=\"poetry-lines\">اب تو ہم ہر آن غوثی رہتے ہیں دو شان میں<br>محوِ حق میں، صحو شکلِ احمدِ مختار میں</span>"
+        },
+        {
+            id: 238,
+            text: "باطن <span class=\"allah-name\">اللہ</span> میں گم رہے، خود سے گذر کر حق کو پانے میں رہے، اور ظاہر مصطفیٰ کی شریعت پر قائم ، سرکار دو عالم ﷺ کے احکامات کی پوری پوری پابندی، ہر سنت کی پیروی ہماری جان بننا چاہئے ۔"
+        },
+        {
+            id: 239,
+            text: "حضور اکرم ﷺ سے ہم کو محبت ہے، حضور ﷺ ہی سے ہم کو <span class=\"allah-name\">اللہ</span> ملا، قرآن ملا، سب کچھ ملا ہے تو حضور ﷺ کے وسیلے سے، بلکہ ہم ہیں تو حضور ﷺ ہی کے نور سے۔"
+        },
+        {
+            id: 240,
+            text: "حضور ﷺ کے نور سے کائنات بنی ہے، تو کائنات میں ہم بھی ایک فرد ہیں، حضور ﷺ کا نور ہم میں موجود ہے۔"
+        },
+        {
+            id: 241,
+            text: "ساری کائنات کا <span class=\"allah-name\">اللہ</span> رب ہے اور ساری کائنات کے لئے مصطفیٰ ﷺ رحمت ہیں ۔ <span class=\"malfooz-ayat\">﴿وَمَآ أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِيْنَ﴾</span>"
+        },
+        {
+            id: 242,
+            text: "یہ تصدق ہے مصطفیٰ ﷺ کا یہ کائنات قائم ہے، <span class=\"allah-name\">اللہ</span> تعالیٰ حضور ﷺ کے ذریعے کائنات کو قائم رکھا ہوا ہے۔"
+        },
+        {
+            id: 243,
+            text: "پوری کائنات میں سب سے پہلی مخلوق حضور ﷺ کا نور ہے، تو آپ ﷺ بشری صورت میں تشریف لا کر ہم سب پر بڑا احسان فرمائے ہیں کہ ہمارے رسول بنے۔"
+        },
+        {
+            id: 244,
+            text: "سارے رسول آئے مصطفیٰ ﷺ کی آمد کی خبر دینے کے لئے ، ہر نبی اپنی اپنی امتوں کو خوشخبری دئے کہ ایک نبی آخر الزماں آنے والے ہیں (اگر تم لوگ ان کو پاؤ تو) ان پر ایمان لانا۔"
+        },
+        {
+            id: 245,
+            text: "جو شخص بھی نور ہدایت پاتا ہے، وہ مصطفیٰ ﷺ کا نور ہے اس لئے امت کے علماء ربانیین اور اہل <span class=\"allah-name\">اللہ</span> بھی آپ کے نور کے مظاہر ہیں۔"
+        },
+        {
+            id: 246,
+            text: "جو مرشد ، جو شیخ اپنے مریدین کو <span class=\"allah-name\">اللہ</span> سے جوڑتا ہے، یہ جوڑنے کا کام مرشد کا اپنا ذاتی نہیں ہوتا ، وہ فیضانِ مصطفیٰ ﷺ ہے بندہ رب سے جڑتا ہے۔"
+        },
+        {
+            id: 247,
+            text: "جتنے بھی پیرانِ سلاسل ہیں، جو سچے ہیں، وہ بندوں کو رب سے جوڑتے ہیں اور بندوں کو خود (اپنی ذات) سے جوڑنے والے پیر نہیں ہوتے ۔"
+        },
+        {
+            id: 248,
+            text: "<span class=\"malfooz-ayat\">﴿وَاتَّبِعْ سَبِيْلَ مَنْ أَنَابَ إِلَيَّ﴾</span> <span class=\"malfooz-note\">(لقمان: ۱۵)</span> (ان لوگوں کے راستے کی پیروی کرو جو میری طرف پلٹے ہیں) یہ <span class=\"allah-name\">اللہ</span> کا ارشاد ہے، بزرگان دین کے ارشادات (جو تحت قرآن وسنت ہیں) کی پیروی کرنا گویا مصطفیٰ ﷺ کی پیروی کرنا ہے۔"
+        },
+        {
+            id: 249,
+            text: "پیر کی محبت، <span class=\"allah-name\">اللہ</span> والوں کی محبت ، دراصل رسول <span class=\"allah-name\">اللہ</span> کی محبت ہے، کیونکہ کہ فیضان رسول ﷺ ان سے جاری ہوتا ہے اور وہ <span class=\"allah-name\">اللہ</span> کی محبت ہے۔"
+        },
+        {
+            id: 250,
+            text: "جب سرکار دو جہاں ﷺ یہ ارشاد فرمائے <span class=\"malfooz-ayat\">أَنْتَ مَعَ مَنْ أَحْبَبْتَ</span> (قیامت کے دن تم جس سے محبت کرتے ہو ان کے ساتھ ہو گے)۔ حضرت انس رضی <span class=\"allah-name\">اللہ</span> عنہ فرماتے ہیں کہ میں نے رسول <span class=\"allah-name\">اللہ</span> ﷺ کا یہ ارشاد سنا تو مجھے بے انتہا خوشی ہوئی۔"
+        },
+        {
+            id: 251,
+            text: "<span class=\"allah-name\">اللہ</span> و رسول ﷺ کی محبت، <span class=\"allah-name\">اللہ</span> والوں کی محبت، یہ محبتیں کبھی رائیگاں نہیں جائیں گی اور ان محبتوں کے علاوہ جتنی محبتیں ہیں <span class=\"malfooz-ayat\">﴿الْأَخِلَّآءُ يَوْمَئِذٍ بَعْضُهُمْ لِبَعْضٍ عَدُوٌّ إِلَّا الْمُتَّقِيْنَ﴾</span> <span class=\"malfooz-note\">(زخرف: 67)</span> کے مصداق ہیں، یعنی دنیا کے لئے جتنی دوستیاں ہیں یہ سب قیامت کے دن دشمن بن جائیں گی، سوائے متقی لوگوں کے۔"
+        },
+        {
+            id: 252,
+            text: "تقوی کی بنیاد پر آپس میں جو دوستی قائم رہے گی ، قبر میں، حشر میں، ہر جگہ فائدہ دینے والی ہے۔"
+        },
+        {
+            id: 253,
+            text: "ہم کو <span class=\"allah-name\">اللہ</span> والوں سے دوستی رکھنی چاہئے ، شیطان اور نفس کی پیروی سے ہم کو ہمیشہ بچے رہنا چاہئے ، اس کے لئے میں جو طریقے بتایا ہوں، ہر سالک کا کام ہے کہ اس کی پیروی کرے، موت اور قبر کو کثرت سے یاد کرے۔"
+        },
+        {
+            id: 254,
+            text: "رب پر اعتماد کرنے والے بن جاؤ ، رب پر اعتماد قوی ہونے کے لئے جس قدر شیخ کی صحبت کی ضرورت ہے اس سے بڑھ کر اور کوئی چیز نہیں۔"
+        },
+        {
+            id: 255,
+            text: "<span class=\"allah-name\">اللہ</span> تعالیٰ ہم سب کو اپنے حبیب ﷺ کے صدقے میں سچے اور پکے مومنوں میں شامل کرے اور قیامت کے روز حشر میں ہر جگہ اپنے پیروں کے ساتھ جمع ہونے والوں میں ہم کو شامل کرے، شیطان اور نفس کے ہتھکنڈوں سے <span class=\"allah-name\">اللہ</span> ہم سب کی حفاظت کرے۔<br><span class=\"malfooz-ayat\">اٰمِيْنَ وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ</span>"
+        }
+    ];
+    window.AWRAAD_MALFOOZAT_LIST = malfoozatList;
+
+    function toArabicNum(num) {
+        const arabicNumbers = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+        return num.toString().split('').map(digit => arabicNumbers[digit]).join('');
+    }
+
+    function initDailyMalfooz() {
+        if (!malfoozatList.length) return;
+
+        const epochDays = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+        const todaysIndex = epochDays % malfoozatList.length;
+        
+        const todaysMalfoozData = malfoozatList[todaysIndex];
+        const todaysMalfoozText = todaysMalfoozData.text;
+        const actualMalfoozNumber = todaysMalfoozData.id;
+
+        const arabicMalfoozNumber = toArabicNum(actualMalfoozNumber);
+
+        if (!document.getElementById('daily-malfooz-global-styles')) {
+            const styleEl = document.createElement('style');
+            styleEl.id = 'daily-malfooz-global-styles';
+            styleEl.innerHTML = `
+                .daily-malfooz-container {
+                    background-color: var(--auto-card-bg, #fdf5e6);
+                    border: 2px solid var(--auto-border, #c59b27);
+                    border-radius: 8px;
+                    padding: 15px 20px;
+                    margin: 20px auto;
+                    max-width: 800px;
+                    text-align: center;
+                    box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+                }
+                .daily-malfooz-title {
+                    font-family: 'Amiri', serif;
+                    font-size: 24px;
+                    font-weight: bold;
+                    color: var(--auto-card-text, #8c6d23);
+                    margin-bottom: 8px;
+                }
+                .daily-malfooz-text {
+                    font-family: 'Amiri', serif;
+                    font-size: 22px;
+                    line-height: 1.8;
+                    color: var(--user-text-color, var(--auto-text, #1a365d));
+                }
+            `;
+            document.head.appendChild(styleEl);
+        }
+
+        function createDailyMalfoozCard() {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'daily-malfooz-container print-none no-smart-break';
+            wrapper.setAttribute('dir', 'rtl');
+            wrapper.innerHTML = `
+                <div class="daily-malfooz-title">
+                    ✨ مَلْفُوْظَاتِ شَيْخ #${arabicMalfoozNumber} ✨
+                </div>
+                <div id="dailyMalfoozText" class="daily-malfooz-text">${todaysMalfoozText}</div>
+                <button type="button" class="malfooz-bm-btn" data-malfooz-bm-id="${actualMalfoozNumber}" data-malfooz-bm-ar="${arabicMalfoozNumber}">
+                    ${window.AWRAAD_SVG.starSm}<span>Bookmark</span>
+                </button>
+            `;
+            return wrapper;
+        }
+
+        const existingElements = document.querySelectorAll('#dailyMalfoozText, .daily-malfooz-text');
+        existingElements.forEach(function(el) {
+            el.innerHTML = todaysMalfoozText;
+        });
+
+        if (existingElements.length === 0) {
+            if (document.getElementById('injected-daily-malfooz')) return;
+
+            const card = createDailyMalfoozCard();
+            card.id = 'injected-daily-malfooz';
+
+            const screenHeader = document.querySelector('.screen-header');
+            const continuousInner = document.querySelector('.continuous-inner');
+            const injectedNavbar = document.getElementById('injected-app-navbar');
+
+            if (screenHeader && screenHeader.parentNode) {
+                screenHeader.insertAdjacentElement('afterend', card);
+            } else if (continuousInner) {
+                continuousInner.insertAdjacentElement('afterbegin', card);
+            } else if (injectedNavbar && injectedNavbar.parentNode) {
+                injectedNavbar.insertAdjacentElement('afterend', card);
+            } else {
+                document.body.insertAdjacentElement('afterbegin', card);
+            }
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initDailyMalfooz);
+    } else {
+        initDailyMalfooz();
+    }
+})();
+
+// =========================================================
+// PART 4: CENTRALIZED NAVBAR & LAZY TASBEEH COUNTER
+// =========================================================
+(function() {
+    window.tasbeehSessionActive = false;
+    const TRAP_DEPTH = 7;
+    let pendingNavAction = null;
+    let pendingNavUrl = null;
+    let tasbeehInitialized = false;
+    let navWarningInitialized = false;
+
+
+
+    function ensureNavWarningModal() {
+        if (navWarningInitialized && document.getElementById('navWarningModal')) return;
+        navWarningInitialized = true;
+
+        const navWarningHTML = `
+        <div id="navWarningModal" class="tasbeeh-modal print-none">
+            <div class="tasbeeh-content" style="max-width: 350px; padding: 25px 20px;">
+                <h3 style="margin-top:0; color:#c0392b;">⚠️ Warning</h3>
+                <p style="font-size: 18px; margin-bottom: 20px; line-height: 1.6; font-family: 'Amiri', Arial, sans-serif; color: var(--text-color, #1a365d);">
+                    Tasbeeh Counter <strong style="color:#1e7e34;">Active</strong> hai.<br>Page tabdeel karne se yeh <strong>stop</strong> ho jayega.<br><br>Kya aap waqai doosre page par jana chahte hain?
+                </p>
+                <div style="display: flex; gap: 15px; justify-content: center;">
+                    <button id="navWarnCancelBtn" style="background: #1a365d; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 16px;">Cancel</button>
+                    <button id="navWarnProceedBtn" style="background: #c0392b; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 16px;">Proceed</button>
+                </div>
+            </div>
+        </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', navWarningHTML);
+
+        const navWarningModal = document.getElementById('navWarningModal');
+        const navWarnCancelBtn = document.getElementById('navWarnCancelBtn');
+        const navWarnProceedBtn = document.getElementById('navWarnProceedBtn');
+
+        if (navWarnCancelBtn) {
+            navWarnCancelBtn.addEventListener('click', () => {
+                navWarningModal.classList.remove('show');
+                pendingNavAction = null;
+                pendingNavUrl = null;
+            });
+        }
+
+        if (navWarnProceedBtn) {
+            navWarnProceedBtn.addEventListener('click', () => {
+                navWarningModal.classList.remove('show');
+
+                if (window.tasbeehPauseAuto) {
+                    window.tasbeehPauseAuto();
+                }
+                window.tasbeehSessionActive = false;
+
+                if (pendingNavUrl) {
+                    history.go(-TRAP_DEPTH);
+
+                    setTimeout(() => {
+                        let currentPath = window.location.pathname.split('/').pop().toLowerCase();
+                        if (currentPath === '' || currentPath === '/') currentPath = 'index.html';
+
+                        let linkPathFull = pendingNavUrl.split('#')[0].toLowerCase();
+                        let linkPath = linkPathFull.split('/').pop();
+                        let isSamePage = (linkPath === '' || linkPath === currentPath);
+
+                        if (isSamePage && pendingNavUrl.includes('#')) {
+                            history.replaceState(null, null, '#' + pendingNavUrl.split('#')[1]);
+                            if (typeof window.showActiveSection === 'function') window.showActiveSection();
+                        } else {
+                            window.location.href = pendingNavUrl;
+                        }
+                    }, 150);
+                } else if (pendingNavAction === 'browser_back') {
+                    history.go(-(TRAP_DEPTH + 1));
+                }
+            });
+        }
+    }
+
+    function showNavWarning() {
+        ensureNavWarningModal();
+        const modal = document.getElementById('navWarningModal');
+        if (modal) modal.classList.add('show');
+    }
+
+    let refreshTasbeehLayoutRef = null;
+
+    function ensureTasbeehModal() {
+        if (tasbeehInitialized && document.getElementById('tasbeehModal')) return;
+        tasbeehInitialized = true;
+
+        const tasbeehHTML = `
+        <div id="tasbeehModal" class="tasbeeh-modal print-none">
+            <div id="tasbeehContentBox" class="tasbeeh-content">
+                <div id="tasbeehDragHandle" class="tasbeeh-drag-handle" title="Drag to move">
+                    <span class="tasbeeh-drag-title">
+                        <span class="tasbeeh-grip-icon">⋮⋮</span>
+                        <span>Tasbeeh Counter</span>
+                    </span>
+                    <div class="tasbeeh-header-actions">
+                        <button type="button" id="minimizeTasbeehBtn" class="tasbeeh-icon-btn" title="Minimize">_</button>
+                        <button type="button" id="closeTasbeehBtn" class="tasbeeh-icon-btn close-btn" title="Close">&times;</button>
+                    </div>
+                </div>
+
+                <div id="tasbeehZoomIndicator" class="tasbeeh-zoom-indicator">100%</div>
+
+                <div class="tasbeeh-controls">
+                    <select id="tasbeehTarget">
+                        <option value="100">Target: 100</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                    <input type="number" id="tasbeehCustomTarget" placeholder="Target" min="1" style="display:none; width:80px;">
+                </div>
+
+                <div class="tasbeeh-controls">
+                    <select id="tasbeehMode">
+                        <option value="manual">Manual Mode</option>
+                        <option value="auto">Auto Mode</option>
+                    </select>
+
+                    <select id="tasbeehInterval" style="display:none;">
+                        <option value="custom" selected>Custom</option>
+                    </select>
+                    <input type="number" id="tasbeehCustomInterval" placeholder="Secs" min="1" style="display:none; width:70px;">
+                </div>
+
+                <div class="tasbeeh-count-display" id="tasbeehCount">0</div>
+
+                <div class="tasbeeh-progress-bg">
+                    <div id="tasbeehProgressBar" class="tasbeeh-progress-bar"></div>
+                </div>
+
+                <button id="tasbeehMainBtn" class="tasbeeh-btn-large">TAP</button>
+
+                <div class="tasbeeh-controls">
+                    <button id="tasbeehStartBtn" style="display:none; background-color:#1e7e34;">Start</button>
+                    <button id="tasbeehPauseBtn" style="display:none; background-color:#c0392b;">Pause</button>
+                    <button id="tasbeehResumeBtn" style="display:none; background-color:#f39c12;">Resume</button>
+                    <button id="tasbeehResetBtn">Reset</button>
+                    <button id="tasbeehSoundBtn">Sound: ON</button>
+                    <button id="tasbeehVibrateBtn">Vibrate: ON</button>
+                </div>
+            </div>
+        </div>
+        <div id="tasbeehMinimized" class="tasbeeh-minimized print-none" style="display:none;" title="Drag ya Tap karke open karein">
+            <span class="menu-icon" style="font-size:20px;">📿</span>
+            <span id="minimizedCount">0 / 100</span>
+            <button id="maximizeTasbeehBtn">⛶</button>
+        </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', tasbeehHTML);
+
+        const tasbeehModal = document.getElementById('tasbeehModal');
+        const tasbeehContent = document.getElementById('tasbeehContentBox');
+        const dragHandle = document.getElementById('tasbeehDragHandle');
+        const zoomIndicator = document.getElementById('tasbeehZoomIndicator');
+        const closeTasbeehBtn = document.getElementById('closeTasbeehBtn');
+        const targetSelect = document.getElementById('tasbeehTarget');
+        const customTargetInput = document.getElementById('tasbeehCustomTarget');
+        const modeSelect = document.getElementById('tasbeehMode');
+        const intervalSelect = document.getElementById('tasbeehInterval');
+        const customIntervalInput = document.getElementById('tasbeehCustomInterval');
+        const countDisplay = document.getElementById('tasbeehCount');
+        const progressBar = document.getElementById('tasbeehProgressBar');
+        const mainTapBtn = document.getElementById('tasbeehMainBtn');
+        const startBtn = document.getElementById('tasbeehStartBtn');
+        const pauseBtn = document.getElementById('tasbeehPauseBtn');
+        const resumeBtn = document.getElementById('tasbeehResumeBtn');
+        const resetBtn = document.getElementById('tasbeehResetBtn');
+        const soundBtn = document.getElementById('tasbeehSoundBtn');
+        const vibrateBtn = document.getElementById('tasbeehVibrateBtn');
+        const minimizeTasbeehBtn = document.getElementById('minimizeTasbeehBtn');
+        const tasbeehMinimized = document.getElementById('tasbeehMinimized');
+
+        const MIN_SCALE = 0.45;
+        const MAX_SCALE = 1.15;
+
+        let count = parseInt(localStorage.getItem('tasbeeh_count')) || 0;
+        let target = parseInt(localStorage.getItem('tasbeeh_target')) || 100;
+        let currentScale = parseFloat(localStorage.getItem('tasbeeh_scale'));
+        if (isNaN(currentScale) || currentScale < MIN_SCALE || currentScale > MAX_SCALE) {
+            currentScale = 1;
+        }
+        let currentLeft = 0;
+        let currentTop = 0;
+        let hasCustomPos = false;
+        let isDragging = false;
+        let isPinching = false;
+        let lastPinchEndTime = 0;
+        let zoomBadgeTimer = null;
+
+        if (targetSelect) {
+            targetSelect.value = target === 100 ? "100" : "custom";
+            if (target !== 100) {
+                customTargetInput.style.display = 'inline-block';
+                customTargetInput.value = target;
+            }
+        }
+        if (countDisplay) countDisplay.innerText = count;
+        let autoTimer = null;
+        let soundEnabled = true;
+        let vibrateEnabled = localStorage.getItem('tasbeeh_vibrate') !== 'false';
+        let beepPlayed = false;
+        let audioCtx = null;
+        if (vibrateBtn) vibrateBtn.innerHTML = vibrateEnabled ? 'Vibrate: ON' : 'Vibrate: OFF';
+
+        function triggerHaptic(pattern) {
+            if (!vibrateEnabled) return;
+            try {
+                if (navigator && typeof navigator.vibrate === 'function') {
+                    navigator.vibrate(pattern);
+                }
+            } catch (e) {}
+        }
+
+        function unlockAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function updateProgress() {
+            let percentage = (count / target) * 100;
+            if (percentage > 100) percentage = 100;
+            progressBar.style.width = percentage + "%";
+            const minimizedCount = document.getElementById('minimizedCount');
+            if (minimizedCount) minimizedCount.innerText = count + " / " + target;
+        }
+
+        function showZoomBadge(scaleVal) {
+            if (!zoomIndicator) return;
+            zoomIndicator.textContent = Math.round(scaleVal * 100) + '%';
+            zoomIndicator.classList.add('visible');
+            if (zoomBadgeTimer) clearTimeout(zoomBadgeTimer);
+            zoomBadgeTimer = setTimeout(() => {
+                zoomIndicator.classList.remove('visible');
+            }, 700);
+        }
+
+        function getMaxAllowedScale() {
+            const baseW = tasbeehContent.offsetWidth || 320;
+            return Math.min(MAX_SCALE, Math.max(MIN_SCALE, (window.innerWidth - 12) / baseW));
+        }
+
+        function clampScaledPosition(left, top, scale) {
+            const baseW = tasbeehContent.offsetWidth || 320;
+            const baseH = tasbeehContent.offsetHeight || 400;
+            const visW = baseW * scale;
+            const visH = baseH * scale;
+            const maxLeft = Math.max(6, window.innerWidth - visW - 6);
+            const maxTop = Math.max(6, window.innerHeight - visH - 6);
+            return {
+                left: Math.min(Math.max(6, left), maxLeft),
+                top: Math.min(Math.max(6, top), maxTop)
+            };
+        }
+
+        function clampPillPosition(pillEl, left, top) {
+            const rect = pillEl.getBoundingClientRect();
+            const w = rect.width || 160;
+            const h = rect.height || 52;
+            const maxLeft = Math.max(6, window.innerWidth - w - 6);
+            const maxTop = Math.max(6, window.innerHeight - h - 6);
+            return {
+                left: Math.min(Math.max(6, left), maxLeft),
+                top: Math.min(Math.max(6, top), maxTop)
+            };
+        }
+
+        function updateBackdropMode() {
+            // Chota zoom (< 95%) ya drag hone par transparent floating mode taake Awraad aaraam se padh aur scroll kar sakein
+            const isFloating = currentScale < 0.95 || hasCustomPos;
+            tasbeehModal.classList.toggle('tasbeeh-compact', isFloating);
+        }
+
+        function applyTasbeehTransform(left, top, scale) {
+            const clampedScale = Math.min(getMaxAllowedScale(), Math.max(MIN_SCALE, scale));
+            const pos = clampScaledPosition(left, top, clampedScale);
+            currentScale = clampedScale;
+            currentLeft = pos.left;
+            currentTop = pos.top;
+
+            tasbeehContent.style.left = currentLeft + 'px';
+            tasbeehContent.style.top = currentTop + 'px';
+            tasbeehContent.style.transform = `scale(${currentScale.toFixed(4)})`;
+            updateBackdropMode();
+        }
+
+        function saveTasbeehGeometry() {
+            localStorage.setItem('tasbeeh_scale', currentScale.toFixed(3));
+            if (hasCustomPos || currentScale < 0.95) {
+                localStorage.setItem('tasbeeh_pos', JSON.stringify({
+                    left: Math.round(currentLeft),
+                    top: Math.round(currentTop)
+                }));
+            }
+        }
+
+        function initTasbeehLayout() {
+            requestAnimationFrame(() => {
+                const maxAllowed = getMaxAllowedScale();
+                if (currentScale > maxAllowed) currentScale = maxAllowed;
+
+                let savedPos = null;
+                try {
+                    savedPos = JSON.parse(localStorage.getItem('tasbeeh_pos') || 'null');
+                } catch (e) {}
+
+                const baseW = tasbeehContent.offsetWidth || 320;
+                const baseH = tasbeehContent.offsetHeight || 400;
+                const defaultLeft = (window.innerWidth - baseW * currentScale) / 2;
+                const defaultTop = (window.innerHeight - baseH * currentScale) / 2;
+
+                if (savedPos && typeof savedPos.left === 'number' && typeof savedPos.top === 'number') {
+                    hasCustomPos = true;
+                    applyTasbeehTransform(savedPos.left, savedPos.top, currentScale);
+                } else {
+                    hasCustomPos = false;
+                    applyTasbeehTransform(defaultLeft, defaultTop, currentScale);
+                }
+            });
+        }
+
+        refreshTasbeehLayoutRef = initTasbeehLayout;
+
+        // 1. Two-Finger Pinch Zoom-In / Zoom-Out Resizing (anywhere on Tasbeeh Window)
+        if (tasbeehContent) {
+            let pinchStartDist = 0;
+            let pinchStartScale = 1;
+            let pinchLocalX = 0;
+            let pinchLocalY = 0;
+
+            function getTouchDistance(t1, t2) {
+                return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+            }
+
+            tasbeehContent.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 2) {
+                    isPinching = true;
+                    isDragging = false;
+                    hasCustomPos = true;
+
+                    const t1 = e.touches[0];
+                    const t2 = e.touches[1];
+                    pinchStartDist = Math.max(10, getTouchDistance(t1, t2));
+                    pinchStartScale = currentScale;
+
+                    const midX = (t1.clientX + t2.clientX) / 2;
+                    const midY = (t1.clientY + t2.clientY) / 2;
+                    pinchLocalX = (midX - currentLeft) / pinchStartScale;
+                    pinchLocalY = (midY - currentTop) / pinchStartScale;
+
+                    showZoomBadge(currentScale);
+                    e.preventDefault();
+                }
+            }, { passive: false });
+
+            tasbeehContent.addEventListener('touchmove', (e) => {
+                if (!isPinching || e.touches.length < 2) return;
+                e.preventDefault();
+
+                const t1 = e.touches[0];
+                const t2 = e.touches[1];
+                const newDist = getTouchDistance(t1, t2);
+                const ratio = newDist / pinchStartDist;
+                const targetScale = Math.min(getMaxAllowedScale(), Math.max(MIN_SCALE, pinchStartScale * ratio));
+
+                const midX = (t1.clientX + t2.clientX) / 2;
+                const midY = (t1.clientY + t2.clientY) / 2;
+                const newLeft = midX - pinchLocalX * targetScale;
+                const newTop = midY - pinchLocalY * targetScale;
+
+                applyTasbeehTransform(newLeft, newTop, targetScale);
+                showZoomBadge(currentScale);
+            }, { passive: false });
+
+            function endPinch(e) {
+                if (!isPinching) return;
+                if (!e.touches || e.touches.length < 2) {
+                    isPinching = false;
+                    lastPinchEndTime = Date.now();
+                    saveTasbeehGeometry();
+                }
+            }
+
+            tasbeehContent.addEventListener('touchend', endPinch);
+            tasbeehContent.addEventListener('touchcancel', endPinch);
+
+            // Trackpad / Ctrl+Wheel zoom support on desktop
+            tasbeehContent.addEventListener('wheel', (e) => {

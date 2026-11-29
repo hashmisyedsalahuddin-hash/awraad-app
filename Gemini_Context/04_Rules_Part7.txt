@@ -1,0 +1,208 @@
+====================================================================
+FILE: Tajweed_rules.js (Part 7 of 7) | UPDATED: 27/11/2026, 8:53:56 am IST
+====================================================================
+            var itype = (active.getAttribute("type") || "text").toLowerCase();
+            if (itype !== "range" && (isDown || isUp)) {
+                e.preventDefault();
+                e.stopPropagation();
+                moveFocusVertical(active, isDown ? 1 : -1);
+                return;
+            }
+        }
+
+        // H. Wrapped Slider Controls (Settings Modal)
+        if (active && active.classList && active.classList.contains("tv-slider-wrap")) {
+            if (isLeft || isRight) {
+                e.preventDefault();
+                e.stopPropagation();
+                adjustSlider(active, isRight ? 1 : -1);
+                return;
+            }
+            if (isDown || isUp) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (!moveFocusVertical(active, isDown ? 1 : -1)) {
+                    moveFocusInScope(active, isDown ? 1 : -1);
+                }
+                return;
+            }
+        }
+
+        // I. Custom Focusable Controls (OK Button)
+        if (isOk && active && active.classList && active.classList.contains("tv-focus-ctrl")) {
+            e.preventDefault();
+            var inner = active.querySelector("input");
+            if (inner) inner.click();
+            else active.click();
+            return;
+        }
+
+        // J. Shajara & Awraad Section Reader Mode (when focus is on page body/frame outside Timer)
+        if (bookState.sectionMode && !startMenuState.open && !isAnyModalOpen()) {
+            if (isUp || isDown) {
+                e.preventDefault();
+                e.stopPropagation();
+                scrollCurrentPage(isDown ? 1 : -1);
+                return;
+            }
+            if (isLeft || isBack) {
+                e.preventDefault();
+                e.stopPropagation();
+                focusMenuBar(active);
+                return;
+            }
+            if (isRight) {
+                var activeSec = document.querySelector(".shijra-section.tv-active-section");
+                var cardR = activeSec ? activeSec.querySelector(".timer-card") : null;
+                if (cardR) {
+                    var ordR = getOrderedTimerControls(cardR);
+                    if (ordR.length > 0) {
+                        e.preventDefault();
+                        ordR[0].focus({ preventScroll: true });
+                        tvNavState.lastPageFocusEl = ordR[0];
+                        return;
+                    }
+                }
+                if (focusFirstNavbarControl()) {
+                    e.preventDefault();
+                    return;
+                }
+            }
+        }
+
+        // K. Home Splash Screen
+        if (document.body.classList.contains("tv-home-splash") && !startMenuState.open && !isAnyModalOpen()) {
+            if (isLeft) {
+                e.preventDefault();
+                focusMenuBar(null);
+                return;
+            }
+            if (isUp) {
+                e.preventDefault();
+                if (!focusFirstNavbarControl()) focusMenuBar(null);
+                return;
+            }
+            if (isRight && active && active.id === "tvSplashStartBtn") {
+                e.preventDefault();
+                if (!focusFirstNavbarControl()) {
+                    var mainBtnS = document.getElementById("tvSbMainMenu");
+                    if (mainBtnS) openStartMenu("main", mainBtnS, true);
+                }
+                return;
+            }
+        }
+
+        // L. Apple Page Mode (All other reading pages: Dalail Hizbs, Bashair, Usboo, Duas, Daily)
+        if (bookState.enabled && !bookState.sectionMode && !bookState.pausedForScroll && !document.body.classList.contains("tv-home-splash") && !startMenuState.open && !isAnyModalOpen()) {
+            var isInput = active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName);
+            var isBtn = active && (active.tagName === "BUTTON" || active.classList.contains("tv-step-btn"));
+
+            if (!isInput && !isBtn) {
+                if (isLeft) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (!turnPageByDirection("left")) {
+                        // At left page boundary -> optional clean exit to Menu Bar
+                        focusMenuBar(active);
+                    }
+                    return;
+                }
+                if (isRight) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    turnPageByDirection("right");
+                    return;
+                }
+                if (isUp) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    savePagePosition(active);
+                    if (!focusFirstNavbarControl()) focusMenuBar(active);
+                    return;
+                }
+                if (isBack) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    focusMenuBar(active);
+                    return;
+                }
+            }
+        }
+    }, true);
+
+    var clickEnhTimer = null;
+    document.addEventListener("click", function(e) {
+        var btn = e.target && e.target.closest ? e.target.closest("button, .tv-step-btn") : null;
+        if (btn && isTimerControl(btn)) return;
+        if (clickEnhTimer) clearTimeout(clickEnhTimer);
+        clickEnhTimer = setTimeout(prepareOpenModals, 120);
+    }, true);
+
+    function initTv() {
+        document.body.classList.add("awraad-tv");
+        updateNavbarHeightVar();
+        buildCompactSidebar();
+        ensureBottomBar();
+        hideDuplicateMobileRail();
+        enhanceNavbarControls();
+
+        if (isIndexPage()) {
+            buildFullStartMenuTree();
+            ensureGreenSplashScreen();
+        }
+
+        prepareOpenModals();
+        if (!document.body.classList.contains("tv-home-splash")) {
+            initContentReaderMode();
+        } else {
+            setTimeout(function() {
+                var mainBtn = document.getElementById("tvSbMainMenu");
+                if (mainBtn && !isAnyModalOpen()) mainBtn.focus();
+            }, 220);
+        }
+
+        setInterval(suppressStrayOverlaysAndSyncNamaz, 1000);
+
+        var obsTimer = null;
+        var bodyObs = new MutationObserver(function(mutations) {
+            var hasRelevantChange = false;
+            for (var i = 0; i < mutations.length; i++) {
+                var m = mutations[i];
+                if (m.target && m.target.closest && m.target.closest(".timer-card, .zikr-display")) continue;
+                if (m.type === "childList" && (m.addedNodes.length > 0 || m.removedNodes.length > 0)) {
+                    if (m.target === document.body || (m.target.id && /modal|search/i.test(m.target.id))) {
+                        hasRelevantChange = true;
+                        break;
+                    }
+                }
+                if (m.type === "attributes" && m.target && m.target.id && /modal/i.test(m.target.id)) {
+                    hasRelevantChange = true;
+                    break;
+                }
+            }
+            if (!hasRelevantChange) return;
+
+            if (obsTimer) clearTimeout(obsTimer);
+            obsTimer = setTimeout(function() {
+                hideDuplicateMobileRail();
+                if (isIndexPage()) {
+                    hideAllHomeNavCards();
+                    ensureGreenSplashScreen();
+                }
+                prepareOpenModals();
+            }, 140);
+        });
+        bodyObs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function() {
+            initTv();
+            setTimeout(prepareOpenModals, 400);
+        });
+    } else {
+        initTv();
+        setTimeout(prepareOpenModals, 400);
+    }
+})();
+

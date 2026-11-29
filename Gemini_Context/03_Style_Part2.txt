@@ -1,0 +1,3559 @@
+====================================================================
+FILE: Tajweed_Style.css (Part 2 of 3) | UPDATED: 27/11/2026, 8:53:56 am IST
+====================================================================
+    line-height: 1.7;
+}
+.event-item-meta {
+    font-size: 12px;
+    color: #555555;
+    margin-bottom: 6px;
+    line-height: 1.45;
+}
+.event-item-desc {
+    font-size: 12.5px;
+    color: #333333;
+    margin-bottom: 10px;
+    line-height: 1.45;
+}
+.event-item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+.event-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 11px;
+    border-radius: 7px;
+    border: 1px solid #1a365d;
+    background: #1a365d;
+    color: #ffffff !important;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+.event-mini-btn.meet-btn {
+    background: #1e7e34;
+    border-color: #1e7e34;
+}
+
+/* Offline Interactive Monthly Calendar Grid + Google Embed */
+.cal-grid-wrap {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1.5px solid rgba(197, 155, 39, 0.55);
+    border-radius: 10px;
+    padding: 12px;
+}
+.cal-month-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.cal-month-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #1a365d;
+}
+.cal-nav-arrow {
+    background: rgba(197, 155, 39, 0.16);
+    border: 1px solid #c59b27;
+    color: #1a365d;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.cal-weekdays,
+.cal-days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+}
+.cal-weekdays span {
+    font-size: 11px;
+    font-weight: bold;
+    color: #8c6d23;
+    padding-bottom: 4px;
+}
+.cal-day-cell {
+    position: relative;
+    height: 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a365d;
+    cursor: default;
+}
+.cal-day-cell.today {
+    border: 1.5px solid #1a365d;
+    background: rgba(26, 54, 93, 0.1);
+}
+.cal-day-cell.has-event {
+    background: rgba(197, 155, 39, 0.24);
+    color: #0c3b2e;
+    font-weight: 800;
+    cursor: pointer;
+}
+.cal-day-cell.selected-day {
+    background: #1a365d !important;
+    color: #ffffff !important;
+}
+.cal-day-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #1e7e34;
+    margin-top: 1px;
+}
+.cal-day-cell.selected-day .cal-day-dot { background: #f6e099; }
+
+.cal-day-detail {
+    margin-top: 11px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(197, 155, 39, 0.55);
+    font-size: 12.5px;
+    color: #333333;
+}
+.gcal-iframe-frame {
+    width: 100%;
+    height: 360px;
+    border: 1.5px solid #c59b27;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+/* Dark Mode for Events & Live Session Modal */
+body.dark-mode .events-card {
+    background: #1e1e1e !important;
+    color: #f5f6fa !important;
+    border-color: #b8860b !important;
+}
+body.dark-mode .events-header { background: #2a3950 !important; }
+body.dark-mode .events-tabs {
+    background: #252529;
+    border-bottom-color: #444444;
+}
+body.dark-mode .events-tab-btn { color: #d0d5dd !important; }
+body.dark-mode .events-tab-btn.active {
+    background: #2e2e34;
+    color: #fbc531 !important;
+    border-bottom-color: #fbc531;
+}
+body.dark-mode .live-session-box,
+body.dark-mode .event-item-card,
+body.dark-mode .cal-grid-wrap {
+    background: #27272c !important;
+    border-color: #555555 !important;
+}
+body.dark-mode .live-title-en,
+body.dark-mode .event-item-title,
+body.dark-mode .cal-month-title,
+body.dark-mode .cal-day-cell { color: #f5f6fa !important; }
+body.dark-mode .live-title-ur,
+body.dark-mode .event-item-ur,
+body.dark-mode .cal-weekdays span { color: #fbc531 !important; }
+body.dark-mode .live-meta-line,
+body.dark-mode .event-item-meta,
+body.dark-mode .event-item-desc,
+body.dark-mode .cal-day-detail { color: #c8ccd4 !important; }
+body.dark-mode .live-sec-btn,
+body.dark-mode .cal-subtab-btn,
+body.dark-mode .cal-nav-arrow {
+    color: #f5f6fa !important;
+    border-color: #b8860b;
+    background: rgba(197, 155, 39, 0.14);
+}
+body.dark-mode .cal-subtab-btn.active {
+    background: #c59b27 !important;
+    color: #111111 !important;
+}
+body.dark-mode .event-item-badge {
+    background: rgba(251, 197, 49, 0.16);
+    color: #fbc531 !important;
+}
+body.dark-mode .live-setup-note {
+    background: rgba(251, 197, 49, 0.08);
+    color: #e0d6b3 !important;
+}
+body.dark-mode .cal-day-cell.has-event {
+    background: rgba(197, 155, 39, 0.28);
+    color: #ffffff !important;
+}
+
+/* Custom Adaptive Background Support for Events & Live Session Modal */
+body.custom-bg-active .events-card,
+body.dark-mode.custom-bg-active .events-card {
+    background-color: var(--auto-card-bg) !important;
+    border-color: var(--auto-border) !important;
+    color: var(--auto-card-text) !important;
+}
+body.custom-bg-active .events-header,
+body.dark-mode.custom-bg-active .events-header {
+    background-color: var(--auto-table-head-bg) !important;
+    color: var(--auto-table-head-text) !important;
+}
+body.custom-bg-active .live-session-box,
+body.custom-bg-active .event-item-card,
+body.custom-bg-active .cal-grid-wrap,
+body.dark-mode.custom-bg-active .live-session-box,
+body.dark-mode.custom-bg-active .event-item-card,
+body.dark-mode.custom-bg-active .cal-grid-wrap {
+    background-color: var(--user-bg-color) !important;
+    border-color: var(--auto-border) !important;
+}
+body.custom-bg-active .live-title-en,
+body.custom-bg-active .event-item-title,
+body.custom-bg-active .cal-month-title,
+body.custom-bg-active .events-tab-btn,
+body.custom-bg-active .live-sec-btn,
+body.custom-bg-active .cal-subtab-btn,
+body.custom-bg-active .cal-day-cell,
+body.dark-mode.custom-bg-active .live-title-en,
+body.dark-mode.custom-bg-active .event-item-title,
+body.dark-mode.custom-bg-active .cal-month-title,
+body.dark-mode.custom-bg-active .events-tab-btn,
+body.dark-mode.custom-bg-active .live-sec-btn,
+body.dark-mode.custom-bg-active .cal-subtab-btn,
+body.dark-mode.custom-bg-active .cal-day-cell {
+    color: var(--auto-card-text) !important;
+}
+body.custom-bg-active .live-meta-line,
+body.custom-bg-active .event-item-meta,
+body.custom-bg-active .event-item-desc,
+body.custom-bg-active .cal-day-detail,
+body.dark-mode.custom-bg-active .live-meta-line,
+body.dark-mode.custom-bg-active .event-item-meta,
+body.dark-mode.custom-bg-active .event-item-desc,
+body.dark-mode.custom-bg-active .cal-day-detail {
+    color: var(--auto-card-subtext) !important;
+}
+body.custom-bg-active .cal-subtab-btn.active,
+body.dark-mode.custom-bg-active .cal-subtab-btn.active {
+    background-color: var(--auto-table-head-bg) !important;
+    color: var(--auto-table-head-text) !important;
+    border-color: var(--auto-border) !important;
+}
+
+@media print {
+    .events-modal { display: none !important; }
+}
+/* =========================================
+   33. HIJRI CALENDAR & SHAJARA MASHAYKHEEN URS ENHANCEMENTS
+   ========================================= */
+.cal-subtabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+.cal-subtab-btn {
+    padding: 7px 6px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Today's Urs Highlight Banner */
+.today-urs-banner {
+    background: linear-gradient(135deg, rgba(106, 27, 154, 0.12), rgba(197, 155, 39, 0.20));
+    border: 1.5px solid #c59b27;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+.today-urs-head {
+    font-family: var(--user-urdu-font, 'Amiri', serif);
+    font-size: 17px;
+    font-weight: bold;
+    color: #6a1b9a;
+    direction: rtl;
+    margin-bottom: 4px;
+}
+.today-urs-names {
+    font-family: var(--user-urdu-font, 'Amiri', serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a365d;
+    direction: rtl;
+    line-height: 1.75;
+}
+
+/* Urs Card Accent & Badges */
+.event-item-card.urs-card {
+    border-left: 4px solid #6a1b9a;
+    background: rgba(106, 27, 154, 0.04);
+}
+.event-item-badge.urs-badge {
+    background: rgba(106, 27, 154, 0.14);
+    color: #6a1b9a;
+    border: 1px solid rgba(106, 27, 154, 0.3);
+}
+.event-item-badge.today-badge {
+    background: #c0392b;
+    color: #ffffff !important;
+}
+.event-hijri-pill {
+    display: inline-block;
+    font-family: var(--user-urdu-font, 'Amiri', serif);
+    font-size: 14px;
+    font-weight: bold;
+    color: #8c6d23;
+    background: rgba(197, 155, 39, 0.16);
+    border: 1px solid rgba(197, 155, 39, 0.45);
+    padding: 1px 8px;
+    border-radius: 12px;
+    direction: rtl;
+    margin-bottom: 5px;
+}
+.event-mini-btn.shajara-btn {
+    background: #6a1b9a;
+    border-color: #6a1b9a;
+}
+
+/* Dual Gregorian + Hijri Monthly Calendar Grid */
+.cal-month-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    text-align: center;
+}
+.cal-hijri-month-sub {
+    font-family: var(--user-urdu-font, 'Amiri', serif);
+    font-size: 14px;
+    font-weight: bold;
+    color: #8c6d23;
+    direction: rtl;
+    line-height: 1.4;
+}
+.cal-day-cell {
+    height: 46px !important;
+    padding: 2px 1px;
+    gap: 0;
+    cursor: pointer;
+}
+.cal-greg-num {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+.cal-hijri-num {
+    font-family: 'Amiri', serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #8c6d23;
+    line-height: 1.1;
+}
+.cal-day-cell.selected-day .cal-hijri-num {
+    color: #f6e099 !important;
+}
+.cal-day-cell.has-urs:not(.has-event) {
+    background: rgba(106, 27, 154, 0.13);
+    color: #4a148c;
+    font-weight: 800;
+}
+.cal-day-cell.has-event.has-urs {
+    background: linear-gradient(135deg, rgba(197, 155, 39, 0.25), rgba(106, 27, 154, 0.18));
+    font-weight: 800;
+}
+.cal-dots-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 6px;
+    margin-top: 1px;
+}
+.cal-day-dot.urs-dot {
+    background: #6a1b9a;
+}
+.cal-day-cell.selected-day .cal-day-dot.urs-dot {
+    background: #e1bee7;
+}
+
+.cal-legend-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 9px;
+    font-size: 11.5px;
+    color: #555555;
+}
+.cal-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.cal-legend-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.cal-legend-swatch.ev { background: #1e7e34; }
+.cal-legend-swatch.urs { background: #6a1b9a; }
+
+.cal-selected-date-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(197, 155, 39, 0.3);
+    font-weight: bold;
+    color: #1a365d;
+}
+.cal-selected-hijri {
+    font-family: var(--user-urdu-font, 'Amiri', serif);
+    font-size: 15px;
+    color: #8c6d23;
+    direction: rtl;
+}
+.cal-detail-item {
+    padding: 8px 9px;
+    border-radius: 8px;
+    background: rgba(197, 155, 39, 0.08);
+    border-left: 3px solid #1e7e34;
+    margin-bottom: 8px;
+}
+.cal-detail-item.urs-detail {
+    background: rgba(106, 27, 154, 0.08);
+    border-left-color: #6a1b9a;
+}
+.cal-detail-ur {
+    font-family: var(--user-urdu-font, 'Amiri', serif);
+    font-size: 16px;
+    font-weight: bold;
+    color: #1a365d;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.65;
+    margin-bottom: 3px;
+}
+
+/* Shajara Urs Filter Bar */
+.urs-filter-bar {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+.urs-month-select,
+.urs-search-input {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1.5px solid #c59b27;
+    background: #ffffff;
+    color: #1a365d;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+}
+.urs-month-select {
+    flex: 1;
+    min-width: 0;
+}
+.urs-search-input {
+    flex: 1;
+    min-width: 0;
+}
+.urs-count-bar {
+    font-size: 12px;
+    color: #555555;
+    margin-bottom: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+.cal-mode-toggle-btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px dashed #c59b27;
+    background: rgba(197, 155, 39, 0.12);
+    color: #1a365d;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Dark Mode for Hijri & Shajara Urs UI */
+body.dark-mode .today-urs-banner {
+    background: linear-gradient(135deg, rgba(162, 155, 254, 0.14), rgba(251, 197, 49, 0.14));
+    border-color: #b8860b;
+}
+body.dark-mode .today-urs-head { color: #d2b4ff !important; }
+body.dark-mode .today-urs-names { color: #f5f6fa !important; }
+body.dark-mode .event-item-card.urs-card {
+    border-left-color: #a29bfe !important;
+    background: #2b2633 !important;
+}
+body.dark-mode .event-item-badge.urs-badge {
+    background: rgba(162, 155, 254, 0.2);
+    color: #d2b4ff !important;
+    border-color: rgba(162, 155, 254, 0.45);
+}
+body.dark-mode .event-hijri-pill,
+body.dark-mode .cal-hijri-month-sub,
+body.dark-mode .cal-hijri-num,
+body.dark-mode .cal-selected-hijri { color: #fbc531 !important; }
+body.dark-mode .cal-day-cell.has-urs:not(.has-event) {
+    background: rgba(162, 155, 254, 0.22);
+    color: #ffffff !important;
+}
+body.dark-mode .cal-day-dot.urs-dot { background: #a29bfe; }
+body.dark-mode .cal-legend-row,
+body.dark-mode .urs-count-bar { color: #c8ccd4 !important; }
+body.dark-mode .cal-legend-swatch.urs { background: #a29bfe; }
+body.dark-mode .cal-selected-date-head,
+body.dark-mode .cal-detail-ur { color: #f5f6fa !important; }
+body.dark-mode .cal-detail-item { background: rgba(255, 255, 255, 0.05); }
+body.dark-mode .cal-detail-item.urs-detail {
+    background: rgba(162, 155, 254, 0.12);
+    border-left-color: #a29bfe;
+}
+body.dark-mode .urs-month-select,
+body.dark-mode .urs-search-input {
+    background: #2a2a30 !important;
+    color: #f5f6fa !important;
+    border-color: #b8860b;
+}
+body.dark-mode .cal-mode-toggle-btn {
+    color: #fbc531 !important;
+    border-color: #b8860b;
+}
+
+/* Custom Adaptive Background Support */
+body.custom-bg-active .cal-hijri-month-sub,
+body.custom-bg-active .cal-hijri-num,
+body.custom-bg-active .cal-selected-hijri,
+body.custom-bg-active .event-hijri-pill,
+body.custom-bg-active .today-urs-head,
+body.custom-bg-active .today-urs-names,
+body.custom-bg-active .cal-selected-date-head,
+body.custom-bg-active .cal-detail-ur,
+body.custom-bg-active .cal-mode-toggle-btn,
+body.dark-mode.custom-bg-active .cal-hijri-month-sub,
+body.dark-mode.custom-bg-active .cal-hijri-num,
+body.dark-mode.custom-bg-active .cal-selected-hijri,
+body.dark-mode.custom-bg-active .event-hijri-pill,
+body.dark-mode.custom-bg-active .today-urs-head,
+body.dark-mode.custom-bg-active .today-urs-names,
+body.dark-mode.custom-bg-active .cal-selected-date-head,
+body.dark-mode.custom-bg-active .cal-detail-ur,
+body.dark-mode.custom-bg-active .cal-mode-toggle-btn {
+    color: var(--auto-card-text) !important;
+}
+body.custom-bg-active .urs-month-select,
+body.custom-bg-active .urs-search-input,
+body.dark-mode.custom-bg-active .urs-month-select,
+body.dark-mode.custom-bg-active .urs-search-input {
+    background-color: var(--user-bg-color) !important;
+    color: var(--auto-card-text) !important;
+    border-color: var(--auto-border) !important;
+}
+/* =========================================
+   34. DEFAULT SETTINGS (RESET ALL) BUTTON & CONFIRM MODAL
+   ========================================= */
+.settings-reset-all-wrap {
+    margin-top: 6px;
+    text-align: center;
+}
+.settings-reset-all-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: #c0392b;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(192, 57, 43, 0.28);
+    transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.settings-reset-all-btn:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+.settings-reset-all-hint {
+    margin-top: 7px;
+    font-size: 12px;
+    color: #666666;
+    line-height: 1.45;
+}
+.settings-reset-done-msg {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #1e7e34;
+    min-height: 18px;
+    transition: opacity 0.2s ease;
+}
+
+/* Confirmation Modal */
+.reset-confirm-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 100025;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    direction: ltr;
+}
+.reset-confirm-modal.show { display: flex; }
+
+.reset-confirm-card {
+    background: #fdf5e6;
+    color: #1a365d;
+    width: 92%;
+    max-width: 340px;
+    border-radius: 14px;
+    border: 2px solid #c59b27;
+    padding: 20px 18px 18px 18px;
+    text-align: center;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+    font-family: Arial, sans-serif;
+}
+.reset-confirm-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #c0392b;
+    margin: 0 0 10px 0;
+}
+.reset-confirm-text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #2c3e50;
+    margin: 0 0 18px 0;
+}
+.reset-confirm-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+.reset-confirm-cancel,
+.reset-confirm-ok {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.reset-confirm-cancel {
+    background: #354764;
+    color: #ffffff !important;
+}
+.reset-confirm-ok {
+    background: #c0392b;
+    color: #ffffff !important;
+}
+.reset-confirm-cancel:active,
+.reset-confirm-ok:active { opacity: 0.85; }
+
+/* Dark Mode for Default Settings Reset */
+body.dark-mode .settings-reset-all-btn {
+    background: #d64545 !important;
+    color: #ffffff !important;
+}
+body.dark-mode .settings-reset-all-hint {
+    color: #bbbbbb !important;
+}
+body.dark-mode .settings-reset-done-msg {
+    color: #7bed9f !important;
+}
+body.dark-mode .reset-confirm-card {
+    background: #1e1e1e !important;
+    color: #f5f6fa !important;
+    border-color: #b8860b !important;
+}
+body.dark-mode .reset-confirm-title {
+    color: #ff6b81 !important;
+}
+body.dark-mode .reset-confirm-text {
+    color: #e0e0e0 !important;
+}
+
+@media print {
+    .reset-confirm-modal { display: none !important; }
+}
+/* =========================================
+   35. URS NOTIFICATIONS BAR & BIDI HIJRI PILL FIX
+   ========================================= */
+.event-hijri-pill {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    direction: rtl;
+    line-height: 1.45;
+}
+.hijri-en-sub {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-family: Arial, sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    opacity: 0.9;
+}
+.urs-silsila-line {
+    font-family: var(--user-urdu-font, 'Amiri', serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: #6a1b9a;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.65;
+    margin-bottom: 5px;
+}
+
+/* Compact Urs Notification Control Bar inside Calendar & Urs */
+.urs-notif-bar {
+    background: rgba(106, 27, 154, 0.07);
+    border: 1.5px solid rgba(197, 155, 39, 0.65);
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin-bottom: 11px;
+    text-align: left;
+}
+.urs-notif-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.urs-notif-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a365d;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.urs-notif-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+.urs-notif-time-select {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px;
+    border-radius: 7px;
+    border: 1px solid #c59b27;
+    background: #ffffff;
+    color: #1a365d;
+    font-size: 12px;
+    font-weight: 600;
+    outline: none;
+}
+.urs-notif-test-btn {
+    padding: 6px 11px;
+    border-radius: 7px;
+    border: none;
+    background: #6a1b9a;
+    color: #ffffff !important;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.urs-notif-test-btn:active { opacity: 0.85; }
+.urs-notif-status {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: #4a5568;
+    line-height: 1.4;
+}
+.urs-mini-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+.urs-mini-switch input { opacity: 0; width: 0; height: 0; }
+.urs-mini-slider {
+    position: absolute;
+    inset: 0;
+    background: #b0bec5;
+    border-radius: 24px;
+    transition: background-color 0.2s ease;
+}
+.urs-mini-slider::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: transform 0.2s ease;
+}
+.urs-mini-switch input:checked + .urs-mini-slider {
+    background: #1e7e34;
+}
+.urs-mini-switch input:checked + .urs-mini-slider::after {
+    transform: translateX(20px);
+}
+.urs-notif-preview-toast {
+    margin-top: 8px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1.5px solid #6a1b9a;
+    direction: rtl;
+    text-align: right;
+    font-family: var(--user-urdu-font, 'Amiri', serif);
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #1a365d;
+}
+.urs-notif-preview-title {
+    font-weight: 800;
+    color: #6a1b9a;
+    margin-bottom: 3px;
+}
+
+/* Dark Mode for Urs Notifications UI */
+body.dark-mode .urs-silsila-line,
+body.dark-mode .urs-notif-preview-title { color: #d2b4ff !important; }
+body.dark-mode .urs-notif-bar {
+    background: rgba(162, 155, 254, 0.12);
+    border-color: #b8860b;
+}
+body.dark-mode .urs-notif-title { color: #f5f6fa !important; }
+body.dark-mode .urs-notif-status { color: #c8ccd4 !important; }
+body.dark-mode .urs-notif-time-select {
+    background: #2a2a30 !important;
+    color: #f5f6fa !important;
+    border-color: #b8860b;
+}
+body.dark-mode .urs-notif-preview-toast {
+    background: #24222b !important;
+    color: #f5f6fa !important;
+    border-color: #a29bfe;
+}
+
+/* Custom Adaptive Background Support */
+body.custom-bg-active .urs-silsila-line,
+body.custom-bg-active .urs-notif-title,
+body.custom-bg-active .urs-notif-preview-title,
+body.custom-bg-active .urs-notif-preview-toast,
+body.dark-mode.custom-bg-active .urs-silsila-line,
+body.dark-mode.custom-bg-active .urs-notif-title,
+body.dark-mode.custom-bg-active .urs-notif-preview-title,
+body.dark-mode.custom-bg-active .urs-notif-preview-toast {
+    color: var(--auto-card-text) !important;
+}
+body.custom-bg-active .urs-notif-status,
+body.dark-mode.custom-bg-active .urs-notif-status {
+    color: var(--auto-card-subtext) !important;
+}
+body.custom-bg-active .urs-notif-time-select,
+body.custom-bg-active .urs-notif-preview-toast,
+body.dark-mode.custom-bg-active .urs-notif-time-select,
+body.dark-mode.custom-bg-active .urs-notif-preview-toast {
+    background-color: var(--user-bg-color) !important;
+    color: var(--auto-card-text) !important;
+    border-color: var(--auto-border) !important;
+}
+/* =========================================
+   36. CRISP INLINE SVG ICONS SYSTEM
+   ========================================= */
+.svg-ic {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    vertical-align: -0.22em;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.svg-ic-sm { width: 15px; height: 15px; }
+.svg-ic-lg { width: 21px; height: 21px; }
+.svg-ic-fill { fill: currentColor; stroke: none; }
+
+.nav-btn {
+    padding: 6px 9px;
+    min-width: 34px;
+    min-height: 34px;
+    gap: 4px;
+    border-radius: 7px;
+    transition: background-color 0.16s ease, transform 0.12s ease, border-color 0.16s ease;
+}
+.nav-btn:active {
+    transform: scale(0.93);
+}
+.nav-left, .nav-right {
+    gap: 6px;
+}
+.nav-btn.bookmarked {
+    color: #c59b27 !important;
+    border-color: #c59b27 !important;
+    background: rgba(197, 155, 39, 0.14) !important;
+}
+.nav-btn.bookmarked .svg-ic {
+    fill: #c59b27;
+    stroke: #c59b27;
+}
+body.dark-mode .nav-btn.bookmarked {
+    color: #fbc531 !important;
+    border-color: #fbc531 !important;
+    background: rgba(251, 197, 49, 0.18) !important;
+}
+body.dark-mode .nav-btn.bookmarked .svg-ic {
+    fill: #fbc531;
+    stroke: #fbc531;
+}
+
+/* =========================================
+   37. SMART AUTO-HIDE NAVBAR, READING PROGRESS BAR & SCROLL-TO-TOP
+   ========================================= */
+.app-navbar,
+#injected-app-navbar.app-navbar,
+html body #injected-app-navbar.app-navbar,
+html.dark-mode body #injected-app-navbar.app-navbar,
+html.custom-bg-active body #injected-app-navbar.app-navbar,
+html.dark-mode.custom-bg-active body #injected-app-navbar.app-navbar {
+    position: sticky !important;
+    top: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: flex !important;
+    z-index: 99999 !important;
+    transition: box-shadow 0.2s ease !important;
+}
+.app-navbar.navbar-hidden,
+#injected-app-navbar.app-navbar.navbar-hidden {
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.reading-progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: transparent;
+    z-index: 100001;
+    pointer-events: none;
+}
+.reading-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0c3b2e 0%, #c59b27 65%, #e6b83a 100%);
+    transition: width 0.08s linear;
+    border-radius: 0 2px 2px 0;
+}
+body.dark-mode .reading-progress-fill {
+    background: linear-gradient(90deg, #b8860b 0%, #fbc531 100%);
+}
+body.custom-bg-active .reading-progress-fill {
+    background: var(--auto-border, #c59b27);
+}
+
+/* Floating Bottom-Left Utility Stack (Auto-Scroll & Scroll-to-Top) */
+.floating-reading-fab-group {
+    position: fixed;
+    left: 14px;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100002;
+    direction: ltr;
+    pointer-events: none;
+}
+.floating-fab-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid #c59b27;
+    background: rgba(26, 54, 93, 0.92);
+    color: #ffffff !important;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.28);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    opacity: 0;
+    transform: translateY(14px) scale(0.86);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease;
+}
+.floating-fab-btn.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+.floating-fab-btn:active {
+    transform: scale(0.92);
+}
+.floating-fab-btn.fab-active {
+    background: #1e7e34 !important;
+    border-color: #ffffff !important;
+}
+body.dark-mode .floating-fab-btn {
+    background: rgba(38, 38, 46, 0.94);
+    border-color: #fbc531;
+    color: #fbc531 !important;
+}
+body.custom-bg-active .floating-fab-btn {
+    background: var(--auto-table-head-bg, #1a365d);
+    border-color: var(--auto-border, #c59b27);
+    color: var(--auto-table-head-text, #ffffff) !important;
+}
+
+/* =========================================
+   38. NATIVE SLIDE-OUT SIDE DRAWER
+   ========================================= */
+.drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.56);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    z-index: 100006;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.26s ease, visibility 0.26s ease;
+}
+.drawer-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.side-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(82vw, 315px);
+    height: 100%;
+    height: 100dvh;
+    background: #fdf5e6;
+    color: #1a365d;
+    border-right: 2px solid #c59b27;
+    box-shadow: 6px 0 28px rgba(0, 0, 0, 0.36);
+    z-index: 100007;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-104%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    direction: ltr;
+    overflow: hidden;
+    will-change: transform;
+}
+.side-drawer.open {
+    transform: translateX(0);
+}
+
+.drawer-header {
+    background: linear-gradient(145deg, #0c3b2e 0%, #164f3f 65%, #1a365d 100%);
+    color: #ffffff;
+    padding: max(14px, env(safe-area-inset-top, 14px)) 14px 10px 14px;
+    border-bottom: 2px solid #c59b27;
+    position: relative;
+    flex-shrink: 0;
+}
+.drawer-header-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.drawer-logo-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #0c3b2e;
+    border: 1.5px solid #c59b27;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+}
+.drawer-logo-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.drawer-brand-text {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.drawer-brand-en,
+body.dark-mode .drawer-brand-en {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 13.8px;
+    font-weight: 800;
+    color: #ffffff !important;
+    line-height: 1.25;
+    margin: 0 0 3px 0;
+}
+.drawer-brand-ar,
+body.dark-mode .drawer-brand-ar {
+    font-family: 'Amiri', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #f6e099 !important;
+    direction: rtl;
+    text-align: left;
+    line-height: 2.05;
+    padding-top: 3px;
+    margin: 0;
+}
+.drawer-close-btn {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff !important;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+}
+.drawer-close-btn:active { transform: scale(0.92); }
+
+.drawer-date-strip {
+    margin-top: 8px;
+    padding-top: 7px;
+    padding-bottom: 8px;
+    border-top: 1px dashed rgba(246, 224, 153, 0.38);
+    border-bottom: 1px dashed rgba(246, 224, 153, 0.38);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+}
+.drawer-greg-date,
+body.dark-mode .drawer-greg-date {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-family: Arial, sans-serif;
+    font-weight: 600;
+}
+.drawer-hijri-date,
+body.dark-mode .drawer-hijri-date {
+    font-family: var(--user-urdu-font, 'Amiri', serif);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #f6e099 !important;
+    direction: rtl;
+}
+
+.drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 0 14px 0;
+    -webkit-overflow-scrolling: touch;
+}
+.drawer-group-label {
+    font-family: Arial, sans-serif;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #8c6d23;
+    padding: 7px 14px 3px 14px;
+}
+.drawer-item,
+.drawer-submenu-toggle {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 7.5px 14px;
+    background: transparent;
+    border: none;
+    color: #1a365d;
+    text-decoration: none;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.14s ease;
+}
+.drawer-item:hover,
+.drawer-item:active,
+.drawer-submenu-toggle:hover,
+.drawer-submenu-toggle:active {
+    background: rgba(197, 155, 39, 0.16);
+}
+.drawer-item-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: rgba(26, 54, 93, 0.08);
+    color: #0c3b2e;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.drawer-item-label {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.drawer-badge-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 12px;
+    background: rgba(197, 155, 39, 0.22);
+    color: #8c6d23;
+}
+.drawer-chevron {
+    transition: transform 0.2s ease;
+    color: #8c6d23;
+    flex-shrink: 0;
+}
+.drawer-submenu-toggle.active .drawer-chevron {
+    transform: rotate(180deg);
+}
+.drawer-submenu {
+    display: none;
+    background: rgba(197, 155, 39, 0.07);
+    border-top: 1px solid rgba(197, 155, 39, 0.18);
+    border-bottom: 1px solid rgba(197, 155, 39, 0.18);
+}
+.drawer-submenu.open {
+    display: block;
+    animation: awraadFadeSlideDown 0.18s ease-out;
+}
+.drawer-submenu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px 10px 54px;
+    color: #1a365d;
+    text-decoration: none;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(197, 155, 39, 0.14);
+}
+.drawer-submenu a:last-child { border-bottom: none; }
+.drawer-submenu a:active { background: rgba(197, 155, 39, 0.2); }
+
+.drawer-divider {
+    border: none;
+    border-top: 1px solid rgba(197, 155, 39, 0.3);
+    margin: 4px 14px;
+}
+
+/* Dark Mode & Custom BG for Side Drawer */
+body.dark-mode .side-drawer {
+    background: #1a1a1f !important;
+    color: #f5f6fa !important;
+    border-right-color: #b8860b !important;
+}
+body.dark-mode .drawer-group-label { color: #fbc531 !important; }
+body.dark-mode .drawer-item,
+body.dark-mode .drawer-submenu-toggle,
+body.dark-mode .drawer-submenu a {
+    color: #f5f6fa !important;
+}
+body.dark-mode .drawer-item-icon {
+    background: rgba(251, 197, 49, 0.14);
+    color: #fbc531 !important;
+}
+body.dark-mode .drawer-badge-pill {
+    background: rgba(251, 197, 49, 0.2);
+    color: #fbc531 !important;
+}
+body.dark-mode .drawer-submenu {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: #333333;
+}
+body.dark-mode .drawer-submenu a { border-bottom-color: #2c2c34; }
+
+body.custom-bg-active .side-drawer,
+body.dark-mode.custom-bg-active .side-drawer {
+    background-color: var(--auto-card-bg) !important;
+    border-right-color: var(--auto-border) !important;
+    color: var(--auto-card-text) !important;
+}
+body.custom-bg-active .drawer-item,
+body.custom-bg-active .drawer-submenu-toggle,
+body.custom-bg-active .drawer-submenu a,
+body.dark-mode.custom-bg-active .drawer-item,
+body.dark-mode.custom-bg-active .drawer-submenu-toggle,
+body.dark-mode.custom-bg-active .drawer-submenu a {
+    color: var(--auto-card-text) !important;
+}
+body.custom-bg-active .drawer-group-label,
+body.custom-bg-active .drawer-chevron,
+body.dark-mode.custom-bg-active .drawer-group-label,
+body.dark-mode.custom-bg-active .drawer-chevron {
+    color: var(--auto-border) !important;
+}
+
+/* =========================================
+   39. CONTINUE READING (AUTO-RESUME) CARD ON MAIN MENU
+   ========================================= */
+.continue-reading-card {
+    margin: 16px auto 6px auto;
+    max-width: 950px;
+    background: linear-gradient(135deg, rgba(12, 59, 46, 0.08), rgba(197, 155, 39, 0.14));
+    border: 2px solid #c59b27;
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-decoration: none;
+    direction: ltr;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    cursor: pointer;
+}
+.continue-reading-card:active {
+    transform: scale(0.985);
+}
+.continue-icon-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #0c3b2e;
+    color: #f6e099 !important;
+    border: 1.5px solid #c59b27;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.continue-meta {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+.continue-kicker {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #0c3b2e;
+    margin-bottom: 2px;
+}
+.continue-page-title {
+    font-family: var(--user-urdu-font, 'Amiri', serif);
+    font-size: 19px;
+    font-weight: 700;
+    color: #1a365d;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.5;
+}
+.continue-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+}
+.continue-progress-bar-bg {
+    flex: 1;
+    height: 5px;
+    background: rgba(26, 54, 93, 0.14);
+    border-radius: 5px;
+    overflow: hidden;
+}
+.continue-progress-bar-fill {
+    height: 100%;
+    background: #1e7e34;
+    border-radius: 5px;
+}
+.continue-pct-label {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #555555;
+    flex-shrink: 0;
+}
+.continue-dismiss-btn {
+    background: transparent;
+    border: none;
+    color: #888888;
+    font-size: 20px;
+    line-height: 1;
+    padding: 4px 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+body.dark-mode .continue-reading-card {
+    background: linear-gradient(135deg, rgba(12, 59, 46, 0.42), rgba(184, 134, 11, 0.16)) !important;
+    border-color: #b8860b !important;
+}
+body.dark-mode .continue-kicker { color: #7bed9f !important; }
+body.dark-mode .continue-page-title { color: #f5f6fa !important; }
+body.dark-mode .continue-pct-label { color: #cccccc !important; }
+body.dark-mode .continue-progress-bar-bg { background: rgba(255, 255, 255, 0.14); }
+body.dark-mode .continue-progress-bar-fill { background: #7bed9f; }
+
+body.custom-bg-active .continue-reading-card,
+body.dark-mode.custom-bg-active .continue-reading-card {
+    background: var(--auto-card-bg) !important;
+    border-color: var(--auto-border) !important;
+}
+body.custom-bg-active .continue-kicker,
+body.custom-bg-active .continue-page-title,
+body.dark-mode.custom-bg-active .continue-kicker,
+body.dark-mode.custom-bg-active .continue-page-title {
+    color: var(--auto-card-text) !important;
+}
+body.custom-bg-active .continue-pct-label,
+body.dark-mode.custom-bg-active .continue-pct-label {
+    color: var(--auto-card-subtext) !important;
+}
+
+/* =========================================
+   40. BOOKMARKS / FAVORITES MODAL & MALFOOZ BOOKMARK STAR
+   ========================================= */
+.ux-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.68);
+    z-index: 100016;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    direction: ltr;
+}
+.ux-modal.show {
+    display: flex;
+    animation: awraadBackdropFade 0.2s ease-out;
+}
+.ux-modal-card {
+    background: #fdf5e6;
+    color: #1a365d;
+    width: 100%;
+    max-width: 440px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 2px solid #c59b27;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    font-family: Arial, sans-serif;
+    animation: awraadModalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ux-modal-header {
+    background: #1a365d;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    font-size: 17px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.ux-modal-header-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff !important;
+}
+.ux-modal-close {
+    background: none;
+    border: none;
+    color: #ffffff !important;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+.ux-modal-body {
+    padding: 14px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.bookmark-item-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1.5px solid rgba(197, 155, 39, 0.5);
+    border-left: 4px solid #c59b27;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.12s ease, background-color 0.15s ease;
+}
+.bookmark-item-card:last-child { margin-bottom: 0; }
+.bookmark-item-main {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+}
+.bookmark-item-title {
+    font-family: var(--user-urdu-font, 'Amiri', serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: #1a365d;
+    line-height: 1.55;
+    margin-bottom: 2px;
+}
+.bookmark-item-snippet {
+    font-family: var(--user-urdu-font, 'Amiri', serif);
+    font-size: 14.5px;
+    color: #4a5568;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.65;
+    margin-bottom: 3px;
+}
+.bookmark-item-meta {
+    font-size: 11.5px;
+    color: #666666;
+}
+.bookmark-delete-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(192, 57, 43, 0.35);
+    background: rgba(192, 57, 43, 0.08);
+    color: #c0392b !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+}
+.bookmark-delete-btn:active { transform: scale(0.92); }
+.bookmark-empty-state {
+    text-align: center;
+    padding: 26px 14px;
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+/* Inline Bookmark Star on Daily Malfooz & Malfooz Cards */
+.malfooz-bm-btn {
+    background: transparent;
+    border: 1px solid rgba(197, 155, 39, 0.55);
+    color: #8c6d23;
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    margin-top: 8px;
+    direction: ltr;
+}
+.malfooz-bm-btn.saved {
+    background: rgba(197, 155, 39, 0.22);
+    border-color: #c59b27;
+    color: #8c6d23;
+}
+.malfooz-bm-btn.saved .svg-ic {
+    fill: #c59b27;
+    stroke: #c59b27;
+}
+body.dark-mode .malfooz-bm-btn {
+    color: #fbc531 !important;
+    border-color: #b8860b;
+}
+
+/* =========================================
+   41. AUTO-SCROLL FLOATING PILL & QUICK SEARCH MODAL
+   ========================================= */
+.autoscroll-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%) translateY(90px);
+    background: rgba(12, 59, 46, 0.96);
+    color: #ffffff !important;
+    border: 1.5px solid #c59b27;
+    border-radius: 32px;
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+    z-index: 100018;
+    direction: ltr;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+.autoscroll-bar.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+.autoscroll-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(246, 224, 153, 0.45);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff !important;
+    font-size: 16px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+.autoscroll-btn:active { transform: scale(0.9); }
+.autoscroll-btn.play-primary {
+    background: #c59b27;
+    border-color: #f6e099;
+    color: #111111 !important;
+}
+.autoscroll-speed-label {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #f6e099 !important;
+    min-width: 58px;
+    text-align: center;
+    user-select: none;
+}
+
+/* Quick Search Modal */
+.search-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1.5px solid #c59b27;
+    border-radius: 10px;
+    padding: 8px 11px;
+    margin-bottom: 10px;
+}
+.search-input-field {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    color: #1a365d;
+    font-family: 'Segoe UI', 'Amiri', Arial, sans-serif;
+}
+.search-clear-btn {
+    background: transparent;
+    border: none;
+    color: #888888;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 4px;
+}
+.search-filter-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+}
+.search-chip {
+    padding: 5px 11px;
+    border-radius: 18px;
+    border: 1px solid #c59b27;
+    background: transparent;
+    color: #1a365d;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.search-chip.active {
+    background: #1a365d;
+    color: #ffffff !important;
+    border-color: #1a365d;
+}
+.search-result-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(197, 155, 39, 0.45);
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.14s ease;
+}
+.search-result-item:active { background: rgba(197, 155, 39, 0.18); }
+.search-result-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 3px;
+}
+.search-result-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1a365d;
+}
+.search-result-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: rgba(12, 59, 46, 0.12);
+    color: #0c3b2e;
+    white-space: nowrap;
+}
+.search-result-ur {
+    font-family: var(--user-urdu-font, 'Amiri', serif);
+    font-size: 16px;
+    color: #333333;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.7;
+}
+.search-jump-highlight {
+    animation: awraadSearchFlash 2.2s ease-out;
+    border-radius: 6px;
+}
+@keyframes awraadSearchFlash {
+    0% { background-color: rgba(197, 155, 39, 0.45); }
+    100% { background-color: transparent; }
+}
+
+/* Dark & Adaptive Mode for Bookmarks & Quick Search */
+body.dark-mode .ux-modal-card {
+    background: #1e1e22 !important;
+    color: #f5f6fa !important;
+    border-color: #b8860b !important;
+}
+body.dark-mode .ux-modal-header { background: #2a3950 !important; }
+body.dark-mode .bookmark-item-card,
+body.dark-mode .search-result-item {
+    background: #27272e !important;
+    border-color: #555555 !important;
+}
+body.dark-mode .bookmark-item-title,
+body.dark-mode .search-result-title { color: #f5f6fa !important; }
+body.dark-mode .bookmark-item-snippet,
+body.dark-mode .bookmark-item-meta,
+body.dark-mode .bookmark-empty-state,
+body.dark-mode .search-result-ur { color: #d0d5dd !important; }
+body.dark-mode .search-input-wrap {
+    background: #2a2a32 !important;
+    border-color: #b8860b !important;
+}
+body.dark-mode .search-input-field { color: #ffffff !important; }
+body.dark-mode .search-chip {
+    color: #f5f6fa !important;
+    border-color: #b8860b;
+}
+body.dark-mode .search-chip.active {
+    background: #c59b27 !important;
+    color: #111111 !important;
+}
+body.dark-mode .search-result-tag {
+    background: rgba(251, 197, 49, 0.16);
+    color: #fbc531 !important;
+}
+
+body.custom-bg-active .ux-modal-card,
+body.dark-mode.custom-bg-active .ux-modal-card {
+    background-color: var(--auto-card-bg) !important;
+    border-color: var(--auto-border) !important;
+    color: var(--auto-card-text) !important;
+}
+body.custom-bg-active .ux-modal-header,
+body.dark-mode.custom-bg-active .ux-modal-header {
+    background-color: var(--auto-table-head-bg) !important;
+    color: var(--auto-table-head-text) !important;
+}
+body.custom-bg-active .bookmark-item-card,
+body.custom-bg-active .search-result-item,
+body.custom-bg-active .search-input-wrap,
+body.dark-mode.custom-bg-active .bookmark-item-card,
+body.dark-mode.custom-bg-active .search-result-item,
+body.dark-mode.custom-bg-active .search-input-wrap {
+    background-color: var(--user-bg-color) !important;
+    border-color: var(--auto-border) !important;
+}
+body.custom-bg-active .bookmark-item-title,
+body.custom-bg-active .search-result-title,
+body.custom-bg-active .search-input-field,
+body.custom-bg-active .search-chip,
+body.dark-mode.custom-bg-active .bookmark-item-title,
+body.dark-mode.custom-bg-active .search-result-title,
+body.dark-mode.custom-bg-active .search-input-field,
+body.dark-mode.custom-bg-active .search-chip {
+    color: var(--auto-card-text) !important;
+}
+body.custom-bg-active .bookmark-item-snippet,
+body.custom-bg-active .bookmark-item-meta,
+body.custom-bg-active .search-result-ur,
+body.dark-mode.custom-bg-active .bookmark-item-snippet,
+body.dark-mode.custom-bg-active .bookmark-item-meta,
+body.dark-mode.custom-bg-active .search-result-ur {
+    color: var(--auto-card-subtext) !important;
+}
+
+/* =========================================
+   42. LINE-SPACING SLIDER OVERRIDES & SMOOTH MODAL ANIMATIONS
+   ========================================= */
+html.custom-line-height-active .dua-entry,
+html.custom-line-height-active .durood-repeat-box,
+html.custom-line-height-active .fourteen-times-box,
+html.custom-line-height-active .abyat-box,
+html.custom-line-height-active .sher-box,
+html.custom-line-height-active .azkaar-text:not(.ruled-text),
+html.custom-line-height-active .quran-ayat:not(.ruled-text),
+body.custom-line-height-active .dua-entry,
+body.custom-line-height-active .durood-repeat-box,
+body.custom-line-height-active .fourteen-times-box,
+body.custom-line-height-active .abyat-box,
+body.custom-line-height-active .sher-box,
+body.custom-line-height-active .azkaar-text:not(.ruled-text),
+body.custom-line-height-active .quran-ayat:not(.ruled-text) {
+    line-height: var(--user-line-height) !important;
+}
+html.custom-line-height-active .daily-malfooz-text,
+html.custom-line-height-active .malfooz-text,
+html.custom-line-height-active .muqaddima-urdu,
+html.custom-line-height-active .muqaddima-urdu p,
+html.custom-line-height-active .muqaddima-list li,
+html.custom-line-height-active .urdu-auto-text,
+body.custom-line-height-active .daily-malfooz-text,
+body.custom-line-height-active .malfooz-text,
+body.custom-line-height-active .muqaddima-urdu,
+body.custom-line-height-active .muqaddima-urdu p,
+body.custom-line-height-active .muqaddima-list li,
+body.custom-line-height-active .urdu-auto-text {
+    line-height: var(--user-urdu-line-height) !important;
+}
+
+/* Smooth Modal & Tab Micro-Animations */
+.settings-modal.show,
+.events-modal.show,
+.prayer-modal.show,
+.palette-modal.show,
+.pt-submodal.show,
+.hijri-stepper-modal.show,
+.reset-confirm-modal.show {
+    animation: awraadBackdropFade 0.18s ease-out;
+}
+.settings-modal.show .settings-card,
+.events-modal.show .events-card,
+.prayer-modal.show .prayer-card,
+.palette-modal.show .palette-card,
+.pt-submodal.show .pt-subcard,
+.hijri-stepper-modal.show .hijri-stepper-box,
+.reset-confirm-modal.show .reset-confirm-card {
+    animation: awraadModalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.events-pane.active {
+    animation: awraadFadeSlideDown 0.18s ease-out;
+}
+
+@keyframes awraadBackdropFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes awraadModalPop {
+    from { opacity: 0; transform: translateY(18px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes awraadFadeSlideDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-navbar, .side-drawer, .drawer-backdrop, .floating-fab-btn, .autoscroll-bar,
+    .ux-modal.show, .ux-modal-card, .settings-modal.show .settings-card,
+    .events-modal.show .events-card, .prayer-modal.show .prayer-card {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media print {
+    .reading-progress-track,
+    .floating-reading-fab-group,
+    .drawer-backdrop,
+    .side-drawer,
+    .continue-reading-card,
+    .ux-modal,
+    .autoscroll-bar,
+    .malfooz-bm-btn {
+        display: none !important;
+    }
+}
+/* =========================================
+   43. UNIFIED ROYAL EMERALD-NAVY-GOLD THEME (TOP NAVBAR & FULL SIDE DRAWER)
+   ========================================= */
+@media screen {
+    /* Top Navbar matching Drawer Header screenshot */
+    html body #injected-app-navbar.app-navbar,
+    html.dark-mode body #injected-app-navbar.app-navbar,
+    html.custom-bg-active body #injected-app-navbar.app-navbar,
+    html.dark-mode.custom-bg-active body #injected-app-navbar.app-navbar {
+        background: linear-gradient(135deg, #0c3b2e 0%, #164f3f 62%, #1a365d 100%) !important;
+        background-color: #0c3b2e !important;
+        border-bottom: 2px solid #c59b27 !important;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.24);
+        color: #ffffff !important;
+    }
+    html.dark-mode body #injected-app-navbar.app-navbar {
+        background: linear-gradient(135deg, #092b21 0%, #113e31 62%, #132847 100%) !important;
+    }
+
+    /* Navbar Icons matched identically to Side Drawer Icons (.drawer-item-icon) */
+    html body #injected-app-navbar.app-navbar .nav-btn,
+    html.dark-mode body #injected-app-navbar.app-navbar .nav-btn,
+    html.custom-bg-active body #injected-app-navbar.app-navbar .nav-btn,
+    html.dark-mode.custom-bg-active body #injected-app-navbar.app-navbar .nav-btn {
+        background: rgba(255, 255, 255, 0.12) !important;
+        border: 1px solid rgba(246, 224, 153, 0.28) !important;
+        color: #f6e099 !important;
+        border-radius: 8px !important;
+        width: 34px;
+        height: 34px;
+        padding: 0 !important;
+    }
+    html body #injected-app-navbar.app-navbar #langToggleBtn.nav-btn {
+        width: auto;
+        padding: 0 10px !important;
+        font-size: 13px;
+    }
+    html body #injected-app-navbar.app-navbar .nav-btn .svg-ic,
+    html.dark-mode body #injected-app-navbar.app-navbar .nav-btn .svg-ic,
+    html.custom-bg-active body #injected-app-navbar.app-navbar .nav-btn .svg-ic {
+        color: #f6e099 !important;
+        stroke: #f6e099 !important;
+    }
+    html body #injected-app-navbar.app-navbar .nav-btn:hover,
+    html body #injected-app-navbar.app-navbar .nav-btn:active {
+        background: rgba(246, 224, 153, 0.20) !important;
+        border-color: rgba(246, 224, 153, 0.55) !important;
+    }
+    html body #injected-app-navbar.app-navbar .nav-btn.bookmarked,
+    html.dark-mode body #injected-app-navbar.app-navbar .nav-btn.bookmarked,
+    html.custom-bg-active body #injected-app-navbar.app-navbar .nav-btn.bookmarked {
+        background: rgba(197, 155, 39, 0.30) !important;
+        border-color: #f6e099 !important;
+        color: #f6e099 !important;
+    }
+    html body #injected-app-navbar.app-navbar .nav-btn.bookmarked .svg-ic {
+        fill: #f6e099 !important;
+        stroke: #f6e099 !important;
+    }
+
+    /* Warm Gold Center Hijri Date (matching Hijri date in screenshot) */
+    html body #injected-app-navbar.app-navbar #navHijriDate.nav-hijri-date,
+    html.dark-mode body #injected-app-navbar.app-navbar #navHijriDate.nav-hijri-date,
+    html.custom-bg-active body #injected-app-navbar.app-navbar #navHijriDate.nav-hijri-date,
+    html.dark-mode.custom-bg-active body #injected-app-navbar.app-navbar #navHijriDate.nav-hijri-date {
+        color: #f6e099 !important;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Golden Reading Progress Bar contrasting cleanly over Emerald Navbar */
+    html body .reading-progress-fill,
+    html.dark-mode body .reading-progress-fill,
+    html.custom-bg-active body .reading-progress-fill {
+        background: linear-gradient(90deg, #c59b27 0%, #f6e099 100%) !important;
+    }
+
+    /* Full Side Drawer matching Emerald-Navy-Gold Screenshot */
+    html body #awraadSideDrawer.side-drawer,
+    html.dark-mode body #awraadSideDrawer.side-drawer,
+    html.custom-bg-active body #awraadSideDrawer.side-drawer,
+    html.dark-mode.custom-bg-active body #awraadSideDrawer.side-drawer {
+        background: linear-gradient(160deg, #0c3b2e 0%, #144a3b 52%, #19355a 100%) !important;
+        background-color: #0c3b2e !important;
+        color: #ffffff !important;
+        border-right: 2px solid #c59b27 !important;
+    }
+    html.dark-mode body #awraadSideDrawer.side-drawer {
+        background: linear-gradient(160deg, #092b21 0%, #103a2e 52%, #122642 100%) !important;
+    }
+
+    html body #awraadSideDrawer .drawer-header {
+        background: linear-gradient(145deg, rgba(6, 34, 26, 0.42) 0%, rgba(18, 66, 53, 0.18) 65%, rgba(20, 44, 78, 0.32) 100%) !important;
+        border-bottom: 1.5px solid #c59b27 !important;
+    }
+    html body #awraadSideDrawer .drawer-date-strip {
+        border-top: 1px dashed rgba(246, 224, 153, 0.42) !important;
+    }
+
+    /* Drawer Group Headings, Items, Icons, Dividers & Submenus */
+    html body #awraadSideDrawer .drawer-group-label,
+    html.dark-mode body #awraadSideDrawer .drawer-group-label,
+    html.custom-bg-active body #awraadSideDrawer .drawer-group-label {
+        color: #f6e099 !important;
+        opacity: 0.92;
+    }
+    html body #awraadSideDrawer .drawer-item,
+    html body #awraadSideDrawer .drawer-submenu-toggle,
+    html body #awraadSideDrawer .drawer-item-label,
+    html.dark-mode body #awraadSideDrawer .drawer-item,
+    html.dark-mode body #awraadSideDrawer .drawer-submenu-toggle,
+    html.dark-mode body #awraadSideDrawer .drawer-item-label,
+    html.custom-bg-active body #awraadSideDrawer .drawer-item,
+    html.custom-bg-active body #awraadSideDrawer .drawer-submenu-toggle,
+    html.custom-bg-active body #awraadSideDrawer .drawer-item-label {
+        color: #ffffff !important;
+    }
+    html body #awraadSideDrawer .drawer-item:hover,
+    html body #awraadSideDrawer .drawer-item:active,
+    html body #awraadSideDrawer .drawer-submenu-toggle:hover,
+    html body #awraadSideDrawer .drawer-submenu-toggle:active {
+        background: rgba(246, 224, 153, 0.14) !important;
+    }
+
+    html body #awraadSideDrawer .drawer-item-icon,
+    html.dark-mode body #awraadSideDrawer .drawer-item-icon,
+    html.custom-bg-active body #awraadSideDrawer .drawer-item-icon {
+        background: rgba(255, 255, 255, 0.12) !important;
+        border: 1px solid rgba(246, 224, 153, 0.28) !important;
+        color: #f6e099 !important;
+    }
+    html body #awraadSideDrawer .drawer-badge-pill,
+    html.dark-mode body #awraadSideDrawer .drawer-badge-pill,
+    html.custom-bg-active body #awraadSideDrawer .drawer-badge-pill {
+        background: rgba(197, 155, 39, 0.28) !important;
+        border: 1px solid rgba(246, 224, 153, 0.45) !important;
+        color: #f6e099 !important;
+    }
+    html body #awraadSideDrawer .drawer-chevron,
+    html.dark-mode body #awraadSideDrawer .drawer-chevron,
+    html.custom-bg-active body #awraadSideDrawer .drawer-chevron {
+        color: #f6e099 !important;
+    }
+    html body #awraadSideDrawer .drawer-divider {
+        border-top: 1px dashed rgba(246, 224, 153, 0.34) !important;
+    }
+
+    html body #awraadSideDrawer .drawer-submenu,
+    html.dark-mode body #awraadSideDrawer .drawer-submenu {
+        background: rgba(0, 0, 0, 0.20) !important;
+        border-top: 1px dashed rgba(246, 224, 153, 0.26) !important;
+        border-bottom: 1px dashed rgba(246, 224, 153, 0.26) !important;
+    }
+    html body #awraadSideDrawer .drawer-submenu a,
+    html.dark-mode body #awraadSideDrawer .drawer-submenu a,
+    html.custom-bg-active body #awraadSideDrawer .drawer-submenu a {
+        color: #f2f7f4 !important;
+        border-bottom: 1px dashed rgba(246, 224, 153, 0.16) !important;
+    }
+    html body #awraadSideDrawer .drawer-submenu a:last-child {
+        border-bottom: none !important;
+    }
+    html body #awraadSideDrawer .drawer-submenu a:hover,
+    html body #awraadSideDrawer .drawer-submenu a:active {
+        background: rgba(246, 224, 153, 0.14) !important;
+        color: #f6e099 !important;
+    }
+
+    /* Matching Emerald-Navy-Gold Floating FABs */
+    html body .floating-fab-btn,
+    html.dark-mode body .floating-fab-btn,
+    html.custom-bg-active body .floating-fab-btn {
+        background: linear-gradient(145deg, #0c3b2e 0%, #164f3f 55%, #1a365d 100%) !important;
+        border: 1.5px solid #c59b27 !important;
+        color: #f6e099 !important;
+    }
+}
+/* =========================================
+   44. UNIFIED NAVBAR FORMAT FOR ALL WINDOW / MODAL TITLE BARS
+   ========================================= */
+@media screen {
+    /* All Primary Modal & Window Title Bars (Tasbeeh, Prayer Times, Sub-Pickers, Settings, Live Session/Calendar, Bookmarks, Quick Search) */
+    html body .tasbeeh-drag-handle,
+    html body .settings-header,
+    html body .prayer-header,
+    html body .pt-subhead,
+    html body .events-header,
+    html body .ux-modal-header,
+    html.dark-mode body .tasbeeh-drag-handle,
+    html.dark-mode body .settings-header,
+    html.dark-mode body .prayer-header,
+    html.dark-mode body .pt-subhead,
+    html.dark-mode body .events-header,
+    html.dark-mode body .ux-modal-header,
+    html.custom-bg-active body .tasbeeh-drag-handle,
+    html.custom-bg-active body .settings-header,
+    html.custom-bg-active body .prayer-header,
+    html.custom-bg-active body .pt-subhead,
+    html.custom-bg-active body .events-header,
+    html.custom-bg-active body .ux-modal-header,
+    html.dark-mode.custom-bg-active body .tasbeeh-drag-handle,
+    html.dark-mode.custom-bg-active body .settings-header,
+    html.dark-mode.custom-bg-active body .prayer-header,
+    html.dark-mode.custom-bg-active body .pt-subhead,
+    html.dark-mode.custom-bg-active body .events-header,
+    html.dark-mode.custom-bg-active body .ux-modal-header {
+        background: linear-gradient(135deg, #0c3b2e 0%, #164f3f 62%, #1a365d 100%) !important;
+        background-color: #0c3b2e !important;
+        border-bottom: 2px solid #c59b27 !important;
+        color: #ffffff !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    html.dark-mode body .tasbeeh-drag-handle,
+    html.dark-mode body .settings-header,
+    html.dark-mode body .prayer-header,
+    html.dark-mode body .pt-subhead,
+    html.dark-mode body .events-header,
+    html.dark-mode body .ux-modal-header {
+        background: linear-gradient(135deg, #092b21 0%, #113e31 62%, #132847 100%) !important;
+    }
+
+    /* Crisp White Title Text & Warm Gold Icons inside All Modal Title Bars */
+    html body .tasbeeh-drag-title,
+    html body .tasbeeh-drag-title span,
+    html body .settings-header span,
+    html body .prayer-header span,
+    html body .events-header span,
+    html body .ux-modal-header-title,
+    html body .ux-modal-header-title span,
+    html.dark-mode body .tasbeeh-drag-title,
+    html.dark-mode body .tasbeeh-drag-title span,
+    html.dark-mode body .settings-header span,
+    html.dark-mode body .prayer-header span,
+    html.dark-mode body .events-header span,
+    html.dark-mode body .ux-modal-header-title,
+    html.dark-mode body .ux-modal-header-title span,
+    html.custom-bg-active body .tasbeeh-drag-title,
+    html.custom-bg-active body .settings-header span,
+    html.custom-bg-active body .prayer-header span,
+    html.custom-bg-active body .events-header span,
+    html.custom-bg-active body .ux-modal-header-title {
+        color: #ffffff !important;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+    html body .tasbeeh-grip-icon,
+    html body .ux-modal-header-title .svg-ic,
+    html.dark-mode body .tasbeeh-grip-icon,
+    html.dark-mode body .ux-modal-header-title .svg-ic {
+        color: #f6e099 !important;
+        stroke: #f6e099 !important;
+        opacity: 0.95;
+    }
+
+    /* Frosted-Glass Rounded Square Close & Minimize Buttons (Matching Navbar Icons) */
+    html body .tasbeeh-icon-btn,
+    html body .settings-close-btn,
+    html body .prayer-close-btn,
+    html body .events-close-btn,
+    html body .ux-modal-close,
+    html.dark-mode body .tasbeeh-icon-btn,
+    html.dark-mode body .settings-close-btn,
+    html.dark-mode body .prayer-close-btn,
+    html.dark-mode body .events-close-btn,
+    html.dark-mode body .ux-modal-close,
+    html.custom-bg-active body .tasbeeh-icon-btn,
+    html.custom-bg-active body .settings-close-btn,
+    html.custom-bg-active body .prayer-close-btn,
+    html.custom-bg-active body .events-close-btn,
+    html.custom-bg-active body .ux-modal-close {
+        background: rgba(255, 255, 255, 0.12) !important;
+        border: 1px solid rgba(246, 224, 153, 0.30) !important;
+        color: #f6e099 !important;
+        border-radius: 8px !important;
+        width: 32px !important;
+        height: 32px !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        line-height: 1 !important;
+        font-size: 20px !important;
+        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    html body .tasbeeh-icon-btn {
+        font-size: 17px !important;
+    }
+    html body .tasbeeh-icon-btn.close-btn {
+        font-size: 20px !important;
+    }
+    html body .tasbeeh-icon-btn:active,
+    html body .settings-close-btn:active,
+    html body .prayer-close-btn:active,
+    html body .events-close-btn:active,
+    html body .ux-modal-close:active {
+        background: rgba(246, 224, 153, 0.24) !important;
+        border-color: #f6e099 !important;
+        transform: scale(0.92);
+    }
+
+    /* Tasbeeh Window Header Padding Alignment */
+    html body .tasbeeh-drag-handle {
+        padding: 11px 14px !important;
+    }
+
+    /* Prayer Times Sub-Dialog Cards (.pt-subcard) Gold Border Polish */
+    html body .pt-subcard,
+    html.dark-mode body .pt-subcard {
+        border: 2px solid #c59b27 !important;
+        border-radius: 14px !important;
+    }
+    html body .pt-subhead {
+        padding: 13px 16px !important;
+        font-size: 17px !important;
+    }
+
+    /* Reset Confirmation Modal Title Bar (Full-Bleed Top Bar) */
+    html body .reset-confirm-card {
+        padding: 0 0 18px 0 !important;
+        overflow: hidden !important;
+    }
+    html body .reset-confirm-title,
+    html.dark-mode body .reset-confirm-title {
+        background: linear-gradient(135deg, #0c3b2e 0%, #164f3f 62%, #1a365d 100%) !important;
+        border-bottom: 2px solid #c59b27 !important;
+        color: #f6e099 !important;
+        padding: 13px 16px !important;
+        margin: 0 0 14px 0 !important;
+        font-size: 17px !important;
+    }
+    html body .reset-confirm-text {
+        padding: 0 18px !important;
+    }
+    html body .reset-confirm-actions {
+        padding: 0 18px !important;
+    }
+
+    /* Tasbeeh Active Navigation Warning Modal Title Bar (Full-Bleed Top Bar) */
+    html body #navWarningModal .tasbeeh-content {
+        padding: 0 0 20px 0 !important;
+        overflow: hidden !important;
+    }
+    html body #navWarningModal .tasbeeh-content h3,
+    html.dark-mode body #navWarningModal .tasbeeh-content h3 {
+        background: linear-gradient(135deg, #0c3b2e 0%, #164f3f 62%, #1a365d 100%) !important;
+        border-bottom: 2px solid #c59b27 !important;
+        color: #f6e099 !important;
+        padding: 13px 16px !important;
+        margin: 0 0 16px 0 !important;
+        font-size: 17px !important;
+    }
+    html body #navWarningModal .tasbeeh-content p {
+        padding: 0 18px !important;
+    }
+
+    /* Hijri Stepper Popup & Auto-Scroll Floating Pill Matched to Emerald-Navy-Gold */
+    html body .hijri-stepper-box,
+    html.dark-mode body .hijri-stepper-box {
+        background: linear-gradient(135deg, #0c3b2e 0%, #164f3f 62%, #1a365d 100%) !important;
+        border: 2px solid #c59b27 !important;
+        border-radius: 14px !important;
+    }
+    html body .hijri-step-value,
+    html.dark-mode body .hijri-step-value {
+        color: #f6e099 !important;
+    }
+    html body .autoscroll-bar,
+    html.dark-mode body .autoscroll-bar {
+        background: linear-gradient(135deg, #0c3b2e 0%, #164f3f 62%, #1a365d 100%) !important;
+        border: 1.5px solid #c59b27 !important;
+    }
+}
+/* Sticky Prayer Times Details Bar right below Date Line (never scrolls away) */
+@media screen {
+    html body #awraadSideDrawer .drawer-pt-sticky-bar {
+        position: sticky;
+        top: 0;
+        z-index: 6;
+        flex-shrink: 0;
+        padding: 7px 14px 8px 14px;
+        background: linear-gradient(135deg, #092e23 0%, #103d30 62%, #142b4a 100%) !important;
+        border-bottom: 1px dashed rgba(246, 224, 153, 0.48);
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+        line-height: 1.5;
+        color: #f6e099 !important;
+        text-align: left;
+        direction: ltr;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    html body #awraadSideDrawer .drawer-pt-sticky-bar strong {
+        color: #ffffff !important;
+    }
+    html body #awraadSideDrawer .drawer-pt-waqt-row {
+        display: block;
+        margin-top: 2px;
+        white-space: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    html body #awraadSideDrawer .drawer-pt-waqt-row::-webkit-scrollbar {
+        display: none;
+    }
+    html body #awraadSideDrawer .drawer-pt-next-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin-top: 3px;
+        font-size: 11.5px;
+        color: #ffffff !important;
+    }
+    html body #awraadSideDrawer .drawer-pt-next-val {
+        color: #f6e099 !important;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+    }
+    html body #awraadSideDrawer .drawer-pt-rem-val {
+        color: #7bed9f !important;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+    }
+}
+/* =========================================
+   46. 3D TACTILE ELEVATION FOR INDEX & SUB-NAV CARDS
+   ========================================= */
+@media screen {
+    .index-nav-grid {
+        perspective: 900px;
+    }
+
+    .nav-card {
+        position: relative;
+        border-radius: 14px !important;
+        background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.08) 42%, rgba(197, 155, 39, 0.14) 100%);
+        border: 1.5px solid var(--auto-border, #c59b27) !important;
+        border-bottom: 5px solid #8c6d23 !important;
+        box-shadow:
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.78),
+            0 6px 0 rgba(140, 109, 35, 0.55),
+            0 12px 20px rgba(26, 54, 93, 0.16) !important;
+        transform: translateY(0);
+        transition:
+            transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+            background-color 0.16s ease,
+            border-color 0.16s ease,
+            color 0.16s ease !important;
+    }
+
+    .nav-card:hover {
+        background-color: #c59b27 !important;
+        background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(0, 0, 0, 0.12) 100%);
+        color: #ffffff !important;
+        border-color: #8c6d23 !important;
+        border-bottom-color: #694f14 !important;
+        transform: translateY(-4px) !important;
+        box-shadow:
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+            0 9px 0 rgba(105, 79, 20, 0.68),
+            0 18px 26px rgba(26, 54, 93, 0.24) !important;
+    }
+
+    .nav-card:active {
+        transform: translateY(4px) !important;
+        border-bottom-width: 2px !important;
+        box-shadow:
+            inset 0 2px 5px rgba(0, 0, 0, 0.22),
+            0 2px 0 rgba(140, 109, 35, 0.55),
+            0 4px 8px rgba(26, 54, 93, 0.14) !important;
+    }
+
+    .sub-nav-card {
+        position: relative;
+        border-radius: 11px !important;
+        background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(197, 155, 39, 0.12) 100%);
+        border: 1.5px solid #c59b27 !important;
+        border-bottom: 4px solid #8c6d23 !important;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.65),
+            0 4px 0 rgba(140, 109, 35, 0.45),
+            0 8px 14px rgba(26, 54, 93, 0.12) !important;
+        transform: translateY(0);
+        transition:
+            transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+            background-color 0.16s ease,
+            border-color 0.16s ease,
+            color 0.16s ease !important;
+    }
+
+    .sub-nav-card:hover {
+        background-color: #c59b27 !important;
+        background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.22) 0%, rgba(0, 0, 0, 0.10) 100%);
+        color: #ffffff !important;
+        border-bottom-color: #694f14 !important;
+        transform: translateY(-2px) !important;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.55),
+            0 6px 0 rgba(105, 79, 20, 0.60),
+            0 12px 18px rgba(26, 54, 93, 0.18) !important;
+    }
+
+    .sub-nav-card:active {
+        transform: translateY(3px) !important;
+        border-bottom-width: 1.5px !important;
+        box-shadow:
+            inset 0 2px 4px rgba(0, 0, 0, 0.2),
+            0 1px 0 rgba(140, 109, 35, 0.45) !important;
+    }
+
+    /* Dark Mode 3D Depth */
+    body.dark-mode .nav-card {
+        background-color: #222227 !important;
+        background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 50%, rgba(0, 0, 0, 0.35) 100%);
+        border-color: #8c6d23 !important;
+        border-bottom: 5px solid #5c4614 !important;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.14),
+            0 6px 0 rgba(0, 0, 0, 0.65),
+            0 12px 22px rgba(0, 0, 0, 0.55) !important;
+    }
+    body.dark-mode .nav-card:hover {
+        background-color: #8c6d23 !important;
+        background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.16) 0%, rgba(0, 0, 0, 0.18) 100%);
+        color: #111111 !important;
+        border-bottom-color: #4a370d !important;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.35),
+            0 8px 0 rgba(0, 0, 0, 0.72),
+            0 16px 26px rgba(0, 0, 0, 0.65) !important;
+    }
+    body.dark-mode .nav-card:active {
+        transform: translateY(4px) !important;
+        border-bottom-width: 2px !important;
+        box-shadow:
+            inset 0 2px 5px rgba(0, 0, 0, 0.45),
+            0 2px 0 rgba(0, 0, 0, 0.6) !important;
+    }
+
+    body.dark-mode .sub-nav-card {
+        background-color: #222227 !important;
+        background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.07) 0%, rgba(0, 0, 0, 0.28) 100%);
+        border-color: #8c6d23 !important;
+        border-bottom: 4px solid #5c4614 !important;
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.12),
+            0 4px 0 rgba(0, 0, 0, 0.55) !important;
+    }
+    body.dark-mode .sub-nav-card:hover {
+        background-color: #8c6d23 !important;
+        color: #111111 !important;
+        transform: translateY(-2px) !important;
+    }
+    body.dark-mode .sub-nav-card:active {
+        transform: translateY(3px) !important;
+        border-bottom-width: 1.5px !important;
+    }
+
+    /* Custom Background 3D Depth (preserves user bg & adaptive colors) */
+    body.custom-bg-active .nav-card,
+    body.dark-mode.custom-bg-active .nav-card {
+        background-color: var(--auto-card-bg) !important;
+        border-color: var(--auto-border) !important;
+        border-bottom-width: 5px !important;
+        border-bottom-color: var(--auto-border) !important;
+        box-shadow:
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
+            0 6px 0 rgba(0, 0, 0, 0.22),
+            0 12px 20px rgba(0, 0, 0, 0.16) !important;
+    }
+    body.custom-bg-active .nav-card:hover,
+    body.dark-mode.custom-bg-active .nav-card:hover {
+        background-color: var(--auto-card-hover-bg) !important;
+        color: var(--auto-card-hover-text) !important;
+        transform: translateY(-4px) !important;
+        box-shadow:
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.4),
+            0 9px 0 rgba(0, 0, 0, 0.28),
+            0 16px 24px rgba(0, 0, 0, 0.22) !important;
+    }
+    body.custom-bg-active .nav-card:active,
+    body.dark-mode.custom-bg-active .nav-card:active {
+        transform: translateY(4px) !important;
+        border-bottom-width: 2px !important;
+        box-shadow:
+            inset 0 2px 5px rgba(0, 0, 0, 0.25),
+            0 2px 0 rgba(0, 0, 0, 0.2) !important;
+    }
+}
+/* =========================================
+   47. DEFAULT SCREEN PAGE PALETTE (NAVBAR INVERTED: BG = #f6e099, TEXT = #0c3b2e)
+   ========================================= */
+@media screen {
+    body:not(.dark-mode):not(.custom-bg-active) {
+        background-color: #f6e099;
+        color: #0c3b2e;
+    }
+    body:not(.dark-mode):not(.custom-bg-active) .continuous-frame,
+    body:not(.dark-mode):not(.custom-bg-active) .continuous-inner {
+        background-color: #f6e099;
+        color: #0c3b2e;
+    }
+    body:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .dua-entry,
+    body:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .title-sub,
+    body:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .misra,
+    body:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .daily-malfooz-text,
+    body:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .malfooz-text {
+        color: #0c3b2e;
+    }
+}
+
+/* === AWRAAD ZOOM LOCK === */
+html, body {
+  touch-action: manipulation !important;
+  -ms-touch-action: manipulation !important;
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+/* === END AWRAAD ZOOM LOCK === */
+
+/* === AWRAAD SELECT COPY LOCK === */
+html, body, *, *::before, *::after {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+input, textarea, [contenteditable="true"] {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
+/* === END AWRAAD SELECT COPY LOCK === */
+/* === AWRAAD MOBILE TIMER STEPPER === */
+body:not(.awraad-tv) .timer-inputs {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    direction: ltr !important;
+    margin-bottom: 18px !important;
+}
+body:not(.awraad-tv) .mobile-timer-stepper {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+body:not(.awraad-tv) .mobile-timer-stepper input {
+    width: 76px !important;
+    height: 44px !important;
+    padding: 4px !important;
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    text-align: center !important;
+    border: 1.5px solid var(--auto-border, #c59b27) !important;
+    border-radius: 8px !important;
+    background: var(--user-bg-color, #faf4e5) !important;
+    color: var(--auto-card-text, #1a365d) !important;
+}
+body:not(.awraad-tv) .mobile-timer-btn {
+    width: 76px !important;
+    height: 38px !important;
+    border: 1.5px solid var(--auto-border, #c59b27) !important;
+    border-radius: 8px !important;
+    background: linear-gradient(135deg, #0c3b2e 0%, #164f3f 65%, #1a365d 100%) !important;
+    color: #f6e099 !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    touch-action: manipulation !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18) !important;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+}
+body:not(.awraad-tv) .mobile-timer-btn:active {
+    transform: scale(0.93);
+    opacity: 0.88;
+}
+body:not(.awraad-tv) .mobile-timer-unit {
+    font-family: Arial, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.6px !important;
+    color: var(--auto-card-subtext, #8c6d23) !important;
+    margin-top: 2px !important;
+}
+body:not(.awraad-tv) .timer-colon {
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    margin: 0 2px 18px 2px !important;
+    line-height: 1 !important;
+}
+body.dark-mode:not(.awraad-tv) .mobile-timer-stepper input {
+    background: #2d2d2d !important;
+    border-color: #c59b27 !important;
+    color: #f5f6fa !important;
+}
+body.dark-mode:not(.awraad-tv) .mobile-timer-btn {
+    background: linear-gradient(135deg, #092b21 0%, #113e31 65%, #132847 100%) !important;
+    border-color: #c59b27 !important;
+    color: #f6e099 !important;
+}
+body.dark-mode:not(.awraad-tv) .mobile-timer-unit {
+    color: #fbc531 !important;
+}
+body.awraad-tv .mobile-timer-btn,
+body.awraad-tv .mobile-timer-unit {
+    display: none !important;
+}
+/* === END AWRAAD MOBILE TIMER STEPPER === */
+
+/* === AWRAAD MENU SCROLL LOCK === */
+html.awraad-menu-scroll-lock,
+body.awraad-menu-scroll-lock {
+    overflow: hidden !important;
+    overflow-y: hidden !important;
+    overscroll-behavior: none !important;
+}
+#awraadDrawerBackdrop,
+#awraadShortcutBackdrop {
+    touch-action: none !important;
+    overscroll-behavior: none !important;
+}
+#awraadSideDrawer,
+#awraadSideDrawer .drawer-body,
+#awraadShortcutRail,
+#awraadShortcutFlyout {
+    overscroll-behavior: contain !important;
+    overscroll-behavior-y: contain !important;
+}
+#awraadSideDrawer .drawer-body,
+#awraadShortcutRail,
+#awraadShortcutFlyout {
+    touch-action: pan-y !important;
+    -webkit-overflow-scrolling: touch;
+}
+/* === END AWRAAD MENU SCROLL LOCK === */
+
+/* === AWRAAD BOTTOM STICKY LOCK === */
+html,
+body {
+    overscroll-behavior: none !important;
+    overscroll-behavior-y: none !important;
+    overscroll-behavior-x: none !important;
+    overflow-anchor: none !important;
+}
+.continuous-frame,
+.continuous-inner {
+    overscroll-behavior: none !important;
+    overscroll-behavior-y: none !important;
+    overflow-anchor: none !important;
+}
+/* === END AWRAAD BOTTOM STICKY LOCK === */
+
+/* === AWRAAD TV SUPPORT === */
+#tvCompactSidebar,
+#tvHomeSplash,
+#tvStartMenuBackdrop,
+#tvStartMenuWrap,
+#tvBottomBar {
+  display: none;
+}
+
+/* Neeche sabhi rules SIRF Smart TV (body.awraad-tv) par — Mobile 100% untouched */
+body.awraad-tv {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  padding-left: 84px !important;
+  padding-right: 0 !important;
+  padding-bottom: 42px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+body.awraad-tv.tv-scroll-unlocked {
+  height: auto !important;
+  overflow-y: auto !important;
+  overflow-x: clip !important;
+}
+
+body.awraad-tv a:focus,
+body.awraad-tv a:focus-visible,
+body.awraad-tv button:focus,
+body.awraad-tv button:focus-visible,
+body.awraad-tv [role="button"]:focus,
+body.awraad-tv [tabindex="0"]:focus,
+body.awraad-tv .tv-slider-wrap:focus,
+body.awraad-tv .tv-step-btn:focus,
+body.awraad-tv .tv-nav-ctrl:focus,
+body.awraad-tv .tv-focus-ctrl:focus,
+body.awraad-tv input:focus,
+body.awraad-tv select:focus {
+  outline: 3px solid #e5c158 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.34) !important;
+  border-radius: 8px;
+}
+
+body.awraad-tv #tvBookViewport:focus,
+body.awraad-tv .continuous-frame:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Mobile drawer, duplicate rail, Home Nav Cards, aur exact floating FAB overlays TV par 100% hide */
+body.awraad-tv #awraadSideDrawer,
+body.awraad-tv #awraadDrawerBackdrop,
+body.awraad-tv #openDrawerBtn,
+body.awraad-tv #floatingReadingFabs,
+body.awraad-tv #railBookmarkBadge,
+body.awraad-tv .tv-hide-mobile-rail,
+body.awraad-tv .tv-hide-nav-cards,
+body.awraad-tv.tv-home-splash .continuous-frame,
+body.awraad-tv.tv-home-splash #main-menu,
+body.awraad-tv.tv-home-splash .index-container,
+body.awraad-tv.tv-home-splash .index-section,
+body.awraad-tv.tv-home-splash .index-nav-grid,
+body.awraad-tv.tv-home-splash .shijra-grid,
+body.awraad-tv.tv-home-splash .nav-card,
+body.awraad-tv.tv-home-splash .nav-cards,
+body.awraad-tv.tv-home-splash .card-grid {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Permanent Surgical Overlay Quarantine (sirf stray floating badges & navbar prayer pills par) */
+body.awraad-tv .tv-hide-overlay {
+  position: fixed !important;
+  top: -99999px !important;
+  left: -99999px !important;
+  right: auto !important;
+  bottom: auto !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  width: 1px !important;
+  height: 1px !important;
+  max-width: 1px !important;
+  max-height: 1px !important;
+  overflow: hidden !important;
+  clip-path: inset(100%) !important;
+  z-index: -1 !important;
+}
+
+body.awraad-tv .app-navbar {
+  width: 100% !important;
+  max-width: 100% !important;
+  position: relative !important;
+  overflow: visible !important;
+  z-index: 2147482000 !important;
+}
+
+/* Top-Right Controls Focus Highlight (Search, Dark Mode, Bookmark) */
+body.awraad-tv .app-navbar .tv-nav-ctrl {
+  cursor: pointer !important;
+  border-radius: 8px !important;
+  transition: background 0.14s ease, transform 0.12s ease !important;
+}
+
+body.awraad-tv .app-navbar .tv-nav-ctrl:focus {
+  background: rgba(212, 175, 55, 0.30) !important;
+  color: #ffffff !important;
+  transform: scale(1.06) !important;
+}
+
+/* ==================================================
+   GREEN SPLASH SCREEN (HOME DEFAULT UNTIL SIDEBAR OPTION SELECTED)
+   ================================================== */
+body.awraad-tv.tv-home-splash #tvHomeSplash {
+  display: flex !important;
+  position: fixed !important;
+  top: var(--tv-nav-h, 54px) !important;
+  left: 84px !important;
+  right: 0 !important;
+  bottom: 42px !important;
+  z-index: 40 !important;
+  padding: 18px 28px !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(28, 122, 92, 0.44) 0%, rgba(12, 59, 46, 0.98) 55%, #051f17 100%) !important;
+  overflow: hidden !important;
+}
+
+body.awraad-tv.tv-home-splash #tvHomeSplash::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 14px !important;
+  border: 2px solid rgba(212, 175, 55, 0.42) !important;
+  border-radius: 18px !important;
+  pointer-events: none !important;
+  box-shadow: inset 0 0 0 6px rgba(5, 31, 23, 0.45), inset 0 0 0 7px rgba(212, 175, 55, 0.22) !important;
+}
+
+body.awraad-tv .tv-splash-inner {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  max-width: 720px !important;
+  padding: 16px 32px !important;
+  gap: 10px !important;
+}
+
+body.awraad-tv .tv-splash-bismillah {
+  font-family: 'Amiri', serif !important;
+  font-size: 23px !important;
+  color: #f3d77c !important;
+  letter-spacing: 0.4px !important;
+  opacity: 0.92 !important;
+  direction: rtl !important;
+}
+
+body.awraad-tv .tv-splash-emblem {
+  width: 124px !important;
+  height: 124px !important;
+  border-radius: 26px !important;
+  padding: 6px !important;
+  background: linear-gradient(145deg, rgba(229, 193, 88, 0.92), rgba(145, 108, 24, 0.65)) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), 0 0 38px rgba(212, 175, 55, 0.26) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 2px 0 4px !important;
+}
+
+body.awraad-tv .tv-splash-emblem img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 20px !important;
+  display: block !important;
+  background: #0c3b2e !important;
+}
+
+body.awraad-tv .tv-splash-ar {
+  font-family: 'Amiri', serif !important;
+  font-size: 42px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: #fbf4df !important;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45) !important;
+  direction: rtl !important;
+  margin: 0 !important;
+}
+
+body.awraad-tv .tv-splash-en {
+  font-family: system-ui, -apple-system, sans-serif !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  color: #e5c158 !important;
+  margin: 0 !important;
+}
+
+body.awraad-tv .tv-splash-divider {
+  width: 180px !important;
+  height: 2px !important;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent) !important;
+  margin: 2px 0 !important;
+}
+
+body.awraad-tv .tv-splash-hint {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 6px !important;
+  padding: 8px 20px !important;
+  border-radius: 999px !important;
+  background: rgba(5, 25, 19, 0.62) !important;
+  border: 1px solid rgba(212, 175, 55, 0.48) !important;
+  color: #f3ead3 !important;
+  font-family: system-ui, -apple-system, sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+body.awraad-tv .tv-splash-hint-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: #e5c158 !important;
+  box-shadow: 0 0 10px #e5c158 !important;
+}
+
+/* ==================================================
+   LEVEL 1: STICKY 84px COMPACT SIDEBAR (EMERALD MATCHING NAVBAR)
+   ================================================== */
+body.awraad-tv #tvCompactSidebar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: 84px !important;
+  height: 100dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 2px !important;
+  padding: 6px 4px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  z-index: 2147483000 !important;
+  background: linear-gradient(180deg, #0b3328 0%, #07231b 100%) !important;
+  border-right: 2px solid rgba(212, 175, 55, 0.55) !important;
+  box-shadow: 4px 0 18px rgba(0, 0, 0, 0.36) !important;
+}
+
+body.awraad-tv #tvCompactSidebar .tv-sb-btn {
+  width: 74px !important;
+  height: calc((100dvh - 22px) / 10) !important;
+  min-height: 38px !important;
+  max-height: 60px !important;
+  padding: 2px !important;
+  margin: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: #e9dfc8 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  transition: background 0.16s ease, border-color 0.16s ease !important;
+  font-family: system-ui, -apple-system, sans-serif !important;
+}
+
+body.awraad-tv #tvCompactSidebar .tv-sb-btn#tvSbMainMenu {
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.24), rgba(16, 84, 64, 0.65)) !important;
+  border-color: rgba(212, 175, 55, 0.50) !important;
+  color: #fbe59b !important;
+}
+
+body.awraad-tv #tvCompactSidebar .tv-sb-btn:hover,
+body.awraad-tv #tvCompactSidebar .tv-sb-btn:focus,
+body.awraad-tv #tvCompactSidebar .tv-sb-btn.tv-sb-active {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.34), rgba(212, 175, 55, 0.14)) !important;
+  border-color: rgba(229, 193, 88, 0.78) !important;
+  color: #ffffff !important;
+}
+
+body.awraad-tv #tvCompactSidebar .tv-sb-btn svg {
+  width: 18px !important;
+  height: 18px !important;
+  flex-shrink: 0 !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+body.awraad-tv #tvCompactSidebar .tv-sb-lbl {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  color: inherit !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+
+/* ==================================================
+   LEVEL 2 & 3: UNIFIED EMERALD-GOLD WINDOWS START MENU (100% ENGLISH)
+   ================================================== */
+@keyframes tvSmReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+body.awraad-tv #tvStartMenuBackdrop.open {
+  display: block !important;
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 42px !important;
+  left: 84px !important;
+  background: rgba(3, 16, 12, 0.45) !important;
+  z-index: 2147482500 !important;
+}
+
+body.awraad-tv #tvStartMenuWrap.open {
+  display: flex !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 84px !important;
+  right: 0 !important;
+  bottom: 42px !important;
+  z-index: 2147482600 !important;
+  align-items: flex-start !important;
+  pointer-events: none !important;
+  direction: ltr !important;
+  box-sizing: border-box !important;
+}
+
+body.awraad-tv .tv-sm-panel {
+  pointer-events: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: calc(100dvh - 60px) !important;
+  background: linear-gradient(180deg, #0d3d30 0%, #07241c 100%) !important;
+  color: #f4ebd9 !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.68) !important;
+  border-radius: 0 12px 12px 0 !important;
+  box-shadow: 10px 12px 32px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  direction: ltr !important;
+  font-family: system-ui, -apple-system, sans-serif !important;
+  animation: tvSmReveal 0.15s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+body.awraad-tv #tvSmCol2 {
+  position: relative !important;
+  margin-top: 8px !important;
+  width: 292px !important;
+  min-width: 268px !important;
+  border-left: none !important;
+}
+
+body.awraad-tv #tvSmCol3 {
+  display: none !important;
+  position: relative !important;
+  width: 336px !important;
+  min-width: 280px !important;
+  max-width: calc(100vw - 392px) !important;
+  margin-left: 6px !important;
+  border-radius: 12px !important;
+}
+
+body.awraad-tv #tvSmCol3.open {
+  display: flex !important;
+}
+
+body.awraad-tv .tv-sm-head {
+  background: linear-gradient(135deg, #104b3b 0%, #092d23 100%) !important;
+  color: #fbe59b !important;
+  padding: 10px 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+  border-bottom: 1.5px solid rgba(212, 175, 55, 0.48) !important;
+}
+
+body.awraad-tv .tv-sm-head-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+}
+
+body.awraad-tv .tv-sm-head-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: #e5c158 !important;
+  box-shadow: 0 0 8px rgba(229, 193, 88, 0.75) !important;
+  flex-shrink: 0 !important;
+}
+
+body.awraad-tv .tv-sm-head-title {
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.4px !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+body.awraad-tv .tv-sm-head-badge {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  background: rgba(212, 175, 55, 0.18) !important;
+  border: 1px solid rgba(212, 175, 55, 0.45) !important;
+  color: #fbe59b !important;
+  flex-shrink: 0 !important;
+}
+
+body.awraad-tv .tv-sm-list {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 7px !important;
+  gap: 5px !important;
+  flex: 1 1 auto !important;
+}
+
+body.awraad-tv .tv-sm-sep {
+  height: 1px !important;
+  margin: 4px 10px !important;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent) !important;
+  flex-shrink: 0 !important;
+}
+
+body.awraad-tv .tv-sm-row {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 9px 12px !important;
+  border: 1px solid rgba(212, 175, 55, 0.18) !important;
+  border-left: 3.5px solid transparent !important;
+  border-radius: 9px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #f4ebd9 !important;
+  cursor: pointer !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+  direction: ltr !important;
+  transition: background 0.14s ease, border-color 0.14s ease !important;
+}
+
+body.awraad-tv .tv-sm-row:hover,
+body.awraad-tv .tv-sm-row:focus,
+body.awraad-tv .tv-sm-row.tv-sm-selected {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.28) 0%, rgba(212, 175, 55, 0.10) 100%) !important;
+  border-color: rgba(229, 193, 88, 0.68) !important;
+  border-left-color: #e5c158 !important;
+  color: #ffffff !important;
+}
+
+body.awraad-tv .tv-sm-ico {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 8px !important;
+  background: rgba(212, 175, 55, 0.16) !important;
+  border: 1px solid rgba(212, 175, 55, 0.38) !important;
+  color: #fbe59b !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+body.awraad-tv .tv-sm-ico svg {
+  width: 16px !important;
+  height: 16px !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+body.awraad-tv .tv-sm-text {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  text-align: left !important;
+}
+
+body.awraad-tv .tv-sm-title {
+  display: block !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: inherit !important;
+  text-align: left !important;
+}
+
+body.awraad-tv .tv-sm-sub {
+  display: block !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  color: #cbbda3 !important;
+  text-align: left !important;
+}
+
+body.awraad-tv .tv-sm-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+body.awraad-tv .tv-sm-count {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 2px 7px !important;
+  border-radius: 999px !important;
+  background: rgba(212, 175, 55, 0.18) !important;
+  color: #fbe59b !important;
+}
+
+body.awraad-tv .tv-sm-arrow {
+  flex-shrink: 0 !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: #e5c158 !important;
+}
+
+body.awraad-tv .tv-sm-foot {
+  padding: 6px 12px !important;
+  background: rgba(4, 18, 14, 0.72) !important;
+  border-top: 1px solid rgba(212, 175, 55, 0.32) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #cbbda3 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-shrink: 0 !important;
+}
+
+/* ==================================================
+   SEARCH MODAL — MENU-MATCHED EMERALD-GOLD STYLING (100% ENGLISH)
+   ================================================== */
+body.awraad-tv #quickSearchModal .ux-modal-card,
+body.awraad-tv #quickSearchModal > div {
+  background: linear-gradient(180deg, #0d3d30 0%, #07241c 100%) !important;
+  color: #f4ebd9 !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.68) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65) !important;
+  direction: ltr !important;
+  font-family: system-ui, -apple-system, sans-serif !important;
+}
+
+body.awraad-tv #quickSearchModal .ux-modal-header,
+body.awraad-tv #quickSearchModal [class*="header" i] {
+  background: linear-gradient(135deg, #104b3b 0%, #092d23 100%) !important;
+  color: #fbe59b !important;
+  border-bottom: 1.5px solid rgba(212, 175, 55, 0.45) !important;
+}
+
+body.awraad-tv #quickSearchInput {
+  background: rgba(5, 25, 19, 0.88) !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.62) !important;
+  border-radius: 10px !important;
+  padding: 10px 14px !important;
+  font-size: 15px !important;
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+body.awraad-tv #quickSearchInput::placeholder {
+  color: rgba(244, 235, 217, 0.62) !important;
+}
+
+body.awraad-tv #quickSearchClearBtn,
+body.awraad-tv #closeQuickSearchBtn {
+  background: rgba(212, 175, 55, 0.18) !important;
+  color: #fbe59b !important;
+  border: 1px solid rgba(212, 175, 55, 0.50) !important;
+  border-radius: 8px !important;
+}
+
+body.awraad-tv #quickSearchResults {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  padding: 6px 2px !important;
+  direction: ltr !important;
+}
+
+body.awraad-tv #quickSearchResults .tv-search-row {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 9px 12px !important;
+  margin: 0 !important;
+  border: 1px solid rgba(212, 175, 55, 0.22) !important;
+  border-left: 3.5px solid transparent !important;
+  border-radius: 9px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #f4ebd9 !important;
+  text-decoration: none !important;
+  text-align: left !important;
+  direction: ltr !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  transition: background 0.14s ease, border-color 0.14s ease !important;
+}
+
+body.awraad-tv #quickSearchResults .tv-search-row:hover,
+body.awraad-tv #quickSearchResults .tv-search-row:focus {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.28) 0%, rgba(212, 175, 55, 0.10) 100%) !important;
+  border-color: rgba(229, 193, 88, 0.72) !important;
+  border-left-color: #e5c158 !important;
+  color: #ffffff !important;
+}
+
+/* ==================================================
+   SHAJARA & AWRAAD SECTION MODE + EXACT LTR TIMER SEQUENCE:
+   Reset -> Start -> Minutes -> Seconds
+   ================================================== */
+body.awraad-tv .continuous-frame {
+  max-width: none !important;
+  width: calc(100% - 12px) !important;
+  margin: 6px !important;
+  box-sizing: border-box !important;
+}
+
+body.awraad-tv.tv-section-mode .continuous-frame {
+  height: calc(100dvh - var(--tv-nav-h, 54px) - 42px - 12px) !important;
+  max-height: calc(100dvh - var(--tv-nav-h, 54px) - 42px - 12px) !important;
+  min-height: 260px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  display: block !important;
+  padding: 10px 18px 28px !important;
+  box-sizing: border-box !important;
+}
+
+body.awraad-tv.tv-section-mode .continuous-inner {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body.awraad-tv.tv-section-mode .title-box,
+body.awraad-tv.tv-section-mode #index-menu,
+body.awraad-tv.tv-section-mode .back-to-sub-index {
+  display: none !important;
+}
+
+body.awraad-tv.tv-section-mode .shijra-section {
+  display: none !important;
+}
+
+body.awraad-tv.tv-section-mode .shijra-section.tv-active-section {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.awraad-tv.tv-section-mode .shijra-section.tv-active-section > .section-heading:first-child {
+  margin-top: 2px !important;
+  margin-bottom: 10px !important;
+}
+
+/* Timer Card Visual Order = Exact Remote Left->Right Order: Reset -> Start -> Minutes -> Seconds */
+body.awraad-tv .timer-card {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px 14px !important;
+  padding: 8px 14px !important;
+  margin: 6px 0 12px !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  direction: ltr !important;
+}
+
+body.awraad-tv .timer-card .timer-heading {
+  order: 0 !important;
+  margin: 0 8px 0 0 !important;
+  font-size: 14px !important;
+}
+
+body.awraad-tv .timer-card .timer-buttons {
+  order: 1 !important;
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  direction: ltr !important;
+}
+
+body.awraad-tv .timer-card .timer-buttons .tv-timer-reset {
+  order: 1 !important;
+}
+
+body.awraad-tv .timer-card .timer-buttons .tv-timer-start {
+  order: 2 !important;
+}
+
+body.awraad-tv .timer-card .timer-buttons button {
+  padding: 6px 16px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+}
+
+body.awraad-tv .timer-card .timer-inputs {
+  order: 2 !important;
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  direction: ltr !important;
+}
+
+body.awraad-tv .timer-card .timer-inputs .tv-timer-min-group {
+  order: 1 !important;
+}
+
+body.awraad-tv .timer-card .timer-inputs .tv-timer-sec-group {
+  order: 2 !important;
+}
+
+body.awraad-tv .timer-card .zikr-display {
+  order: 3 !important;
+  margin: 0 0 0 auto !important;
+  font-size: 22px !important;
+  min-width: 82px !important;
+  text-align: center !important;
+}
+
+/* Shajara & Awraad Tables (.shijra-table) */
+body.awraad-tv.tv-section-mode table,
+body.awraad-tv.tv-section-mode .shijra-table {
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: auto !important;
+  border-collapse: collapse !important;
+  margin: 6px 0 18px !important;
+  display: table !important;
+}
+
+body.awraad-tv.tv-section-mode .shijra-table th,
+body.awraad-tv.tv-section-mode .shijra-table td,
+body.awraad-tv.tv-section-mode table th,
+body.awraad-tv.tv-section-mode table td {
+  vertical-align: middle !important;
+  padding: 10px 12px !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow: visible !important;
+}
+
+/* ==================================================
+   APPLE PAGE MODE (PURE READING PAGES: DALAIL HIZBS, BASHAIR, USBOO, DUAS, DAILY)
+   ================================================== */
+body.awraad-tv.tv-book-active .continuous-frame {
+  height: var(--tv-frame-h, calc(100dvh - 110px)) !important;
+  max-height: var(--tv-frame-h, calc(100dvh - 110px)) !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+body.awraad-tv.tv-book-active #tvBookViewport {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+  direction: ltr !important;
+  box-sizing: border-box !important;
+}
+
+body.awraad-tv.tv-book-active #tvBookTrack {
+  width: var(--tv-page-w, 100%) !important;
+  height: var(--tv-page-h, 100%) !important;
+  column-width: var(--tv-page-w, 100%) !important;
+  column-gap: 32px !important;
+  column-fill: auto !important;
+  direction: rtl !important;
+  box-sizing: border-box !important;
+  will-change: transform;
