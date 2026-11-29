@@ -62,6 +62,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#E7EFE5',
             swatchNight: '#0B3A2E',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #072820 0%, #0D3C30 42%, #0A252B 78%, #071920 100%)',
                 '--aw-bg-gradient': 'linear-gradient(160deg, #F8FAF4 0%, #EEF4EA 52%, #E2ECE0 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(212, 175, 55, 0.14) 0%, transparent 52%)',
@@ -106,6 +107,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#EBF1F8',
             swatchNight: '#102A4C',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #091B33 0%, #113058 45%, #0D2640 78%, #071525 100%)',
                 '--aw-bg-gradient': 'linear-gradient(160deg, #F8FAFD 0%, #EDF3FA 52%, #E2ECF7 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.85) 0%, transparent 60%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 84% 88%, rgba(196, 160, 62, 0.13) 0%, transparent 55%)',
@@ -150,6 +152,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#F4ECDD',
             swatchNight: '#332216',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #21160F 0%, #382517 44%, #261B16 78%, #16100D 100%)',
                 '--aw-bg-gradient': 'linear-gradient(160deg, #FCF8F0 0%, #F5ECDC 52%, #ECE0CA 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 18% 8%, rgba(255, 252, 245, 0.82) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 85% 90%, rgba(192, 145, 48, 0.16) 0%, transparent 55%)',
@@ -194,6 +197,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#E4F3ED',
             swatchNight: '#0B3532',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #062524 0%, #0C3F3B 45%, #092E32 78%, #061A1E 100%)',
                 '--aw-bg-gradient': 'linear-gradient(160deg, #F3FBF8 0%, #E6F4EE 52%, #D9ECE5 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.84) 0%, transparent 60%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 86%, rgba(18, 128, 102, 0.10) 0%, transparent 55%)',
@@ -238,6 +242,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#F7EEF0',
             swatchNight: '#351526',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #240D1B 0%, #3E182D 45%, #2A1426 78%, #180B16 100%)',
                 '--aw-bg-gradient': 'linear-gradient(160deg, #FDF8F9 0%, #F7ECEF 52%, #EFE1E6 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.85) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(206, 162, 68, 0.14) 0%, transparent 54%)',
@@ -282,6 +287,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#F3EFE6',
             swatchNight: '#0C3240',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #07222D 0%, #0E3C4C 45%, #0B2B3B 78%, #061721 100%)',
                 '--aw-bg-gradient': 'linear-gradient(160deg, #FAF8F2 0%, #F1EDE2 52%, #E8E3D5 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 255, 250, 0.84) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(16, 98, 112, 0.10) 0%, transparent 55%)',
@@ -326,6 +332,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#ECEEF7',
             swatchNight: '#1D1D48',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #121230 0%, #222354 45%, #171B3E 78%, #0C0E24 100%)',
                 '--aw-bg-gradient': 'linear-gradient(160deg, #F8F9FD 0%, #ECEEF8 52%, #E2E5F3 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.85) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(202, 164, 62, 0.13) 0%, transparent 54%)',
@@ -370,6 +377,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#F6F2E8',
             swatchNight: '#1D2224',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #14181A 0%, #232A2C 45%, #192022 78%, #0E1214 100%)',
                 '--aw-bg-gradient': 'linear-gradient(160deg, #FDFBF6 0%, #F5F0E4 52%, #ECE5D5 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 18% 8%, rgba(255, 255, 252, 0.86) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(204, 162, 52, 0.16) 0%, transparent 54%)',
@@ -414,6 +422,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#DCEBFF',
             swatchNight: '#091E4A',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #030B1E 0%, #091E4A 45%, #1759C4 82%, #0B2D6E 100%)',
                 '--aw-bg-gradient': 'linear-gradient(155deg, #F4F9FF 0%, #DCEBFF 52%, #B8D8FF 100%)',
                 '--aw-bg-gloss': 'radial-gradient(ellipse at 22% 8%, rgba(37, 99, 235, 0.28) 0%, rgba(255, 255, 255, 0.72) 42%, transparent 68%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(212, 175, 55, 0.20) 0%, transparent 55%)',
@@ -458,6 +467,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#DFEBDA',
             swatchNight: '#2F421B',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #04261B 0%, #17210D 45%, #2F421B 78%, #0A4F38 100%)',
                 '--aw-bg-gradient': 'linear-gradient(155deg, #F4F8F2 0%, #DFEBDA 52%, #C4DABC 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.82) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(184, 142, 42, 0.15) 0%, transparent 54%)',
@@ -502,6 +512,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#ECE2FA',
             swatchNight: '#3B1766',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #130824 0%, #2C0D38 48%, #62227D 85%, #1A0B2E 100%)',
                 '--aw-bg-gradient': 'linear-gradient(155deg, #FAF6FF 0%, #ECE2FA 52%, #D9C7F5 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.85) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(196, 154, 62, 0.14) 0%, transparent 54%)',
@@ -546,6 +557,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#E2F4F7',
             swatchNight: '#0A4352',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #041E26 0%, #0A4352 48%, #157A96 86%, #052836 100%)',
                 '--aw-bg-gradient': 'linear-gradient(155deg, #F2FAFC 0%, #E2F4F7 52%, #CCE8EE 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.85) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(16, 122, 150, 0.12) 0%, transparent 54%)',
@@ -590,6 +602,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#EFE4CE',
             swatchNight: '#0B6E49',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #042E1E 0%, #0B6E49 52%, #179667 88%, #04472E 100%)',
                 '--aw-bg-gradient': 'linear-gradient(155deg, #FAF5EB 0%, #EFE4CE 55%, #D8C39E 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 253, 248, 0.85) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(14, 90, 62, 0.12) 0%, transparent 54%)',
@@ -634,6 +647,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#EADBC3',
             swatchNight: '#3B2618',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #1A110B 0%, #3B2618 50%, #694326 86%, #1C110A 100%)',
                 '--aw-bg-gradient': 'linear-gradient(155deg, #FAF5EC 0%, #EADBC3 54%, #C69C63 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 252, 245, 0.84) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(168, 120, 42, 0.16) 0%, transparent 54%)',
@@ -678,6 +692,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#E6ECF5',
             swatchNight: '#153461',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #07152B 0%, #153461 50%, #4A6FA5 88%, #10161F 100%)',
                 '--aw-bg-gradient': 'linear-gradient(155deg, #F7F9FC 0%, #E6ECF5 52%, #CBD5E1 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.88) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(74, 111, 165, 0.14) 0%, transparent 54%)',
@@ -722,6 +737,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#F9E8EC',
             swatchNight: '#5E0C1C',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #2B050D 0%, #5E0C1C 48%, #8F162E 85%, #5A0B18 100%)',
                 '--aw-bg-gradient': 'linear-gradient(155deg, #FDF6F8 0%, #F9E8EC 52%, #F0D3DA 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.85) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(185, 28, 54, 0.11) 0%, transparent 54%)',
@@ -766,6 +782,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#CFE2FF',
             swatchNight: '#0C2D6B',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #040E24 0%, #0C2D6B 48%, #1E56B5 84%, #07193D 100%)',
                 '--aw-bg-gradient': 'linear-gradient(155deg, #F5F9FF 0%, #CFE2FF 52%, #A9C8FF 100%)',
                 '--aw-bg-gloss': 'radial-gradient(ellipse at 22% 8%, rgba(23, 89, 196, 0.25) 0%, rgba(255, 255, 255, 0.72) 42%, transparent 68%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(212, 175, 55, 0.18) 0%, transparent 55%)',
@@ -810,6 +827,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#E3EFE0',
             swatchNight: '#2B4725',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #101C0E 0%, #2B4725 48%, #46733B 84%, #162414 100%)',
                 '--aw-bg-gradient': 'linear-gradient(155deg, #F5FAF3 0%, #E3EFE0 52%, #C7DEC2 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.82) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(168, 132, 42, 0.14) 0%, transparent 54%)',
@@ -854,6 +872,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#F1E4FA',
             swatchNight: '#541A69',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #1A0926 0%, #3B1766 48%, #7D2999 85%, #240D36 100%)',
                 '--aw-bg-gradient': 'linear-gradient(155deg, #FBF6FF 0%, #F1E4FA 52%, #DFC8F2 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.85) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(196, 154, 62, 0.14) 0%, transparent 54%)',
@@ -898,6 +917,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#DDF3F5',
             swatchNight: '#0B4F66',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #041B29 0%, #083C59 50%, #0F6B99 86%, #052836 100%)',
                 '--aw-bg-gradient': 'linear-gradient(155deg, #F2FAFB 0%, #DDF3F5 52%, #C2E5EA 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.85) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(15, 107, 153, 0.12) 0%, transparent 54%)',
@@ -942,6 +962,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#F5E7CE',
             swatchNight: '#422815',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #1C110A 0%, #422815 50%, #734922 86%, #261107 100%)',
                 '--aw-bg-gradient': 'linear-gradient(155deg, #FCF7EE 0%, #F5E7CE 54%, #E6CFA6 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 252, 245, 0.84) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(176, 124, 36, 0.16) 0%, transparent 54%)',
@@ -986,6 +1007,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#FAE6EC',
             swatchNight: '#752B43',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #3B1824 0%, #752B43 52%, #B34B6C 88%, #2B0D18 100%)',
                 '--aw-bg-gradient': 'linear-gradient(155deg, #FFF7F9 0%, #FAE6EC 52%, #F0CFD9 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.85) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(179, 75, 108, 0.12) 0%, transparent 54%)',
@@ -1030,6 +1052,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#E2E8F0',
             swatchNight: '#243245',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #10161F 0%, #243245 52%, #3D526E 88%, #16202C 100%)',
                 '--aw-bg-gradient': 'linear-gradient(155deg, #F8FAFC 0%, #E2E8F0 52%, #CBD5E1 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.88) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(61, 82, 110, 0.13) 0%, transparent 54%)',
@@ -1074,6 +1097,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: '#FCE8D2',
             swatchNight: '#5E270E',
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, #261107 0%, #5E270E 52%, #9E4418 88%, #1C0C05 100%)',
                 '--aw-bg-gradient': 'linear-gradient(155deg, #FFF8F0 0%, #FCE8D2 52%, #F2D0AA 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 252, 245, 0.85) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(158, 68, 24, 0.13) 0%, transparent 54%)',
@@ -1175,6 +1199,7 @@ if(typeof MutationObserver!=='undefined'){var ob=new MutationObserver(kick),go=f
             swatchDay: d2,
             swatchNight: n2,
             day: {
+            '--aw-day-text-grad': 'linear-gradient(155deg, ',
                 '--aw-bg-gradient': 'linear-gradient(155deg, ' + d1 + ' 0%, ' + d2 + ' 52%, ' + d3 + ' 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.85) 0%, transparent 58%)',
                 '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, ' + awHexToRgba(n2, 0.13) + ' 0%, transparent 54%)',
