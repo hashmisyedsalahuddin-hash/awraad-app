@@ -1124,3 +1124,42 @@ body.awraad-modern-ui:not(.tajweed-colors-off):not(.custom-text-active) .tajweed
   -webkit-text-fill-color: currentColor !important;
 }
 /* === AWRAAD_POINT3_CSS_END === */
+
+/* === AWRAAD_MODERN_DARK_ARABIC_COLOR_START === */
+/* Modern UI Dark Theme: Use exact Huzoor/sacred dark-mode font color (#ff6b81) across Arabic text */
+html.dark-mode body.awraad-modern-ui:not(.custom-text-active) .dua-entry,
+html.dark-mode body.awraad-modern-ui:not(.custom-text-active) .ruled-text,
+html.dark-mode body.awraad-modern-ui:not(.custom-text-active) .burdah-line,
+html.dark-mode body.awraad-modern-ui:not(.custom-text-active) .malfooz-ayat,
+html.dark-mode body.awraad-modern-ui:not(.custom-text-active) .dua-entry span,
+html.dark-mode body.awraad-modern-ui:not(.custom-text-active) .ruled-text span,
+html.dark-mode body.awraad-modern-ui:not(.custom-text-active) .burdah-line span,
+html.dark-mode body.awraad-modern-ui:not(.custom-text-active) .malfooz-ayat span,
+html.dark-mode body.awraad-modern-ui:not(.custom-text-active) .allah-name,
+html.dark-mode body.awraad-modern-ui:not(.custom-text-active) [data-aw-sc],
+html.dark-mode body.awraad-modern-ui #settingsPreviewBox .preview-arabic-line,
+body.awraad-modern-ui.dark-mode:not(.custom-text-active) .dua-entry,
+body.awraad-modern-ui.dark-mode:not(.custom-text-active) .ruled-text,
+body.awraad-modern-ui.dark-mode:not(.custom-text-active) .burdah-line,
+body.awraad-modern-ui.dark-mode:not(.custom-text-active) .malfooz-ayat,
+body.awraad-modern-ui.dark-mode:not(.custom-text-active) .dua-entry span,
+body.awraad-modern-ui.dark-mode:not(.custom-text-active) .ruled-text span,
+body.awraad-modern-ui.dark-mode:not(.custom-text-active) .burdah-line span,
+body.awraad-modern-ui.dark-mode:not(.custom-text-active) .malfooz-ayat span,
+body.awraad-modern-ui.dark-mode:not(.custom-text-active) .allah-name,
+body.awraad-modern-ui.dark-mode:not(.custom-text-active) [data-aw-sc] {
+  color: #ff6b81 !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #ff6b81 !important;
+}
+
+/* Modern UI Dark Theme: When Tajweed is ON, keep Tajweed rule colors visible while keeping base Arabic #ff6b81 */
+html.dark-mode body.awraad-modern-ui:not(.tajweed-colors-off):not(.custom-text-active) [class*="tajweed-"],
+html.dark-mode body.awraad-modern-ui:not(.tajweed-colors-off):not(.custom-text-active) .noon-qutni,
+body.awraad-modern-ui.dark-mode:not(.tajweed-colors-off):not(.custom-text-active) [class*="tajweed-"],
+body.awraad-modern-ui.dark-mode:not(.tajweed-colors-off):not(.custom-text-active) .noon-qutni {
+  -webkit-text-fill-color: currentColor !important;
+}
+/* === AWRAAD_MODERN_DARK_ARABIC_COLOR_END === */
