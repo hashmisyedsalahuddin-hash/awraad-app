@@ -164,18 +164,18 @@
       }
     }
 
-    var notoNastaliq = "./local-fonts.css";
-    var gulzarUrl = "./local-fonts.css";
-    var notoNaskh = "./local-fonts.css";
+    var notoNastaliq = "https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap";
+    var gulzarUrl = "https://fonts.googleapis.com/css2?family=Gulzar&display=swap";
+    var notoNaskh = "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;700&display=swap";
     var fontUrls = {
-      "'Amiri Quran', serif": "./local-fonts.css",
-      "'Scheherazade New', serif": "./local-fonts.css",
-      "'Lateef', serif": "./local-fonts.css",
+      "'Amiri Quran', serif": "https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap",
+      "'Scheherazade New', serif": "https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap",
+      "'Lateef', serif": "https://fonts.googleapis.com/css2?family=Lateef:wght@400;700&display=swap",
       "'Noto Naskh Arabic', serif": notoNaskh,
-      "'Aref Ruqaa', serif": "./local-fonts.css",
-      "'Harmattan', sans-serif": "./local-fonts.css",
-      "'Reem Kufi', sans-serif": "./local-fonts.css",
-      "'Mirza', serif": "./local-fonts.css",
+      "'Aref Ruqaa', serif": "https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap",
+      "'Harmattan', sans-serif": "https://fonts.googleapis.com/css2?family=Harmattan:wght@400;700&display=swap",
+      "'Reem Kufi', sans-serif": "https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&display=swap",
+      "'Mirza', serif": "https://fonts.googleapis.com/css2?family=Mirza:wght@400;700&display=swap",
       "'Siasat Noori Nastaleeq', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif": notoNastaliq,
       "'Munsif Noori Kasheeda', 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif": notoNastaliq,
       "'Faiz Lahori Nastaleeq', 'Jameel Noori Nastaleeq', 'Gulzar', 'Noto Nastaliq Urdu', serif": [gulzarUrl, notoNastaliq],
@@ -230,7 +230,7 @@
       var fl = document.createElement('link');
       fl.id = 'awraad-amiri-font-link';
       fl.rel = 'stylesheet';
-      fl.href = './local-fonts.css';
+      fl.href = 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&display=swap';
       head.appendChild(fl);
     }
   } catch (e) {}

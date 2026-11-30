@@ -11,7 +11,7 @@
          url('./fonts/JameelNooriNastaleeq.ttf') format('truetype');
     font-weight: 400 700;
     font-style: normal;
-    font-display: block;
+    font-display: swap;
 }
 @font-face {
     font-family: 'Munsif Noori Kasheeda';
@@ -22,7 +22,7 @@
          url('./fonts/JameelNooriNastaleeq.ttf') format('truetype');
     font-weight: 400 700;
     font-style: normal;
-    font-display: block;
+    font-display: swap;
 }
 @font-face {
     font-family: 'Faiz Lahori Nastaleeq';
@@ -31,7 +31,7 @@
          url('./fonts/FaizLahoriNastaleeq.ttf') format('truetype');
     font-weight: 400 700;
     font-style: normal;
-    font-display: block;
+    font-display: swap;
 }
 @font-face {
     font-family: 'Mehr Nastaliq Web';
@@ -41,7 +41,7 @@
          url('./fonts/MehrNastaliqWeb.ttf') format('truetype');
     font-weight: 400 700;
     font-style: normal;
-    font-display: block;
+    font-display: swap;
 }
 @font-face {
     font-family: 'AlQalam Taj Nastaleeq';
@@ -51,7 +51,7 @@
          url('./fonts/AlQalamTajNastaleeq.ttf') format('truetype');
     font-weight: 400 700;
     font-style: normal;
-    font-display: block;
+    font-display: swap;
 }
 @font-face {
     font-family: 'Alvi Nastaleeq';
@@ -60,7 +60,7 @@
          url('./fonts/AlviNastaleeq.ttf') format('truetype');
     font-weight: 400 700;
     font-style: normal;
-    font-display: block;
+    font-display: swap;
 }
 @font-face {
     font-family: 'Nafees Web Naskh';
@@ -70,7 +70,7 @@
          url('./fonts/NafeesWebNaskh.ttf') format('truetype');
     font-weight: 400 700;
     font-style: normal;
-    font-display: block;
+    font-display: swap;
 }
 
 /* =========================================
@@ -5905,122 +5905,20 @@ body.dark-mode .settings-aot-hint {
 }
 /* === END AWRAAD MOBILE CONSOLIDATED BATCH CSS === */
 
-
-/* =========================================================
-   ROYAL BLUE / NAVY + GOLD + SILVER GRADIENT PALETTE
-   ========================================================= */
-:root[data-aw-palette="royal-blue-silver-gold"]:not(.dark-mode) {
-    --aw-bg-gradient: linear-gradient(155deg, #F3F6FD 0%, #E3EAF8 48%, #D7DFEE 100%);
-    --aw-bg-gloss: radial-gradient(ellipse at 24% 8%, rgba(92, 148, 255, 0.24) 0%, rgba(214, 222, 235, 0.35) 38%, transparent 68%);
-    --aw-bg-gloss-secondary: radial-gradient(circle at 86% 86%, rgba(212, 175, 55, 0.18) 0%, rgba(185, 196, 212, 0.14) 45%, transparent 65%);
-    --aw-surface-card: linear-gradient(155deg, rgba(255, 255, 255, 0.90), rgba(235, 241, 252, 0.84));
-    --aw-surface-modal: rgba(248, 250, 255, 0.97);
-    --aw-border-subtle: rgba(16, 42, 86, 0.14);
-    --aw-border-gold: rgba(184, 142, 42, 0.56);
-    --aw-text-primary: #0E2244;
-    --aw-text-secondary: #2D456E;
-    --aw-text-muted: #586E92;
-    --aw-text-arabic: #0A1B38;
-    --aw-accent-gold: #9E7416;
-    --aw-pill-bg: rgba(18, 56, 115, 0.09);
-    --aw-control-bg: rgba(18, 56, 115, 0.06);
-    --aw-dock-bg: rgba(249, 251, 255, 0.94);
-    --aw-shadow-card: 0 10px 26px -12px rgba(12, 34, 72, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    --aw-gloss-opacity: 0.62;
+/* === AWRAAD_FULLSCREEN_NO_BOUNCE_START === */
+html {
+  height: 100%;
+  overscroll-behavior: none;
+  overscroll-behavior-y: none;
 }
-
-html.dark-mode[data-aw-palette="royal-blue-silver-gold"],
-body.dark-mode[data-aw-palette="royal-blue-silver-gold"] {
-    --aw-bg-gradient: linear-gradient(155deg, #061024 0%, #0D2349 42%, #143263 74%, #09162E 100%);
-    --aw-bg-gloss: radial-gradient(ellipse at 25% 6%, rgba(78, 148, 255, 0.30) 0%, rgba(203, 213, 225, 0.12) 34%, transparent 66%);
-    --aw-bg-gloss-secondary: radial-gradient(circle at 85% 86%, rgba(212, 175, 55, 0.22) 0%, rgba(148, 163, 184, 0.12) 48%, transparent 68%);
-    --aw-surface-card: linear-gradient(145deg, rgba(20, 48, 92, 0.78), rgba(9, 24, 52, 0.88));
-    --aw-surface-modal: linear-gradient(165deg, rgba(14, 34, 68, 0.98), rgba(7, 17, 36, 0.99));
-    --aw-border-subtle: rgba(203, 213, 225, 0.18);
-    --aw-border-gold: rgba(226, 188, 84, 0.62);
-    --aw-text-primary: #F4F7FC;
-    --aw-text-secondary: #CBD6EA;
-    --aw-text-muted: #98A9C7;
-    --aw-text-arabic: #FFF5D8;
-    --aw-accent-gold: #F2D37E;
-    --aw-pill-bg: rgba(212, 175, 55, 0.16);
-    --aw-control-bg: rgba(255, 255, 255, 0.08);
-    --aw-dock-bg: rgba(8, 20, 42, 0.95);
-    --aw-shadow-card: 0 14px 32px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(226, 232, 240, 0.16);
-    --aw-gloss-opacity: 1;
+body {
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  overscroll-behavior: none;
+  overscroll-behavior-y: none;
+  overflow-x: hidden;
 }
-
-/* === AW_UNIFIED_LINE_SPACING_START === */
-:root {
-  --aw-unified-lh: 3.2;
-}
-body .dua-entry,
-body .arabic-text,
-body .quran-ayat,
-body .urdu-text,
-body .urdu-text p,
-body .malfooz-text,
-body .translation-text,
-body .section-heading,
-body .section-heading.urdu-heading,
-body .muqaddima-subhead,
-body .rule-header,
-body .rule-desc,
-body .rule-body,
-body .ruled-text,
-body .continuous-inner p,
-body .continuous-inner li,
-body .continuous-inner td,
-body .continuous-inner th,
-body table td,
-body table th,
-body .shajara-table td,
-body .shajara-table th,
-body .intro-box,
-body .intro-box p,
-body .title-main,
-body .title-sub {
-  line-height: var(--aw-unified-lh) !important;
-}
-/* Keep compact UI bars, buttons & badges unaffected */
-header, nav, .bottom-nav, .nav-bar, .top-bar, button, .btn, .badge, input, select {
-  line-height: normal;
-}
-/* === AW_UNIFIED_LINE_SPACING_END === */
-
-/* === AW_DYNAMIC_TJ_LEGEND_CSS_START === */
-:root {
-  --aw-sc-blue: #1565C0;
-  --aw-sc-gray: #616161;
-  --aw-sc-pink: #D81B60;
-}
-body.dark-mode, html.dark-mode {
-  --aw-sc-blue: #64B5F6;
-  --aw-sc-gray: #B0BEC5;
-  --aw-sc-pink: #FF80AB;
-}
-.badge-red, .iqlaab-meem {
-  color: var(--aw-sc-red, #B71C1C) !important;
-  font-weight: 700;
-}
-.badge-green {
-  color: var(--aw-sc-green, #146C2E) !important;
-  font-weight: 700;
-}
-.badge-purple {
-  color: var(--aw-sc-purple, #5E1789) !important;
-  font-weight: 700;
-}
-.badge-blue {
-  color: var(--aw-sc-blue, #1565C0) !important;
-  font-weight: 700;
-}
-.badge-gray {
-  color: var(--aw-sc-gray, #616161) !important;
-  font-weight: 700;
-}
-.badge-pink, .noon-qutni {
-  color: var(--aw-sc-pink, #D81B60) !important;
-  font-weight: 700;
-}
-/* === AW_DYNAMIC_TJ_LEGEND_CSS_END === */
+/* === AWRAAD_FULLSCREEN_NO_BOUNCE_END === */
