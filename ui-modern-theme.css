@@ -908,13 +908,8 @@ body.awraad-modern-ui.aw-sacred-off .names-grid:not(.asma-nabi-grid) .name-card 
 }
 
 /* 2. Modern UI Arabic (Malfoozat Heading Golden #8c6d23) & Urdu (Malfoozat Box Text) */
-body.awraad-modern-ui {
-  --aw-text-arabic: #8c6d23 !important;
-}
-body.awraad-modern-ui.dark-mode,
-html.dark-mode body.awraad-modern-ui {
-  --aw-text-arabic: #D4AF37 !important;
-}
+/* --aw-text-arabic now driven dynamically by selected theme */
+/* dark --aw-text-arabic now driven by AWRAAD_THEME_TYPOGRAPHY_OPACITY_V1 */
 body.awraad-modern-ui .arabic-text,
 body.awraad-modern-ui .ruled-text,
 body.awraad-modern-ui .burdah-line,
@@ -1011,3 +1006,188 @@ body.awraad-modern-ui .aw-lh-default-lbl {
   cursor: pointer;
 }
 /* === AWRAAD_7_UPDATES_CSS_END === */
+
+/* === AWRAAD_THEME_TYPOGRAPHY_OPACITY_V1_START === */
+@media screen {
+  /* =====================================================================
+     1. DARK MODERN UI — Normal Arabic Text (#EFD687 - Warm Gold)
+     ===================================================================== */
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) {
+    --aw-text-arabic: #EFD687;
+  }
+
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .dua-entry,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .ruled-text,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .misra,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .hadith-text,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .poetry-lines,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .burdah-line,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .arabic-text,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .arabic,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) [lang="ar"],
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .awraad-line,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .name-card,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .nav-card,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .sub-nav-card,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .bismillah-header,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .ayat-sym,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) #settingsPreviewBox .preview-arabic-line {
+    color: #EFD687 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72) !important;
+  }
+
+  /* =====================================================================
+     2. DARK MODERN UI — Urdu Text & Ornate Parentheses Arabic Text (#FDFFF9)
+     ===================================================================== */
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .quran-ayat,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .ruled-text.quran-ayat,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .malfooz-ayat,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .ayah-bracket,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .aw-ornate-text,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .aw-ornate-text .ayat-sym,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .quran-ayat .ayat-sym,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .urdu-text,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .urdu-text p,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .urdu,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .urdu-sub,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .nav-card .urdu-sub,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .sub-nav-card .urdu-sub,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .section-heading.urdu-heading,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .section-heading.urdu-heading .no-tajweed,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .translation,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .translation-text,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .malfooz-card,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .malfooz-text,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .malfooz-topic,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .malfooz-note,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .daily-malfooz-text,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .muqaddima-urdu,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .muqaddima-urdu p,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .muqaddima-list li,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .muqaddima-subhead,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .dua-note,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .title-sub,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .rule-desc,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .rule-body,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .intro-box,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .aw-urdu-auto,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .ruled-text.aw-urdu-auto,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .section-heading.aw-urdu-auto,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .section-heading .aw-urdu-auto,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) #settingsPreviewBox .preview-urdu-line,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) #previewUrduLine,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) [lang="ur"] {
+    color: #FDFFF9 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72) !important;
+  }
+
+  /* =====================================================================
+     3. LIGHT MODERN UI — Both Arabic Text (Normal + Ornate Parentheses)
+        Uses Selected Palette's Dark Half Color (--aw-light-arabic = swatchNight)
+     ===================================================================== */
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) {
+    --aw-text-arabic: var(--aw-light-arabic, #0B3A2E);
+  }
+
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .dua-entry,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .ruled-text,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .misra,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .hadith-text,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .poetry-lines,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .burdah-line,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .arabic-text,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .arabic,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) [lang="ar"],
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .awraad-line,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .name-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .nav-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .sub-nav-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .bismillah-header,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .quran-ayat,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .ruled-text.quran-ayat,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .malfooz-ayat,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .ayah-bracket,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .aw-ornate-text,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .ayat-sym,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) #settingsPreviewBox .preview-arabic-line {
+    color: var(--aw-light-arabic, #0B3A2E) !important;
+    text-shadow: none !important;
+  }
+
+  /* Keep Urdu text readable in Light Modern UI */
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .urdu-text,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .urdu-text p,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .urdu,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .malfooz-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .malfooz-text,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .daily-malfooz-text,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .muqaddima-urdu,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .muqaddima-urdu p,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .dua-note,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .title-sub,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .ruled-text.aw-urdu-auto,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .aw-urdu-auto,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) #settingsPreviewBox .preview-urdu-line,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) #previewUrduLine {
+    color: var(--aw-text-primary, #1B2624) !important;
+  }
+
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .nav-card .urdu-sub,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .sub-nav-card .urdu-sub {
+    color: var(--aw-text-secondary, #3B584E) !important;
+  }
+
+  /* Keep hover state legible on Index/Sub-Index cards */
+  body.awraad-modern-ui:not(.custom-bg-active) .nav-card:hover,
+  body.awraad-modern-ui:not(.custom-bg-active) .sub-nav-card:hover {
+    color: #FFFFFF !important;
+  }
+  body.awraad-modern-ui:not(.custom-bg-active) .nav-card:hover .urdu-sub,
+  body.awraad-modern-ui:not(.custom-bg-active) .sub-nav-card:hover .urdu-sub {
+    color: #F6E6B4 !important;
+  }
+
+  /* Keep Sacred Name OFF toggle inheriting cleanly */
+  body.awraad-modern-ui.aw-sacred-off .allah-name,
+  body.awraad-modern-ui.aw-sacred-off .prophet-name,
+  body.awraad-modern-ui.aw-sacred-off .asma-nabi-grid .name-card .salawat {
+    color: inherit !important;
+  }
+
+  /* =====================================================================
+     4. LIGHT MODERN UI — Lower Box & Card Opacity so Theme Gradient Shines
+     ===================================================================== */
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .dua-entry,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .durood-repeat-box,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .fourteen-times-box,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .burdah-green-block,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .abyat-box,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .malfooz-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .daily-malfooz-container,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .nav-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .sub-nav-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .name-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .screen-header,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .title-box,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .section-heading,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .timer-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .intro-box,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .rule-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .continue-reading-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .shijra-table,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .awraad-theme-banner {
+    background: rgba(255, 255, 255, 0.42) !important;
+  }
+
+  /* Keep .dua-entry inside tables transparent (no double-boxing) */
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .shijra-table .dua-entry {
+    background: transparent !important;
+  }
+
+  /* Live Preview Box in Settings also shows translucent Light Theme effect */
+  body.awraad-modern-ui:not(.dark-mode) #settingsPreviewBox,
+  body.awraad-modern-ui:not(.dark-mode) .settings-preview-box {
+    background: linear-gradient(rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.38)), var(--aw-bg-gradient) !important;
+  }
+}
+/* === AWRAAD_THEME_TYPOGRAPHY_OPACITY_V1_END === */

@@ -19,7 +19,7 @@ var bc=typeof Map!=='undefined'?new Map():null;
 function gBg(nd){if(!nd||nd===document.documentElement)return base;if(bc&&bc.has(nd))return bc.get(nd);var c=(nd===document.body)?base.slice():gBg(nd.parentElement).slice(),cs=getComputedStyle(nd),m=cs.backgroundColor.match(/rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);if(m){var a=m[4]===undefined?1:parseFloat(m[4]);if(a>=.08&&nd!==document.body)c=bl([+m[1],+m[2],+m[3]],c,a)}if(!nd.classList||!nd.classList.contains('ruled-text')){var gc=pLg(cs.backgroundImage);if(gc)c=bl(gc,c,gc[3])}if(bc)bc.set(nd,c);return c}
 var tw=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(n.nodeType===1){if(n.matches&&n.matches(SK))return NodeFilter.FILTER_REJECT;if(n.hidden||(n.style&&n.style.display==='none'))return NodeFilter.FILTER_REJECT;if(n!==document.body&&n.offsetParent===null&&getComputedStyle(n).position!=='fixed')return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_SKIP}return(n.nodeValue&&n.nodeValue.trim())?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}},false);
 var fx=[],tn;
-while((tn=tw.nextNode())){var el=tn.parentElement;if(!el||el._awScV===_ver)continue;el._awScV=_ver;var cs=getComputedStyle(el);if(cs.visibility==='hidden')continue;var fg=pRgb(cs.color);if(!fg)continue;var eb=gBg(el),eh=toHsl(eb),ed=lum(eb)<.34,ef=fam(eh),fh=toHsl(fg),ff=fam(fh),dh=Math.min(Math.abs(fh[0]-eh[0]),360-Math.abs(fh[0]-eh[0])),rt=cr(fg,eb);if(((ef!=='neutral'&&ff!=='neutral')&&(ff===ef||dh<=50))||(fh[1]>=.16&&rt<5.4)||rt<4.5){fx.push([el,ff==='neutral'?(ed?'#FFFDF7':'#0B141A'):pMet(fh,ef,ed),ed])}}
+while((tn=tw.nextNode())){var el=tn.parentElement;if(!el||el._awScV===_ver)continue;el._awScV=_ver;/* AW_SC_EXEMPT_V1_START */if(el.matches&&el.matches('.dua-entry,.ruled-text,.misra,.quran-ayat,.malfooz-ayat,.ayah-bracket,.ayat-sym,.hadith-text,.poetry-lines,.burdah-line,.arabic-text,.arabic,[lang="ar"],.awraad-line,.name-card,.nav-card,.sub-nav-card,.bismillah-header,.urdu-text,.urdu,.urdu-sub,.urdu-heading,.translation,.translation-text,.malfooz-card,.malfooz-text,.malfooz-topic,.malfooz-note,.daily-malfooz-text,.muqaddima-urdu,.muqaddima-list,.muqaddima-subhead,.dua-note,.title-sub,.rule-desc,.rule-body,.intro-box,.aw-urdu-auto,.aw-ornate-text,.preview-arabic-line,.preview-urdu-line,#previewUrduLine'))continue;if(el.closest&&!el.matches('.allah-name,.prophet-name,.shaykh-name,.jazooli-name,[class*="tajweed-"],.noon-qutni')&&el.closest('.urdu-text,.muqaddima-urdu,.malfooz-text,.quran-ayat,.malfooz-ayat,.aw-ornate-text,.aw-urdu-auto'))continue;/* AW_SC_EXEMPT_V1_END */var cs=getComputedStyle(el);if(cs.visibility==='hidden')continue;var fg=pRgb(cs.color);if(!fg)continue;var eb=gBg(el),eh=toHsl(eb),ed=lum(eb)<.34,ef=fam(eh),fh=toHsl(fg),ff=fam(fh),dh=Math.min(Math.abs(fh[0]-eh[0]),360-Math.abs(fh[0]-eh[0])),rt=cr(fg,eb);if(((ef!=='neutral'&&ff!=='neutral')&&(ff===ef||dh<=50))||(fh[1]>=.16&&rt<5.4)||rt<4.5){fx.push([el,ff==='neutral'?(ed?'#FFFDF7':'#0B141A'):pMet(fh,ef,ed),ed])}}
 for(var k=0;k<fx.length;k++){var it=fx[k],t=it[0];if(!t.hasAttribute('data-aw-oc')){t.setAttribute('data-aw-oc',t.style.color||'');t.setAttribute('data-aw-ot',t.style.textShadow||'')}t.style.setProperty('color',it[1],'important');t.style.setProperty('text-shadow',it[2]?'0 1px 2px rgba(0,0,0,0.85)':'none','important');t.setAttribute('data-aw-sc','1')}
 }
 function kick(){if(_raf)return;_raf=requestAnimationFrame(function(){_raf=0;scan(false)})}
@@ -30,7 +30,7 @@ var mp=(dk?{'red-purple':['#F8E18E','#72F2A1','#F6C98E'],'green':['#FF949E','#F8
 var sc={'--aw-sc-red':mp[0],'--aw-sc-green':mp[1],'--aw-sc-purple':mp[2]};
 r.style.setProperty('--aw-sc-red',mp[0]);r.style.setProperty('--aw-sc-green',mp[1]);r.style.setProperty('--aw-sc-purple',mp[2]);
 var tk=pal[mode]||{};if(tk['--aw-bg-gradient']&&!localStorage.getItem('app_custom_bg'))r.style.background=tk['--aw-bg-gradient'];else r.style.removeProperty('background');
-try{localStorage.setItem('awraad_instant_boot_v1',JSON.stringify({id:pal.id,dark:dk,hue:f,tokens:tk,sc:sc}))}catch(e){}
+/* AW_BOOT_SYNC_V1_START */var tkBoot=Object.assign({},tk);var awLightAr=(pal&&pal.swatchNight)?pal.swatchNight:'#0B3A2E';tkBoot['--aw-light-arabic']=awLightAr;tkBoot['--aw-dark-arabic']='#EFD687';tkBoot['--aw-dark-ornate-urdu']='#FDFFF9';if(!dk){tkBoot['--aw-text-arabic']=awLightAr;tkBoot['--aw-surface-card']='rgba(255, 255, 255, 0.42)';}else{tkBoot['--aw-text-arabic']='#EFD687';}try{localStorage.setItem('awraad_instant_boot_v1',JSON.stringify({id:pal.id,dark:dk,hue:f,tokens:tkBoot,sc:sc}))}catch(e){}/* AW_BOOT_SYNC_V1_END */
 _ver++;if(document.body)scan(true);
 };
 document.addEventListener('DOMContentLoaded',function(){scan(false)});
@@ -1391,6 +1391,18 @@ function getSequencePaletteIndex(now) {
         Object.keys(tokens).forEach(function (k) {
             root.style.setProperty(k, tokens[k]);
         });
+        /* AW_THEME_COLORS_APPLY_V1_START */
+        var awLightArabic = (palette && palette.swatchNight) ? palette.swatchNight : '#0B3A2E';
+        root.style.setProperty('--aw-light-arabic', awLightArabic);
+        root.style.setProperty('--aw-dark-arabic', '#EFD687');
+        root.style.setProperty('--aw-dark-ornate-urdu', '#FDFFF9');
+        if (mode === 'day') {
+            root.style.setProperty('--aw-text-arabic', awLightArabic);
+            root.style.setProperty('--aw-surface-card', 'rgba(255, 255, 255, 0.42)');
+        } else {
+            root.style.setProperty('--aw-text-arabic', '#EFD687');
+        }
+        /* AW_THEME_COLORS_APPLY_V1_END */
         if (typeof window.awApplySmartContrast === 'function') window.awApplySmartContrast(palette, mode);
 
         // Sync dark-mode class so Tajweed night colors stay bright & readable
@@ -1963,3 +1975,121 @@ function getSequencePaletteIndex(now) {
   setTimeout(injectVerifiedControls, 1500);
 })();
 /* === AWRAAD_7_UPDATES_JS_END === */
+
+/* === AWRAAD_ORNATE_URDU_TAGGER_V1_START === */
+(function () {
+  var URDU_RE = /[\u0679\u067E\u0686\u0688\u0691\u0698\u06A9\u06AF\u06BA\u06BE\u06C1\u06CC\u06D2]/;
+  var rafId = 0;
+
+  function tagOrnateAndUrdu() {
+    if (!document.body) return;
+
+    // 1. Tag Urdu text inside generic containers (e.g., Shajara translations & Urdu headings)
+    var candidates = document.querySelectorAll(
+      '.ruled-text.no-tajweed, .section-heading, .section-heading > .no-tajweed, .dua-note, .title-sub, .rule-body, .rule-desc, .intro-box'
+    );
+    for (var i = 0; i < candidates.length; i++) {
+      var el = candidates[i];
+      if (el.classList.contains('aw-urdu-auto')) continue;
+      if (el.classList.contains('quran-ayat') || el.classList.contains('malfooz-ayat')) continue;
+      if (el.querySelector && el.querySelector('.quran-ayat, .malfooz-ayat')) continue;
+      var txt = el.textContent || '';
+      if (URDU_RE.test(txt)) {
+        el.classList.add('aw-urdu-auto');
+      }
+    }
+
+    // 2. Ensure any existing ornate-parentheses wrappers get .aw-ornate-text
+    var knownOrnate = document.querySelectorAll('.quran-ayat, .malfooz-ayat');
+    for (var j = 0; j < knownOrnate.length; j++) {
+      knownOrnate[j].classList.add('aw-ornate-text');
+    }
+
+    // 3. Catch any sibling .ayah-bracket ﴿ ... ﴾ range not already inside .quran-ayat / .malfooz-ayat / .aw-ornate-text
+    var brackets = document.querySelectorAll('.ayah-bracket');
+    for (var b = 0; b < brackets.length; b++) {
+      var br = brackets[b];
+      if (br.closest('.aw-ornate-text')) continue;
+      if ((br.textContent || '').indexOf('\uFD3E') !== -1 && br.parentNode) {
+        var nodes = [br];
+        var cur = br.nextSibling;
+        var foundClose = false;
+        while (cur) {
+          nodes.push(cur);
+          if (cur.nodeType === 1 && cur.classList && cur.classList.contains('ayah-bracket') && (cur.textContent || '').indexOf('\uFD3F') !== -1) {
+            foundClose = true;
+            break;
+          }
+          if (cur.nodeType === 3 && (cur.nodeValue || '').indexOf('\uFD3F') !== -1) {
+            foundClose = true;
+            break;
+          }
+          cur = cur.nextSibling;
+        }
+        if (foundClose) {
+          var wrap = document.createElement('span');
+          wrap.className = 'aw-ornate-text';
+          br.parentNode.insertBefore(wrap, br);
+          for (var n = 0; n < nodes.length; n++) wrap.appendChild(nodes[n]);
+        }
+      }
+    }
+
+    // 4. Catch any raw ﴿...﴾ inside plain text nodes not already inside .aw-ornate-text
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || node.nodeValue.indexOf('\uFD3E') === -1) return NodeFilter.FILTER_REJECT;
+        var p = node.parentElement;
+        if (!p || p.closest('script,style,textarea,.aw-ornate-text,.quran-ayat,.malfooz-ayat')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    }, false);
+    var textNodes = [];
+    var tn;
+    while ((tn = tw.nextNode())) textNodes.push(tn);
+    for (var t = 0; t < textNodes.length; t++) {
+      var node = textNodes[t];
+      var val = node.nodeValue;
+      var parts = val.split(/(\uFD3E[^\uFD3F]*\uFD3F)/g);
+      if (parts.length > 1 && node.parentNode) {
+        var frag = document.createDocumentFragment();
+        for (var k = 0; k < parts.length; k++) {
+          if (!parts[k]) continue;
+          if (parts[k].charAt(0) === '\uFD3E' && parts[k].charAt(parts[k].length - 1) === '\uFD3F') {
+            var sp = document.createElement('span');
+            sp.className = 'aw-ornate-text';
+            sp.textContent = parts[k];
+            frag.appendChild(sp);
+          } else {
+            frag.appendChild(document.createTextNode(parts[k]));
+          }
+        }
+        node.parentNode.replaceChild(frag, node);
+      }
+    }
+  }
+
+  function scheduleTag() {
+    if (rafId) return;
+    rafId = requestAnimationFrame(function () {
+      rafId = 0;
+      tagOrnateAndUrdu();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', tagOrnateAndUrdu);
+  } else {
+    tagOrnateAndUrdu();
+  }
+  window.addEventListener('pageshow', scheduleTag);
+  if (typeof MutationObserver !== 'undefined') {
+    var mo = new MutationObserver(scheduleTag);
+    var startMo = function () {
+      if (document.body) mo.observe(document.body, { childList: true, subtree: true });
+    };
+    if (document.body) startMo();
+    else document.addEventListener('DOMContentLoaded', startMo);
+  }
+})();
+/* === AWRAAD_ORNATE_URDU_TAGGER_V1_END === */
