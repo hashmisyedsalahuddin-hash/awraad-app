@@ -9605,9 +9605,18 @@
         }
     }
 
+    let autoScrollMaxY = 0;
+    let autoScrollMaxCheckTs = 0;
+
+    function refreshAutoScrollMaxY(nowTs) {
+        autoScrollMaxY = Math.max(0, Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - window.innerHeight);
+        autoScrollMaxCheckTs = nowTs || performance.now();
+    }
+
     function stopAutoScroll(markPaused) {
         autoScrollRunning = false;
         autoScrollPaused = Boolean(markPaused);
+        document.documentElement.classList.remove('aw-autoscrolling');
         if (autoScrollRaf) {
             cancelAnimationFrame(autoScrollRaf);
             autoScrollRaf = null;
@@ -9615,6 +9624,9 @@
         autoScrollLastTs = 0;
         autoScrollCarry = 0;
         syncAutoScrollUI();
+        if (typeof scheduleSyncReadingProgress === 'function') {
+            scheduleSyncReadingProgress();
+        }
     }
     window.awraadStopAutoScroll = function() { stopAutoScroll(false); };
 
@@ -9627,14 +9639,16 @@
         const dtSec = Math.min(0.1, (ts - autoScrollLastTs) / 1000);
         autoScrollLastTs = ts;
 
-        // Proportional speed: 1x = 32 px/sec (0.1x = 3.2 px/sec, 10x = 320 px/sec)
         const pxPerSec = 32 * autoScrollSpeed;
         autoScrollCarry += pxPerSec * dtSec;
         const stepPx = Math.floor(autoScrollCarry);
         if (stepPx >= 1) {
             autoScrollCarry -= stepPx;
-            const maxScroll = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - window.innerHeight;
-            if (window.scrollY >= maxScroll - 2) {
+            const curY = window.scrollY || window.pageYOffset || 0;
+            if (curY >= autoScrollMaxY - 48 || (ts - autoScrollMaxCheckTs) > 1200) {
+                refreshAutoScrollMaxY(ts);
+            }
+            if (curY >= autoScrollMaxY - 2) {
                 stopAutoScroll(false);
                 showQuickToast('Page mukammal ho gaya');
                 return;
@@ -9654,6 +9668,8 @@
         autoScrollPaused = false;
         autoScrollLastTs = 0;
         autoScrollCarry = 0;
+        refreshAutoScrollMaxY(performance.now());
+        document.documentElement.classList.add('aw-autoscrolling');
         syncAutoScrollUI();
         autoScrollRaf = requestAnimationFrame(autoScrollStep);
     }
@@ -10007,6 +10023,8 @@
 
         let rafTicking = false;
         let lastTopBtnVisible = false;
+        let lastPctRendered = -1;
+        let lastAutoProgressSyncTs = 0;
 
         function onScrollFrame() {
             rafTicking = false;
@@ -10015,8 +10033,12 @@
                 cachedMaxScrollY = Math.max(0, Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - window.innerHeight);
             }
             const pct = cachedMaxScrollY > 20 ? Math.min(100, Math.max(0, (currY / cachedMaxScrollY) * 100)) : 0;
+            const roundedPct = Math.round(pct * 2) / 2;
 
-            if (progressFill) progressFill.style.width = pct.toFixed(1) + '%';
+            if (progressFill && roundedPct !== lastPctRendered) {
+                lastPctRendered = roundedPct;
+                progressFill.style.width = roundedPct + '%';
+            }
             const showTop = currY > 360;
             if (scrollTopBtn && showTop !== lastTopBtnVisible) {
                 lastTopBtnVisible = showTop;
@@ -10027,7 +10049,15 @@
             }
 
             if (!resumeRestoreActive || userInteractedSinceLoad) {
-                scheduleSyncReadingProgress();
+                if (autoScrollRunning) {
+                    const nowTs = performance.now();
+                    if (nowTs - lastAutoProgressSyncTs > 1500) {
+                        lastAutoProgressSyncTs = nowTs;
+                        scheduleSyncReadingProgress();
+                    }
+                } else {
+                    scheduleSyncReadingProgress();
+                }
             }
         }
 
@@ -11201,6 +11231,7 @@
         var bSpans = document.querySelectorAll('.urdu-text span[style*="color"], .urdu-text span[data-tj-cls]');
         for (var k = 0; k < bSpans.length; k++) {
           var bs = bSpans[k];
+          if (bs.getAttribute('data-lock-color') || bs.classList.contains('rub-el-hizb') || bs.classList.contains('rub-el-hizb-note')) continue;
           var btxt = (bs.textContent || '').trim();
           var bcls = bs.getAttribute('data-tj-cls');
           if (!bcls) {
@@ -11243,7 +11274,8 @@
   try {
     // PART 1: ONE-SHOT SPACING NORMALIZER (ZERO SUBTREE MUTATION OBSERVER!)
     var STAR_RE = /^[*٭✱✳✴]+$/;
-    var END_SYM_RE = /[۝۞❀]/;
+    var END_SYM_RE = /[۝❀]/;
+    var WAQF_SYM_RE = /[ؕۙۚۖۗۘۛ]/;
 
     function getPrevTextNode(node, boundary) {
       var cur = node;
@@ -11325,8 +11357,8 @@
             nextT.nodeValue = nextT.nodeValue.replace(/^[\s\u00A0\u2060]+/, ' ');
             if (!/^ /.test(nextT.nodeValue)) nextT.nodeValue = ' ' + nextT.nodeValue;
           }
-        } else if (END_SYM_RE.test(stxt)) {
-          sym.classList.add('aw-sym-end');
+        } else if (END_SYM_RE.test(stxt) || WAQF_SYM_RE.test(stxt)) {
+          sym.classList.add(WAQF_SYM_RE.test(stxt) ? 'aw-sym-waqf' : 'aw-sym-end');
           sym.classList.remove('aw-sym-star');
           if (prevT) {
             prevT.nodeValue = prevT.nodeValue.replace(/[\s\u00A0\u2060]+$/, '') + '\u2060';
@@ -11345,13 +11377,13 @@
       while ((tn = tw.nextNode())) {
         if (!tn.nodeValue || !END_SYM_RE.test(tn.nodeValue)) continue;
         var pe = tn.parentElement;
-        if (pe && pe.closest && pe.closest('.ayat-sym, script, style, textarea, input, select, option, button')) continue;
+        if (pe && pe.closest && pe.closest('.ayat-sym, .rub-el-hizb, .rub-el-hizb-note, script, style, textarea, input, select, option, button')) continue;
         toWrap.push(tn);
       }
       for (var i = 0; i < toWrap.length; i++) {
         var node = toWrap[i];
         if (!node.parentNode) continue;
-        var parts = node.nodeValue.split(/([۝۞❀]+)/);
+        var parts = node.nodeValue.split(/([۝❀]+)/);
         if (parts.length < 2) continue;
         var frag = document.createDocumentFragment();
         for (var j = 0; j < parts.length; j++) {
@@ -11392,8 +11424,8 @@
             nextT.nodeValue = nextT.nodeValue.replace(/^[\s\u00A0\u2060]+/, ' ');
             if (!/^ /.test(nextT.nodeValue)) nextT.nodeValue = ' ' + nextT.nodeValue;
           }
-        } else if (END_SYM_RE.test(stxt)) {
-          sym.classList.add('aw-sym-end');
+        } else if (END_SYM_RE.test(stxt) || WAQF_SYM_RE.test(stxt)) {
+          sym.classList.add(WAQF_SYM_RE.test(stxt) ? 'aw-sym-waqf' : 'aw-sym-end');
           sym.classList.remove('aw-sym-star');
           if (prevT) {
             prevT.nodeValue = prevT.nodeValue.replace(/[\s\u00A0\u2060]+$/, '') + '\u2060';

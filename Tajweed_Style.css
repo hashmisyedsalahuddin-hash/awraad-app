@@ -6225,3 +6225,157 @@ html.dark-mode, body.dark-mode, html.custom-bg-dark, body.custom-bg-dark {
   }
 }
 /* === AWRAAD_SPACING_AND_OLD_TAJWEED_V2_END === */
+
+/* === AW_BASHAIR_AND_SCROLL_FIX_V1_START === */
+.index-section { display: none; }
+.index-section.active { display: block; }
+.bashair-hidden-trigger { display: none !important; }
+.bashair-nowrap { white-space: nowrap !important; }
+
+.bashair-urdu-block {
+  font-size: 22px;
+  line-height: 2.2;
+  text-align: justify;
+  margin: 20px 0;
+  padding: 0 10px;
+}
+.bashair-h3 {
+  color: #8c6d23;
+  font-size: 24px;
+  margin: 25px 0 8px 0;
+  border-bottom: 1px dashed #c59b27;
+  padding-bottom: 5px;
+}
+body.dark-mode .bashair-h3 {
+  color: #e6c670;
+  border-bottom-color: rgba(230, 198, 112, 0.45);
+}
+.bashair-p { margin: 0 0 15px 0; }
+.bashair-p-lead { margin: 15px 0 12px 0; font-weight: bold; }
+.bashair-p-end { margin-top: 25px; }
+.bashair-title-sub { margin-bottom: 25px; }
+
+.bashair-default-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 35px;
+  margin-bottom: 30px;
+}
+.bashair-nav-card {
+  text-decoration: none;
+  background-color: #faf4e5;
+  border: 2px solid #c59b27;
+  border-radius: 8px;
+  padding: 22px 15px;
+  text-align: center;
+  color: #1a365d;
+  font-family: 'Amiri', serif;
+  font-size: 26px;
+  font-weight: bold;
+}
+.bashair-nav-sub {
+  font-size: 19px;
+  color: #666666;
+  display: block;
+  margin-top: 8px;
+  font-weight: normal;
+}
+body.dark-mode .bashair-nav-card {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #f3e6c2;
+  border-color: rgba(212, 175, 55, 0.55);
+}
+body.dark-mode .bashair-nav-sub {
+  color: #c5d0d8;
+}
+
+/* Authentic 8-Pointed Geometric Rub el Hizb (۞) in Distinct Silver */
+.rub-el-hizb {
+  font-family: 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
+  font-size: 1.08em !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  color: #7A8694 !important;
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.22) !important;
+  margin: 0 0.24em !important;
+  padding: 0 !important;
+  display: inline !important;
+  white-space: nowrap !important;
+  vertical-align: -0.04em !important;
+  opacity: 1 !important;
+}
+body.dark-mode .rub-el-hizb,
+html.dark-mode .rub-el-hizb {
+  color: #D0D8E0 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72) !important;
+}
+
+/* Ihtiyaat Silver Explanation Text */
+.rub-el-hizb-note {
+  color: #6E7A88 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.16) !important;
+  opacity: 1 !important;
+}
+body.dark-mode .rub-el-hizb-note,
+html.dark-mode .rub-el-hizb-note {
+  color: #D0D8E0 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.70) !important;
+}
+
+/* Uniform 0.28em Ayat & Tight 0.14em Waqf Spacing in Bashair (No Justify Gap) */
+.dua-entry.bashair-text {
+  word-spacing: 0.06em !important;
+  contain: layout style;
+}
+.bashair-text .ayat-sym.aw-sym-end {
+  margin: 0 !important;
+  margin-inline-start: 0.28em !important;
+  margin-inline-end: 0 !important;
+  padding: 0 !important;
+  display: inline !important;
+  white-space: nowrap !important;
+  vertical-align: baseline !important;
+  font-size: 0.78em !important;
+}
+.bashair-text .ayat-sym.aw-sym-waqf {
+  margin: 0 !important;
+  margin-inline-start: 0.14em !important;
+  margin-inline-end: 0 !important;
+  padding: 0 !important;
+  display: inline !important;
+  white-space: nowrap !important;
+  vertical-align: baseline !important;
+  font-size: 0.74em !important;
+}
+
+/* Uniform Surah Reference Brackets */
+.bashair-ref {
+  display: inline !important;
+  font-size: 0.60em !important;
+  font-weight: 400 !important;
+  line-height: inherit !important;
+  margin-inline-start: 0.30em !important;
+  color: #8C6208 !important;
+  opacity: 0.92 !important;
+}
+body.dark-mode .bashair-ref,
+html.dark-mode .bashair-ref {
+  color: #D9BE76 !important;
+  opacity: 0.92 !important;
+}
+
+/* Consistent Arabic Font Color for .no-tajweed Words inside Bashair Duroods */
+.bashair-text .no-tajweed:not(.ayat-sym):not(.rub-el-hizb):not(.bashair-ref) {
+  color: inherit !important;
+}
+
+/* Zero-Lag Auto-Scroll */
+html.aw-autoscrolling *,
+html.aw-autoscrolling *::before,
+html.aw-autoscrolling *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* === AW_BASHAIR_AND_SCROLL_FIX_V1_END === */
