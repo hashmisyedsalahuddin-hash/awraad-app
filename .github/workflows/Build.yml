@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   check-bundle:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       exists: ${{ steps.check.outputs.exists }}
     steps:
@@ -34,7 +34,7 @@ jobs:
   build-and-deploy:
     needs: check-bundle
     if: needs.check-bundle.outputs.exists == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v5
@@ -96,7 +96,7 @@ jobs:
 
       - name: Ensure Uncropped App Icon & Delete Old Native Splashes
         run: |
-          sudo apt-get update && sudo apt-get install -y imagemagick
+          if ! command -v convert >/dev/null 2>&1; then sudo apt-get update && sudo apt-get install -y imagemagick; fi
 
           rm -f assets/full_splash.png assets/splash.png assets/splash-dark.png
 
