@@ -107,3 +107,34 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   } catch(e){}
 })();
 /* === AW_SMART_TAJWEED_BOOT_END === */
+/* === AW_SACRED_TAJWEED_BOOT_SYNC_V1_START === */
+(function () {
+  try {
+    var d = document.documentElement;
+    var ls = window.localStorage;
+    if (!ls) return;
+    var sacredOff = ls.getItem('awraad_sacred_name_color') !== 'on';
+    var hasCustomBg = !!ls.getItem('app_custom_bg');
+    var tjPref = ls.getItem('app_tajweed_colors');
+    var tjOff = (tjPref === null) ? !hasCustomBg : (tjPref === 'false');
+    d.classList.toggle('aw-sacred-off', sacredOff);
+    d.classList.toggle('tajweed-colors-off', tjOff);
+    var syncBody = function (b) {
+      if (!b) return;
+      b.classList.toggle('aw-sacred-off', sacredOff);
+      b.classList.toggle('tajweed-colors-off', tjOff);
+    };
+    if (document.body) {
+      syncBody(document.body);
+    } else if (typeof MutationObserver !== 'undefined') {
+      var mo = new MutationObserver(function () {
+        if (document.body) {
+          syncBody(document.body);
+          mo.disconnect();
+        }
+      });
+      mo.observe(d, { childList: true });
+    }
+  } catch (e) {}
+})();
+/* === AW_SACRED_TAJWEED_BOOT_SYNC_V1_END === */

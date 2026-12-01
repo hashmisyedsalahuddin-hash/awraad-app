@@ -1191,3 +1191,95 @@ body.awraad-modern-ui .aw-lh-default-lbl {
   }
 }
 /* === AWRAAD_THEME_TYPOGRAPHY_OPACITY_V1_END === */
+
+/* === AWRAAD_SACRED_QUTNI_IQLAB_V1_START === */
+@media screen {
+  /* -----------------------------------------------------------------------
+     1. Word-Lock & Wasl Wrappers (Noon-e-Qutni / Iqlaab base word letters)
+        Always inherit the active theme Arabic color in Light & Dark modes.
+     ----------------------------------------------------------------------- */
+  body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .word-lock,
+  body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .tajweed-force-fix,
+  body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .wasl-wrapper {
+    color: inherit !important;
+    text-shadow: inherit !important;
+  }
+
+  /* -----------------------------------------------------------------------
+     2. Sacred Names (Allah, Lillah, Allahumma, Muhammad SAW)
+        - Toggle OFF (default): inherit exact Light (swatchNight) / Dark (#EFD687)
+          / Dark Ornate (#FDFFF9) / Urdu text color with zero Smart Contrast override.
+        - Toggle ON: display theme-aware --aw-sc-red / --aw-sc-green cleanly.
+     ----------------------------------------------------------------------- */
+  html.aw-sacred-off body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .allah-name,
+  body.awraad-modern-ui.aw-sacred-off:not(.custom-bg-active):not(.custom-text-active) .allah-name,
+  html.aw-sacred-off body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .prophet-name,
+  body.awraad-modern-ui.aw-sacred-off:not(.custom-bg-active):not(.custom-text-active) .prophet-name,
+  html.aw-sacred-off body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .asma-nabi-grid .name-card,
+  body.awraad-modern-ui.aw-sacred-off:not(.custom-bg-active):not(.custom-text-active) .asma-nabi-grid .name-card,
+  html.aw-sacred-off body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .asma-nabi-grid .name-card .salawat,
+  body.awraad-modern-ui.aw-sacred-off:not(.custom-bg-active):not(.custom-text-active) .asma-nabi-grid .name-card .salawat,
+  html.aw-sacred-off body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .names-grid:not(.asma-nabi-grid) .name-card,
+  body.awraad-modern-ui.aw-sacred-off:not(.custom-bg-active):not(.custom-text-active) .names-grid:not(.asma-nabi-grid) .name-card {
+    color: inherit !important;
+    text-shadow: inherit !important;
+  }
+
+  html:not(.aw-sacred-off) body.awraad-modern-ui:not(.aw-sacred-off):not(.custom-bg-active):not(.custom-text-active) .allah-name {
+    color: var(--aw-sc-red, #B71C1C) !important;
+  }
+  html:not(.aw-sacred-off) body.awraad-modern-ui:not(.aw-sacred-off):not(.custom-bg-active):not(.custom-text-active) .prophet-name {
+    color: var(--aw-sc-green, #146C2E) !important;
+  }
+
+  /* -----------------------------------------------------------------------
+     3. TAJWEED OFF (Light & Dark Modern UI)
+        Full Noon-e-Qutni word + نِ AND full Iqlaab word + ۢ + all Tajweed spans
+        inherit exact active Arabic theme color (#EFD687 / #FDFFF9 / swatchNight).
+     ----------------------------------------------------------------------- */
+  html.tajweed-colors-off body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .noon-qutni,
+  body.awraad-modern-ui.tajweed-colors-off:not(.custom-bg-active):not(.custom-text-active) .noon-qutni,
+  html.tajweed-colors-off body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) [class*="tajweed-"],
+  body.awraad-modern-ui.tajweed-colors-off:not(.custom-bg-active):not(.custom-text-active) [class*="tajweed-"] {
+    color: inherit !important;
+    text-shadow: inherit !important;
+  }
+
+  /* -----------------------------------------------------------------------
+     4. TAJWEED ON (Light & Dark Modern UI)
+        Noon-e-Qutni & Iqlaab rule spans show exact Qaida colors cleanly;
+        Smart Contrast automatically adapts any span that clashes with theme hue.
+     ----------------------------------------------------------------------- */
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .noon-qutni:not(.no-tajweed) {
+    color: #A52012 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+  }
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .tajweed-iqlab:not(.no-tajweed) {
+    color: #0000B8 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+  }
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .tajweed-iqlab-meem:not(.no-tajweed) {
+    color: #9E3C00 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+  }
+
+  html:not(.tajweed-colors-off) body.awraad-modern-ui.dark-mode:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .noon-qutni:not(.no-tajweed) {
+    color: #F9958B !important;
+    opacity: 1 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78) !important;
+  }
+  html:not(.tajweed-colors-off) body.awraad-modern-ui.dark-mode:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-iqlab:not(.no-tajweed) {
+    color: #90B8FF !important;
+    opacity: 1 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78) !important;
+  }
+  html:not(.tajweed-colors-off) body.awraad-modern-ui.dark-mode:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-iqlab-meem:not(.no-tajweed) {
+    color: #FFB585 !important;
+    opacity: 1 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78) !important;
+  }
+}
+/* === AWRAAD_SACRED_QUTNI_IQLAB_V1_END === */
