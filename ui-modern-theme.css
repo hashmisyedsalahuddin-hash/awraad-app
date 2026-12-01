@@ -789,42 +789,42 @@
  body.awraad-modern-ui.dark-mode .allah-name{color:#FF7B89!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
  body.awraad-modern-ui.dark-mode .prophet-name{color:#72F2A1!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
  body.awraad-modern-ui.dark-mode .shaykh-name,body.awraad-modern-ui.dark-mode .jazooli-name{color:#C7B2FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .noon-qutni:not(.no-tajweed){color:#A52012!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-ghunnah:not(.no-tajweed){color:#0000B8!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-idgham-ghunnah:not(.no-tajweed){color:#0000B8!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-idgham-no-ghunnah:not(.no-tajweed){color:#4B5563!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-ikhfa:not(.no-tajweed){color:#0000B8!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-ikhfa-shafawi:not(.no-tajweed){color:#0000B8!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-iqlab:not(.no-tajweed){color:#0000B8!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-iqlab-meem:not(.no-tajweed){color:#B84900!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-madd:not(.no-tajweed){color:#800080!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-madd-lazim:not(.no-tajweed){color:#800080!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-madd-munfasil:not(.no-tajweed){color:#800080!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-madd-muttasil:not(.no-tajweed){color:#800080!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-madd-sila-qasirah:not(.no-tajweed){color:#800080!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-madd-sila-tawilah:not(.no-tajweed){color:#800080!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-mustaliyah:not(.no-tajweed){color:#A71044!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-qalqalah:not(.no-tajweed){color:#9F7409!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-ra-baareek:not(.no-tajweed){color:#008080!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-ra-pur:not(.no-tajweed){color:#A71044!important;opacity:1!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .noon-qutni:not(.no-tajweed){color:#F9958B!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-ghunnah:not(.no-tajweed){color:#A3A3FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-idgham-ghunnah:not(.no-tajweed){color:#A3A3FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-idgham-no-ghunnah:not(.no-tajweed){color:#B8C7D9!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-ikhfa:not(.no-tajweed){color:#A3A3FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-ikhfa-shafawi:not(.no-tajweed){color:#A3A3FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-iqlab:not(.no-tajweed){color:#A3A3FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-iqlab-meem:not(.no-tajweed){color:#FFB585!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-madd:not(.no-tajweed){color:#FF85FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-madd-lazim:not(.no-tajweed){color:#FF85FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-madd-munfasil:not(.no-tajweed){color:#FF85FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-madd-muttasil:not(.no-tajweed){color:#FF85FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-madd-sila-qasirah:not(.no-tajweed){color:#FF85FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-madd-sila-tawilah:not(.no-tajweed){color:#FF85FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-mustaliyah:not(.no-tajweed){color:#F98BB0!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-qalqalah:not(.no-tajweed){color:#F9D98B!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-ra-baareek:not(.no-tajweed){color:#85FFFF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
- body.awraad-modern-ui:not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-ra-pur:not(.no-tajweed){color:#F98BB0!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .noon-qutni:not(.no-tajweed){color:#A52012!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-ghunnah:not(.no-tajweed){color:#0000B8!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-idgham-ghunnah:not(.no-tajweed){color:#0000B8!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-idgham-no-ghunnah:not(.no-tajweed){color:#4B5563!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-ikhfa:not(.no-tajweed){color:#0000B8!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-ikhfa-shafawi:not(.no-tajweed){color:#0000B8!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-iqlab:not(.no-tajweed){color:#0000B8!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-iqlab-meem:not(.no-tajweed){color:#B84900!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-madd:not(.no-tajweed){color:#800080!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-madd-lazim:not(.no-tajweed){color:#800080!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-madd-munfasil:not(.no-tajweed){color:#800080!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-madd-muttasil:not(.no-tajweed){color:#800080!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-madd-sila-qasirah:not(.no-tajweed){color:#800080!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-madd-sila-tawilah:not(.no-tajweed){color:#800080!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-mustaliyah:not(.no-tajweed){color:#A71044!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-qalqalah:not(.no-tajweed){color:#9F7409!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-ra-baareek:not(.no-tajweed){color:#008080!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off):not(.dark-mode):not(.custom-text-active) .tajweed-ra-pur:not(.no-tajweed){color:#A71044!important;opacity:1!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .noon-qutni:not(.no-tajweed){color:#F9958B!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-ghunnah:not(.no-tajweed){color:#A3A3FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-idgham-ghunnah:not(.no-tajweed){color:#A3A3FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-idgham-no-ghunnah:not(.no-tajweed){color:#B8C7D9!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-ikhfa:not(.no-tajweed){color:#A3A3FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-ikhfa-shafawi:not(.no-tajweed){color:#A3A3FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-iqlab:not(.no-tajweed){color:#A3A3FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-iqlab-meem:not(.no-tajweed){color:#FFB585!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-madd:not(.no-tajweed){color:#FF85FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-madd-lazim:not(.no-tajweed){color:#FF85FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-madd-munfasil:not(.no-tajweed){color:#FF85FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-madd-muttasil:not(.no-tajweed){color:#FF85FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-madd-sila-qasirah:not(.no-tajweed){color:#FF85FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-madd-sila-tawilah:not(.no-tajweed){color:#FF85FF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-mustaliyah:not(.no-tajweed){color:#F98BB0!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-qalqalah:not(.no-tajweed){color:#F9D98B!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-ra-baareek:not(.no-tajweed){color:#85FFFF!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
+ body.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off).dark-mode:not(.custom-text-active) .tajweed-ra-pur:not(.no-tajweed){color:#F98BB0!important;opacity:1!important;text-shadow:0 1px 2px rgba(0,0,0,.78)!important;}
 }
 
 
@@ -1294,3 +1294,179 @@ body.awraad-modern-ui .aw-lh-default-lbl {
   }
 }
 /* === AWRAAD_SACRED_QUTNI_IQLAB_V1_END === */
+
+/* === AWRAAD_LIGHT_GLASS_AND_TAJWEED_SYNC_V1_START === */
+@media screen {
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) {
+    --aw-surface-card: rgba(255, 255, 255, 0.16);
+  }
+
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .dua-entry,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .durood-repeat-box,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .fourteen-times-box,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .burdah-green-block,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .abyat-box,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .sher-box,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .malfooz-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .malfooz-topic,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .daily-malfooz-container,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .nav-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .sub-nav-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .name-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .screen-header,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .title-box,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .section-heading,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .timer-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .intro-box,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .rule-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .continue-reading-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .shijra-table,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .awraad-theme-banner,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .muqaddima-urdu {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border-color: var(--aw-border-gold, rgba(186, 146, 42, 0.48)) !important;
+    box-shadow: 0 4px 14px -8px rgba(10, 36, 28, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
+  }
+
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .rule-card .rule-header,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .rule-card .rule-examples {
+    background: rgba(255, 255, 255, 0.08) !important;
+  }
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .shijra-table .dua-entry {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  body.awraad-modern-ui:not(.dark-mode) #settingsPreviewBox,
+  body.awraad-modern-ui:not(.dark-mode) .settings-preview-box {
+    background: linear-gradient(rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.18)), var(--aw-bg-gradient) !important;
+  }
+
+  /* Point 3: Tasbeeh modal & minimized floating box theme sync */
+  body.awraad-modern-ui #tasbeehModal .tasbeeh-modal-content,
+  body.awraad-modern-ui #tasbeehModal .modal-content,
+  body.awraad-modern-ui #tasbeehModal .tasbeeh-content,
+  body.awraad-modern-ui #tasbeehModal > div,
+  body.awraad-modern-ui #tasbeehMinimized,
+  body.awraad-modern-ui .tasbeeh-minimized,
+  body.awraad-modern-ui .floating-tasbeeh {
+    background: var(--aw-surface-modal, var(--aw-surface-card)) !important;
+    color: var(--aw-text-primary) !important;
+    border-color: var(--aw-border-gold) !important;
+  }
+
+  /* Point 4: Fast zero-lag scroll + scrollable palette selector */
+  body.awraad-modern-ui *,
+  body.awraad-modern-ui *::before,
+  body.awraad-modern-ui *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  body.awraad-modern-ui .aw-palette-list,
+  body.awraad-modern-ui .aw-palette-grid,
+  body.awraad-modern-ui .aw-palette-chips,
+  body.awraad-modern-ui [class*="palette-grid"],
+  body.awraad-modern-ui [class*="palette-list"] {
+    max-height: 46vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    overscroll-behavior: contain !important;
+  }
+
+  /* Points 6 & 7: Line spacing default checkbox + spacious Settings gaps */
+  body.awraad-modern-ui .settings-body {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    padding: 14px !important;
+  }
+  body.awraad-modern-ui .aw-settings-cat-card {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    padding: 14px !important;
+    margin-bottom: 4px !important;
+  }
+  body.awraad-modern-ui .settings-awake-row,
+  body.awraad-modern-ui .settings-colors-row {
+    padding: 8px 4px !important;
+    gap: 12px !important;
+    margin-bottom: 6px !important;
+  }
+  body.awraad-modern-ui .settings-range-slider {
+    margin: 8px 0 !important;
+  }
+  body.awraad-modern-ui .aw-lh-default-wrap {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin: 6px 0 10px 0 !important;
+  }
+  body.awraad-modern-ui .aw-lh-default-lbl {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+    cursor: pointer;
+  }
+
+  /* Modern UI Tajweed ON via unified theme-safe --aw-tj-* tokens */
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-madd:not(.no-tajweed),
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-madd-muttasil:not(.no-tajweed),
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-madd-munfasil:not(.no-tajweed),
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-madd-lazim:not(.no-tajweed),
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-madd-sila-tawilah:not(.no-tajweed),
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-madd-sila-qasirah:not(.no-tajweed) {
+    color: var(--aw-tj-madd) !important;
+  }
+
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-ikhfa:not(.no-tajweed),
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-ghunnah:not(.no-tajweed),
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-iqlab:not(.no-tajweed),
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-idgham:not(.no-tajweed),
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-idgham-ghunnah:not(.no-tajweed),
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-ikhfa-shafawi:not(.no-tajweed) {
+    color: var(--aw-tj-ghunnah) !important;
+  }
+
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-idgham-no-ghunnah.tajweed-idgham-no-ghunnah:not(.no-tajweed) {
+    color: var(--aw-tj-no-ghunnah) !important;
+  }
+
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-iqlab-meem:not(.no-tajweed) {
+    color: var(--aw-tj-iqlab-meem) !important;
+  }
+
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .noon-qutni:not(.no-tajweed) {
+    color: var(--aw-tj-qutni) !important;
+  }
+
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-qalqalah:not(.no-tajweed) {
+    color: var(--aw-tj-qalqalah) !important;
+  }
+
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-mustaliyah:not(.no-tajweed) {
+    color: var(--aw-tj-mustaliyah) !important;
+  }
+
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-ra-pur:not(.no-tajweed) {
+    color: var(--aw-tj-ra-pur) !important;
+  }
+
+  html:not(.tajweed-colors-off) body.awraad-modern-ui:not(.tajweed-colors-off):not(.hide-tajweed):not(.tajweed-off):not(.custom-bg-active):not(.custom-text-active) .tajweed-ra-baareek:not(.no-tajweed) {
+    color: var(--aw-tj-ra-baareek) !important;
+  }
+
+  html.tajweed-colors-off body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .noon-qutni,
+  body.awraad-modern-ui.tajweed-colors-off:not(.custom-bg-active):not(.custom-text-active) .noon-qutni,
+  html.tajweed-colors-off body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) [class*="tajweed-"],
+  body.awraad-modern-ui.tajweed-colors-off:not(.custom-bg-active):not(.custom-text-active) [class*="tajweed-"] {
+    color: inherit !important;
+    text-shadow: inherit !important;
+  }
+}
+/* === AWRAAD_LIGHT_GLASS_AND_TAJWEED_SYNC_V1_END === */

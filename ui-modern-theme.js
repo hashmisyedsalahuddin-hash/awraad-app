@@ -30,7 +30,7 @@ var mp=(dk?{'red-purple':['#F8E18E','#72F2A1','#F6C98E'],'green':['#FF949E','#F8
 var sc={'--aw-sc-red':mp[0],'--aw-sc-green':mp[1],'--aw-sc-purple':mp[2]};
 r.style.setProperty('--aw-sc-red',mp[0]);r.style.setProperty('--aw-sc-green',mp[1]);r.style.setProperty('--aw-sc-purple',mp[2]);
 var tk=pal[mode]||{};if(tk['--aw-bg-gradient']&&!localStorage.getItem('app_custom_bg'))r.style.background=tk['--aw-bg-gradient'];else r.style.removeProperty('background');
-/* AW_BOOT_SYNC_V1_START */var tkBoot=Object.assign({},tk);var awLightAr=(pal&&pal.swatchNight)?pal.swatchNight:'#0B3A2E';tkBoot['--aw-light-arabic']=awLightAr;tkBoot['--aw-dark-arabic']='#EFD687';tkBoot['--aw-dark-ornate-urdu']='#FDFFF9';if(!dk){tkBoot['--aw-text-arabic']=awLightAr;tkBoot['--aw-surface-card']='rgba(255, 255, 255, 0.42)';}else{tkBoot['--aw-text-arabic']='#EFD687';}try{localStorage.setItem('awraad_instant_boot_v1',JSON.stringify({id:pal.id,dark:dk,hue:f,tokens:tkBoot,sc:sc}))}catch(e){}/* AW_BOOT_SYNC_V1_END */
+/* AW_BOOT_SYNC_V1_START */var tkBoot=Object.assign({},tk);var awLightAr=(pal&&pal.swatchNight)?pal.swatchNight:'#0B3A2E';tkBoot['--aw-light-arabic']=awLightAr;tkBoot['--aw-dark-arabic']='#EFD687';tkBoot['--aw-dark-ornate-urdu']='#FDFFF9';if(!dk){tkBoot['--aw-text-arabic']=awLightAr;tkBoot['--aw-surface-card']='rgba(255, 255, 255, 0.16)';}else{tkBoot['--aw-text-arabic']='#EFD687';}try{localStorage.setItem('awraad_instant_boot_v1',JSON.stringify({id:pal.id,dark:dk,hue:f,tokens:tkBoot,sc:sc}))}catch(e){}/* AW_BOOT_SYNC_V1_END */
 _ver++;if(document.body)scan(true);
 };
 document.addEventListener('DOMContentLoaded',function(){scan(false)});
@@ -1400,7 +1400,7 @@ function getSequencePaletteIndex(now) {
         root.style.setProperty('--aw-dark-ornate-urdu', '#FDFFF9');
         if (mode === 'day') {
             root.style.setProperty('--aw-text-arabic', awLightArabic);
-            root.style.setProperty('--aw-surface-card', 'rgba(255, 255, 255, 0.42)');
+            root.style.setProperty('--aw-surface-card', 'rgba(255, 255, 255, 0.16)');
         } else {
             root.style.setProperty('--aw-text-arabic', '#EFD687');
         }
@@ -2178,3 +2178,100 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AWRAAD_MODERN_GREY_AND_NOWRAP_SYNC_V1_END === */
+
+/* === AWRAAD_POINTS_1_TO_7_RESILIENT_ENSURE_V1_START === */
+(function () {
+  var SACRED_KEY = 'awraad_sacred_name_color';
+  var LH_KEY = 'app_line_height';
+  var LH_DEF = '3.2';
+
+  function syncSacredToggleState() {
+    var isOn = localStorage.getItem(SACRED_KEY) === 'on';
+    document.documentElement.classList.toggle('aw-sacred-off', !isOn);
+    if (document.body) document.body.classList.toggle('aw-sacred-off', !isOn);
+    var chk = document.getElementById('awSacredColorToggle');
+    var lbl = document.getElementById('awSacredTxt');
+    if (chk) chk.checked = isOn;
+    if (lbl) lbl.textContent = isOn ? 'ON' : 'OFF';
+  }
+
+  function ensurePoints1To7Controls() {
+    if (!document.body) return;
+    syncSacredToggleState();
+
+    // Point 1: Sacred Name Color toggle inside Settings body (default OFF)
+    var settingsBody = document.querySelector('.settings-body');
+    if (settingsBody && !document.getElementById('awSacredColorToggle')) {
+      var row = document.createElement('div');
+      row.className = 'settings-awake-row aw-sacred-toggle-row';
+      row.innerHTML =
+        '<span class="settings-label-lg" style="font-size:14px;font-weight:600;">Allah &amp; Huzoor Name Color</span>' +
+        '<label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">' +
+        '<input type="checkbox" id="awSacredColorToggle"> <span id="awSacredTxt">OFF</span></label>';
+      var tajweedRow = document.querySelector('#tajweedToggleCheckbox');
+      if (tajweedRow && tajweedRow.closest('.settings-awake-row')) {
+        tajweedRow.closest('.settings-awake-row').parentNode.insertBefore(row, tajweedRow.closest('.settings-awake-row'));
+      } else {
+        settingsBody.prepend(row);
+      }
+      var chk = document.getElementById('awSacredColorToggle');
+      if (chk) {
+        chk.addEventListener('change', function () {
+          localStorage.setItem(SACRED_KEY, chk.checked ? 'on' : 'off');
+          syncSacredToggleState();
+        });
+      }
+    }
+
+    // Point 6: Line Spacing Slider (#lineHeightSlider) default checkbox (default = 3.2)
+    var lhSlider = document.getElementById('lineHeightSlider');
+    if (lhSlider && !document.getElementById('awLhDefaultCheckbox')) {
+      var wrap = document.createElement('div');
+      wrap.className = 'aw-lh-default-wrap';
+      wrap.innerHTML =
+        '<label class="aw-lh-default-lbl">' +
+        '<input type="checkbox" id="awLhDefaultCheckbox"> Default (' + LH_DEF + ')</label>';
+      lhSlider.parentNode.insertBefore(wrap, lhSlider.nextSibling);
+
+      var defChk = document.getElementById('awLhDefaultCheckbox');
+      var syncDefChk = function () {
+        var curVal = parseFloat(localStorage.getItem(LH_KEY) || lhSlider.value || LH_DEF);
+        if (defChk) defChk.checked = Math.abs(curVal - parseFloat(LH_DEF)) < 0.05;
+      };
+      syncDefChk();
+      defChk.addEventListener('change', function () {
+        if (defChk.checked) {
+          localStorage.setItem(LH_KEY, LH_DEF);
+          lhSlider.value = LH_DEF;
+          lhSlider.dispatchEvent(new Event('input', { bubbles: true }));
+          lhSlider.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+      lhSlider.addEventListener('input', syncDefChk);
+      lhSlider.addEventListener('change', syncDefChk);
+    }
+
+    // Point 3: Tasbeeh modal & floating/minimized container theme sync
+    var tbNodes = document.querySelectorAll('#tasbeehModal .tasbeeh-modal-content, #tasbeehModal .modal-content, #tasbeehModal .tasbeeh-content, #tasbeehMinimized, .tasbeeh-minimized, .floating-tasbeeh');
+    for (var i = 0; i < tbNodes.length; i++) {
+      tbNodes[i].classList.add('aw-tasbeeh-theme-synced');
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', ensurePoints1To7Controls);
+  } else {
+    ensurePoints1To7Controls();
+  }
+  if (typeof MutationObserver !== 'undefined') {
+    var mo = new MutationObserver(function () {
+      ensurePoints1To7Controls();
+    });
+    var attach = function () {
+      if (document.body) mo.observe(document.body, { childList: true, subtree: true });
+    };
+    if (document.body) attach();
+    else document.addEventListener('DOMContentLoaded', attach);
+  }
+})();
+/* === AWRAAD_POINTS_1_TO_7_RESILIENT_ENSURE_V1_END === */
