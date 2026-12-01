@@ -348,7 +348,7 @@ jobs:
             }
 
             html = html.replace(
-              /(href|src)=["']([^"']*?(?:Tajweed_Style\.css|Tajweed_rules\.js|theme-preload\.js|pwa-init\.js|events-config\.js))(?:\?[^"']*)?["']/gi,
+              /(href|src)=["']([^"']*?(?:Tajweed_Style\.css|Tajweed_rules\.js|ui-modern-theme\.css|ui-modern-theme\.js|aw-theme-boot\.js|universal-nav-scroll\.css|universal-nav-scroll\.js|theme-preload\.js|pwa-init\.js|events-config\.js))(?:\?[^"']*)?["']/gi,
               '$1="$2?v=' + buildNum + '"'
             );
 
