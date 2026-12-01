@@ -588,10 +588,12 @@ jobs:
               private LinearLayout headerRow;
               private android.widget.FrameLayout tapRingBox;
               private View ringView;
+              private LinearLayout tapCircleView;
               private WindowManager.LayoutParams params;
               private TextView titleView;
               private TextView countView;
-              private Button tapBtn;
+              private TextView targetSubView;
+              private TextView tapHintView;
               private Button autoToggleBtn;
               private Button resetBtn;
               private Button minusBtn;
@@ -608,7 +610,7 @@ jobs:
               private boolean completionPlayed = false;
               private boolean autoRunning = false;
 
-              // Dynamic Theme Colors (Synced live from active app theme / 336 palettes / custom bg)
+              // Exact 1:1 Theme Colors Synced from Active App Theme
               private String thBgStart = "#072820";
               private String thBgEnd = "#0D3C30";
               private String thHeaderStart = "#0B3B2E";
@@ -617,12 +619,13 @@ jobs:
               private String thTitle = "#FFFFFF";
               private String thText = "#F3FAF6";
               private String thAccent = "#F2D785";
+              private String thRingAccent = "#F2D785";
               private String thTapStart = "#156A51";
               private String thTapEnd = "#0A382B";
               private String thTapText = "#FFFFFF";
-              private String thBtnBg = "#24FFFFFF";
+              private String thBtnBg = "#22FFFFFF";
               private String thBtnText = "#F7FAFC";
-              private String thResetBg = "#38D9534F";
+              private String thResetBg = "#22FFFFFF";
               private boolean thIsDark = true;
 
               private final Handler handler = new Handler(Looper.getMainLooper());
@@ -688,6 +691,7 @@ jobs:
                   thTitle = sp.getString("thTitle", thTitle);
                   thText = sp.getString("thText", thText);
                   thAccent = sp.getString("thAccent", thAccent);
+                  thRingAccent = sp.getString("thRingAccent", thRingAccent);
                   thTapStart = sp.getString("thTapStart", thTapStart);
                   thTapEnd = sp.getString("thTapEnd", thTapEnd);
                   thTapText = sp.getString("thTapText", thTapText);
@@ -707,6 +711,7 @@ jobs:
                   thTitle = pickExtra(intent, "titleColor", thTitle);
                   thText = pickExtra(intent, "textColor", thText);
                   thAccent = pickExtra(intent, "accentColor", thAccent);
+                  thRingAccent = pickExtra(intent, "ringAccentColor", thRingAccent);
                   thTapStart = pickExtra(intent, "tapBgStart", thTapStart);
                   thTapEnd = pickExtra(intent, "tapBgEnd", thTapEnd);
                   thTapText = pickExtra(intent, "tapTextColor", thTapText);
@@ -728,16 +733,19 @@ jobs:
                   running = true;
                   loadThemeFromPrefs();
                   if (intent != null) {
-                      count = intent.getIntExtra("count", count);
-                      target = Math.max(1, intent.getIntExtra("target", target));
-                      String m = intent.getStringExtra("mode");
-                      if (m != null) mode = m;
-                      intervalSec = Math.max(1, intent.getIntExtra("intervalSec", intervalSec));
-                      scalePct = Math.min(115, Math.max(45, intent.getIntExtra("scalePct", scalePct)));
-                      soundEnabled = intent.getBooleanExtra("soundEnabled", soundEnabled);
-                      vibrateEnabled = intent.getBooleanExtra("vibrateEnabled", vibrateEnabled);
+                      boolean themeOnly = intent.getBooleanExtra("themeOnly", false);
+                      if (!themeOnly) {
+                          count = intent.getIntExtra("count", count);
+                          target = Math.max(1, intent.getIntExtra("target", target));
+                          String m = intent.getStringExtra("mode");
+                          if (m != null) mode = m;
+                          intervalSec = Math.max(1, intent.getIntExtra("intervalSec", intervalSec));
+                          scalePct = Math.min(115, Math.max(45, intent.getIntExtra("scalePct", scalePct)));
+                          soundEnabled = intent.getBooleanExtra("soundEnabled", soundEnabled);
+                          vibrateEnabled = intent.getBooleanExtra("vibrateEnabled", vibrateEnabled);
+                          if (count < target) completionPlayed = false;
+                      }
                       readThemeFromIntent(intent);
-                      if (count < target) completionPlayed = false;
                   }
                   startAsForeground();
                   if (rootView == null) {
@@ -791,14 +799,6 @@ jobs:
                   ));
               }
 
-              private GradientDrawable roundedBg(int fillColor, int strokeColor, int radiusDp) {
-                  GradientDrawable gd = new GradientDrawable();
-                  gd.setColor(fillColor);
-                  gd.setStroke(dp(1.5f), strokeColor);
-                  gd.setCornerRadius(dp(radiusDp));
-                  return gd;
-              }
-
               private void applyThemeStyling() {
                   if (rootView == null) return;
                   int cBgStart = parseColorSafe(thBgStart, Color.parseColor("#072820"));
@@ -807,19 +807,18 @@ jobs:
                   int cHdrEnd = parseColorSafe(thHeaderEnd, Color.parseColor("#123D42"));
                   int cBorder = parseColorSafe(thBorder, Color.parseColor("#D4AF37"));
                   int cTitle = parseColorSafe(thTitle, Color.WHITE);
-                  int cText = parseColorSafe(thText, Color.WHITE);
-                  int cAccent = parseColorSafe(thAccent, Color.parseColor("#F2D785"));
+                  int cRingAcc = parseColorSafe(thRingAccent, Color.parseColor("#F2D785"));
                   int cTapStart = parseColorSafe(thTapStart, Color.parseColor("#156A51"));
                   int cTapEnd = parseColorSafe(thTapEnd, Color.parseColor("#0A382B"));
                   int cTapText = parseColorSafe(thTapText, Color.WHITE);
-                  int cBtnBg = parseColorSafe(thBtnBg, Color.parseColor("#24FFFFFF"));
+                  int cBtnBg = parseColorSafe(thBtnBg, Color.parseColor("#22FFFFFF"));
                   int cBtnText = parseColorSafe(thBtnText, Color.WHITE);
-                  int cResetBg = parseColorSafe(thResetBg, Color.parseColor("#38D9534F"));
+                  int cResetBg = parseColorSafe(thResetBg, cBtnBg);
 
-                  rootView.setBackground(gradientBg(withAlpha(cBgStart, 244), withAlpha(cBgEnd, 244), cBorder, 1.5f, dp(20)));
+                  rootView.setBackground(gradientBg(withAlpha(cBgStart, 248), withAlpha(cBgEnd, 248), cBorder, 1.5f, dp(22)));
 
                   if (headerRow != null) {
-                      headerRow.setBackground(gradientBg(cHdrStart, cHdrEnd, withAlpha(cBorder, 150), 1f, dp(12)));
+                      headerRow.setBackground(gradientBg(cHdrStart, cHdrEnd, withAlpha(cBorder, 165), 1f, dp(13)));
                   }
                   if (titleView != null) {
                       titleView.setTextColor(cTitle);
@@ -829,17 +828,21 @@ jobs:
                   for (int i = 0; i < minis.length; i++) {
                       Button b = minis[i];
                       if (b == null) continue;
-                      b.setTextColor(i == 2 ? cTitle : cAccent);
-                      b.setBackground(gradientBg(withAlpha(cTitle, 30), withAlpha(cTitle, 18), withAlpha(cBorder, 140), 1f, dp(999)));
+                      b.setTextColor(cRingAcc);
+                      b.setBackground(gradientBg(withAlpha(cTitle, 32), withAlpha(cTitle, 20), withAlpha(cBorder, 150), 1f, dp(999)));
                   }
 
+                  if (tapCircleView != null) {
+                      tapCircleView.setBackground(gradientBg(cTapStart, cTapEnd, cBorder, 2f, dp(999)));
+                  }
                   if (countView != null) {
-                      countView.setTextColor(cText);
+                      countView.setTextColor(cTapText);
                   }
-
-                  if (tapBtn != null) {
-                      tapBtn.setTextColor(cTapText);
-                      tapBtn.setBackground(gradientBg(cTapStart, cTapEnd, cBorder, 1.8f, dp(999)));
+                  if (targetSubView != null) {
+                      targetSubView.setTextColor(cRingAcc);
+                  }
+                  if (tapHintView != null) {
+                      tapHintView.setTextColor(withAlpha(cTapText, 194));
                   }
 
                   if (autoToggleBtn != null) {
@@ -848,13 +851,13 @@ jobs:
                           autoToggleBtn.setBackground(gradientBg(cTapStart, cTapEnd, cBorder, 1.2f, dp(11)));
                       } else {
                           autoToggleBtn.setTextColor(cBtnText);
-                          autoToggleBtn.setBackground(gradientBg(cBtnBg, cBtnBg, withAlpha(cBorder, 175), 1f, dp(11)));
+                          autoToggleBtn.setBackground(gradientBg(cBtnBg, cBtnBg, cBorder, 1f, dp(11)));
                       }
                   }
 
                   if (resetBtn != null) {
                       resetBtn.setTextColor(cBtnText);
-                      resetBtn.setBackground(gradientBg(cResetBg, cResetBg, withAlpha(cBorder, 175), 1f, dp(11)));
+                      resetBtn.setBackground(gradientBg(cResetBg, cResetBg, cBorder, 1f, dp(11)));
                   }
 
                   if (ringView != null) {
@@ -911,7 +914,7 @@ jobs:
                                   if (dragging) {
                                       android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
                                       int vw = getWidth() > 0 ? getWidth() : params.width;
-                                      int vh = getHeight() > 0 ? getHeight() : dp(200);
+                                      int vh = getHeight() > 0 ? getHeight() : dp(210);
                                       int maxX = Math.max(0, dm.widthPixels - Math.max(vw, dp(80)));
                                       int maxY = Math.max(0, dm.heightPixels - Math.max(vh, dp(80)));
                                       params.x = Math.max(0, Math.min(maxX, dInitX + Math.round(ev.getRawX() - dTouchX)));
@@ -936,7 +939,7 @@ jobs:
                   rootView.setOrientation(LinearLayout.VERTICAL);
                   rootView.setGravity(Gravity.CENTER_HORIZONTAL);
 
-                  // Header / Drag Bar (1.html Rounded Capsule Styled with Active Theme)
+                  // Header / Drag Bar (Exact 1:1 Match with In-App Header)
                   headerRow = new LinearLayout(this);
                   headerRow.setOrientation(LinearLayout.HORIZONTAL);
                   headerRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -944,8 +947,7 @@ jobs:
                   titleView = new TextView(this);
                   titleView.setText("Tasbeeh");
                   titleView.setTypeface(Typeface.DEFAULT_BOLD);
-                  LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-                  headerRow.addView(titleView, titleLp);
+                  headerRow.addView(titleView, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
                   minusBtn = makeMiniBtn("-");
                   plusBtn = makeMiniBtn("+");
@@ -955,12 +957,7 @@ jobs:
                   headerRow.addView(closeBtn);
                   rootView.addView(headerRow);
 
-                  countView = new TextView(this);
-                  countView.setTypeface(Typeface.DEFAULT_BOLD);
-                  countView.setGravity(Gravity.CENTER);
-                  rootView.addView(countView);
-
-                  // 1.html-Style Circular Progress Ring wrapping TAP Button
+                  // 1.html Circular Progress Ring + Count/Target/TAP Circle (Identical to In-App!)
                   tapRingBox = new android.widget.FrameLayout(this);
                   ringView = new View(this) {
                       private final android.graphics.Paint trackPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
@@ -972,22 +969,28 @@ jobs:
                           float w = getWidth();
                           float h = getHeight();
                           if (w <= 0f || h <= 0f) return;
-                          float sw = Math.max(dp(3.5f), Math.min(w, h) * 0.065f);
+                          float sw = Math.max(dp(4.5f), Math.min(w, h) * 0.062f);
                           float pad = sw / 2f + dp(1.5f);
                           oval.set(pad, pad, w - pad, h - pad);
 
-                          int cAccent = parseColorSafe(thAccent, Color.parseColor("#F2D785"));
-                          int cBorder = parseColorSafe(thBorder, cAccent);
+                          int cRingAcc = parseColorSafe(thRingAccent, Color.parseColor("#F2D785"));
+                          int cBorder = parseColorSafe(thBorder, cRingAcc);
+                          int cTapStart = parseColorSafe(thTapStart, cBorder);
 
                           trackPaint.setStyle(android.graphics.Paint.Style.STROKE);
                           trackPaint.setStrokeWidth(sw);
-                          trackPaint.setColor(withAlpha(cBorder, 72));
+                          trackPaint.setColor(withAlpha(cBorder, 70));
                           canvas.drawOval(oval, trackPaint);
 
                           arcPaint.setStyle(android.graphics.Paint.Style.STROKE);
                           arcPaint.setStrokeWidth(sw);
                           arcPaint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
-                          arcPaint.setColor(cAccent);
+                          arcPaint.setShader(new android.graphics.LinearGradient(
+                              0f, 0f, w, h,
+                              new int[] { cTapStart, cBorder, cRingAcc },
+                              null,
+                              android.graphics.Shader.TileMode.CLAMP
+                          ));
                           float pct = target > 0 ? Math.min(1f, Math.max(0f, (float) count / (float) target)) : 0f;
                           canvas.drawArc(oval, -90f, 360f * pct, false, arcPaint);
                       }
@@ -997,12 +1000,32 @@ jobs:
                       android.widget.FrameLayout.LayoutParams.MATCH_PARENT
                   ));
 
-                  tapBtn = new Button(this);
-                  tapBtn.setText("TAP");
-                  tapBtn.setTypeface(Typeface.DEFAULT_BOLD);
-                  tapBtn.setPadding(0, 0, 0, 0);
-                  android.widget.FrameLayout.LayoutParams initTapLp = new android.widget.FrameLayout.LayoutParams(dp(72), dp(72), Gravity.CENTER);
-                  tapRingBox.addView(tapBtn, initTapLp);
+                  tapCircleView = new LinearLayout(this);
+                  tapCircleView.setOrientation(LinearLayout.VERTICAL);
+                  tapCircleView.setGravity(Gravity.CENTER);
+                  tapCircleView.setClickable(true);
+                  tapCircleView.setFocusable(false);
+
+                  countView = new TextView(this);
+                  countView.setTypeface(Typeface.DEFAULT_BOLD);
+                  countView.setGravity(Gravity.CENTER);
+                  countView.setIncludeFontPadding(false);
+                  tapCircleView.addView(countView);
+
+                  targetSubView = new TextView(this);
+                  targetSubView.setTypeface(Typeface.DEFAULT_BOLD);
+                  targetSubView.setGravity(Gravity.CENTER);
+                  targetSubView.setIncludeFontPadding(false);
+                  tapCircleView.addView(targetSubView);
+
+                  tapHintView = new TextView(this);
+                  tapHintView.setText("TAP TO COUNT");
+                  tapHintView.setTypeface(Typeface.DEFAULT_BOLD);
+                  tapHintView.setGravity(Gravity.CENTER);
+                  tapHintView.setIncludeFontPadding(false);
+                  tapCircleView.addView(tapHintView);
+
+                  tapRingBox.addView(tapCircleView, new android.widget.FrameLayout.LayoutParams(dp(96), dp(96), Gravity.CENTER));
                   rootView.addView(tapRingBox);
 
                   LinearLayout footer = new LinearLayout(this);
@@ -1049,7 +1072,12 @@ jobs:
                       persistState();
                       stopSelf();
                   });
-                  tapBtn.setOnClickListener(v -> incrementCounter(true));
+                  tapCircleView.setOnClickListener(v -> {
+                      tapCircleView.animate().scaleX(0.94f).scaleY(0.94f).setDuration(75)
+                          .withEndAction(() -> tapCircleView.animate().scaleX(1f).scaleY(1f).setDuration(110).start())
+                          .start();
+                      incrementCounter(true);
+                  });
                   autoToggleBtn.setOnClickListener(v -> {
                       if (autoRunning) {
                           stopAuto();
@@ -1102,8 +1130,8 @@ jobs:
                   int clampedPct = Math.max(45, Math.min(115, scalePct));
                   float frac = (clampedPct - 45f) / 70f;
                   float widthRatio = 0.46f + frac * 0.44f;
-                  int boxWidth = Math.max(dp(184), Math.min((int)(dm.widthPixels * 0.92f), Math.round(dm.widthPixels * widthRatio)));
-                  float s = boxWidth / (float) dp(184);
+                  int boxWidth = Math.max(dp(186), Math.min((int)(dm.widthPixels * 0.92f), Math.round(dm.widthPixels * widthRatio)));
+                  float s = boxWidth / (float) dp(186);
 
                   int pad = dp(9f * s);
                   rootView.setPadding(pad, pad, pad, pad);
@@ -1113,7 +1141,7 @@ jobs:
                           LinearLayout.LayoutParams.MATCH_PARENT,
                           LinearLayout.LayoutParams.WRAP_CONTENT
                       );
-                      hdrLp.setMargins(0, 0, 0, dp(5f * s));
+                      hdrLp.setMargins(0, 0, 0, dp(7f * s));
                       headerRow.setLayoutParams(hdrLp);
                       headerRow.setPadding(dp(8f * s), dp(5f * s), dp(6f * s), dp(5f * s));
                       headerRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -1121,17 +1149,6 @@ jobs:
                       titleView.setEllipsize(android.text.TextUtils.TruncateAt.END);
                       titleView.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
                       titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(11f, 12f * s));
-                  }
-
-                  if (countView != null) {
-                      countView.setSingleLine(true);
-                      countView.setGravity(Gravity.CENTER);
-                      countView.setLayoutParams(new LinearLayout.LayoutParams(
-                          LinearLayout.LayoutParams.MATCH_PARENT,
-                          LinearLayout.LayoutParams.WRAP_CONTENT
-                      ));
-                      countView.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(22f, 25f * s));
-                      countView.setPadding(0, dp(2f * s), 0, dp(4f * s));
                   }
 
                   int miniSz = dp(Math.max(23f, 24f * s));
@@ -1146,19 +1163,33 @@ jobs:
                       b.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(11.5f, 12.5f * s));
                   }
 
-                  int ringSz = dp(Math.max(88f, 94f * s));
-                  int tapSz = dp(Math.max(66f, 71f * s));
+                  int ringSz = dp(Math.max(114f, 122f * s));
+                  int tapSz = dp(Math.max(88f, 95f * s));
                   if (tapRingBox != null) {
                       LinearLayout.LayoutParams ringLp = new LinearLayout.LayoutParams(ringSz, ringSz);
                       ringLp.gravity = Gravity.CENTER_HORIZONTAL;
-                      ringLp.setMargins(0, dp(3f * s), 0, dp(8f * s));
+                      ringLp.setMargins(0, dp(2f * s), 0, dp(9f * s));
                       tapRingBox.setLayoutParams(ringLp);
                   }
-                  android.widget.FrameLayout.LayoutParams tapLp = new android.widget.FrameLayout.LayoutParams(tapSz, tapSz, Gravity.CENTER);
-                  tapBtn.setLayoutParams(tapLp);
-                  tapBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(14f, 15.5f * s));
-                  if (tapBtn.getBackground() instanceof android.graphics.drawable.GradientDrawable) {
-                      ((android.graphics.drawable.GradientDrawable) tapBtn.getBackground()).setCornerRadius(tapSz / 2f);
+                  if (tapCircleView != null) {
+                      android.widget.FrameLayout.LayoutParams tapLp = new android.widget.FrameLayout.LayoutParams(tapSz, tapSz, Gravity.CENTER);
+                      tapCircleView.setLayoutParams(tapLp);
+                      if (tapCircleView.getBackground() instanceof android.graphics.drawable.GradientDrawable) {
+                          ((android.graphics.drawable.GradientDrawable) tapCircleView.getBackground()).setCornerRadius(tapSz / 2f);
+                      }
+                  }
+                  if (countView != null) {
+                      countView.setSingleLine(true);
+                      countView.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(22f, 25f * s));
+                  }
+                  if (targetSubView != null) {
+                      targetSubView.setSingleLine(true);
+                      targetSubView.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(8.5f, 9.5f * s));
+                      targetSubView.setPadding(0, dp(1f * s), 0, dp(1f * s));
+                  }
+                  if (tapHintView != null) {
+                      tapHintView.setSingleLine(true);
+                      tapHintView.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(6.8f, 7.5f * s));
                   }
                   if (ringView != null) {
                       ringView.invalidate();
@@ -1200,7 +1231,8 @@ jobs:
 
               private void refreshLabels() {
                   if (titleView != null) titleView.setText("Tasbeeh " + scalePct + "%");
-                  if (countView != null) countView.setText(count + " / " + target);
+                  if (countView != null) countView.setText(String.valueOf(count));
+                  if (targetSubView != null) targetSubView.setText("Target: " + target);
                   if (autoToggleBtn != null) autoToggleBtn.setText(autoRunning ? "Pause" : "Auto");
                   if (ringView != null) ringView.invalidate();
               }
@@ -1219,6 +1251,7 @@ jobs:
                       .putString("thTitle", thTitle)
                       .putString("thText", thText)
                       .putString("thAccent", thAccent)
+                      .putString("thRingAccent", thRingAccent)
                       .putString("thTapStart", thTapStart)
                       .putString("thTapEnd", thTapEnd)
                       .putString("thTapText", thTapText)
@@ -1353,7 +1386,7 @@ jobs:
               private static final String[] THEME_KEYS = new String[] {
                   "bgStart", "bgEnd", "headerStart", "headerEnd",
                   "borderColor", "titleColor", "textColor", "accentColor",
-                  "tapBgStart", "tapBgEnd", "tapTextColor",
+                  "ringAccentColor", "tapBgStart", "tapBgEnd", "tapTextColor",
                   "btnBg", "btnTextColor", "resetBg"
               };
 
@@ -1375,6 +1408,7 @@ jobs:
                       {"headerStart", "thHeaderStart"}, {"headerEnd", "thHeaderEnd"},
                       {"borderColor", "thBorder"}, {"titleColor", "thTitle"},
                       {"textColor", "thText"}, {"accentColor", "thAccent"},
+                      {"ringAccentColor", "thRingAccent"},
                       {"tapBgStart", "thTapStart"}, {"tapBgEnd", "thTapEnd"},
                       {"tapTextColor", "thTapText"}, {"btnBg", "thBtnBg"},
                       {"btnTextColor", "thBtnText"}, {"resetBg", "thResetBg"}
@@ -1448,24 +1482,30 @@ jobs:
               public void updateOverlay(PluginCall call) {
                   Context ctx = getContext();
                   SharedPreferences sp = ctx.getSharedPreferences(TasbeehOverlayService.PREFS, Context.MODE_PRIVATE);
-                  SharedPreferences.Editor ed = sp.edit()
-                      .putInt("count", call.getInt("count", 0))
-                      .putInt("target", call.getInt("target", 100))
-                      .putInt("scalePct", call.getInt("scalePct", 45))
-                      .putString("mode", call.getString("mode", "manual"));
+                  boolean themeOnly = call.getBoolean("themeOnly", false);
+                  SharedPreferences.Editor ed = sp.edit();
+                  if (!themeOnly) {
+                      ed.putInt("count", call.getInt("count", 0))
+                        .putInt("target", call.getInt("target", 100))
+                        .putInt("scalePct", call.getInt("scalePct", 45))
+                        .putString("mode", call.getString("mode", "manual"));
+                  }
                   saveThemeToPrefs(ed, call);
                   ed.apply();
 
                   if (TasbeehOverlayService.isRunning() &&
                       (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(ctx))) {
                       Intent svc = new Intent(ctx, TasbeehOverlayService.class);
-                      svc.putExtra("count", call.getInt("count", 0));
-                      svc.putExtra("target", call.getInt("target", 100));
-                      svc.putExtra("mode", call.getString("mode", "manual"));
-                      svc.putExtra("intervalSec", call.getInt("intervalSec", 1));
-                      svc.putExtra("scalePct", call.getInt("scalePct", 45));
-                      svc.putExtra("soundEnabled", call.getBoolean("soundEnabled", true));
-                      svc.putExtra("vibrateEnabled", call.getBoolean("vibrateEnabled", true));
+                      svc.putExtra("themeOnly", themeOnly);
+                      if (!themeOnly) {
+                          svc.putExtra("count", call.getInt("count", 0));
+                          svc.putExtra("target", call.getInt("target", 100));
+                          svc.putExtra("mode", call.getString("mode", "manual"));
+                          svc.putExtra("intervalSec", call.getInt("intervalSec", 1));
+                          svc.putExtra("scalePct", call.getInt("scalePct", 45));
+                          svc.putExtra("soundEnabled", call.getBoolean("soundEnabled", true));
+                          svc.putExtra("vibrateEnabled", call.getBoolean("vibrateEnabled", true));
+                      }
                       putThemeExtras(svc, call);
                       try {
                           if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
