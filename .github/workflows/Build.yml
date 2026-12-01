@@ -577,9 +577,17 @@ jobs:
               private static final String CHANNEL_ID = "awraad_tasbeeh_overlay_ch";
               private static final int NOTIF_ID = 44019;
               private static final int FGS_TYPE_SPECIAL_USE = 1073741824; // 0x40000000
+              private static volatile boolean running = false;
+
+              public static boolean isRunning() {
+                  return running;
+              }
 
               private WindowManager windowManager;
               private LinearLayout rootView;
+              private LinearLayout headerRow;
+              private android.widget.FrameLayout tapRingBox;
+              private View ringView;
               private WindowManager.LayoutParams params;
               private TextView titleView;
               private TextView countView;
@@ -599,6 +607,23 @@ jobs:
               private boolean vibrateEnabled = true;
               private boolean completionPlayed = false;
               private boolean autoRunning = false;
+
+              // Dynamic Theme Colors (Synced live from active app theme / 336 palettes / custom bg)
+              private String thBgStart = "#072820";
+              private String thBgEnd = "#0D3C30";
+              private String thHeaderStart = "#0B3B2E";
+              private String thHeaderEnd = "#123D42";
+              private String thBorder = "#D4AF37";
+              private String thTitle = "#FFFFFF";
+              private String thText = "#F3FAF6";
+              private String thAccent = "#F2D785";
+              private String thTapStart = "#156A51";
+              private String thTapEnd = "#0A382B";
+              private String thTapText = "#FFFFFF";
+              private String thBtnBg = "#24FFFFFF";
+              private String thBtnText = "#F7FAFC";
+              private String thResetBg = "#38D9534F";
+              private boolean thIsDark = true;
 
               private final Handler handler = new Handler(Looper.getMainLooper());
               private MediaPlayer mediaPlayer;
@@ -620,12 +645,88 @@ jobs:
                   return null;
               }
 
+              private int parseColorSafe(String hex, int fallback) {
+                  if (hex == null || hex.trim().isEmpty()) return fallback;
+                  try {
+                      return Color.parseColor(hex.trim());
+                  } catch (Exception e) {
+                      return fallback;
+                  }
+              }
+
+              private int withAlpha(int color, int alpha) {
+                  return Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color));
+              }
+
+              private GradientDrawable gradientBg(int startColor, int endColor, int strokeColor, float strokeDp, float radiusPx) {
+                  GradientDrawable gd = new GradientDrawable(
+                      GradientDrawable.Orientation.TL_BR,
+                      new int[] { startColor, endColor }
+                  );
+                  if (strokeDp > 0f) {
+                      gd.setStroke(Math.max(1, dp(strokeDp)), strokeColor);
+                  }
+                  gd.setCornerRadius(radiusPx);
+                  return gd;
+              }
+
+              private String pickExtra(Intent intent, String key, String cur) {
+                  if (intent != null && intent.hasExtra(key)) {
+                      String v = intent.getStringExtra(key);
+                      if (v != null && !v.trim().isEmpty()) return v.trim();
+                  }
+                  return cur;
+              }
+
+              private void loadThemeFromPrefs() {
+                  SharedPreferences sp = getSharedPreferences(PREFS, MODE_PRIVATE);
+                  thBgStart = sp.getString("thBgStart", thBgStart);
+                  thBgEnd = sp.getString("thBgEnd", thBgEnd);
+                  thHeaderStart = sp.getString("thHeaderStart", thHeaderStart);
+                  thHeaderEnd = sp.getString("thHeaderEnd", thHeaderEnd);
+                  thBorder = sp.getString("thBorder", thBorder);
+                  thTitle = sp.getString("thTitle", thTitle);
+                  thText = sp.getString("thText", thText);
+                  thAccent = sp.getString("thAccent", thAccent);
+                  thTapStart = sp.getString("thTapStart", thTapStart);
+                  thTapEnd = sp.getString("thTapEnd", thTapEnd);
+                  thTapText = sp.getString("thTapText", thTapText);
+                  thBtnBg = sp.getString("thBtnBg", thBtnBg);
+                  thBtnText = sp.getString("thBtnText", thBtnText);
+                  thResetBg = sp.getString("thResetBg", thResetBg);
+                  thIsDark = sp.getBoolean("thIsDark", thIsDark);
+              }
+
+              private void readThemeFromIntent(Intent intent) {
+                  if (intent == null) return;
+                  thBgStart = pickExtra(intent, "bgStart", thBgStart);
+                  thBgEnd = pickExtra(intent, "bgEnd", thBgEnd);
+                  thHeaderStart = pickExtra(intent, "headerStart", thHeaderStart);
+                  thHeaderEnd = pickExtra(intent, "headerEnd", thHeaderEnd);
+                  thBorder = pickExtra(intent, "borderColor", thBorder);
+                  thTitle = pickExtra(intent, "titleColor", thTitle);
+                  thText = pickExtra(intent, "textColor", thText);
+                  thAccent = pickExtra(intent, "accentColor", thAccent);
+                  thTapStart = pickExtra(intent, "tapBgStart", thTapStart);
+                  thTapEnd = pickExtra(intent, "tapBgEnd", thTapEnd);
+                  thTapText = pickExtra(intent, "tapTextColor", thTapText);
+                  thBtnBg = pickExtra(intent, "btnBg", thBtnBg);
+                  thBtnText = pickExtra(intent, "btnTextColor", thBtnText);
+                  thResetBg = pickExtra(intent, "resetBg", thResetBg);
+                  if (intent.hasExtra("isDark")) {
+                      thIsDark = intent.getBooleanExtra("isDark", thIsDark);
+                  }
+              }
+
               @Override
               public int onStartCommand(Intent intent, int flags, int startId) {
                   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this)) {
+                      running = false;
                       stopSelf();
                       return START_NOT_STICKY;
                   }
+                  running = true;
+                  loadThemeFromPrefs();
                   if (intent != null) {
                       count = intent.getIntExtra("count", count);
                       target = Math.max(1, intent.getIntExtra("target", target));
@@ -635,12 +736,14 @@ jobs:
                       scalePct = Math.min(115, Math.max(45, intent.getIntExtra("scalePct", scalePct)));
                       soundEnabled = intent.getBooleanExtra("soundEnabled", soundEnabled);
                       vibrateEnabled = intent.getBooleanExtra("vibrateEnabled", vibrateEnabled);
+                      readThemeFromIntent(intent);
                       if (count < target) completionPlayed = false;
                   }
                   startAsForeground();
                   if (rootView == null) {
                       buildOverlayView();
                   }
+                  applyThemeStyling();
                   applyScaleLayout();
                   refreshLabels();
                   persistState();
@@ -694,6 +797,69 @@ jobs:
                   gd.setStroke(dp(1.5f), strokeColor);
                   gd.setCornerRadius(dp(radiusDp));
                   return gd;
+              }
+
+              private void applyThemeStyling() {
+                  if (rootView == null) return;
+                  int cBgStart = parseColorSafe(thBgStart, Color.parseColor("#072820"));
+                  int cBgEnd = parseColorSafe(thBgEnd, Color.parseColor("#0D3C30"));
+                  int cHdrStart = parseColorSafe(thHeaderStart, Color.parseColor("#0B3B2E"));
+                  int cHdrEnd = parseColorSafe(thHeaderEnd, Color.parseColor("#123D42"));
+                  int cBorder = parseColorSafe(thBorder, Color.parseColor("#D4AF37"));
+                  int cTitle = parseColorSafe(thTitle, Color.WHITE);
+                  int cText = parseColorSafe(thText, Color.WHITE);
+                  int cAccent = parseColorSafe(thAccent, Color.parseColor("#F2D785"));
+                  int cTapStart = parseColorSafe(thTapStart, Color.parseColor("#156A51"));
+                  int cTapEnd = parseColorSafe(thTapEnd, Color.parseColor("#0A382B"));
+                  int cTapText = parseColorSafe(thTapText, Color.WHITE);
+                  int cBtnBg = parseColorSafe(thBtnBg, Color.parseColor("#24FFFFFF"));
+                  int cBtnText = parseColorSafe(thBtnText, Color.WHITE);
+                  int cResetBg = parseColorSafe(thResetBg, Color.parseColor("#38D9534F"));
+
+                  rootView.setBackground(gradientBg(withAlpha(cBgStart, 244), withAlpha(cBgEnd, 244), cBorder, 1.5f, dp(20)));
+
+                  if (headerRow != null) {
+                      headerRow.setBackground(gradientBg(cHdrStart, cHdrEnd, withAlpha(cBorder, 150), 1f, dp(12)));
+                  }
+                  if (titleView != null) {
+                      titleView.setTextColor(cTitle);
+                  }
+
+                  Button[] minis = new Button[] { minusBtn, plusBtn, closeBtn };
+                  for (int i = 0; i < minis.length; i++) {
+                      Button b = minis[i];
+                      if (b == null) continue;
+                      b.setTextColor(i == 2 ? cTitle : cAccent);
+                      b.setBackground(gradientBg(withAlpha(cTitle, 30), withAlpha(cTitle, 18), withAlpha(cBorder, 140), 1f, dp(999)));
+                  }
+
+                  if (countView != null) {
+                      countView.setTextColor(cText);
+                  }
+
+                  if (tapBtn != null) {
+                      tapBtn.setTextColor(cTapText);
+                      tapBtn.setBackground(gradientBg(cTapStart, cTapEnd, cBorder, 1.8f, dp(999)));
+                  }
+
+                  if (autoToggleBtn != null) {
+                      if (autoRunning) {
+                          autoToggleBtn.setTextColor(cTapText);
+                          autoToggleBtn.setBackground(gradientBg(cTapStart, cTapEnd, cBorder, 1.2f, dp(11)));
+                      } else {
+                          autoToggleBtn.setTextColor(cBtnText);
+                          autoToggleBtn.setBackground(gradientBg(cBtnBg, cBtnBg, withAlpha(cBorder, 175), 1f, dp(11)));
+                      }
+                  }
+
+                  if (resetBtn != null) {
+                      resetBtn.setTextColor(cBtnText);
+                      resetBtn.setBackground(gradientBg(cResetBg, cResetBg, withAlpha(cBorder, 175), 1f, dp(11)));
+                  }
+
+                  if (ringView != null) {
+                      ringView.invalidate();
+                  }
               }
 
               private void buildOverlayView() {
@@ -769,50 +935,87 @@ jobs:
                   };
                   rootView.setOrientation(LinearLayout.VERTICAL);
                   rootView.setGravity(Gravity.CENTER_HORIZONTAL);
-                  rootView.setBackground(roundedBg(Color.parseColor("#F50C3B2E"), Color.parseColor("#C59B27"), 14));
 
-                  // Header / Drag Bar
-                  LinearLayout header = new LinearLayout(this);
-                  header.setOrientation(LinearLayout.HORIZONTAL);
-                  header.setGravity(Gravity.CENTER_VERTICAL);
+                  // Header / Drag Bar (1.html Rounded Capsule Styled with Active Theme)
+                  headerRow = new LinearLayout(this);
+                  headerRow.setOrientation(LinearLayout.HORIZONTAL);
+                  headerRow.setGravity(Gravity.CENTER_VERTICAL);
 
                   titleView = new TextView(this);
                   titleView.setText("Tasbeeh");
-                  titleView.setTextColor(Color.parseColor("#F6E099"));
                   titleView.setTypeface(Typeface.DEFAULT_BOLD);
                   LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-                  header.addView(titleView, titleLp);
+                  headerRow.addView(titleView, titleLp);
 
                   minusBtn = makeMiniBtn("-");
                   plusBtn = makeMiniBtn("+");
                   closeBtn = makeMiniBtn("x");
-                  header.addView(minusBtn);
-                  header.addView(plusBtn);
-                  header.addView(closeBtn);
-                  rootView.addView(header);
+                  headerRow.addView(minusBtn);
+                  headerRow.addView(plusBtn);
+                  headerRow.addView(closeBtn);
+                  rootView.addView(headerRow);
 
                   countView = new TextView(this);
-                  countView.setTextColor(Color.WHITE);
                   countView.setTypeface(Typeface.DEFAULT_BOLD);
                   countView.setGravity(Gravity.CENTER);
                   rootView.addView(countView);
 
+                  // 1.html-Style Circular Progress Ring wrapping TAP Button
+                  tapRingBox = new android.widget.FrameLayout(this);
+                  ringView = new View(this) {
+                      private final android.graphics.Paint trackPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                      private final android.graphics.Paint arcPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                      private final android.graphics.RectF oval = new android.graphics.RectF();
+                      @Override
+                      protected void onDraw(android.graphics.Canvas canvas) {
+                          super.onDraw(canvas);
+                          float w = getWidth();
+                          float h = getHeight();
+                          if (w <= 0f || h <= 0f) return;
+                          float sw = Math.max(dp(3.5f), Math.min(w, h) * 0.065f);
+                          float pad = sw / 2f + dp(1.5f);
+                          oval.set(pad, pad, w - pad, h - pad);
+
+                          int cAccent = parseColorSafe(thAccent, Color.parseColor("#F2D785"));
+                          int cBorder = parseColorSafe(thBorder, cAccent);
+
+                          trackPaint.setStyle(android.graphics.Paint.Style.STROKE);
+                          trackPaint.setStrokeWidth(sw);
+                          trackPaint.setColor(withAlpha(cBorder, 72));
+                          canvas.drawOval(oval, trackPaint);
+
+                          arcPaint.setStyle(android.graphics.Paint.Style.STROKE);
+                          arcPaint.setStrokeWidth(sw);
+                          arcPaint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+                          arcPaint.setColor(cAccent);
+                          float pct = target > 0 ? Math.min(1f, Math.max(0f, (float) count / (float) target)) : 0f;
+                          canvas.drawArc(oval, -90f, 360f * pct, false, arcPaint);
+                      }
+                  };
+                  tapRingBox.addView(ringView, new android.widget.FrameLayout.LayoutParams(
+                      android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+                      android.widget.FrameLayout.LayoutParams.MATCH_PARENT
+                  ));
+
                   tapBtn = new Button(this);
                   tapBtn.setText("TAP");
-                  tapBtn.setTextColor(Color.WHITE);
                   tapBtn.setTypeface(Typeface.DEFAULT_BOLD);
-                  tapBtn.setBackground(roundedBg(Color.parseColor("#1E7E34"), Color.parseColor("#F6E099"), 999));
-                  rootView.addView(tapBtn);
+                  tapBtn.setPadding(0, 0, 0, 0);
+                  android.widget.FrameLayout.LayoutParams initTapLp = new android.widget.FrameLayout.LayoutParams(dp(72), dp(72), Gravity.CENTER);
+                  tapRingBox.addView(tapBtn, initTapLp);
+                  rootView.addView(tapRingBox);
 
                   LinearLayout footer = new LinearLayout(this);
                   footer.setOrientation(LinearLayout.HORIZONTAL);
                   footer.setGravity(Gravity.CENTER);
 
-                  autoToggleBtn = makeActionBtn("Auto", "#1A365D");
-                  resetBtn = makeActionBtn("Reset", "#C0392B");
+                  autoToggleBtn = makeActionBtn("Auto");
+                  resetBtn = makeActionBtn("Reset");
                   footer.addView(autoToggleBtn);
                   footer.addView(resetBtn);
                   rootView.addView(footer);
+
+                  applyThemeStyling();
 
                   int layoutType = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                       ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
@@ -829,8 +1032,6 @@ jobs:
                   params.gravity = Gravity.TOP | Gravity.LEFT;
                   params.x = sp.getInt("pos_x", dp(16));
                   params.y = sp.getInt("pos_y", dp(90));
-
-                  // Drag handled globally on rootView
 
                   minusBtn.setOnClickListener(v -> {
                       scalePct = Math.max(45, scalePct - 10);
@@ -856,6 +1057,7 @@ jobs:
                           mode = "auto";
                           startAuto();
                       }
+                      applyThemeStyling();
                       refreshLabels();
                   });
                   resetBtn.setOnClickListener(v -> {
@@ -863,6 +1065,7 @@ jobs:
                       stopAllahAudio();
                       count = 0;
                       completionPlayed = false;
+                      applyThemeStyling();
                       refreshLabels();
                       persistState();
                   });
@@ -873,8 +1076,6 @@ jobs:
               private Button makeMiniBtn(String text) {
                   Button b = new Button(this);
                   b.setText(text);
-                  b.setTextColor(Color.parseColor("#F6E099"));
-                  b.setBackground(roundedBg(Color.parseColor("#33FFFFFF"), Color.parseColor("#88F6E099"), 6));
                   b.setPadding(0, 0, 0, 0);
                   b.setMinWidth(0);
                   b.setMinimumWidth(0);
@@ -883,12 +1084,11 @@ jobs:
                   return b;
               }
 
-              private Button makeActionBtn(String text, String hexBg) {
+              private Button makeActionBtn(String text) {
                   Button b = new Button(this);
                   b.setText(text);
                   b.setAllCaps(false);
-                  b.setTextColor(Color.WHITE);
-                  b.setBackground(roundedBg(Color.parseColor(hexBg), Color.parseColor("#C59B27"), 8));
+                  b.setTypeface(Typeface.DEFAULT_BOLD);
                   b.setMinWidth(0);
                   b.setMinimumWidth(0);
                   b.setMinHeight(0);
@@ -902,21 +1102,21 @@ jobs:
                   int clampedPct = Math.max(45, Math.min(115, scalePct));
                   float frac = (clampedPct - 45f) / 70f;
                   float widthRatio = 0.46f + frac * 0.44f;
-                  int boxWidth = Math.max(dp(180), Math.min((int)(dm.widthPixels * 0.92f), Math.round(dm.widthPixels * widthRatio)));
-                  float s = boxWidth / (float) dp(180);
+                  int boxWidth = Math.max(dp(184), Math.min((int)(dm.widthPixels * 0.92f), Math.round(dm.widthPixels * widthRatio)));
+                  float s = boxWidth / (float) dp(184);
 
                   int pad = dp(9f * s);
                   rootView.setPadding(pad, pad, pad, pad);
 
-                  if (titleView != null && titleView.getParent() instanceof LinearLayout) {
-                      LinearLayout hdr = (LinearLayout) titleView.getParent();
+                  if (headerRow != null) {
                       LinearLayout.LayoutParams hdrLp = new LinearLayout.LayoutParams(
                           LinearLayout.LayoutParams.MATCH_PARENT,
                           LinearLayout.LayoutParams.WRAP_CONTENT
                       );
-                      hdrLp.setMargins(0, 0, 0, dp(4f * s));
-                      hdr.setLayoutParams(hdrLp);
-                      hdr.setGravity(Gravity.CENTER_VERTICAL);
+                      hdrLp.setMargins(0, 0, 0, dp(5f * s));
+                      headerRow.setLayoutParams(hdrLp);
+                      headerRow.setPadding(dp(8f * s), dp(5f * s), dp(6f * s), dp(5f * s));
+                      headerRow.setGravity(Gravity.CENTER_VERTICAL);
                       titleView.setSingleLine(true);
                       titleView.setEllipsize(android.text.TextUtils.TruncateAt.END);
                       titleView.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
@@ -930,11 +1130,11 @@ jobs:
                           LinearLayout.LayoutParams.MATCH_PARENT,
                           LinearLayout.LayoutParams.WRAP_CONTENT
                       ));
-                      countView.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(24f, 26f * s));
-                      countView.setPadding(0, dp(4f * s), 0, dp(6f * s));
+                      countView.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(22f, 25f * s));
+                      countView.setPadding(0, dp(2f * s), 0, dp(4f * s));
                   }
 
-                  int miniSz = dp(Math.max(24f, 25f * s));
+                  int miniSz = dp(Math.max(23f, 24f * s));
                   int miniMargin = dp(3);
                   Button[] minis = new Button[] { minusBtn, plusBtn, closeBtn };
                   for (Button b : minis) {
@@ -943,17 +1143,25 @@ jobs:
                       b.setLayoutParams(lp);
                       b.setPadding(0, 0, 0, 0);
                       b.setGravity(Gravity.CENTER);
-                      b.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(12f, 13f * s));
+                      b.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(11.5f, 12.5f * s));
                   }
 
-                  int tapSz = dp(Math.max(74f, 76f * s));
-                  LinearLayout.LayoutParams tapLp = new LinearLayout.LayoutParams(tapSz, tapSz);
-                  tapLp.gravity = Gravity.CENTER_HORIZONTAL;
-                  tapLp.setMargins(0, dp(4f * s), 0, dp(8f * s));
+                  int ringSz = dp(Math.max(88f, 94f * s));
+                  int tapSz = dp(Math.max(66f, 71f * s));
+                  if (tapRingBox != null) {
+                      LinearLayout.LayoutParams ringLp = new LinearLayout.LayoutParams(ringSz, ringSz);
+                      ringLp.gravity = Gravity.CENTER_HORIZONTAL;
+                      ringLp.setMargins(0, dp(3f * s), 0, dp(8f * s));
+                      tapRingBox.setLayoutParams(ringLp);
+                  }
+                  android.widget.FrameLayout.LayoutParams tapLp = new android.widget.FrameLayout.LayoutParams(tapSz, tapSz, Gravity.CENTER);
                   tapBtn.setLayoutParams(tapLp);
-                  tapBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(15f, 16f * s));
+                  tapBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(14f, 15.5f * s));
                   if (tapBtn.getBackground() instanceof android.graphics.drawable.GradientDrawable) {
                       ((android.graphics.drawable.GradientDrawable) tapBtn.getBackground()).setCornerRadius(tapSz / 2f);
+                  }
+                  if (ringView != null) {
+                      ringView.invalidate();
                   }
 
                   if (autoToggleBtn != null && autoToggleBtn.getParent() instanceof LinearLayout) {
@@ -994,6 +1202,7 @@ jobs:
                   if (titleView != null) titleView.setText("Tasbeeh " + scalePct + "%");
                   if (countView != null) countView.setText(count + " / " + target);
                   if (autoToggleBtn != null) autoToggleBtn.setText(autoRunning ? "Pause" : "Auto");
+                  if (ringView != null) ringView.invalidate();
               }
 
               private void persistState() {
@@ -1002,6 +1211,21 @@ jobs:
                       .putInt("target", target)
                       .putInt("scalePct", scalePct)
                       .putString("mode", mode)
+                      .putString("thBgStart", thBgStart)
+                      .putString("thBgEnd", thBgEnd)
+                      .putString("thHeaderStart", thHeaderStart)
+                      .putString("thHeaderEnd", thHeaderEnd)
+                      .putString("thBorder", thBorder)
+                      .putString("thTitle", thTitle)
+                      .putString("thText", thText)
+                      .putString("thAccent", thAccent)
+                      .putString("thTapStart", thTapStart)
+                      .putString("thTapEnd", thTapEnd)
+                      .putString("thTapText", thTapText)
+                      .putString("thBtnBg", thBtnBg)
+                      .putString("thBtnText", thBtnText)
+                      .putString("thResetBg", thResetBg)
+                      .putBoolean("thIsDark", thIsDark)
                       .putLong("updatedAt", System.currentTimeMillis())
                       .apply();
               }
@@ -1082,6 +1306,7 @@ jobs:
                   if (count == target) {
                       boolean isAutoMode = !isManual && "auto".equalsIgnoreCase(mode);
                       stopAuto();
+                      applyThemeStyling();
                       vibrateShort(180);
                       if (!completionPlayed) {
                           completionPlayed = true;
@@ -1095,6 +1320,7 @@ jobs:
 
               @Override
               public void onDestroy() {
+                  running = false;
                   stopAuto();
                   stopAllahAudio();
                   persistState();
@@ -1105,6 +1331,7 @@ jobs:
                   super.onDestroy();
               }
           }
+
           `;
 
           const pluginJava = `package ${appId};
@@ -1123,6 +1350,46 @@ jobs:
 
           @CapacitorPlugin(name = "TasbeehOverlay")
           public class TasbeehOverlayPlugin extends Plugin {
+              private static final String[] THEME_KEYS = new String[] {
+                  "bgStart", "bgEnd", "headerStart", "headerEnd",
+                  "borderColor", "titleColor", "textColor", "accentColor",
+                  "tapBgStart", "tapBgEnd", "tapTextColor",
+                  "btnBg", "btnTextColor", "resetBg"
+              };
+
+              private void putThemeExtras(Intent svc, PluginCall call) {
+                  for (String k : THEME_KEYS) {
+                      String v = call.getString(k);
+                      if (v != null && !v.trim().isEmpty()) {
+                          svc.putExtra(k, v.trim());
+                      }
+                  }
+                  if (call.getData().has("isDark")) {
+                      svc.putExtra("isDark", call.getBoolean("isDark", true));
+                  }
+              }
+
+              private void saveThemeToPrefs(SharedPreferences.Editor ed, PluginCall call) {
+                  String[][] map = new String[][] {
+                      {"bgStart", "thBgStart"}, {"bgEnd", "thBgEnd"},
+                      {"headerStart", "thHeaderStart"}, {"headerEnd", "thHeaderEnd"},
+                      {"borderColor", "thBorder"}, {"titleColor", "thTitle"},
+                      {"textColor", "thText"}, {"accentColor", "thAccent"},
+                      {"tapBgStart", "thTapStart"}, {"tapBgEnd", "thTapEnd"},
+                      {"tapTextColor", "thTapText"}, {"btnBg", "thBtnBg"},
+                      {"btnTextColor", "thBtnText"}, {"resetBg", "thResetBg"}
+                  };
+                  for (String[] pair : map) {
+                      String v = call.getString(pair[0]);
+                      if (v != null && !v.trim().isEmpty()) {
+                          ed.putString(pair[1], v.trim());
+                      }
+                  }
+                  if (call.getData().has("isDark")) {
+                      ed.putBoolean("thIsDark", call.getBoolean("isDark", true));
+                  }
+              }
+
               @PluginMethod
               public void checkPermission(PluginCall call) {
                   boolean granted = Build.VERSION.SDK_INT < Build.VERSION_CODES.M
@@ -1166,6 +1433,7 @@ jobs:
                   svc.putExtra("scalePct", call.getInt("scalePct", 45));
                   svc.putExtra("soundEnabled", call.getBoolean("soundEnabled", true));
                   svc.putExtra("vibrateEnabled", call.getBoolean("vibrateEnabled", true));
+                  putThemeExtras(svc, call);
                   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                       ctx.startForegroundService(svc);
                   } else {
@@ -1180,12 +1448,33 @@ jobs:
               public void updateOverlay(PluginCall call) {
                   Context ctx = getContext();
                   SharedPreferences sp = ctx.getSharedPreferences(TasbeehOverlayService.PREFS, Context.MODE_PRIVATE);
-                  sp.edit()
+                  SharedPreferences.Editor ed = sp.edit()
                       .putInt("count", call.getInt("count", 0))
                       .putInt("target", call.getInt("target", 100))
                       .putInt("scalePct", call.getInt("scalePct", 45))
-                      .putString("mode", call.getString("mode", "manual"))
-                      .apply();
+                      .putString("mode", call.getString("mode", "manual"));
+                  saveThemeToPrefs(ed, call);
+                  ed.apply();
+
+                  if (TasbeehOverlayService.isRunning() &&
+                      (Build.VERSION.SDK_INT < Build.VERSION_CODES.M || Settings.canDrawOverlays(ctx))) {
+                      Intent svc = new Intent(ctx, TasbeehOverlayService.class);
+                      svc.putExtra("count", call.getInt("count", 0));
+                      svc.putExtra("target", call.getInt("target", 100));
+                      svc.putExtra("mode", call.getString("mode", "manual"));
+                      svc.putExtra("intervalSec", call.getInt("intervalSec", 1));
+                      svc.putExtra("scalePct", call.getInt("scalePct", 45));
+                      svc.putExtra("soundEnabled", call.getBoolean("soundEnabled", true));
+                      svc.putExtra("vibrateEnabled", call.getBoolean("vibrateEnabled", true));
+                      putThemeExtras(svc, call);
+                      try {
+                          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                              ctx.startForegroundService(svc);
+                          } else {
+                              ctx.startService(svc);
+                          }
+                      } catch (Exception ignored) {}
+                  }
                   call.resolve();
               }
 
@@ -1208,6 +1497,7 @@ jobs:
                   call.resolve(res);
               }
           }
+
           `;
 
           const mainActivityJava = `package ${appId};
