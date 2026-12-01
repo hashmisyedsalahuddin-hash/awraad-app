@@ -1934,3 +1934,139 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AWRAAD_7_UPDATES_JS_END === */
+
+/* === AWRAAD_1HTML_UI_ENHANCEMENTS_V1_START === */
+(function () {
+  try {
+    // 1. 1.html AUTO/MANUAL status pill inside Settings palette strip
+    function syncPaletteStatusPill() {
+      var strip = document.querySelector('#settingsModal .aw-palette-strip');
+      if (!strip) return;
+      var pill = document.getElementById('awSetStatusPill');
+      if (!pill) {
+        pill = document.createElement('span');
+        pill.id = 'awSetStatusPill';
+        pill.className = 'aw-palette-status-pill';
+        strip.appendChild(pill);
+      }
+      var dynOn = localStorage.getItem('awraad_dynamic_bg_enabled') !== 'false' && !localStorage.getItem('app_custom_bg');
+      pill.textContent = dynOn ? 'AUTO' : 'MANUAL';
+      pill.classList.toggle('is-manual', !dynOn);
+    }
+
+    // 2. 1.html Circular Gold-to-Emerald SVG Progress Ring for Tasbeeh Counter
+    //    Scoped ONLY to #tasbeehCount & #tasbeehProgressBar — zero root/body observers!
+    var RING_CIRC = 490.08;
+
+    function upgradeTasbeehTo1HtmlRing() {
+      var box = document.getElementById('tasbeehContentBox');
+      var mainBtn = document.getElementById('tasbeehMainBtn');
+      var countEl = document.getElementById('tasbeehCount');
+      var barEl = document.getElementById('tasbeehProgressBar');
+      if (!box || !mainBtn || !countEl || !barEl) return;
+      if (box.dataset.awRingUpgraded === '1') {
+        syncRingVisuals();
+        return;
+      }
+      box.dataset.awRingUpgraded = '1';
+      box.classList.add('aw-ring-ready');
+
+      var wrap = document.createElement('div');
+      wrap.className = 'aw-tasbeeh-ring-wrap';
+      wrap.innerHTML =
+        '<svg class="aw-tasbeeh-ring-svg" viewBox="0 0 180 180" aria-hidden="true">' +
+          '<defs>' +
+            '<linearGradient id="awGoldArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+              '<stop offset="0%" stop-color="#178766"/>' +
+              '<stop offset="55%" stop-color="#D4AF37"/>' +
+              '<stop offset="100%" stop-color="#F6E096"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<circle cx="90" cy="90" r="78" fill="none" stroke="rgba(212,175,55,0.22)" stroke-width="10"/>' +
+          '<circle id="awTasbeehRingArc" class="aw-tasbeeh-ring-arc" cx="90" cy="90" r="78" fill="none" stroke="url(#awGoldArcGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="490.08" stroke-dashoffset="490.08"/>' +
+        '</svg>';
+
+      mainBtn.parentNode.insertBefore(wrap, mainBtn);
+      wrap.appendChild(mainBtn);
+
+      mainBtn.innerHTML =
+        '<span id="awRingCountNum" class="aw-ring-count-num">0</span>' +
+        '<span id="awRingTargetSub" class="aw-ring-target-sub">Target: 100</span>' +
+        '<span class="aw-ring-tap-hint">Tap to Count</span>';
+
+      function getActiveTarget() {
+        var tSel = document.getElementById('tasbeehTarget');
+        var cInp = document.getElementById('tasbeehCustomTarget');
+        var v = tSel ? tSel.value : '100';
+        if (v === 'custom') {
+          var cv = parseInt((cInp && cInp.value) || localStorage.getItem('tasbeeh_target') || '100', 10);
+          return (!isNaN(cv) && cv > 0) ? cv : 100;
+        }
+        var nv = parseInt(v || localStorage.getItem('tasbeeh_target') || '100', 10);
+        return (!isNaN(nv) && nv > 0) ? nv : 100;
+      }
+
+      function syncRingVisuals() {
+        var numEl = document.getElementById('awRingCountNum');
+        var subEl = document.getElementById('awRingTargetSub');
+        var arcEl = document.getElementById('awTasbeehRingArc');
+        var cnt = parseInt((countEl.textContent || '0').replace(/[^\d]/g, ''), 10) || 0;
+        var tgt = getActiveTarget();
+        if (numEl) numEl.textContent = String(cnt);
+        if (subEl) subEl.textContent = 'Target: ' + tgt;
+        if (arcEl) {
+          var pct = Math.max(0, Math.min(1, cnt / Math.max(1, tgt)));
+          if (barEl && barEl.style && barEl.style.width && barEl.style.width.indexOf('%') !== -1) {
+            var bp = parseFloat(barEl.style.width);
+            if (!isNaN(bp)) pct = Math.max(0, Math.min(1, bp / 100));
+          }
+          arcEl.style.strokeDashoffset = (RING_CIRC * (1 - pct)).toFixed(2);
+        }
+      }
+
+      mainBtn.addEventListener('click', function () {
+        mainBtn.classList.remove('aw-bead-pulse');
+        void mainBtn.offsetWidth;
+        mainBtn.classList.add('aw-bead-pulse');
+        setTimeout(syncRingVisuals, 10);
+      });
+
+      var tSel = document.getElementById('tasbeehTarget');
+      var cInp = document.getElementById('tasbeehCustomTarget');
+      if (tSel) tSel.addEventListener('change', function () { setTimeout(syncRingVisuals, 20); });
+      if (cInp) cInp.addEventListener('input', function () { setTimeout(syncRingVisuals, 20); });
+
+      if (typeof MutationObserver !== 'undefined') {
+        var moCnt = new MutationObserver(syncRingVisuals);
+        moCnt.observe(countEl, { childList: true, characterData: true, subtree: true });
+        var moBar = new MutationObserver(syncRingVisuals);
+        moBar.observe(barEl, { attributes: true, attributeFilter: ['style'] });
+      }
+
+      syncRingVisuals();
+    }
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#openTasbeehBtn, #maximizeTasbeehBtn, #tasbeehMinimized, [data-trigger="openTasbeehBtn"]')) {
+        setTimeout(upgradeTasbeehTo1HtmlRing, 40);
+        setTimeout(upgradeTasbeehTo1HtmlRing, 180);
+      }
+      if (t.closest('#openSettingsBtn, #awTbSettingsBtn, #awDynamicBgChk, #awSegAuto, #awSegLight, #awSegDark, .aw-palette-chip, [data-trigger="openSettingsBtn"]')) {
+        setTimeout(syncPaletteStatusPill, 50);
+      }
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(upgradeTasbeehTo1HtmlRing, 120);
+        setTimeout(syncPaletteStatusPill, 120);
+      });
+    } else {
+      setTimeout(upgradeTasbeehTo1HtmlRing, 120);
+      setTimeout(syncPaletteStatusPill, 120);
+    }
+  } catch (e) {}
+})();
+/* === AWRAAD_1HTML_UI_ENHANCEMENTS_V1_END === */

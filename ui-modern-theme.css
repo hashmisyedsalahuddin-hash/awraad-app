@@ -1386,3 +1386,576 @@ body.awraad-modern-ui .aw-lh-default-lbl {
   }
 }
 /* === AWRAAD_MASTER_CLEAN_CSS_V2_END === */
+
+/* === AWRAAD_1HTML_UI_STYLING_V1_START === */
+@media screen {
+  /* -------------------------------------------------------------------------
+     1. 1.HTML GLOSSY CARDS & LUXURY DEPTH (Fast Zero-Lag, Preserves Light 0.16 Glass)
+     ------------------------------------------------------------------------- */
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active) .dua-entry,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active) .malfooz-card,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active) .daily-malfooz-container,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active) .nav-card,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active) .sub-nav-card,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active) .name-card,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active) .screen-header,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active) .title-box,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active) .section-heading,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active) .timer-card,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active) .intro-box,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active) .rule-card,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active) .continue-reading-card,
+  body.awraad-modern-ui.dark-mode:not(.custom-bg-active) .awraad-theme-banner {
+    border-radius: 18px !important;
+    border: 1px solid var(--aw-border-gold, rgba(218, 182, 74, 0.54)) !important;
+    box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  }
+
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .dua-entry,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .malfooz-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .daily-malfooz-container,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .nav-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .sub-nav-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .name-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .screen-header,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .title-box,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .section-heading,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .timer-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .intro-box,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .rule-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .continue-reading-card,
+  body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .awraad-theme-banner {
+    border-radius: 18px !important;
+    border: 1px solid var(--aw-border-gold, rgba(186, 146, 42, 0.50)) !important;
+    box-shadow: 0 8px 22px -12px rgba(10, 46, 36, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+  }
+
+  /* -------------------------------------------------------------------------
+     2. 1.HTML TOP HEADER BAR & EMERALD-GOLD SLIDE-OUT MENU DRAWER
+     ------------------------------------------------------------------------- */
+  body.awraad-modern-ui #injected-app-navbar.app-navbar {
+    background: linear-gradient(135deg, #0B3B2E 0%, #0F4939 58%, #133A42 100%) !important;
+    border-bottom: 1.5px solid rgba(212, 175, 55, 0.72) !important;
+    box-shadow: 0 6px 20px rgba(4, 24, 19, 0.28) !important;
+    padding: 8px 12px !important;
+  }
+  body.awraad-modern-ui #injected-app-navbar.app-navbar .nav-btn {
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(212, 175, 55, 0.45) !important;
+    color: #F2D785 !important;
+    transition: transform 0.14s ease, background-color 0.18s ease !important;
+  }
+  body.awraad-modern-ui #injected-app-navbar.app-navbar .nav-btn:active {
+    transform: scale(0.93) !important;
+    background: rgba(212, 175, 55, 0.22) !important;
+  }
+
+  body.awraad-modern-ui #awraadSideDrawer.side-drawer {
+    background: linear-gradient(180deg, #0B3B2E 0%, #0D4334 32%, #103A3D 68%, #153042 100%) !important;
+    border-right: 2px solid #D4AF37 !important;
+    box-shadow: 12px 0 38px rgba(0, 0, 0, 0.55) !important;
+  }
+  body.awraad-modern-ui #awraadSideDrawer .drawer-logo-badge {
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 12px !important;
+    background: radial-gradient(circle at 35% 25%, #165947, #07261E 75%) !important;
+    border: 1.5px solid #D4AF37 !important;
+    box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.22), 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+  }
+  body.awraad-modern-ui #awraadSideDrawer .drawer-brand-en {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+  }
+  body.awraad-modern-ui #awraadSideDrawer .drawer-brand-ar {
+    color: #E3C87B !important;
+  }
+  body.awraad-modern-ui #awraadSideDrawer #closeDrawerBtn.drawer-close-btn {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.26) !important;
+    color: #FFFFFF !important;
+  }
+  body.awraad-modern-ui #awraadSideDrawer .drawer-date-strip {
+    border-top: 1px dashed rgba(212, 175, 55, 0.28) !important;
+    border-bottom: 1.5px solid #D4AF37 !important;
+    padding: 7px 2px !important;
+  }
+  body.awraad-modern-ui #awraadSideDrawer .drawer-hijri-date {
+    color: #E6CA7A !important;
+  }
+  body.awraad-modern-ui #awraadSideDrawer .drawer-pt-sticky-bar {
+    background: rgba(0, 0, 0, 0.16) !important;
+    border-bottom: 1px dashed rgba(212, 175, 55, 0.30) !important;
+  }
+  body.awraad-modern-ui #awraadSideDrawer .drawer-group-label {
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.09em !important;
+    text-transform: uppercase !important;
+    color: #D8B968 !important;
+  }
+  body.awraad-modern-ui #awraadSideDrawer .drawer-item-icon {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 9px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(212, 175, 55, 0.34) !important;
+    color: #E7D291 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+  body.awraad-modern-ui #awraadSideDrawer .drawer-item:active .drawer-item-icon,
+  body.awraad-modern-ui #awraadSideDrawer .drawer-item:hover .drawer-item-icon {
+    background: rgba(212, 175, 55, 0.18) !important;
+    border-color: rgba(212, 175, 55, 0.72) !important;
+  }
+  body.awraad-modern-ui #awraadSideDrawer .drawer-divider,
+  body.awraad-modern-ui #awraadSideDrawer hr {
+    border: none !important;
+    border-top: 1px dashed rgba(212, 175, 55, 0.26) !important;
+  }
+
+  /* -------------------------------------------------------------------------
+     3. 1.HTML THEME INFO BANNER, BOTTOM DOCK, FLOATING SCROLL PILL & TOAST
+     ------------------------------------------------------------------------- */
+  body.awraad-modern-ui #awraadThemeBanner.awraad-theme-banner {
+    padding: 10px 13px !important;
+    border-radius: 16px !important;
+  }
+  body.awraad-modern-ui #awraadThemeBanner .awraad-tb-icon {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 11px !important;
+    background: linear-gradient(135deg, rgba(13, 67, 52, 0.90), rgba(21, 48, 66, 0.92)) !important;
+    border: 1px solid rgba(212, 175, 55, 0.48) !important;
+    color: #F2D785 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+    flex-shrink: 0 !important;
+  }
+  body.awraad-modern-ui #awraadThemeBanner .awraad-tb-btn {
+    padding: 6px 11px !important;
+    border-radius: 11px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    background: var(--aw-pill-bg) !important;
+    border: 1px solid rgba(212, 175, 55, 0.48) !important;
+    color: var(--aw-accent-gold) !important;
+  }
+
+  body.awraad-modern-ui #awraadBottomDock.awraad-bottom-dock {
+    background: var(--aw-dock-bg) !important;
+    border-top: 1.5px solid var(--aw-border-gold) !important;
+    box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.18) !important;
+    padding: 7px 10px max(8px, env(safe-area-inset-bottom, 8px)) 10px !important;
+  }
+  body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn {
+    border-radius: 12px !important;
+    padding: 5px 4px !important;
+    gap: 3px !important;
+    color: var(--aw-text-secondary) !important;
+    transition: transform 0.14s ease, opacity 0.16s ease !important;
+  }
+  body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn svg,
+  body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn .svg-ic {
+    color: var(--aw-accent-gold) !important;
+    stroke: var(--aw-accent-gold) !important;
+  }
+  body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn span {
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    color: var(--aw-text-secondary) !important;
+  }
+  body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn:active {
+    transform: scale(0.93) !important;
+  }
+
+  /* 1.html Pill Floating Auto-Scroll Button */
+  body.awraad-modern-ui #fabAutoScrollBtn {
+    background: linear-gradient(145deg, #0B3F31, #145B49) !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid rgba(212, 175, 55, 0.78) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34) !important;
+  }
+  body.awraad-modern-ui #fabAutoScrollBtn svg,
+  body.awraad-modern-ui #fabAutoScrollBtn .svg-ic {
+    color: #F3D785 !important;
+    stroke: #F3D785 !important;
+  }
+
+  /* 1.html Centered Pill Toast */
+  body.awraad-modern-ui #awraadThemeToast.awraad-theme-toast {
+    background: rgba(9, 44, 34, 0.94) !important;
+    color: #F8E7B2 !important;
+    border: 1px solid rgba(212, 175, 55, 0.62) !important;
+    border-radius: 999px !important;
+    padding: 8px 16px !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36) !important;
+  }
+
+  /* -------------------------------------------------------------------------
+     4. 1.HTML iOS-STYLE PILL TOGGLE SWITCHES & SEGMENTED CONTROLS
+     ------------------------------------------------------------------------- */
+  body.awraad-modern-ui .aw-settings-cat-card .settings-awake-row {
+    display: flex !important;
+    flex-direction: row-reverse !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    width: 100% !important;
+    padding: 6px 2px !important;
+    margin: 2px 0 !important;
+  }
+  body.awraad-modern-ui .aw-settings-cat-card .settings-awake-row .settings-label-lg {
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    color: var(--aw-text-primary) !important;
+    text-align: left !important;
+    flex: 1 1 auto !important;
+  }
+
+  body.awraad-modern-ui .awake-toggle {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    width: 48px !important;
+    height: 26px !important;
+    min-width: 48px !important;
+    flex-shrink: 0 !important;
+    cursor: pointer !important;
+  }
+  body.awraad-modern-ui .awake-toggle input {
+    position: absolute !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+  }
+  body.awraad-modern-ui .awake-toggle .awake-track {
+    position: relative !important;
+    display: block !important;
+    width: 48px !important;
+    height: 26px !important;
+    min-width: 48px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    background: rgba(120, 140, 134, 0.34) !important;
+    border: 1px solid rgba(212, 175, 55, 0.38) !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.22) !important;
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+  }
+  body.awraad-modern-ui .awake-toggle .awake-track::before {
+    display: none !important;
+    content: none !important;
+  }
+  body.awraad-modern-ui .awake-toggle .awake-track::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 2px !important;
+    left: 2px !important;
+    right: auto !important;
+    width: 20px !important;
+    height: 20px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, #EFEAD8 100%) !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.30) !important;
+    transform: translateX(0) !important;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease !important;
+  }
+  body.awraad-modern-ui .awake-toggle input:checked + .awake-track {
+    background: linear-gradient(135deg, #0F6B50 0%, #178666 100%) !important;
+    border-color: #D4AF37 !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.30) !important;
+  }
+  body.awraad-modern-ui .awake-toggle input:checked + .awake-track::after {
+    transform: translateX(22px) !important;
+    background: linear-gradient(180deg, #FFFDF5 0%, #F2D785 100%) !important;
+  }
+
+  /* 1.html Segmented Controls */
+  body.awraad-modern-ui .aw-seg-group {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 4px !important;
+    padding: 4px !important;
+    border-radius: 12px !important;
+    background: var(--aw-control-bg) !important;
+    border: 1px solid var(--aw-border-subtle) !important;
+  }
+  body.awraad-modern-ui .aw-seg-btn {
+    padding: 8px 8px !important;
+    border-radius: 9px !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    color: var(--aw-text-secondary) !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    transition: all 0.2s ease !important;
+  }
+  body.awraad-modern-ui .aw-seg-btn.active {
+    background: linear-gradient(135deg, #0D4B3A, #136850) !important;
+    color: #FFFFFF !important;
+    border-color: rgba(212, 175, 55, 0.55) !important;
+    box-shadow: 0 3px 10px rgba(10, 50, 38, 0.28) !important;
+  }
+
+  /* 1.html Palette Status Pill (AUTO / MANUAL) */
+  body.awraad-modern-ui .aw-palette-status-pill {
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px !important;
+    padding: 3px 8px !important;
+    border-radius: 7px !important;
+    color: #FFFFFF !important;
+    background: #0F6B50 !important;
+    flex-shrink: 0 !important;
+  }
+  body.awraad-modern-ui .aw-palette-status-pill.is-manual {
+    background: #8A6B1C !important;
+  }
+
+  /* 1.html Sliders, Dropdowns & Action Rows inside Settings */
+  body.awraad-modern-ui .settings-range-slider {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    height: 6px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(90deg, rgba(13, 75, 58, 0.35), rgba(212, 175, 55, 0.65)) !important;
+    outline: none !important;
+  }
+  body.awraad-modern-ui .settings-range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 19px !important;
+    height: 19px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(180deg, #FFF7DC, #D4AF37) !important;
+    border: 2px solid #0B3B2E !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.38) !important;
+    cursor: pointer !important;
+  }
+  body.awraad-modern-ui .settings-font-select {
+    border-radius: 11px !important;
+    border: 1px solid var(--aw-border-gold) !important;
+    background: var(--aw-control-bg) !important;
+    color: var(--aw-text-primary) !important;
+    padding: 7px 10px !important;
+    font-weight: 600 !important;
+  }
+  body.awraad-modern-ui .aw-quick-row-btn,
+  body.awraad-modern-ui .settings-nav-row {
+    border-radius: 12px !important;
+    padding: 10px 12px !important;
+    background: var(--aw-control-bg) !important;
+    border: 1px solid var(--aw-border-subtle) !important;
+    color: var(--aw-text-primary) !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+  }
+  body.awraad-modern-ui .settings-default-btn {
+    border-radius: 12px !important;
+    background: var(--aw-pill-bg) !important;
+    border: 1px solid var(--aw-border-gold) !important;
+    color: var(--aw-accent-gold) !important;
+    font-weight: 700 !important;
+    padding: 9px 12px !important;
+  }
+
+  /* -------------------------------------------------------------------------
+     5. 1.HTML BOTTOM-SHEET MODALS (Settings, Prayer, Calendar/Events, Search, Bookmarks)
+     ------------------------------------------------------------------------- */
+  body.awraad-modern-ui .settings-card,
+  body.awraad-modern-ui .prayer-card,
+  body.awraad-modern-ui .events-card,
+  body.awraad-modern-ui .ux-modal-card {
+    border-radius: 26px 26px 0 0 !important;
+    border: 1px solid var(--aw-border-gold) !important;
+    border-bottom: none !important;
+    background: var(--aw-surface-modal) !important;
+    color: var(--aw-text-primary) !important;
+    box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  }
+  html body.awraad-modern-ui .settings-header,
+  html body.awraad-modern-ui .prayer-header,
+  html body.awraad-modern-ui .events-header,
+  html body.awraad-modern-ui .ux-modal-header {
+    background: linear-gradient(135deg, #0B3B2E 0%, #123D42 100%) !important;
+    border-bottom: 1.5px solid rgba(212, 175, 55, 0.68) !important;
+    padding: 13px 16px !important;
+  }
+  html body.awraad-modern-ui .settings-close-btn,
+  html body.awraad-modern-ui .prayer-close-btn,
+  html body.awraad-modern-ui .events-close-btn,
+  html body.awraad-modern-ui .ux-modal-close {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.11) !important;
+    border: 1px solid rgba(255, 255, 255, 0.26) !important;
+    color: #FFFFFF !important;
+  }
+
+  /* 1.html Prayer, Calendar & Events Inner Card Polish */
+  body.awraad-modern-ui .prayer-card .pt-hero,
+  body.awraad-modern-ui .prayer-card .prayer-next-card,
+  body.awraad-modern-ui .prayer-card .next-prayer-banner {
+    background: linear-gradient(135deg, #0B3E30 0%, #104E3E 55%, #153445 100%) !important;
+    border: 1px solid rgba(212, 175, 55, 0.65) !important;
+    border-radius: 16px !important;
+    color: #FFFFFF !important;
+  }
+  body.awraad-modern-ui .prayer-card .pt-row,
+  body.awraad-modern-ui .prayer-card .prayer-row,
+  body.awraad-modern-ui .events-card .event-item,
+  body.awraad-modern-ui .events-card .urs-card,
+  body.awraad-modern-ui .ux-modal-card .bookmark-item,
+  body.awraad-modern-ui .ux-modal-card .search-result-item {
+    border-radius: 14px !important;
+    border: 1px solid var(--aw-border-subtle) !important;
+    background: var(--aw-control-bg) !important;
+  }
+
+  /* -------------------------------------------------------------------------
+     6. 1.HTML TASBEEH COUNTER: CIRCULAR GOLD-TO-EMERALD SVG PROGRESS RING
+        (Preserves Draggable, Pinch-Resize 45%-115% & Android System Overlay!)
+     ------------------------------------------------------------------------- */
+  @keyframes awBeadPulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+    60% { transform: scale(0.96); box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+  }
+
+  body.awraad-modern-ui:not(.custom-bg-active) #tasbeehContentBox.tasbeeh-content {
+    border-radius: 24px !important;
+    background: var(--aw-surface-modal, var(--aw-bg-gradient)) !important;
+    border: 1.5px solid var(--aw-border-gold) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  }
+  html body.awraad-modern-ui:not(.custom-bg-active) #tasbeehDragHandle.tasbeeh-drag-handle {
+    background: linear-gradient(135deg, #0B3B2E 0%, #123D42 100%) !important;
+    border-bottom: 1.5px solid rgba(212, 175, 55, 0.68) !important;
+    color: #FFFFFF !important;
+    padding: 11px 14px !important;
+  }
+  html body.awraad-modern-ui:not(.custom-bg-active) #tasbeehDragHandle .tasbeeh-drag-title,
+  html body.awraad-modern-ui:not(.custom-bg-active) #tasbeehDragHandle .tasbeeh-drag-title span {
+    color: #FFFFFF !important;
+    font-size: 14px !important;
+  }
+  html body.awraad-modern-ui:not(.custom-bg-active) #tasbeehDragHandle .tasbeeh-icon-btn {
+    border-radius: 50% !important;
+    width: 29px !important;
+    height: 29px !important;
+    background: rgba(255, 255, 255, 0.11) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    color: #F2D785 !important;
+  }
+
+  /* Universal safe layout whenever 1.html Ring is active (prevents duplicate count display) */
+  #tasbeehContentBox.aw-ring-ready #tasbeehCount,
+  #tasbeehContentBox.aw-ring-ready .tasbeeh-progress-bg {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .aw-tasbeeh-ring-wrap {
+    position: relative;
+    width: 184px;
+    height: 184px;
+    margin: 12px auto 10px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .aw-tasbeeh-ring-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    pointer-events: none;
+  }
+  .aw-tasbeeh-ring-arc {
+    transition: stroke-dashoffset 0.24s ease;
+  }
+
+  #tasbeehContentBox.aw-ring-ready #tasbeehMainBtn.tasbeeh-btn-large {
+    position: relative !important;
+    z-index: 2 !important;
+    width: 136px !important;
+    height: 136px !important;
+    margin: 0 !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    background: radial-gradient(circle at 30% 25%, #156A51, #0A382B 78%) !important;
+    border: 2px solid rgba(212, 175, 55, 0.72) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+    padding: 0 !important;
+  }
+  #tasbeehContentBox.aw-ring-ready #tasbeehMainBtn.aw-bead-pulse {
+    animation: awBeadPulse 0.30s ease !important;
+  }
+  .aw-ring-count-num {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: #FFFFFF;
+    letter-spacing: -0.5px;
+  }
+  .aw-ring-target-sub {
+    font-size: 11px;
+    font-weight: 700;
+    color: #F2D785;
+  }
+  .aw-ring-tap-hint {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.68);
+    margin-top: 2px;
+  }
+
+  body.awraad-modern-ui:not(.custom-bg-active) #tasbeehContentBox .tasbeeh-controls select,
+  body.awraad-modern-ui:not(.custom-bg-active) #tasbeehContentBox .tasbeeh-controls input,
+  body.awraad-modern-ui:not(.custom-bg-active) #tasbeehContentBox .tasbeeh-controls button {
+    border-radius: 11px !important;
+    padding: 7px 11px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+  }
+
+  /* 1.html Minimized Tasbeeh Pill */
+  body.awraad-modern-ui:not(.custom-bg-active) #tasbeehMinimized.tasbeeh-minimized {
+    border-radius: 18px !important;
+    padding: 8px 14px !important;
+    background: var(--aw-surface-modal, var(--aw-bg-gradient)) !important;
+    border: 1.5px solid var(--aw-border-gold) !important;
+    color: var(--aw-text-primary) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34) !important;
+  }
+}
+/* === AWRAAD_1HTML_UI_STYLING_V1_END === */
