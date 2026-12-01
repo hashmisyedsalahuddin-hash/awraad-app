@@ -2239,3 +2239,37 @@ body.awraad-modern-ui .aw-lh-default-lbl {
   }
 }
 /* === AWRAAD_3D_NAV_CARDS_V1_END === */
+
+/* === AWRAAD_TABLE_CLEAN_CELLS_V1_START === */
+@media screen {
+  /* Remove extra rounded boxes/cards from .dua-entry inside all Shajara & app tables */
+  html body table .dua-entry,
+  html body .shijra-table .dua-entry,
+  html body.awraad-modern-ui .shijra-table .dua-entry,
+  html body.awraad-modern-ui.dark-mode .shijra-table .dua-entry,
+  html body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .shijra-table .dua-entry,
+  html body.awraad-modern-ui.dark-mode:not(.custom-bg-active) .shijra-table .dua-entry,
+  html body.custom-bg-active .shijra-table .dua-entry,
+  html body.dark-mode.custom-bg-active .shijra-table .dua-entry {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 2px 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Keep .ruled-text inside table cells free of extra ruled-line backgrounds where HTML sets border-bottom: none */
+  html body .shijra-table td .ruled-text[style*="border-bottom: none"],
+  html body.awraad-modern-ui .shijra-table td .ruled-text[style*="border-bottom: none"] {
+    background-image: none !important;
+  }
+
+  /* Preserve clean spacing before embedded Zikr timers inside table cells */
+  html body .shijra-table td .dua-entry + .timer-card {
+    margin-top: 10px !important;
+  }
+}
+/* === AWRAAD_TABLE_CLEAN_CELLS_V1_END === */
