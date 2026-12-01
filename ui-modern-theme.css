@@ -1959,3 +1959,86 @@ body.awraad-modern-ui .aw-lh-default-lbl {
   }
 }
 /* === AWRAAD_1HTML_UI_STYLING_V1_END === */
+
+/* === AWRAAD_TASBEEH_FULL_THEME_SYNC_V2_START === */
+@media screen {
+  /* 1. In-App Floating Tasbeeh Window — Guaranteed Highest Specificity (2 IDs) */
+  html body #tasbeehModal #tasbeehContentBox.tasbeeh-content {
+    background: var(--aw-tb-card-bg, var(--aw-bg-gradient, #fdf5e6)) !important;
+    color: var(--aw-tb-text, var(--aw-text-primary, #102028)) !important;
+    border: 1.5px solid var(--aw-tb-border, var(--aw-border-gold, #c59b27)) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  }
+
+  /* 2. Drag Handle / Title Bar — Strictly Follows Active Theme (Beats Hardcoded Emerald!) */
+  html body #tasbeehModal #tasbeehDragHandle.tasbeeh-drag-handle,
+  html.dark-mode body #tasbeehModal #tasbeehDragHandle.tasbeeh-drag-handle,
+  html.custom-bg-active body #tasbeehModal #tasbeehDragHandle.tasbeeh-drag-handle,
+  html.dark-mode.custom-bg-active body #tasbeehModal #tasbeehDragHandle.tasbeeh-drag-handle {
+    background: var(--aw-tb-header-bg, var(--aw-bg-gradient)) !important;
+    background-color: transparent !important;
+    border-bottom: 1.5px solid var(--aw-tb-border, var(--aw-border-gold, #c59b27)) !important;
+    color: var(--aw-tb-header-text, #ffffff) !important;
+    padding: 11px 14px !important;
+  }
+  html body #tasbeehModal #tasbeehDragHandle .tasbeeh-drag-title,
+  html body #tasbeehModal #tasbeehDragHandle .tasbeeh-drag-title span {
+    color: var(--aw-tb-header-text, #ffffff) !important;
+    text-shadow: none !important;
+  }
+  html body #tasbeehModal #tasbeehDragHandle .tasbeeh-grip-icon {
+    color: var(--aw-tb-ring-accent, #f2d785) !important;
+  }
+  html body #tasbeehModal #tasbeehDragHandle .tasbeeh-icon-btn {
+    border-radius: 50% !important;
+    width: 29px !important;
+    height: 29px !important;
+    background: rgba(255, 255, 255, 0.13) !important;
+    border: 1px solid var(--aw-tb-border, rgba(242, 215, 133, 0.48)) !important;
+    color: var(--aw-tb-ring-accent, #f2d785) !important;
+  }
+
+  /* 3. 1.html Circular Progress Ring Center TAP Circle — Exact Match with Native Overlay */
+  html body #tasbeehModal #tasbeehContentBox.aw-ring-ready #tasbeehMainBtn.tasbeeh-btn-large {
+    background: var(--aw-tb-tap-bg, radial-gradient(circle at 30% 25%, #156A51, #0A382B 78%)) !important;
+    border: 2px solid var(--aw-tb-border, rgba(212, 175, 55, 0.72)) !important;
+    color: var(--aw-tb-tap-text, #ffffff) !important;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  }
+  html body #tasbeehModal #tasbeehContentBox.aw-ring-ready .aw-ring-count-num {
+    color: var(--aw-tb-tap-text, #ffffff) !important;
+  }
+  html body #tasbeehModal #tasbeehContentBox.aw-ring-ready .aw-ring-target-sub {
+    color: var(--aw-tb-ring-accent, #f2d785) !important;
+  }
+  html body #tasbeehModal #tasbeehContentBox.aw-ring-ready .aw-ring-tap-hint {
+    color: var(--aw-tb-tap-text, #ffffff) !important;
+    opacity: 0.76 !important;
+  }
+
+  /* 4. Controls & Selects inside Tasbeeh Window */
+  html body #tasbeehModal #tasbeehContentBox .tasbeeh-controls select,
+  html body #tasbeehModal #tasbeehContentBox .tasbeeh-controls input,
+  html body #tasbeehModal #tasbeehContentBox .tasbeeh-controls button {
+    background: var(--aw-tb-btn-bg, var(--aw-control-bg)) !important;
+    color: var(--aw-tb-btn-text, var(--aw-text-primary)) !important;
+    border: 1px solid var(--aw-tb-border, var(--aw-border-gold)) !important;
+    border-radius: 11px !important;
+  }
+
+  /* 5. Minimized Floating Tasbeeh Pill — Beats Earlier Specificity */
+  html body.awraad-modern-ui:not(.custom-bg-active) #tasbeehMinimized.tasbeeh-minimized,
+  html body.custom-bg-active #tasbeehMinimized.tasbeeh-minimized,
+  html body #tasbeehMinimized.tasbeeh-minimized {
+    background: var(--aw-tb-pill-bg, var(--aw-surface-modal, var(--aw-bg-gradient))) !important;
+    color: var(--aw-tb-pill-text, var(--aw-text-primary)) !important;
+    border: 1.5px solid var(--aw-tb-border, var(--aw-border-gold)) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34) !important;
+  }
+  html body #tasbeehMinimized #maximizeTasbeehBtn {
+    color: var(--aw-tb-accent, var(--aw-accent-gold)) !important;
+  }
+}
+/* === AWRAAD_TASBEEH_FULL_THEME_SYNC_V2_END === */

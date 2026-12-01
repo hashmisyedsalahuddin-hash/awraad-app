@@ -2070,3 +2070,278 @@ function getSequencePaletteIndex(now) {
   } catch (e) {}
 })();
 /* === AWRAAD_1HTML_UI_ENHANCEMENTS_V1_END === */
+
+/* === AWRAAD_TASBEEH_OVERLAY_THEME_SYNC_V2_START === */
+(function () {
+  try {
+    function clampByte(v) { return Math.max(0, Math.min(255, Math.round(v))); }
+    function toHex(r, g, b) {
+      return '#' + [r, g, b].map(function (c) {
+        return ('0' + clampByte(c).toString(16)).slice(-2);
+      }).join('').toUpperCase();
+    }
+    function parseHex(str) {
+      var m = String(str || '').trim().match(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/);
+      if (!m) return null;
+      var h = m[1];
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    }
+    function cssColorToHex(val, fallback) {
+      var s = String(val || '').trim();
+      var p = parseHex(s);
+      if (p) return toHex(p[0], p[1], p[2]);
+      var m = s.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+      if (m) return toHex(+m[1], +m[2], +m[3]);
+      return fallback;
+    }
+    function shadeHex(hex, pct) {
+      var rgb = parseHex(hex);
+      if (!rgb) return hex;
+      var f = pct / 100;
+      return toHex(
+        f >= 0 ? rgb[0] + (255 - rgb[0]) * f : rgb[0] * (1 + f),
+        f >= 0 ? rgb[1] + (255 - rgb[1]) * f : rgb[1] * (1 + f),
+        f >= 0 ? rgb[2] + (255 - rgb[2]) * f : rgb[2] * (1 + f)
+      );
+    }
+    function hexLum(hex) {
+      var rgb = parseHex(hex);
+      if (!rgb) return 0.5;
+      var a = rgb.map(function (c) {
+        var v = c / 255;
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+    }
+    function extractColors(str) {
+      var out = [];
+      var re = /#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3}\b|rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+(?:\s*,\s*[\d.]+)?\s*\)/gi;
+      var m;
+      var s = String(str || '');
+      while ((m = re.exec(s)) !== null) {
+        var hx = cssColorToHex(m[0], '');
+        if (hx) out.push(hx);
+      }
+      return out;
+    }
+
+    function readBootSnap() {
+      try { return JSON.parse(localStorage.getItem('awraad_instant_boot_v1') || 'null'); } catch (e) { return null; }
+    }
+
+    function computeActiveTasbeehTheme() {
+      var r = document.documentElement;
+      var b = document.body;
+      var cs = getComputedStyle(r);
+      var savedBg = '';
+      try { savedBg = localStorage.getItem('app_custom_bg') || ''; } catch (e) {}
+      var hasCustomBg = !!(savedBg && parseHex(savedBg) && (r.classList.contains('custom-bg-active') || (b && b.classList.contains('custom-bg-active'))));
+      var isDark = r.classList.contains('dark-mode') || (b && b.classList.contains('dark-mode'));
+      var isModern = !!(b && b.classList.contains('awraad-modern-ui')) && !hasCustomBg;
+
+      if (hasCustomBg) {
+        var bgHex = cssColorToHex(savedBg, '#FAF4E5');
+        var darkBg = hexLum(bgHex) < 0.28;
+        var brd = cssColorToHex(cs.getPropertyValue('--auto-border'), darkBg ? '#D4AF37' : '#9E7416');
+        var hdrS = darkBg ? shadeHex(bgHex, 14) : shadeHex(bgHex, -56);
+        var hdrE = darkBg ? shadeHex(bgHex, -6) : shadeHex(bgHex, -70);
+        return {
+          bgStart: bgHex,
+          bgEnd: shadeHex(bgHex, darkBg ? -12 : -6),
+          headerStart: hdrS,
+          headerEnd: hdrE,
+          borderColor: brd,
+          titleColor: '#FFFFFF',
+          textColor: darkBg ? '#F5F6FA' : '#11181C',
+          accentColor: darkBg ? '#F2D785' : brd,
+          ringAccentColor: '#F2D785',
+          tapBgStart: darkBg ? shadeHex(bgHex, 20) : shadeHex(bgHex, -50),
+          tapBgEnd: darkBg ? shadeHex(bgHex, -8) : shadeHex(bgHex, -68),
+          tapTextColor: '#FFFFFF',
+          btnBg: darkBg ? '#22FFFFFF' : '#14000000',
+          btnTextColor: darkBg ? '#F5F6FA' : '#11181C',
+          resetBg: darkBg ? '#22FFFFFF' : '#14000000',
+          isDark: darkBg
+        };
+      }
+
+      if (isModern) {
+        var snap = readBootSnap();
+        var grad = (cs.getPropertyValue('--aw-bg-gradient') || '').trim();
+        if (!grad && snap && snap.tokens && snap.tokens['--aw-bg-gradient']) {
+          grad = snap.tokens['--aw-bg-gradient'];
+        }
+        var colors = extractColors(grad);
+        var rawGold = (cs.getPropertyValue('--aw-accent-gold') || '').trim();
+        if (!rawGold && snap && snap.tokens && snap.tokens['--aw-accent-gold']) {
+          rawGold = snap.tokens['--aw-accent-gold'];
+        }
+        var gold = cssColorToHex(rawGold, isDark ? '#F2D785' : '#A37812');
+
+        var rawLightAr = (cs.getPropertyValue('--aw-light-arabic') || '').trim();
+        if (!rawLightAr && snap && snap.tokens && snap.tokens['--aw-light-arabic']) {
+          rawLightAr = snap.tokens['--aw-light-arabic'];
+        }
+        var lightAr = cssColorToHex(rawLightAr, '#0B3A2E');
+
+        if (isDark) {
+          var n1 = colors[0] || '#072820';
+          var n2 = colors[1] || shadeHex(n1, 16);
+          var n3 = colors[2] || n2;
+          return {
+            bgStart: n1,
+            bgEnd: n2,
+            headerStart: shadeHex(n2, 10),
+            headerEnd: n1,
+            borderColor: gold,
+            titleColor: '#FFFFFF',
+            textColor: '#F7FAFC',
+            accentColor: gold,
+            ringAccentColor: (hexLum(gold) > 0.35) ? gold : '#F2D785',
+            tapBgStart: shadeHex(n3, 12),
+            tapBgEnd: n1,
+            tapTextColor: '#FFFFFF',
+            btnBg: '#22FFFFFF',
+            btnTextColor: '#F7FAFC',
+            resetBg: '#22FFFFFF',
+            isDark: true
+          };
+        } else {
+          var d1 = colors[0] || '#F8FAF4';
+          var d2 = colors[1] || '#EEF4EA';
+          var d3 = colors[2] || d2;
+          var deep = (hexLum(lightAr) < 0.28) ? lightAr : '#0B3A2E';
+          return {
+            bgStart: d1,
+            bgEnd: d3,
+            headerStart: deep,
+            headerEnd: shadeHex(deep, -22),
+            borderColor: gold,
+            titleColor: '#FFFFFF',
+            textColor: deep,
+            accentColor: gold,
+            ringAccentColor: '#F2D785',
+            tapBgStart: shadeHex(deep, 14),
+            tapBgEnd: shadeHex(deep, -18),
+            tapTextColor: '#FFFFFF',
+            btnBg: '#14000000',
+            btnTextColor: deep,
+            resetBg: '#14000000',
+            isDark: false
+          };
+        }
+      }
+
+      // Old / Classic Theme
+      if (isDark) {
+        return {
+          bgStart: '#222222',
+          bgEnd: '#141414',
+          headerStart: '#2C2C2C',
+          headerEnd: '#1A1A1A',
+          borderColor: '#C59B27',
+          titleColor: '#F6E099',
+          textColor: '#F5F6FA',
+          accentColor: '#F6E099',
+          ringAccentColor: '#F6E099',
+          tapBgStart: '#383838',
+          tapBgEnd: '#1A1A1A',
+          tapTextColor: '#FFFFFF',
+          btnBg: '#22FFFFFF',
+          btnTextColor: '#F5F6FA',
+          resetBg: '#22FFFFFF',
+          isDark: true
+        };
+      }
+      return {
+        bgStart: '#FDF5E6',
+        bgEnd: '#F3E5C8',
+        headerStart: '#1A365D',
+        headerEnd: '#112440',
+        borderColor: '#C59B27',
+        titleColor: '#FFFFFF',
+        textColor: '#1A365D',
+        accentColor: '#A37812',
+        ringAccentColor: '#F6E099',
+        tapBgStart: '#234A7E',
+        tapBgEnd: '#152E52',
+        tapTextColor: '#FFFFFF',
+        btnBg: '#14000000',
+        btnTextColor: '#1A365D',
+        resetBg: '#14000000',
+        isDark: false
+      };
+    }
+
+    window.awGetTasbeehOverlayTheme = computeActiveTasbeehTheme;
+
+    window.awSyncTasbeehThemeColors = function () {
+      var th = computeActiveTasbeehTheme();
+      var r = document.documentElement;
+      r.style.setProperty('--aw-tb-card-bg', 'linear-gradient(155deg, ' + th.bgStart + ' 0%, ' + th.bgEnd + ' 100%)');
+      r.style.setProperty('--aw-tb-header-bg', 'linear-gradient(135deg, ' + th.headerStart + ' 0%, ' + th.headerEnd + ' 100%)');
+      r.style.setProperty('--aw-tb-header-text', th.titleColor);
+      r.style.setProperty('--aw-tb-border', th.borderColor);
+      r.style.setProperty('--aw-tb-text', th.textColor);
+      r.style.setProperty('--aw-tb-accent', th.accentColor);
+      r.style.setProperty('--aw-tb-ring-accent', th.ringAccentColor || '#F2D785');
+      r.style.setProperty('--aw-tb-tap-bg', 'radial-gradient(circle at 30% 25%, ' + th.tapBgStart + ', ' + th.tapBgEnd + ' 80%)');
+      r.style.setProperty('--aw-tb-tap-text', th.tapTextColor);
+      r.style.setProperty('--aw-tb-btn-bg', th.isDark ? 'rgba(255, 255, 255, 0.13)' : 'rgba(0, 0, 0, 0.08)');
+      r.style.setProperty('--aw-tb-btn-text', th.btnTextColor);
+      r.style.setProperty('--aw-tb-pill-bg', 'linear-gradient(135deg, ' + th.bgStart + ' 0%, ' + th.bgEnd + ' 100%)');
+      r.style.setProperty('--aw-tb-pill-text', th.textColor);
+
+      // Update SVG circular progress ring gradient stops identically
+      var gradEl = document.getElementById('awGoldArcGrad');
+      if (gradEl) {
+        var stops = gradEl.querySelectorAll('stop');
+        if (stops.length >= 3) {
+          stops[0].setAttribute('stop-color', th.tapBgStart);
+          stops[1].setAttribute('stop-color', th.borderColor);
+          stops[2].setAttribute('stop-color', th.ringAccentColor || '#F2D785');
+        }
+      }
+
+      // Immediately push theme-only update to Native Android Overlay SharedPreferences (even if modal closed!)
+      try {
+        var plg = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TasbeehOverlay;
+        if (plg && typeof plg.updateOverlay === 'function') {
+          plg.updateOverlay(Object.assign({ themeOnly: true }, th)).catch(function () {});
+        }
+      } catch (e) {}
+    };
+
+    var prevContrast = window.awApplySmartContrast;
+    if (typeof prevContrast === 'function' && !prevContrast.__awTasbeehWrapped) {
+      window.awApplySmartContrast = function () {
+        var res = prevContrast.apply(this, arguments);
+        setTimeout(window.awSyncTasbeehThemeColors, 0);
+        return res;
+      };
+      window.awApplySmartContrast.__awTasbeehWrapped = true;
+    }
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#openTasbeehBtn, #maximizeTasbeehBtn, #tasbeehMinimized, [data-trigger="openTasbeehBtn"], #paletteOkBtn, #resetDefaultColorsBtn, #darkModeToggleNav, .aw-palette-chip, #awSegAuto, #awSegLight, #awSegDark, #awDynamicBgChk')) {
+        setTimeout(window.awSyncTasbeehThemeColors, 50);
+        setTimeout(window.awSyncTasbeehThemeColors, 220);
+      }
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(window.awSyncTasbeehThemeColors, 80);
+      });
+    } else {
+      setTimeout(window.awSyncTasbeehThemeColors, 80);
+    }
+    window.addEventListener('pageshow', function () {
+      setTimeout(window.awSyncTasbeehThemeColors, 80);
+    });
+  } catch (e) {}
+})();
+/* === AWRAAD_TASBEEH_OVERLAY_THEME_SYNC_V2_END === */

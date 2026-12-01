@@ -1713,15 +1713,16 @@
         function buildOverlayPayload() {
             let sec = parseInt(customIntervalInput && customIntervalInput.value, 10);
             if (!sec || sec < 1) sec = 1;
-            return {
+            const th = (typeof window.awGetTasbeehOverlayTheme === "function") ? window.awGetTasbeehOverlayTheme() : {};
+            return Object.assign({
                 count: count,
                 target: target,
-                mode: modeSelect ? modeSelect.value : 'manual',
+                mode: modeSelect ? modeSelect.value : "manual",
                 intervalSec: sec,
                 scalePct: Math.round(currentScale * 100),
                 soundEnabled: soundEnabled,
                 vibrateEnabled: vibrateEnabled
-            };
+            }, th);
         }
         function syncNativeOverlayIfRunning() {
             const plg = getNativeOverlayPlugin();
