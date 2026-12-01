@@ -107,3 +107,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   } catch(e){}
 })();
 /* === AW_SMART_TAJWEED_BOOT_END === */
+/* === AW_SACRED_BOOT_V2_START === */
+(function(){
+  try {
+    var isOn = window.localStorage && localStorage.getItem("awraad_sacred_name_color") === "on";
+    document.documentElement.classList.toggle("aw-sacred-off", !isOn);
+  } catch (e) {}
+})();
+/* === AW_SACRED_BOOT_V2_END === */

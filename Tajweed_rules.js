@@ -11226,8 +11226,8 @@
       syncDynamicLegend();
       if (window.MutationObserver) {
         var mo = new MutationObserver(scheduleSync);
-        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style'] });
-        if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+        if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
       }
     }
 
@@ -11236,3 +11236,389 @@
   } catch(e){}
 })();
 /* === AW_SMART_TAJWEED_AND_DYNAMIC_EXPLAIN_END === */
+
+/* === AWRAAD_ZERO_LOOP_SPACING_AND_TAJWEED_V2_START === */
+(function () {
+  try {
+    // PART 1: ONE-SHOT SPACING NORMALIZER (ZERO SUBTREE MUTATION OBSERVER!)
+    var STAR_RE = /^[*٭✱✳✴]+$/;
+    var END_SYM_RE = /[۝۞❀]/;
+
+    function getPrevTextNode(node, boundary) {
+      var cur = node;
+      while (cur && cur !== boundary) {
+        if (cur.previousSibling) {
+          cur = cur.previousSibling;
+          while (cur && cur.nodeType === 1 && cur.lastChild) cur = cur.lastChild;
+          if (cur && cur.nodeType === 3 && cur.nodeValue && cur.nodeValue.length) return cur;
+        } else {
+          cur = cur.parentNode;
+        }
+      }
+      return null;
+    }
+
+    function getNextTextNode(node, boundary) {
+      var cur = node;
+      while (cur && cur !== boundary) {
+        if (cur.nextSibling) {
+          cur = cur.nextSibling;
+          while (cur && cur.nodeType === 1 && cur.firstChild) cur = cur.firstChild;
+          if (cur && cur.nodeType === 3 && cur.nodeValue && cur.nodeValue.length) return cur;
+        } else {
+          cur = cur.parentNode;
+        }
+      }
+      return null;
+    }
+
+    function normalizeSpacingInContainer(container) {
+      if (!container) return;
+      var tjDone = container.dataset.tajweedDone === '1';
+      if (container.dataset.awSpacingNorm === (tjDone ? '2' : '1')) return;
+      container.dataset.awSpacingNorm = tjDone ? '2' : '1';
+
+      var tw = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null, false);
+      var tn;
+      while ((tn = tw.nextNode())) {
+        var par = tn.parentElement;
+        if (par && par.closest && par.closest('.word-lock, .wasl-wrapper, .ayat-sym')) continue;
+        var v = tn.nodeValue;
+        if (!v) continue;
+        var nv = v.replace(/\u00A0/g, ' ').replace(/[ \t\r\n]{2,}/g, ' ');
+        if (nv !== v) tn.nodeValue = nv;
+      }
+
+      var tw2 = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null, false);
+      var prevEndedSpace = false;
+      while ((tn = tw2.nextNode())) {
+        var p2 = tn.parentElement;
+        if (p2 && p2.closest && p2.closest('.word-lock, .wasl-wrapper')) {
+          prevEndedSpace = false;
+          continue;
+        }
+        var txt = tn.nodeValue || '';
+        if (!txt) continue;
+        if (prevEndedSpace && /^ /.test(txt)) {
+          txt = txt.replace(/^ +/, '');
+          tn.nodeValue = txt;
+        }
+        if (txt.length) prevEndedSpace = / $/.test(txt);
+      }
+
+      var syms = container.querySelectorAll('.ayat-sym');
+      for (var i = 0; i < syms.length; i++) {
+        var sym = syms[i];
+        var stxt = (sym.textContent || '').trim();
+        var prevT = getPrevTextNode(sym, container);
+        var nextT = getNextTextNode(sym, container);
+
+        if (STAR_RE.test(stxt)) {
+          sym.classList.add('aw-sym-star');
+          sym.classList.remove('aw-sym-end');
+          if (prevT) {
+            prevT.nodeValue = prevT.nodeValue.replace(/[\s\u00A0\u2060]+$/, ' ');
+            if (!/ $/.test(prevT.nodeValue)) prevT.nodeValue += ' ';
+          }
+          if (nextT && nextT.nodeValue.trim().length > 0) {
+            nextT.nodeValue = nextT.nodeValue.replace(/^[\s\u00A0\u2060]+/, ' ');
+            if (!/^ /.test(nextT.nodeValue)) nextT.nodeValue = ' ' + nextT.nodeValue;
+          }
+        } else if (END_SYM_RE.test(stxt)) {
+          sym.classList.add('aw-sym-end');
+          sym.classList.remove('aw-sym-star');
+          if (prevT) {
+            prevT.nodeValue = prevT.nodeValue.replace(/[\s\u00A0\u2060]+$/, '') + '\u2060';
+          }
+          if (nextT && nextT.nodeValue.trim().length > 0) {
+            nextT.nodeValue = nextT.nodeValue.replace(/^[\s\u00A0]+/, ' ');
+          }
+        }
+      }
+    }
+
+    function runSpacingNormalizer() {
+      var nodes = document.querySelectorAll('.dua-entry, .malfooz-text, .daily-malfooz-text');
+      for (var i = 0; i < nodes.length; i++) {
+        normalizeSpacingInContainer(nodes[i]);
+      }
+    }
+
+    // PART 2: ZERO-LOOP THEME-AWARE TAJWEED & EXPLANATION SYNC
+    function hexToRgb(h) {
+      h = String(h || '').trim().replace('#', '');
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    }
+
+    function rgbToHsl(rgb) {
+      var r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255;
+      var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+      if (d === 0) return [0, 0, l];
+      var s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      var h = mx === r ? ((g - b) / d + (g < b ? 6 : 0)) : (mx === g ? ((b - r) / d + 2) : ((r - g) / d + 4));
+      return [(h * 60 + 360) % 360, s, l];
+    }
+
+    function relLum(rgb) {
+      var a = [rgb[0], rgb[1], rgb[2]].map(function (c) {
+        var v = c / 255;
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+    }
+
+    function contrastRatio(c1, c2) {
+      var l1 = relLum(c1), l2 = relLum(c2);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+
+    function hueDiff(h1, h2) {
+      var d = Math.abs(h1 - h2);
+      return Math.min(d, 360 - d);
+    }
+
+    function hexToColorNames(hex) {
+      var rgb = hexToRgb(hex);
+      if (!rgb) return { en: 'Theme Color', ur: 'موجودہ رنگ' };
+      var hsl = rgbToHsl(rgb);
+      var h = hsl[0], s = hsl[1], l = hsl[2];
+      var chroma = Math.max(rgb[0], rgb[1], rgb[2]) - Math.min(rgb[0], rgb[1], rgb[2]);
+      if (s < 0.14 || chroma < 24) {
+        if (l < 0.25) return { en: 'Black', ur: 'سیاہ' };
+        if (l > 0.85) return { en: 'White', ur: 'سفید' };
+        return { en: 'Gray', ur: 'سرمئی' };
+      }
+      if (h < 14 || h >= 346) return l > 0.60 ? { en: 'Pink', ur: 'گلابی' } : { en: 'Red', ur: 'سرخ' };
+      if (h < 34) return l < 0.36 ? { en: 'Brown', ur: 'بھورا' } : { en: 'Orange', ur: 'نارنجی' };
+      if (h < 56) return l < 0.38 ? { en: 'Gold/Brown', ur: 'سنہری بھورا' } : { en: 'Gold', ur: 'سنہری' };
+      if (h < 158) return { en: 'Green', ur: 'سبز' };
+      if (h < 198) return { en: 'Teal', ur: 'فیروزی' };
+      if (h < 258) return { en: 'Blue', ur: 'نیلا' };
+      if (h < 312) return { en: 'Purple', ur: 'جامنی' };
+      return { en: 'Pink', ur: 'گلابی' };
+    }
+
+    var POOL_LIGHT = {
+      madd:       ['#7B1FA2', '#0D47A1', '#00695C', '#8E24AA', '#4A148C', '#1A237E'],
+      ghunnah:    ['#0D47A1', '#00695C', '#6A1B9A', '#AD1457', '#1B5E20', '#4E342E'],
+      noGhunnah:  ['#455A64', '#37474F', '#5D4037', '#263238', '#424242', '#1F2937'],
+      iqlabMeem:  ['#BF360C', '#B71C1C', '#6A1B9A', '#0D47A1', '#1B5E20', '#4E342E'],
+      qutni:      ['#C2185B', '#B71C1C', '#6A1B9A', '#0D47A1', '#00695C', '#BF360C'],
+      qalqalah:   ['#8D5B00', '#6D4C41', '#1B5E20', '#0D47A1', '#6A1B9A', '#B71C1C'],
+      mustaliyah: ['#AD1457', '#880E4F', '#6A1B9A', '#0D47A1', '#BF360C', '#00695C'],
+      raPur:      ['#C2185B', '#B71C1C', '#6A1B9A', '#0D47A1', '#8D5B00', '#00695C'],
+      raBaareek:  ['#00695C', '#1B5E20', '#0D47A1', '#6A1B9A', '#8D5B00', '#B71C1C'],
+      allah:      ['#B71C1C', '#880E4F', '#6A1B9A', '#0D47A1', '#4E342E', '#1B5E20'],
+      prophet:    ['#146C2E', '#00695C', '#0D47A1', '#6A1B9A', '#8D5B00', '#B71C1C']
+    };
+
+    var POOL_DARK = {
+      madd:       ['#E066FF', '#82B1FF', '#64FFDA', '#FFD54F', '#FF80AB', '#FFFFFF'],
+      ghunnah:    ['#64B5F6', '#64FFDA', '#FFD54F', '#E066FF', '#FF8A80', '#FFFFFF'],
+      noGhunnah:  ['#CFD8DC', '#E0E0E0', '#B0BEC5', '#F5F5F5', '#ECEFF1', '#FFFFFF'],
+      iqlabMeem:  ['#FFB74D', '#FF8A65', '#64FFDA', '#E066FF', '#82B1FF', '#FFFFFF'],
+      qutni:      ['#FF80AB', '#FF8A80', '#FFD54F', '#64FFDA', '#82B1FF', '#FFFFFF'],
+      qalqalah:   ['#FFD54F', '#A5D6A7', '#80DEEA', '#FF80AB', '#E066FF', '#FFFFFF'],
+      mustaliyah: ['#FF66B2', '#FF80AB', '#FFD54F', '#64FFDA', '#82B1FF', '#FFFFFF'],
+      raPur:      ['#FF6B81', '#FF80AB', '#FFD54F', '#64FFDA', '#82B1FF', '#FFFFFF'],
+      raBaareek:  ['#26E6D6', '#80DEEA', '#FFD54F', '#E066FF', '#FF80AB', '#FFFFFF'],
+      allah:      ['#FF7B89', '#FFD54F', '#64FFDA', '#82B1FF', '#E066FF', '#FFFFFF'],
+      prophet:    ['#72F2A1', '#64FFDA', '#FFD54F', '#82B1FF', '#FF80AB', '#FFFFFF']
+    };
+
+    var ROLE_TO_VAR = {
+      madd: '--aw-tj-madd',
+      ghunnah: '--aw-tj-ghunnah',
+      noGhunnah: '--aw-tj-no-ghunnah',
+      iqlabMeem: '--aw-tj-iqlab-meem',
+      qutni: '--aw-tj-qutni',
+      qalqalah: '--aw-tj-qalqalah',
+      mustaliyah: '--aw-tj-mustaliyah',
+      raPur: '--aw-tj-ra-pur',
+      raBaareek: '--aw-tj-ra-baareek',
+      allah: '--aw-tj-allah',
+      prophet: '--aw-tj-prophet'
+    };
+
+    function detectActiveBgState() {
+      var b = document.body, r = document.documentElement;
+      var savedBg = '';
+      try { savedBg = localStorage.getItem('app_custom_bg') || ''; } catch (e) {}
+      var hasCustom = !!(savedBg && (r.classList.contains('custom-bg-active') || (b && b.classList.contains('custom-bg-active'))));
+      var isDark = r.classList.contains('dark-mode') || (b && b.classList.contains('dark-mode'));
+      var palId = r.getAttribute('data-aw-palette') || '';
+      if (hasCustom) {
+        var c = hexToRgb(savedBg);
+        if (c) return { key: 'C|' + savedBg, rgb: c };
+      }
+      if (b && b.classList.contains('awraad-modern-ui') && !hasCustom) {
+        var grad = getComputedStyle(r).getPropertyValue('--aw-bg-gradient') || '';
+        var hm = grad.match(/#[0-9a-fA-F]{6}/g);
+        if (hm && hm.length) {
+          var midHex = hm[Math.min(1, hm.length - 1)];
+          var mid = hexToRgb(midHex);
+          if (mid) return { key: 'M|' + palId + '|' + (isDark ? 'D' : 'L') + '|' + midHex, rgb: mid };
+        }
+        return { key: 'M|' + palId + '|' + (isDark ? 'D' : 'L'), rgb: isDark ? [14, 24, 34] : [242, 246, 240] };
+      }
+      return { key: 'O|' + (isDark ? 'D' : 'L'), rgb: isDark ? [30, 30, 30] : [250, 244, 229] };
+    }
+
+    function computeThemeTajweedPalette(bg) {
+      var bhsl = rgbToHsl(bg);
+      var isDark = relLum(bg) < 0.30;
+      var chroma = Math.max(bg[0], bg[1], bg[2]) - Math.min(bg[0], bg[1], bg[2]);
+      var isColored = (bhsl[1] >= 0.24 && bhsl[2] > 0.10 && bhsl[2] < 0.88 && chroma >= 32);
+      var pool = isDark ? POOL_DARK : POOL_LIGHT;
+      var out = {};
+      Object.keys(pool).forEach(function (role) {
+        var cands = pool[role];
+        var best = cands[cands.length - 1], bestScore = -1;
+        for (var i = 0; i < cands.length; i++) {
+          var hx = cands[i], rgb = hexToRgb(hx);
+          var ratio = contrastRatio(rgb, bg);
+          var chsl = rgbToHsl(rgb);
+          var clash = isColored && chsl[1] >= 0.16 && hueDiff(chsl[0], bhsl[0]) <= 38;
+          if (ratio >= 4.5 && !clash) { best = hx; break; }
+          var sc = ratio - (clash ? 4.0 : 0.0);
+          if (sc > bestScore) { bestScore = sc; best = hx; }
+        }
+        out[role] = { hex: best, names: hexToColorNames(best) };
+      });
+      return out;
+    }
+
+    function mapExplanationCardRole(headerText) {
+      var t = String(headerText || '');
+      if (/مدِ?\s*لازم|Madd-?e-?Laa?zim/i.test(t)) return 'madd';
+      if (/مدِ?\s*متصل|Madd-?e-?Muttasil/i.test(t)) return 'madd';
+      if (/مدِ?\s*منفصل|Madd-?e-?Munfasil/i.test(t)) return 'madd';
+      if (/مدِ?\s*صلہ|Madd-?e-?Sila/i.test(t)) return 'madd';
+      if (/ادغام\s*بلا\s*غنہ|Idgham\s*Bila\s*Ghunnah/i.test(t)) return 'noGhunnah';
+      if (/ادغام\s*مع\s*الغنہ|ادغامِ?\s*شفوی|Idgham/i.test(t)) return 'ghunnah';
+      if (/اخفا|Ikhfa/i.test(t)) return 'ghunnah';
+      if (/اقلاب|Iqlaa?b/i.test(t)) return 'iqlab';
+      if (/نون\s*قطنی|Noon-?e-?Qutni/i.test(t)) return 'qutni';
+      if (/قلقلہ|Qalqalah/i.test(t)) return 'qalqalah';
+      if (/مستعلیہ|Musta'?liya/i.test(t)) return 'mustaliyah';
+      if (/تفخیم|Tafkheem/i.test(t) && /راء|Raa/i.test(t)) return 'raPur';
+      if (/ترقیق|Tarqeeq/i.test(t) && /راء|Raa/i.test(t)) return 'raBaareek';
+      if (/جلالت|Lafz-?e-?Allah/i.test(t)) return 'allah';
+      return null;
+    }
+
+    var EN_COLOR_RE = /\b(Purple|Blue|Red|Green|Gray|Grey|Pink|Orange|Brown|Teal|Gold\/Brown|Gold|Cyan|Black|White)\b/i;
+    var UR_COLOR_RE = /(جامنی|نیل[اے]|سرخ|لال|سبز|ہر[اے]|سرمئی|گلابی|نارنجی|سنہری\s*بھورا|بھور[اے]|فیروزی|سنہری)/;
+
+    function syncAllExplanationCards(pal) {
+      var cards = document.querySelectorAll('.rule-card');
+      if (!cards.length) return;
+      for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+        var hdr = card.querySelector('.rule-header');
+        if (!hdr) continue;
+        var roleKey = mapExplanationCardRole(hdr.textContent);
+        if (!roleKey) continue;
+
+        var isEn = !!card.closest('.lang-en') || /^\s*\d+\./.test((hdr.textContent || '').trim());
+        var primaryRole = (roleKey === 'iqlab') ? 'ghunnah' : roleKey;
+        var info = pal[primaryRole];
+        if (!info) continue;
+
+        var hdrBadge = hdr.querySelector('[data-tj-color], .aw-tj-exp-badge');
+        if (hdrBadge) {
+          hdrBadge.style.setProperty('color', info.hex, 'important');
+          var fmt = hdrBadge.getAttribute('data-tj-fmt') || (isEn ? 'en' : 'ur');
+          if (fmt === 'ur-en') hdrBadge.textContent = info.names.ur + ' (' + info.names.en + ')';
+          else if (isEn) hdrBadge.textContent = info.names.en;
+          else hdrBadge.textContent = info.names.ur + ' (' + info.names.en + ')';
+        } else if (roleKey !== 'allah') {
+          var sep = document.createTextNode(' - ');
+          var b = document.createElement('span');
+          b.className = 'aw-tj-exp-badge';
+          b.style.setProperty('color', info.hex, 'important');
+          b.textContent = isEn ? info.names.en : (info.names.ur + ' (' + info.names.en + ')');
+          hdr.appendChild(sep);
+          hdr.appendChild(b);
+        }
+
+        var spans = card.querySelectorAll('.rule-desc span, .rule-examples span');
+        for (var s = 0; s < spans.length; s++) {
+          var sp = spans[s];
+          if (sp.classList.contains('example-note')) continue;
+          var st = (sp.textContent || '').trim();
+          var targetInfo = info;
+
+          if (roleKey === 'iqlab' && (sp.classList.contains('iqlaab-meem') || sp.classList.contains('badge-red') || sp.getAttribute('data-tj-color') === 'red' || st === '\u06E2')) {
+            targetInfo = pal.iqlabMeem;
+          }
+          if (roleKey === 'qutni' && sp.classList.contains('noon-qutni')) {
+            targetInfo = pal.qutni;
+          }
+
+          if (sp.matches('.badge-purple,.badge-blue,.badge-gray,.badge-pink,.badge-red,.badge-green,.badge-bold,.iqlaab-meem,.noon-qutni,[data-tj-color]')) {
+            sp.style.setProperty('color', targetInfo.hex, 'important');
+            if (sp.hasAttribute('data-tj-color') || EN_COLOR_RE.test(st) || UR_COLOR_RE.test(st)) {
+              var sfmt = sp.getAttribute('data-tj-fmt') || '';
+              if (sfmt === 'ur-en') sp.textContent = targetInfo.names.ur + ' رنگ (' + targetInfo.names.en + ')';
+              else if (UR_COLOR_RE.test(st) && EN_COLOR_RE.test(st)) sp.textContent = targetInfo.names.ur + ' (' + targetInfo.names.en + ')';
+              else if (UR_COLOR_RE.test(st)) sp.textContent = st.replace(UR_COLOR_RE, targetInfo.names.ur);
+              else if (EN_COLOR_RE.test(st)) sp.textContent = st.replace(EN_COLOR_RE, targetInfo.names.en);
+            }
+          }
+        }
+      }
+    }
+
+    var lastAppliedKey = '';
+    var tjTimer = 0;
+
+    function applyThemeTajweedEngine(force) {
+      var st = detectActiveBgState();
+      if (!force && st.key === lastAppliedKey) return;
+      lastAppliedKey = st.key;
+      var pal = computeThemeTajweedPalette(st.rgb);
+      var r = document.documentElement;
+      Object.keys(ROLE_TO_VAR).forEach(function (role) {
+        if (pal[role]) r.style.setProperty(ROLE_TO_VAR[role], pal[role].hex);
+      });
+      if (pal.ghunnah) r.style.setProperty('--aw-sc-blue', pal.ghunnah.hex);
+      if (pal.noGhunnah) r.style.setProperty('--aw-sc-gray', pal.noGhunnah.hex);
+      if (pal.qutni) r.style.setProperty('--aw-sc-pink', pal.qutni.hex);
+      syncAllExplanationCards(pal);
+    }
+
+    function scheduleTajweedEngine(force) {
+      clearTimeout(tjTimer);
+      tjTimer = setTimeout(function () { applyThemeTajweedEngine(!!force); }, 40);
+    }
+
+    window.awSyncThemeTajweedEngine = function () { applyThemeTajweedEngine(true); };
+
+    function bootAll() {
+      applyThemeTajweedEngine(true);
+      runSpacingNormalizer();
+      setTimeout(runSpacingNormalizer, 450);
+      setTimeout(runSpacingNormalizer, 1300);
+      setTimeout(function () { applyThemeTajweedEngine(false); }, 350);
+      // ONLY observe class & data-aw-palette (NEVER 'style'!) -> mathematically zero loop
+      if (typeof MutationObserver !== 'undefined') {
+        var moAttr = new MutationObserver(function () { scheduleTajweedEngine(false); });
+        moAttr.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-aw-palette'] });
+        if (document.body) {
+          moAttr.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-aw-palette'] });
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootAll);
+    else bootAll();
+    window.addEventListener('pageshow', function () {
+      scheduleTajweedEngine(true);
+      setTimeout(runSpacingNormalizer, 120);
+    });
+  } catch (e) {}
+})();
+/* === AWRAAD_ZERO_LOOP_SPACING_AND_TAJWEED_V2_END === */
