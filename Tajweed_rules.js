@@ -11337,11 +11337,79 @@
       }
     }
 
+    function wrapBareEndSymbols(rootEl) {
+      if (!rootEl) return;
+      var tw = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null, false);
+      var toWrap = [], tn;
+      while ((tn = tw.nextNode())) {
+        if (!tn.nodeValue || !END_SYM_RE.test(tn.nodeValue)) continue;
+        var pe = tn.parentElement;
+        if (pe && pe.closest && pe.closest('.ayat-sym, script, style, textarea, input, select, option, button')) continue;
+        toWrap.push(tn);
+      }
+      for (var i = 0; i < toWrap.length; i++) {
+        var node = toWrap[i];
+        if (!node.parentNode) continue;
+        var parts = node.nodeValue.split(/([۝۞❀]+)/);
+        if (parts.length < 2) continue;
+        var frag = document.createDocumentFragment();
+        for (var j = 0; j < parts.length; j++) {
+          var seg = parts[j];
+          if (!seg) continue;
+          if (END_SYM_RE.test(seg)) {
+            var sp = document.createElement('span');
+            sp.className = 'ayat-sym aw-sym-end';
+            sp.textContent = seg;
+            frag.appendChild(sp);
+          } else {
+            frag.appendChild(document.createTextNode(seg));
+          }
+        }
+        node.parentNode.replaceChild(frag, node);
+      }
+    }
+
+    function normalizeAllAyatSymbols() {
+      var root = document.querySelector('.continuous-inner') || document.body;
+      if (!root) return;
+      wrapBareEndSymbols(root);
+      var syms = root.querySelectorAll('.ayat-sym');
+      for (var i = 0; i < syms.length; i++) {
+        var sym = syms[i];
+        var stxt = (sym.textContent || '').trim();
+        var boundary = (sym.closest && sym.closest('.dua-entry, .malfooz-text, .daily-malfooz-text, .quran-ayat, .azkaar-text, .durood-repeat-box, .fourteen-times-box, .burdah-green-block, .abyat-box, .sher-box, .salat-un-nabi-content, .muqaddima-urdu, .urdu-text, .rule-desc, .rule-examples, td, p, div')) || root;
+        var prevT = getPrevTextNode(sym, boundary);
+        var nextT = getNextTextNode(sym, boundary);
+        if (STAR_RE.test(stxt)) {
+          sym.classList.add('aw-sym-star');
+          sym.classList.remove('aw-sym-end');
+          if (prevT) {
+            prevT.nodeValue = prevT.nodeValue.replace(/[\s\u00A0\u2060]+$/, ' ');
+            if (!/ $/.test(prevT.nodeValue)) prevT.nodeValue += ' ';
+          }
+          if (nextT && nextT.nodeValue.trim().length > 0) {
+            nextT.nodeValue = nextT.nodeValue.replace(/^[\s\u00A0\u2060]+/, ' ');
+            if (!/^ /.test(nextT.nodeValue)) nextT.nodeValue = ' ' + nextT.nodeValue;
+          }
+        } else if (END_SYM_RE.test(stxt)) {
+          sym.classList.add('aw-sym-end');
+          sym.classList.remove('aw-sym-star');
+          if (prevT) {
+            prevT.nodeValue = prevT.nodeValue.replace(/[\s\u00A0\u2060]+$/, '') + '\u2060';
+          }
+          if (nextT && nextT.nodeValue.trim().length > 0) {
+            nextT.nodeValue = nextT.nodeValue.replace(/^[\s\u00A0]+/, ' ');
+          }
+        }
+      }
+    }
+
     function runSpacingNormalizer() {
-      var nodes = document.querySelectorAll('.dua-entry, .malfooz-text, .daily-malfooz-text');
+      var nodes = document.querySelectorAll('.dua-entry, .malfooz-text, .daily-malfooz-text, .quran-ayat, .azkaar-text, .durood-repeat-box, .fourteen-times-box, .burdah-green-block, .abyat-box, .sher-box, .salat-un-nabi-content, .muqaddima-urdu, .urdu-text, .rule-desc, .rule-examples');
       for (var i = 0; i < nodes.length; i++) {
         normalizeSpacingInContainer(nodes[i]);
       }
+      normalizeAllAyatSymbols();
     }
 
     // PART 2: ZERO-LOOP THEME-AWARE TAJWEED & EXPLANATION SYNC
