@@ -2364,3 +2364,509 @@ function getSequencePaletteIndex(now) {
   } catch (e) {}
 })();
 /* === AWRAAD_TASBEEH_OVERLAY_THEME_SYNC_V2_END === */
+
+/* === AW_YAAD_E_HAQ_REMINDER_V1_START === */
+(function () {
+  var STORAGE_KEY = 'awraad_yaad_reminder_cfg_v1';
+  var PRESET_APPS = [
+    { id: 'youtube', label: 'YouTube', pkgs: ['com.google.android.youtube', 'app.revanced.android.youtube'], def: true },
+    { id: 'whatsapp', label: 'WhatsApp', pkgs: ['com.whatsapp', 'com.whatsapp.w4b'], def: true },
+    { id: 'instagram', label: 'Instagram', pkgs: ['com.instagram.android'], def: true },
+    { id: 'facebook', label: 'Facebook', pkgs: ['com.facebook.katana', 'com.facebook.lite'], def: true },
+    { id: 'snapchat', label: 'Snapchat', pkgs: ['com.snapchat.android'], def: true },
+    { id: 'twitter', label: 'X / Twitter', pkgs: ['com.twitter.android'], def: true },
+    { id: 'telegram', label: 'Telegram', pkgs: ['org.telegram.messenger'], def: false },
+    { id: 'reddit', label: 'Reddit', pkgs: ['com.reddit.frontpage'], def: false },
+    { id: 'ott', label: 'Netflix / Hotstar / Prime', pkgs: ['com.netflix.mediaclient', 'in.startv.hotstar', 'com.amazon.avod.thirdpartyclient', 'com.jio.media.ondemand'], def: false },
+    { id: 'chrome', label: 'Chrome Browser', pkgs: ['com.android.chrome'], def: false }
+  ];
+
+  var DEFAULT_PKGS = [];
+  PRESET_APPS.forEach(function (a) {
+    if (a.def) a.pkgs.forEach(function (p) { DEFAULT_PKGS.push(p); });
+  });
+
+  function getPlugin() {
+    return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.YaadReminder) || null;
+  }
+
+  function isIOSOnly() {
+    if (getPlugin()) return false;
+    var ua = navigator.userAgent || '';
+    return /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  function loadCfg() {
+    var def = {
+      enabled: false,
+      thresholdMin: 15,
+      repeatMin: 0,
+      soundMode: 'rotate',
+      respectSilent: true,
+      packages: DEFAULT_PKGS.slice()
+    };
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return def;
+      var parsed = JSON.parse(raw);
+      return {
+        enabled: Boolean(parsed.enabled),
+        thresholdMin: Math.max(1, Math.min(180, parseInt(parsed.thresholdMin, 10) || 15)),
+        repeatMin: Math.max(0, Math.min(180, parseInt(parsed.repeatMin, 10) || 0)),
+        soundMode: (parsed.soundMode === 'gunahoun' || parsed.soundMode === 'ilahi' || parsed.soundMode === 'rotate') ? parsed.soundMode : 'rotate',
+        respectSilent: parsed.respectSilent !== false,
+        packages: Array.isArray(parsed.packages) ? parsed.packages.filter(Boolean) : DEFAULT_PKGS.slice()
+      };
+    } catch (e) {
+      return def;
+    }
+  }
+
+  function saveCfgLocal(cfg) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
+  }
+
+  var webPreviewAudio = null;
+  var activePreviewKey = '';
+
+  function stopPreviewAudio(updateBtns) {
+    var plg = getPlugin();
+    if (plg && typeof plg.testSound === 'function') {
+      try { plg.testSound({ stop: true }); } catch (e) {}
+    }
+    if (webPreviewAudio) {
+      try { webPreviewAudio.pause(); webPreviewAudio.currentTime = 0; } catch (e) {}
+      webPreviewAudio = null;
+    }
+    activePreviewKey = '';
+    if (updateBtns) refreshPreviewButtons();
+  }
+
+  function refreshPreviewButtons() {
+    var btns = document.querySelectorAll('.yaad-preview-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var k = b.getAttribute('data-clip') || '';
+      var isPlaying = activePreviewKey === k;
+      b.classList.toggle('playing', isPlaying);
+      b.textContent = isPlaying ? '■ Stop' : '▶ Test';
+    }
+  }
+
+  function playPreviewClip(clipKey) {
+    if (activePreviewKey === clipKey) {
+      stopPreviewAudio(true);
+      return;
+    }
+    stopPreviewAudio(false);
+    activePreviewKey = clipKey;
+    refreshPreviewButtons();
+
+    var plg = getPlugin();
+    if (plg && typeof plg.testSound === 'function') {
+      plg.testSound({ clip: clipKey, stop: false }).then(function () {
+        setTimeout(function () {
+          if (activePreviewKey === clipKey) {
+            activePreviewKey = '';
+            refreshPreviewButtons();
+          }
+        }, 16000);
+      }).catch(function () {
+        activePreviewKey = '';
+        refreshPreviewButtons();
+      });
+      return;
+    }
+
+    var src = clipKey === 'ilahi' ? './yaad_ilahi_rehmat.mp3' : './yaad_gunahoun.mp3';
+    try {
+      webPreviewAudio = new Audio(src);
+      webPreviewAudio.onended = function () {
+        activePreviewKey = '';
+        webPreviewAudio = null;
+        refreshPreviewButtons();
+      };
+      webPreviewAudio.onerror = function () {
+        activePreviewKey = '';
+        webPreviewAudio = null;
+        refreshPreviewButtons();
+      };
+      webPreviewAudio.play().catch(function () {
+        activePreviewKey = '';
+        refreshPreviewButtons();
+      });
+    } catch (e) {
+      activePreviewKey = '';
+      refreshPreviewButtons();
+    }
+  }
+
+  function syncNative(cfg, onDone) {
+    saveCfgLocal(cfg);
+    var plg = getPlugin();
+    if (!plg || typeof plg.saveAndSync !== 'function') {
+      if (onDone) onDone({ hasUsagePermission: false, running: false, native: false });
+      return;
+    }
+    plg.saveAndSync({
+      enabled: Boolean(cfg.enabled),
+      thresholdMin: cfg.thresholdMin,
+      repeatMin: cfg.repeatMin,
+      soundMode: cfg.soundMode,
+      respectSilent: Boolean(cfg.respectSilent),
+      packages: cfg.packages
+    }).then(function (res) {
+      if (onDone) onDone(Object.assign({ native: true }, res || {}));
+    }).catch(function () {
+      if (onDone) onDone({ hasUsagePermission: false, running: false, native: true });
+    });
+  }
+
+  function injectYaadSettingsCard(settingsModal) {
+    if (!settingsModal || isIOSOnly()) return;
+    if (settingsModal.querySelector('#yaadReminderCatCard')) return;
+    var body = settingsModal.querySelector('.settings-body');
+    if (!body) return;
+
+    var cfg = loadCfg();
+    var card = document.createElement('div');
+    card.id = 'yaadReminderCatCard';
+    card.className = 'aw-settings-cat-card gold-accent yaad-cat-card';
+
+    var presetChipsHtml = PRESET_APPS.map(function (app) {
+      var checked = app.pkgs.some(function (p) { return cfg.packages.indexOf(p) !== -1; });
+      return '<label class="yaad-app-chip' + (checked ? ' selected' : '') + '" data-preset="' + app.id + '">' +
+        '<input type="checkbox" class="yaad-preset-cb" data-preset="' + app.id + '"' + (checked ? ' checked' : '') + '>' +
+        '<span>' + app.label + '</span>' +
+      '</label>';
+    }).join('');
+
+    card.innerHTML =
+      '<div class="aw-settings-cat-head">' +
+        '<span class="aw-settings-cat-icon">🕌</span>' +
+        '<span class="aw-settings-cat-title">Yaad-e-Haq (Ghaflat Reminder)</span>' +
+      '</div>' +
+      '<div class="aw-settings-cat-body yaad-body">' +
+        '<p class="yaad-desc">Social media / entertainment apps par limit se zyada waqt guzarne par Allah ki yaad dilata hai. Screen off, phone lock ya call par automatically OFF rehta hai.</p>' +
+
+        '<div class="yaad-row">' +
+          '<div class="yaad-row-text">' +
+            '<div class="yaad-row-title">Yaad-e-Haq Reminder</div>' +
+            '<div class="yaad-row-sub" id="yaadMasterStatus">OFF (Aapki choice — jab chahein ON karein)</div>' +
+          '</div>' +
+          '<label class="awake-toggle">' +
+            '<input type="checkbox" id="yaadEnableToggle"' + (cfg.enabled ? ' checked' : '') + '>' +
+            '<span class="awake-track"></span>' +
+          '</label>' +
+        '</div>' +
+
+        '<div class="yaad-perm-box" id="yaadPermBox">' +
+          '<div class="yaad-perm-status" id="yaadPermStatus">Checking Android Usage Access...</div>' +
+          '<button type="button" class="yaad-perm-btn" id="yaadGrantPermBtn">Grant Usage Access</button>' +
+        '</div>' +
+
+        '<div class="yaad-controls-wrap" id="yaadControlsWrap">' +
+          '<div class="yaad-grid-2">' +
+            '<div class="yaad-field">' +
+              '<label for="yaadThresholdSel">App Usage Limit</label>' +
+              '<select id="yaadThresholdSel" class="settings-font-select yaad-select">' +
+                '<option value="1">1 min (Test)</option>' +
+                '<option value="5">5 minutes</option>' +
+                '<option value="10">10 minutes</option>' +
+                '<option value="15">15 minutes</option>' +
+                '<option value="20">20 minutes</option>' +
+                '<option value="30">30 minutes</option>' +
+                '<option value="45">45 minutes</option>' +
+                '<option value="60">60 minutes</option>' +
+              '</select>' +
+            '</div>' +
+            '<div class="yaad-field">' +
+              '<label for="yaadRepeatSel">Repeat Every</label>' +
+              '<select id="yaadRepeatSel" class="settings-font-select yaad-select">' +
+                '<option value="0">Same as limit</option>' +
+                '<option value="5">Every 5 min</option>' +
+                '<option value="10">Every 10 min</option>' +
+                '<option value="15">Every 15 min</option>' +
+                '<option value="30">Every 30 min</option>' +
+              '</select>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="yaad-field">' +
+            '<label for="yaadSoundSel">Reminder Audio Clip</label>' +
+            '<select id="yaadSoundSel" class="settings-font-select yaad-select">' +
+              '<option value="rotate">Auto-Rotate (Dono Clips)</option>' +
+              '<option value="gunahoun">Gunahon Ki Aadat Chhuda Mere Maula</option>' +
+              '<option value="ilahi">Ilahi Apni Rehmat Se</option>' +
+            '</select>' +
+            '<div class="yaad-preview-row">' +
+              '<div class="yaad-clip-item"><span>1. Gunahon Ki Aadat</span><button type="button" class="yaad-preview-btn" data-clip="gunahoun">▶ Test</button></div>' +
+              '<div class="yaad-clip-item"><span>2. Ilahi Apni Rehmat Se</span><button type="button" class="yaad-preview-btn" data-clip="ilahi">▶ Test</button></div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="yaad-row yaad-row-compact">' +
+            '<div class="yaad-row-text">' +
+              '<div class="yaad-row-title">Respect Silent / Vibrate Mode</div>' +
+              '<div class="yaad-row-sub">Phone silent ya vibrate par ho to awaaz na baje</div>' +
+            '</div>' +
+            '<label class="awake-toggle">' +
+              '<input type="checkbox" id="yaadSilentToggle"' + (cfg.respectSilent ? ' checked' : '') + '>' +
+              '<span class="awake-track"></span>' +
+            '</label>' +
+          '</div>' +
+
+          '<div class="yaad-field">' +
+            '<label>Monitored Apps (Select karein)</label>' +
+            '<div class="yaad-apps-grid" id="yaadPresetGrid">' + presetChipsHtml + '</div>' +
+            '<button type="button" class="yaad-more-apps-btn" id="yaadLoadInstalledBtn">+ Phone ke aur Installed Apps chunein</button>' +
+            '<div class="yaad-installed-wrap" id="yaadInstalledWrap" style="display:none;">' +
+              '<input type="text" id="yaadAppSearchInput" class="yaad-app-search" placeholder="Search installed app (e.g. Games, Shorts, Chrome)...">' +
+              '<div class="yaad-installed-list" id="yaadInstalledList"></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    var resetBtn = body.querySelector('#resetSettingsBtn, .settings-default-btn, .settings-reset-wrap');
+    if (resetBtn && resetBtn.parentNode === body) {
+      body.insertBefore(card, resetBtn);
+    } else {
+      body.appendChild(card);
+    }
+
+    var enableToggle = card.querySelector('#yaadEnableToggle');
+    var masterStatus = card.querySelector('#yaadMasterStatus');
+    var permBox = card.querySelector('#yaadPermBox');
+    var permStatus = card.querySelector('#yaadPermStatus');
+    var grantBtn = card.querySelector('#yaadGrantPermBtn');
+    var thresholdSel = card.querySelector('#yaadThresholdSel');
+    var repeatSel = card.querySelector('#yaadRepeatSel');
+    var soundSel = card.querySelector('#yaadSoundSel');
+    var silentToggle = card.querySelector('#yaadSilentToggle');
+    var loadInstalledBtn = card.querySelector('#yaadLoadInstalledBtn');
+    var installedWrap = card.querySelector('#yaadInstalledWrap');
+    var searchInput = card.querySelector('#yaadAppSearchInput');
+    var installedListEl = card.querySelector('#yaadInstalledList');
+
+    thresholdSel.value = String(cfg.thresholdMin);
+    repeatSel.value = String(cfg.repeatMin);
+    soundSel.value = cfg.soundMode;
+
+    var installedAppsCache = null;
+
+    function updateStatusUI(stateInfo) {
+      var cur = loadCfg();
+      enableToggle.checked = cur.enabled;
+      var plg = getPlugin();
+      if (!plg) {
+        permBox.style.display = 'flex';
+        permStatus.textContent = 'Android APK feature — Web browser mein sirf audio preview chalta hai';
+        grantBtn.style.display = 'none';
+        masterStatus.textContent = cur.enabled ? 'Saved ON (Android APK mein active hoga)' : 'OFF (Default)';
+        return;
+      }
+      var granted = stateInfo ? Boolean(stateInfo.hasUsagePermission) : false;
+      var running = stateInfo ? Boolean(stateInfo.running) : false;
+      permBox.style.display = 'flex';
+      if (granted) {
+        permStatus.textContent = '✅ Usage Access Permission Granted';
+        grantBtn.style.display = 'none';
+      } else {
+        permStatus.textContent = cur.enabled
+          ? '⚠️ Usage Access allow karein taake selected apps monitor ho sakein'
+          : 'ℹ️ ON karne par ek baar Usage Access permission deni hogi';
+        grantBtn.style.display = 'inline-flex';
+      }
+      if (!cur.enabled) {
+        masterStatus.textContent = 'OFF (Zero background activity)';
+      } else if (!granted) {
+        masterStatus.textContent = 'ON — Usage Access permission pending';
+      } else if (!cur.packages.length) {
+        masterStatus.textContent = 'ON — Kam az kam 1 app select karein';
+      } else {
+        masterStatus.textContent = (running ? '✅ Active' : '✅ Ready') + ' • ' + cur.packages.length + ' apps • ' + cur.thresholdMin + ' min limit';
+      }
+    }
+
+    function refreshFromNative() {
+      var plg = getPlugin();
+      if (!plg || typeof plg.getConfig !== 'function') {
+        updateStatusUI(null);
+        return;
+      }
+      plg.getConfig().then(function (nat) {
+        if (!nat) return;
+        var local = loadCfg();
+        // If notification "Turn OFF" button stopped service natively, reflect OFF in UI
+        if (nat.hasOwnProperty('enabled') && nat.enabled === false && local.enabled === true && nat.hasSavedPrefs) {
+          local.enabled = false;
+          saveCfgLocal(local);
+        }
+        if (local.enabled && nat.hasUsagePermission && !nat.running && local.packages.length > 0) {
+          syncNative(local, updateStatusUI);
+        } else {
+          updateStatusUI(nat);
+        }
+      }).catch(function () { updateStatusUI(null); });
+    }
+
+    function applyChange() {
+      var cur = loadCfg();
+      cur.enabled = Boolean(enableToggle.checked);
+      cur.thresholdMin = parseInt(thresholdSel.value, 10) || 15;
+      cur.repeatMin = parseInt(repeatSel.value, 10) || 0;
+      cur.soundMode = soundSel.value || 'rotate';
+      cur.respectSilent = Boolean(silentToggle.checked);
+
+      syncNative(cur, function (res) {
+        updateStatusUI(res);
+        var plg = getPlugin();
+        if (cur.enabled && plg && res && !res.hasUsagePermission && typeof plg.requestUsagePermission === 'function') {
+          plg.requestUsagePermission().catch(function () {});
+        }
+      });
+    }
+
+    enableToggle.addEventListener('change', applyChange);
+    thresholdSel.addEventListener('change', applyChange);
+    repeatSel.addEventListener('change', applyChange);
+    soundSel.addEventListener('change', applyChange);
+    silentToggle.addEventListener('change', applyChange);
+
+    grantBtn.addEventListener('click', function () {
+      var plg = getPlugin();
+      if (plg && typeof plg.requestUsagePermission === 'function') {
+        plg.requestUsagePermission().catch(function () {});
+      }
+    });
+
+    card.querySelectorAll('.yaad-preview-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        playPreviewClip(btn.getAttribute('data-clip') || 'gunahoun');
+      });
+    });
+
+    card.querySelectorAll('.yaad-preset-cb').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var pid = cb.getAttribute('data-preset');
+        var appDef = PRESET_APPS.find(function (a) { return a.id === pid; });
+        if (!appDef) return;
+        var cur = loadCfg();
+        var set = new Set(cur.packages);
+        if (cb.checked) {
+          appDef.pkgs.forEach(function (p) { set.add(p); });
+        } else {
+          appDef.pkgs.forEach(function (p) { set.delete(p); });
+        }
+        cur.packages = Array.from(set);
+        if (cb.parentNode) cb.parentNode.classList.toggle('selected', cb.checked);
+        syncNative(cur, updateStatusUI);
+      });
+    });
+
+    function renderInstalledList(filterText) {
+      if (!installedAppsCache) return;
+      var q = String(filterText || '').trim().toLowerCase();
+      var cur = loadCfg();
+      var selectedSet = new Set(cur.packages);
+      var filtered = installedAppsCache.filter(function (item) {
+        return !q || item.label.toLowerCase().indexOf(q) !== -1 || item.pkg.toLowerCase().indexOf(q) !== -1;
+      });
+      if (!filtered.length) {
+        installedListEl.innerHTML = '<div class="yaad-empty">Koi app nahi mila</div>';
+        return;
+      }
+      installedListEl.innerHTML = filtered.slice(0, 80).map(function (item) {
+        var isSel = selectedSet.has(item.pkg);
+        var safeLabel = item.label.replace(/[<>&"]/g, function (c) { return ({ '<':'&lt;', '>':'&gt;', '&':'&amp;', '"':'&quot;' })[c]; });
+        var safePkg = item.pkg.replace(/[<>&"]/g, '');
+        return '<label class="yaad-inst-row">' +
+          '<input type="checkbox" class="yaad-inst-cb" data-pkg="' + safePkg + '"' + (isSel ? ' checked' : '') + '>' +
+          '<span class="yaad-inst-name">' + safeLabel + '</span>' +
+        '</label>';
+      }).join('');
+
+      installedListEl.querySelectorAll('.yaad-inst-cb').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          var pkg = cb.getAttribute('data-pkg');
+          var latest = loadCfg();
+          var s = new Set(latest.packages);
+          if (cb.checked) s.add(pkg); else s.delete(pkg);
+          latest.packages = Array.from(s);
+          syncNative(latest, updateStatusUI);
+        });
+      });
+    }
+
+    loadInstalledBtn.addEventListener('click', function () {
+      var plg = getPlugin();
+      if (!plg || typeof plg.getInstalledApps !== 'function') {
+        loadInstalledBtn.textContent = 'Installed apps list Android APK mein available hai';
+        return;
+      }
+      var opening = installedWrap.style.display === 'none';
+      installedWrap.style.display = opening ? 'block' : 'none';
+      if (!opening) return;
+      if (installedAppsCache) {
+        renderInstalledList(searchInput.value);
+        return;
+      }
+      installedListEl.innerHTML = '<div class="yaad-empty">Loading phone apps...</div>';
+      plg.getInstalledApps().then(function (res) {
+        installedAppsCache = (res && Array.isArray(res.apps)) ? res.apps : [];
+        renderInstalledList(searchInput.value);
+      }).catch(function () {
+        installedListEl.innerHTML = '<div class="yaad-empty">Apps load nahi ho sake</div>';
+      });
+    });
+
+    searchInput.addEventListener('input', function () {
+      renderInstalledList(searchInput.value);
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') refreshFromNative();
+    });
+    window.addEventListener('focus', refreshFromNative);
+
+    refreshFromNative();
+  }
+
+  function hookSettingsModal() {
+    var modal = document.getElementById('settingsModal');
+    if (modal && modal.dataset.modernCategorized === '1') {
+      injectYaadSettingsCard(modal);
+    }
+  }
+
+  function bootYaad() {
+    hookSettingsModal();
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      var obs = new MutationObserver(function () { hookSettingsModal(); });
+      obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-modern-categorized', 'class'] });
+    }
+    // Re-sync native service on app launch ONLY if user previously enabled it (default stays OFF)
+    var cfg = loadCfg();
+    var plg = getPlugin();
+    if (plg && typeof plg.getConfig === 'function') {
+      plg.getConfig().then(function (nat) {
+        if (nat && nat.hasSavedPrefs && nat.enabled === false && cfg.enabled === true) {
+          cfg.enabled = false;
+          saveCfgLocal(cfg);
+          return;
+        }
+        if (cfg.enabled && nat && nat.hasUsagePermission && !nat.running && cfg.packages.length > 0) {
+          syncNative(cfg);
+        }
+      }).catch(function () {});
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootYaad);
+  } else {
+    bootYaad();
+  }
+})();
+/* === AW_YAAD_E_HAQ_REMINDER_V1_END === */
