@@ -1,4 +1,4 @@
-const CACHE_NAME = "awraad-live-v188";
+const CACHE_NAME = "awraad-live-v189";
 const CORE_ASSETS = [
   "./",
   "./Asma_Un_Nabi.html",
@@ -89,8 +89,7 @@ const CORE_ASSETS = [
   "./ui-modern-theme.js",
   "./universal-nav-scroll.css",
   "./universal-nav-scroll.js",
-  "./yaad_gunahoun.mp3",
-  "./yaad_ilahi_rehmat.mp3"
+  "./yaad_tawwuz.mp3"
 ];
 
 self.addEventListener("install", (event) => {

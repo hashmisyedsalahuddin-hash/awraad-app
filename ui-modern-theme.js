@@ -2368,6 +2368,7 @@ function getSequencePaletteIndex(now) {
 /* === AW_YAAD_E_HAQ_REMINDER_V1_START === */
 (function () {
   var STORAGE_KEY = 'awraad_yaad_reminder_cfg_v1';
+  var AUDIO_SRC = './yaad_tawwuz.mp3';
   var PRESET_APPS = [
     { id: 'youtube', label: 'YouTube', pkgs: ['com.google.android.youtube', 'app.revanced.android.youtube'], def: true },
     { id: 'whatsapp', label: 'WhatsApp', pkgs: ['com.whatsapp', 'com.whatsapp.w4b'], def: true },
@@ -2401,7 +2402,7 @@ function getSequencePaletteIndex(now) {
       enabled: false,
       thresholdMin: 15,
       repeatMin: 0,
-      soundMode: 'rotate',
+      soundMode: 'tawwuz',
       respectSilent: true,
       packages: DEFAULT_PKGS.slice()
     };
@@ -2413,7 +2414,7 @@ function getSequencePaletteIndex(now) {
         enabled: Boolean(parsed.enabled),
         thresholdMin: Math.max(1, Math.min(180, parseInt(parsed.thresholdMin, 10) || 15)),
         repeatMin: Math.max(0, Math.min(180, parseInt(parsed.repeatMin, 10) || 0)),
-        soundMode: (parsed.soundMode === 'gunahoun' || parsed.soundMode === 'ilahi' || parsed.soundMode === 'rotate') ? parsed.soundMode : 'rotate',
+        soundMode: 'tawwuz',
         respectSilent: parsed.respectSilent !== false,
         packages: Array.isArray(parsed.packages) ? parsed.packages.filter(Boolean) : DEFAULT_PKGS.slice()
       };
@@ -2427,9 +2428,11 @@ function getSequencePaletteIndex(now) {
   }
 
   var webPreviewAudio = null;
-  var activePreviewKey = '';
+  var previewPlaying = false;
+  var previewTimer = null;
 
   function stopPreviewAudio(updateBtns) {
+    if (previewTimer) { clearTimeout(previewTimer); previewTimer = null; }
     var plg = getPlugin();
     if (plg && typeof plg.testSound === 'function') {
       try { plg.testSound({ stop: true }); } catch (e) {}
@@ -2438,7 +2441,7 @@ function getSequencePaletteIndex(now) {
       try { webPreviewAudio.pause(); webPreviewAudio.currentTime = 0; } catch (e) {}
       webPreviewAudio = null;
     }
-    activePreviewKey = '';
+    previewPlaying = false;
     if (updateBtns) refreshPreviewButtons();
   }
 
@@ -2446,57 +2449,52 @@ function getSequencePaletteIndex(now) {
     var btns = document.querySelectorAll('.yaad-preview-btn');
     for (var i = 0; i < btns.length; i++) {
       var b = btns[i];
-      var k = b.getAttribute('data-clip') || '';
-      var isPlaying = activePreviewKey === k;
-      b.classList.toggle('playing', isPlaying);
-      b.textContent = isPlaying ? '■ Stop' : '▶ Test';
+      b.classList.toggle('playing', previewPlaying);
+      b.textContent = previewPlaying ? '■ Stop' : '▶ Test';
     }
   }
 
-  function playPreviewClip(clipKey) {
-    if (activePreviewKey === clipKey) {
+  function togglePreviewClip() {
+    if (previewPlaying) {
       stopPreviewAudio(true);
       return;
     }
     stopPreviewAudio(false);
-    activePreviewKey = clipKey;
+    previewPlaying = true;
     refreshPreviewButtons();
 
     var plg = getPlugin();
     if (plg && typeof plg.testSound === 'function') {
-      plg.testSound({ clip: clipKey, stop: false }).then(function () {
-        setTimeout(function () {
-          if (activePreviewKey === clipKey) {
-            activePreviewKey = '';
-            refreshPreviewButtons();
-          }
-        }, 16000);
+      plg.testSound({ clip: 'tawwuz', stop: false }).then(function () {
+        previewTimer = setTimeout(function () {
+          previewPlaying = false;
+          refreshPreviewButtons();
+        }, 9000);
       }).catch(function () {
-        activePreviewKey = '';
+        previewPlaying = false;
         refreshPreviewButtons();
       });
       return;
     }
 
-    var src = clipKey === 'ilahi' ? './yaad_ilahi_rehmat.mp3' : './yaad_gunahoun.mp3';
     try {
-      webPreviewAudio = new Audio(src);
+      webPreviewAudio = new Audio(AUDIO_SRC);
       webPreviewAudio.onended = function () {
-        activePreviewKey = '';
+        previewPlaying = false;
         webPreviewAudio = null;
         refreshPreviewButtons();
       };
       webPreviewAudio.onerror = function () {
-        activePreviewKey = '';
+        previewPlaying = false;
         webPreviewAudio = null;
         refreshPreviewButtons();
       };
       webPreviewAudio.play().catch(function () {
-        activePreviewKey = '';
+        previewPlaying = false;
         refreshPreviewButtons();
       });
     } catch (e) {
-      activePreviewKey = '';
+      previewPlaying = false;
       refreshPreviewButtons();
     }
   }
@@ -2512,7 +2510,7 @@ function getSequencePaletteIndex(now) {
       enabled: Boolean(cfg.enabled),
       thresholdMin: cfg.thresholdMin,
       repeatMin: cfg.repeatMin,
-      soundMode: cfg.soundMode,
+      soundMode: 'tawwuz',
       respectSilent: Boolean(cfg.respectSilent),
       packages: cfg.packages
     }).then(function (res) {
@@ -2593,15 +2591,9 @@ function getSequencePaletteIndex(now) {
           '</div>' +
 
           '<div class="yaad-field">' +
-            '<label for="yaadSoundSel">Reminder Audio Clip</label>' +
-            '<select id="yaadSoundSel" class="settings-font-select yaad-select">' +
-              '<option value="rotate">Auto-Rotate (Dono Clips)</option>' +
-              '<option value="gunahoun">Gunahon Ki Aadat Chhuda Mere Maula</option>' +
-              '<option value="ilahi">Ilahi Apni Rehmat Se</option>' +
-            '</select>' +
+            '<label>Reminder Audio Clip</label>' +
             '<div class="yaad-preview-row">' +
-              '<div class="yaad-clip-item"><span>1. Gunahon Ki Aadat</span><button type="button" class="yaad-preview-btn" data-clip="gunahoun">▶ Test</button></div>' +
-              '<div class="yaad-clip-item"><span>2. Ilahi Apni Rehmat Se</span><button type="button" class="yaad-preview-btn" data-clip="ilahi">▶ Test</button></div>' +
+              '<div class="yaad-clip-item"><span>A&#39;uzu Billahi Minash Shaitanir Rajeem</span><button type="button" class="yaad-preview-btn" data-clip="tawwuz">▶ Test</button></div>' +
             '</div>' +
           '</div>' +
 
@@ -2642,7 +2634,6 @@ function getSequencePaletteIndex(now) {
     var grantBtn = card.querySelector('#yaadGrantPermBtn');
     var thresholdSel = card.querySelector('#yaadThresholdSel');
     var repeatSel = card.querySelector('#yaadRepeatSel');
-    var soundSel = card.querySelector('#yaadSoundSel');
     var silentToggle = card.querySelector('#yaadSilentToggle');
     var loadInstalledBtn = card.querySelector('#yaadLoadInstalledBtn');
     var installedWrap = card.querySelector('#yaadInstalledWrap');
@@ -2651,7 +2642,6 @@ function getSequencePaletteIndex(now) {
 
     thresholdSel.value = String(cfg.thresholdMin);
     repeatSel.value = String(cfg.repeatMin);
-    soundSel.value = cfg.soundMode;
 
     var installedAppsCache = null;
 
@@ -2698,7 +2688,6 @@ function getSequencePaletteIndex(now) {
       plg.getConfig().then(function (nat) {
         if (!nat) return;
         var local = loadCfg();
-        // If notification "Turn OFF" button stopped service natively, reflect OFF in UI
         if (nat.hasOwnProperty('enabled') && nat.enabled === false && local.enabled === true && nat.hasSavedPrefs) {
           local.enabled = false;
           saveCfgLocal(local);
@@ -2716,7 +2705,7 @@ function getSequencePaletteIndex(now) {
       cur.enabled = Boolean(enableToggle.checked);
       cur.thresholdMin = parseInt(thresholdSel.value, 10) || 15;
       cur.repeatMin = parseInt(repeatSel.value, 10) || 0;
-      cur.soundMode = soundSel.value || 'rotate';
+      cur.soundMode = 'tawwuz';
       cur.respectSilent = Boolean(silentToggle.checked);
 
       syncNative(cur, function (res) {
@@ -2731,7 +2720,6 @@ function getSequencePaletteIndex(now) {
     enableToggle.addEventListener('change', applyChange);
     thresholdSel.addEventListener('change', applyChange);
     repeatSel.addEventListener('change', applyChange);
-    soundSel.addEventListener('change', applyChange);
     silentToggle.addEventListener('change', applyChange);
 
     grantBtn.addEventListener('click', function () {
@@ -2742,9 +2730,7 @@ function getSequencePaletteIndex(now) {
     });
 
     card.querySelectorAll('.yaad-preview-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        playPreviewClip(btn.getAttribute('data-clip') || 'gunahoun');
-      });
+      btn.addEventListener('click', togglePreviewClip);
     });
 
     card.querySelectorAll('.yaad-preset-cb').forEach(function (cb) {
@@ -2846,7 +2832,6 @@ function getSequencePaletteIndex(now) {
       var obs = new MutationObserver(function () { hookSettingsModal(); });
       obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-modern-categorized', 'class'] });
     }
-    // Re-sync native service on app launch ONLY if user previously enabled it (default stays OFF)
     var cfg = loadCfg();
     var plg = getPlugin();
     if (plg && typeof plg.getConfig === 'function') {
