@@ -5,6 +5,7 @@
 
   // 1. Immediate boot & atomic pre-paint lock (keeps theme gradient visible at 0ms, hides unstyled/unshifted content)
   d.classList.add('aw-booting', 'aw-prepaint');
+  try { var _lg = (ls && ls.getItem('awraad_app_lang')) || 'en'; if (['en','roman','ur','ml','hi'].indexOf(_lg) !== -1) d.setAttribute('data-aw-lang', _lg); } catch (e) {}
 
   // Inject 0ms atomic pre-paint + hash-section lock style BEFORE external CSS finishes
   var head = document.head || d;

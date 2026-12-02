@@ -2543,3 +2543,49 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   }
 }
 /* === AW_HOME_WIDGET_CSS_V1_END === */
+
+/* === AW_PRO_I18N_CSS_V1_START === */
+@media screen {
+  .aw-lang-pills {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+    direction: ltr !important;
+  }
+  .aw-lang-pill {
+    padding: 7px 12px !important;
+    border-radius: 999px !important;
+    border: 1px solid var(--aw-border-gold, rgba(186, 146, 42, 0.5)) !important;
+    background: var(--aw-control-bg, rgba(13, 67, 52, 0.07)) !important;
+    color: var(--aw-text-primary, #0F2A22) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    transition: transform 0.15s ease, background 0.2s ease !important;
+  }
+  .aw-lang-pill.active {
+    background: linear-gradient(135deg, #0D4B3A, #156A51) !important;
+    border-color: #D4AF37 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 3px 10px rgba(10, 50, 38, 0.28) !important;
+  }
+  html[data-aw-lang="ur"] #settingsModal .yaad-body,
+  html[data-aw-lang="ur"] #settingsModal .yaad-desc,
+  html[data-aw-lang="ur"] #settingsModal .yaad-row-text,
+  html[data-aw-lang="ur"] #settingsModal .yaad-field,
+  html[data-aw-lang="ur"] #settingsModal .aw-settings-cat-head {
+    direction: rtl !important;
+    text-align: right !important;
+  }
+  html[data-aw-lang="ur"] #settingsModal .aw-lang-pills {
+    direction: ltr !important;
+    justify-content: flex-start !important;
+  }
+  html[data-aw-lang="ml"] .awraad-dock-btn span,
+  html[data-aw-lang="hi"] .awraad-dock-btn span,
+  html[data-aw-lang="ur"] .awraad-dock-btn span {
+    font-size: 9.5px !important;
+    line-height: 1.25 !important;
+  }
+}
+/* === AW_PRO_I18N_CSS_V1_END === */
