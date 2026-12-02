@@ -2123,3 +2123,22 @@ html[data-aw-scrolling="1"] body.awraad-modern-ui .dua-entry * {
   -webkit-backdrop-filter: none !important;
 }
 /* === AW_BASHAIR_AND_SCROLL_FIX_V1_END === */
+
+/* === AW_BASHAIR_NORMAL_FONT_LOCK_V1_START === */
+/* Lock Normal Arabic Font Size & Family on ALL Words/Letters inside Bashair Duroods (incl. .no-tajweed) */
+html body .dua-entry.bashair-text,
+html body.awraad-modern-ui .dua-entry.bashair-text {
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+html body .dua-entry.bashair-text .ruled-text,
+html body.awraad-modern-ui .dua-entry.bashair-text .ruled-text,
+html body .dua-entry.bashair-text .ruled-text span:not(.ayat-sym):not(.rub-el-hizb):not(.rub-waqf-top):not(.bashair-ref):not(.noon-qutni):not(.waqf-mark),
+html body.awraad-modern-ui .dua-entry.bashair-text .ruled-text span:not(.ayat-sym):not(.rub-el-hizb):not(.rub-waqf-top):not(.bashair-ref):not(.noon-qutni):not(.waqf-mark),
+html.custom-urdu-size-active body .dua-entry.bashair-text .ruled-text .no-tajweed:not(.ayat-sym):not(.rub-el-hizb):not(.rub-waqf-top):not(.bashair-ref),
+html.custom-urdu-font-active body .dua-entry.bashair-text .ruled-text .no-tajweed:not(.ayat-sym):not(.rub-el-hizb):not(.rub-waqf-top):not(.bashair-ref) {
+  font-size: inherit !important;
+  font-family: inherit !important;
+  line-height: inherit !important;
+}
+/* === AW_BASHAIR_NORMAL_FONT_LOCK_V1_END === */
