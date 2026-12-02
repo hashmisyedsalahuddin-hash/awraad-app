@@ -2823,3 +2823,102 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   }
 }
 /* === AW_DOCK_RAIL_ANIM_V1_END === */
+
+/* === AW_DRAWER_DOUBLE_LINES_MARQUEE_V2_START === */
+@keyframes awDrawerPtMarqueeRtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media screen {
+  /* 1. Hijri Date Section: Remove inset short line & render 2 complete edge-to-edge gold lines */
+  html body #awraadSideDrawer .drawer-date-strip,
+  html body.awraad-modern-ui #awraadSideDrawer .drawer-date-strip {
+    border-bottom: none !important;
+    padding-bottom: 2px !important;
+    margin-bottom: 0 !important;
+  }
+
+  html body #awraadSideDrawer .drawer-header,
+  html body.awraad-modern-ui #awraadSideDrawer .drawer-header {
+    position: relative !important;
+    padding-bottom: 13px !important;
+    border-bottom: 1.5px solid #D4AF37 !important;
+  }
+
+  html body #awraadSideDrawer .drawer-header::after,
+  html body.awraad-modern-ui #awraadSideDrawer .drawer-header::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 5px !important;
+    height: 1.5px !important;
+    background: #D4AF37 !important;
+    pointer-events: none !important;
+  }
+
+  /* 2. Namaaz Section: Exact same 2 complete edge-to-edge gold lines below Prayer Times */
+  html body #awraadSideDrawer .drawer-pt-sticky-bar,
+  html body.awraad-modern-ui #awraadSideDrawer .drawer-pt-sticky-bar {
+    position: sticky !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding-bottom: 14px !important;
+    border-bottom: 1.5px solid #D4AF37 !important;
+  }
+
+  html body #awraadSideDrawer .drawer-pt-sticky-bar::after,
+  html body.awraad-modern-ui #awraadSideDrawer .drawer-pt-sticky-bar::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 5px !important;
+    height: 1.5px !important;
+    background: #D4AF37 !important;
+    pointer-events: none !important;
+  }
+
+  /* 3. Prayer Times Floating Right-to-Left Marquee (Thick like Next Namaaz text) */
+  html body #awraadSideDrawer .drawer-pt-waqt-row.drawer-pt-marquee,
+  html body.awraad-modern-ui #awraadSideDrawer .drawer-pt-waqt-row.drawer-pt-marquee {
+    display: block !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    margin-top: 3px !important;
+    padding: 1px 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    font-variant-numeric: tabular-nums !important;
+    color: #f6e099 !important;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  }
+
+  html body #awraadSideDrawer .drawer-pt-marquee-track,
+  html body.awraad-modern-ui #awraadSideDrawer .drawer-pt-marquee-track {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: max-content !important;
+    white-space: nowrap !important;
+    will-change: transform;
+    animation: awDrawerPtMarqueeRtl 18s linear infinite !important;
+  }
+
+  html body #awraadSideDrawer .drawer-pt-marquee-seg,
+  html body.awraad-modern-ui #awraadSideDrawer .drawer-pt-marquee-seg {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    font-variant-numeric: tabular-nums !important;
+    color: #f6e099 !important;
+  }
+}
+/* === AW_DRAWER_DOUBLE_LINES_MARQUEE_V2_END === */
