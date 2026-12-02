@@ -1505,7 +1505,7 @@ function getSequencePaletteIndex(now) {
             dock.innerHTML =
                 '<button type="button" class="awraad-dock-btn" data-trigger="openPrayerTimesBtn">' + (I.mosque || '🕌') + '<span>Prayer</span></button>' +
                 '<button type="button" class="awraad-dock-btn" data-trigger="openEventsCalendarBtn">' + (I.calendar || '📅') + '<span>Calendar</span></button>' +
-                '<button type="button" class="awraad-dock-btn" data-trigger="openLiveSessionBtn">' + (I.video || '🎥') + '<span>Live</span></button>' +
+                '<button type="button" class="awraad-dock-btn" id="awDockAwraadBtn" data-dock-action="awraad">' + (I.book || '📖') + '<span>Awraad</span></button>' +
                 '<button type="button" class="awraad-dock-btn" data-trigger="openTasbeehBtn">' + (I.beads || '📿') + '<span>Tasbeeh</span></button>' +
                 '<button type="button" class="awraad-dock-btn" data-trigger="openSettingsBtn">' + (I.settings || '⚙') + '<span>Settings</span></button>';
 
@@ -3213,6 +3213,7 @@ function getSequencePaletteIndex(now) {
     '#awraadSideDrawer',
     '#awraadShortcutRail',
     '.awraad-bottom-dock',
+    '#awDockAwraadSheet',
     '.awraad-theme-banner',
     '#settingsModal',
     '#prayerTimesModal',
@@ -3376,3 +3377,81 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AW_PRO_NAMING_I18N_V1_END === */
+
+/* === AW_DOCK_AWRAAD_SHEET_V1_START === */
+(function () {
+  function getTodayHizbHref() {
+    var map = [
+      './Sunday_Hizb_Locked.html',
+      './Monday_Hizb1.html',
+      './Tuesday_Hizb_Locked.html',
+      './Wednesday_Hizb_Locked.html',
+      './Thursday_Hizb_Locked.html',
+      './Friday_Hizb_Locked.html',
+      './Saturday_Hizb_Locked.html'
+    ];
+    return map[new Date().getDay()] || './Monday_Hizb1.html';
+  }
+
+  function closeAwraadSheet() {
+    var sh = document.getElementById('awDockAwraadSheet');
+    if (sh) sh.classList.remove('open');
+    var btn = document.getElementById('awDockAwraadBtn');
+    if (btn) btn.classList.remove('active');
+  }
+
+  function ensureAwraadSheet() {
+    var existing = document.getElementById('awDockAwraadSheet');
+    if (existing) return existing;
+
+    var sheet = document.createElement('div');
+    sheet.id = 'awDockAwraadSheet';
+    sheet.className = 'aw-dock-awraad-sheet print-none';
+    sheet.setAttribute('dir', 'ltr');
+    sheet.innerHTML =
+      '<div class="aw-dock-awraad-head">' +
+        '<span>Awraad &amp; Wazaif</span>' +
+        '<button type="button" class="aw-dock-awraad-close" aria-label="Close">&times;</button>' +
+      '</div>' +
+      '<div class="aw-dock-awraad-grid">' +
+        '<a href="' + getTodayHizbHref() + '" class="aw-dock-awraad-link aw-gold-link">Today&#39;s Dalail Hizb (Auto)</a>' +
+        '<a href="./index.html" class="aw-dock-awraad-link">Main Menu</a>' +
+        '<a href="./Bashair_ul_Khairaat.html" class="aw-dock-awraad-link">Bashair-ul-Khairaat</a>' +
+        '<a href="./Daily.html" class="aw-dock-awraad-link">Daily Litanies</a>' +
+        '<a href="./Usboo_e_Shareef.html" class="aw-dock-awraad-link">Weekly Litanies</a>' +
+        '<a href="./Shajara_e_Alaviyya.html" class="aw-dock-awraad-link">Shajara-e-Shareef</a>' +
+      '</div>';
+
+    document.body.appendChild(sheet);
+
+    var closeBtn = sheet.querySelector('.aw-dock-awraad-close');
+    if (closeBtn) closeBtn.addEventListener('click', closeAwraadSheet);
+    sheet.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', closeAwraadSheet);
+    });
+    return sheet;
+  }
+
+  document.addEventListener('click', function (e) {
+    var awBtn = e.target && e.target.closest ? e.target.closest('#awDockAwraadBtn') : null;
+    if (awBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var sh = ensureAwraadSheet();
+      var opening = !sh.classList.contains('open');
+      sh.classList.toggle('open', opening);
+      awBtn.classList.toggle('active', opening);
+      if (opening && window.AWRAAD_I18N && typeof window.AWRAAD_I18N.apply === 'function') {
+        window.AWRAAD_I18N.apply();
+      }
+      return;
+    }
+    var sh = document.getElementById('awDockAwraadSheet');
+    if (sh && sh.classList.contains('open')) {
+      if (!e.target || !e.target.closest || !e.target.closest('#awDockAwraadSheet')) {
+        closeAwraadSheet();
+      }
+    }
+  }, true);
+})();
+/* === AW_DOCK_AWRAAD_SHEET_V1_END === */

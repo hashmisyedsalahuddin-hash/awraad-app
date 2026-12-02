@@ -2589,3 +2589,149 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   }
 }
 /* === AW_PRO_I18N_CSS_V1_END === */
+
+/* === AW_DRAWER_NAV_DOCK_FIX_V1_START === */
+@media screen {
+  /* 1. Front Camera Cutout / Notch Safe Top Navbar & Hijri Date */
+  html body #injected-app-navbar.app-navbar,
+  body.awraad-modern-ui #injected-app-navbar.app-navbar {
+    padding-top: calc(max(env(safe-area-inset-top, 0px), var(--aw-cutout-top, 0px)) + 8px) !important;
+    padding-bottom: 8px !important;
+    padding-left: calc(max(env(safe-area-inset-left, 0px), 12px)) !important;
+    padding-right: calc(max(env(safe-area-inset-right, 0px), 12px)) !important;
+    align-items: center !important;
+  }
+  html body #injected-app-navbar.app-navbar #navHijriDate.nav-hijri-date {
+    padding: 2px 6px !important;
+    min-width: 0 !important;
+    line-height: 1.55 !important;
+  }
+
+  /* 2. Side Drawer: Remove Short Line Below Hijri Date, Keep Full-Width Gold Line & Add Matching Full Line Below Prayer Times */
+  html body #awraadSideDrawer .drawer-header,
+  body.awraad-modern-ui #awraadSideDrawer .drawer-header {
+    padding-top: calc(max(env(safe-area-inset-top, 0px), var(--aw-cutout-top, 0px)) + 12px) !important;
+    padding-bottom: 8px !important;
+    border-bottom: 1.5px solid #D4AF37 !important;
+  }
+  html body #awraadSideDrawer .drawer-date-strip,
+  body.awraad-modern-ui #awraadSideDrawer .drawer-date-strip {
+    border-bottom: none !important;
+    padding-bottom: 2px !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-sticky-bar,
+  body.awraad-modern-ui #awraadSideDrawer .drawer-pt-sticky-bar {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    border-bottom: 1.5px solid #D4AF37 !important;
+  }
+
+  /* 3. Prayer Times Seamless Right-to-Left Marquee in Menu Bar */
+  @keyframes awDrawerPtMarqueeRtl {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
+  html body #awraadSideDrawer .drawer-pt-waqt-row.drawer-pt-marquee {
+    display: block !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    margin-top: 3px !important;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  }
+  html body #awraadSideDrawer .drawer-pt-marquee-track {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: max-content !important;
+    white-space: nowrap !important;
+    will-change: transform;
+    animation: awDrawerPtMarqueeRtl 18s linear infinite !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-marquee-seg {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    padding-right: 6px !important;
+  }
+
+  /* 4. Quick Awraad Sheet Above Bottom Dockbar */
+  .aw-dock-awraad-sheet {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 100020 !important;
+    max-width: 440px !important;
+    margin: 0 auto !important;
+    padding: 12px !important;
+    border-radius: 18px !important;
+    background: linear-gradient(145deg, rgba(10, 48, 37, 0.96), rgba(16, 62, 49, 0.96), rgba(20, 46, 68, 0.96)) !important;
+    border: 1.5px solid rgba(212, 175, 55, 0.78) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(14px) scale(0.97);
+    transition: opacity 0.18s ease, transform 0.2s ease, visibility 0.18s ease !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important;
+  }
+  .aw-dock-awraad-sheet.open {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) scale(1) !important;
+  }
+  .aw-dock-awraad-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-bottom: 10px !important;
+    padding-bottom: 7px !important;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35) !important;
+    color: #F2D785 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+  }
+  .aw-dock-awraad-close {
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(242, 215, 133, 0.45) !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    color: #F2D785 !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+  }
+  .aw-dock-awraad-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  .aw-dock-awraad-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 9px 10px !important;
+    border-radius: 12px !important;
+    text-decoration: none !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #F5FAF7 !important;
+    background: rgba(255, 255, 255, 0.09) !important;
+    border: 1px solid rgba(212, 175, 55, 0.36) !important;
+  }
+  .aw-dock-awraad-link.aw-gold-link {
+    grid-column: 1 / -1 !important;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.28), rgba(21, 106, 81, 0.55)) !important;
+    border-color: #D4AF37 !important;
+    color: #FFF6D6 !important;
+  }
+  .awraad-dock-btn.active {
+    color: #F2D785 !important;
+  }
+}
+/* === AW_DRAWER_NAV_DOCK_FIX_V1_END === */

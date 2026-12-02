@@ -5558,15 +5558,21 @@
 
         const remText = nextWaqt && nextWaqt.dt ? formatDurationHm(nextWaqt.dt.getTime() - now.getTime()) : '--';
 
+        const waqtMarqueeText =
+            'Fajr ' + t.fajr + ' • ' +
+            'Dhuhr ' + t.dhuhr + ' • ' +
+            'Asr ' + t.asr + ' • ' +
+            'Maghrib ' + t.maghrib + ' • ' +
+            'Isha ' + t.isha;
+
         el.innerHTML =
             '<strong>Prayer Times:</strong> ' +
-            '<span class="drawer-pt-waqt-row">' +
-                'Fajr ' + t.fajr + ' • ' +
-                'Dhuhr ' + t.dhuhr + ' • ' +
-                'Asr ' + t.asr + ' • ' +
-                'Maghrib ' + t.maghrib + ' • ' +
-                'Isha ' + t.isha +
-            '</span>' +
+            '<div class="drawer-pt-waqt-row drawer-pt-marquee" dir="ltr">' +
+                '<div class="drawer-pt-marquee-track">' +
+                    '<span class="drawer-pt-marquee-seg">' + waqtMarqueeText + ' &nbsp;✦&nbsp; </span>' +
+                    '<span class="drawer-pt-marquee-seg" aria-hidden="true">' + waqtMarqueeText + ' &nbsp;✦&nbsp; </span>' +
+                '</div>' +
+            '</div>' +
             '<div class="drawer-pt-next-line">' +
                 '<span>Next: <span class="drawer-pt-next-val">' + nextWaqt.name + ' (' + nextWaqt.timeStr + ')</span></span>' +
                 '<span>Remaining: <span class="drawer-pt-rem-val">' + remText + '</span></span>' +
