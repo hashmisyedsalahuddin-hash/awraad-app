@@ -1052,9 +1052,11 @@ jobs:
                       WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
                       PixelFormat.TRANSLUCENT
                   );
+                  android.util.DisplayMetrics initDm = getResources().getDisplayMetrics();
+                  int initW = Math.max(dp(186), Math.round(initDm.widthPixels * 0.46f));
                   params.gravity = Gravity.TOP | Gravity.LEFT;
-                  params.x = sp.getInt("pos_x", dp(16));
-                  params.y = sp.getInt("pos_y", dp(90));
+                  params.x = Math.max(0, initDm.widthPixels - initW - dp(10));
+                  params.y = Math.max(dp(40), initDm.heightPixels - dp(235) - dp(152));
 
                   minusBtn.setOnClickListener(v -> {
                       scalePct = Math.max(45, scalePct - 10);
@@ -1099,6 +1101,15 @@ jobs:
                   });
 
                   windowManager.addView(rootView, params);
+                  rootView.post(() -> {
+                      if (rootView == null || params == null || windowManager == null) return;
+                      android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
+                      int vw = rootView.getWidth() > 0 ? rootView.getWidth() : params.width;
+                      int vh = rootView.getHeight() > 0 ? rootView.getHeight() : dp(235);
+                      params.x = Math.max(0, dm.widthPixels - vw - dp(10));
+                      params.y = Math.max(dp(40), dm.heightPixels - vh - dp(152));
+                      try { windowManager.updateViewLayout(rootView, params); } catch (Exception ignored) {}
+                  });
               }
 
               private Button makeMiniBtn(String text) {
