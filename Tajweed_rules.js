@@ -9313,7 +9313,7 @@
             cancelActiveResumeTimers();
             card.remove();
             const freshY = resolveTargetScrollY(saved);
-            window.scrollTo({ top: freshY, behavior: 'smooth' });
+            window.scrollTo({ top: freshY, left: 0, behavior: document.documentElement.classList.contains('aw-prepaint') ? 'instant' : 'smooth' });
         });
 
         return card;

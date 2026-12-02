@@ -1,117 +1,245 @@
-(function(){
-var d=document.documentElement;d.classList.add('aw-booting');
-var s=null;try{s=JSON.parse(localStorage.getItem('awraad_instant_boot_v1')||'null')}catch(e){}
-if(s&&s.tokens){
-var dk=!!s.dark;d.classList.toggle('dark-mode',dk);
-if(s.id)d.setAttribute('data-aw-palette',s.id);
-if(s.hue)d.setAttribute('data-aw-hue',s.hue);
-for(var k in s.tokens)if(s.tokens.hasOwnProperty(k)){if(k==='--aw-surface-card'&&String(s.tokens[k]).indexOf('0.16')!==-1)continue;d.style.setProperty(k,s.tokens[k]);}
-if(s.sc)for(var k in s.sc)if(s.sc.hasOwnProperty(k))d.style.setProperty(k,s.sc[k]);
-if(s.tokens['--aw-bg-gradient']&&!localStorage.getItem('app_custom_bg'))d.style.background=s.tokens['--aw-bg-gradient'];
-var sb=function(b){if(!b)return;b.classList.add('awraad-modern-ui');b.classList.toggle('dark-mode',dk);if(s.id)b.setAttribute('data-aw-palette',s.id);if(s.hue)b.setAttribute('data-aw-hue',s.hue)};
-if(document.body)sb(document.body);
-else if(typeof MutationObserver!=='undefined'){var o=new MutationObserver(function(){if(document.body){sb(document.body);o.disconnect()}});o.observe(d,{childList:true})}
-}
-var fn=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove('aw-booting')})})};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn();
-})();
-/* === AW_FONT_BOOT_START === */
-(function(){
-  try {
-    var d = document.documentElement;
-    var ls = window.localStorage;
-    if (!ls) return;
-    var arSz = ls.getItem('app_arabic_font_size') || ls.getItem('app_font_size');
-    if (arSz && /^\d+(\.\d+)?$/.test(arSz)) d.style.setProperty('--user-arabic-size', arSz + 'px');
-    var urSz = ls.getItem('app_urdu_font_size');
-    if (urSz && /^\d+(\.\d+)?$/.test(urSz)) d.style.setProperty('--user-urdu-size', urSz + 'px');
-    var lh = ls.getItem('app_line_height');
-    if (lh && /^\d+(\.\d+)?$/.test(lh)) {
-      d.style.setProperty('--user-line-height', String(lh));
-      d.style.setProperty('--user-urdu-line-height', String(Math.max(1.75, +lh)));
-    }
-    if (ls.getItem('app_tajweed_colors') === 'false') d.classList.add('tajweed-colors-off');
-    var cTxt = ls.getItem('app_custom_text');
-    if (cTxt && /^#[0-9a-fA-F]{3,8}$/.test(cTxt)) d.style.setProperty('--user-text-color', cTxt);
-    var cBg = ls.getItem('app_custom_bg');
-    if (cBg && /^#[0-9a-fA-F]{3,8}$/.test(cBg)) d.style.setProperty('--user-bg-color', cBg);
+(function () {
+  var d = document.documentElement;
+  var ls = null;
+  try { ls = window.localStorage; } catch (e) {}
 
-    var snap = null;
-    try { snap = JSON.parse(ls.getItem('awraad_font_boot_v1') || 'null'); } catch(e){}
-    if (snap && typeof snap === 'object') {
-      if (snap.vars) {
-        for (var k in snap.vars) {
-          if (Object.prototype.hasOwnProperty.call(snap.vars, k) && !d.style.getPropertyValue(k)) {
-            d.style.setProperty(k, snap.vars[k]);
-          }
-        }
-      }
-      if (snap.attrs) {
-        for (var a in snap.attrs) {
-          if (Object.prototype.hasOwnProperty.call(snap.attrs, a)) d.setAttribute(a, snap.attrs[a]);
-        }
-      }
-      if (snap.classes && snap.classes.length) {
-        for (var i = 0; i < snap.classes.length; i++) d.classList.add(snap.classes[i]);
-      }
-    }
+  // 1. Immediate boot & atomic pre-paint lock (keeps theme gradient visible at 0ms, hides unstyled/unshifted content)
+  d.classList.add('aw-booting', 'aw-prepaint');
 
-    var saveSnap = function() {
-      try {
-        var out = { vars: {}, attrs: {}, classes: [] };
-        var st = d.style;
-        for (var i = 0; i < st.length; i++) {
-          var prop = st[i];
-          if (prop && prop.indexOf('--') === 0 && /font|size|line|urdu|arabic|naskh|nastaliq/i.test(prop)) {
-            out.vars[prop] = st.getPropertyValue(prop).trim();
-          }
-        }
-        for (var j = 0; j < d.attributes.length; j++) {
-          var at = d.attributes[j];
-          if (at && /^data-.*(font|size|line|urdu|arabic)/i.test(at.name)) {
-            out.attrs[at.name] = at.value;
-          }
-        }
-        d.classList.forEach(function(cl) {
-          if (cl !== 'tajweed-colors-off' && /font|urdu|arabic|nastaliq|naskh|gulzar|amiri/i.test(cl)) {
-            out.classes.push(cl);
-          }
-        });
-        ls.setItem('awraad_font_boot_v1', JSON.stringify(out));
-      } catch(e){}
-    };
-    window.addEventListener('pagehide', saveSnap);
-    document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') saveSnap(); });
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function(){ setTimeout(saveSnap, 500); });
-    } else {
-      setTimeout(saveSnap, 500);
-    }
-  } catch(e){}
-})();
-/* === AW_FONT_BOOT_END === */
-/* === AW_SMART_TAJWEED_BOOT_START === */
-(function(){
+  // Inject 0ms atomic pre-paint + hash-section lock style BEFORE external CSS finishes
+  var head = document.head || d;
+  if (head && !document.getElementById('aw-prepaint-boot-css')) {
+    var st = document.createElement('style');
+    st.id = 'aw-prepaint-boot-css';
+    var hashRule = '';
+    try {
+      var rawHash = (window.location && window.location.hash) ? window.location.hash.slice(1) : '';
+      if (rawHash && /^[A-Za-z][A-Za-z0-9_-]{1,64}$/.test(rawHash) && rawHash !== 'top') {
+        hashRule =
+          'html.aw-prepaint .index-section,html.aw-prepaint .hizb-section,html.aw-prepaint .shijra-section{display:none!important}' +
+          'html.aw-prepaint #' + rawHash + '{display:block!important}';
+      }
+    } catch (e) {}
+    st.textContent =
+      '@media screen{' +
+      'html.aw-booting,html.aw-booting *,html.aw-booting *::before,html.aw-booting *::after{transition:none!important;animation:none!important}' +
+      'html.aw-prepaint .continuous-frame,html.aw-prepaint #injected-app-navbar,html.aw-prepaint .awraad-bottom-dock,html.aw-prepaint .floating-reading-fab-group,html.aw-prepaint .autoscroll-bar{visibility:hidden!important;opacity:0!important}' +
+      hashRule +
+      '}';
+    head.appendChild(st);
+  }
+
+  // Prevent browser auto scroll-bounce on hash/reload before layout & resume lock finish
   try {
-    var d = document.documentElement;
-    var ls = window.localStorage;
-    if (!ls) return;
-    var hasCustomBg = !!ls.getItem('app_custom_bg');
-    if (!ls.getItem('aw_tj_smart_default_v1')) {
-      ls.setItem('app_tajweed_colors', hasCustomBg ? 'true' : 'false');
-      ls.setItem('aw_tj_smart_default_v1', '1');
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
     }
-    var tjPref = ls.getItem('app_tajweed_colors');
-    var tjOff = (tjPref === null) ? !hasCustomBg : (tjPref === 'false');
-    d.classList.toggle('tajweed-colors-off', tjOff);
-  } catch(e){}
-})();
-/* === AW_SMART_TAJWEED_BOOT_END === */
-/* === AW_SACRED_BOOT_V2_START === */
-(function(){
-  try {
-    var isOn = window.localStorage && localStorage.getItem("awraad_sacred_name_color") === "on";
-    document.documentElement.classList.toggle("aw-sacred-off", !isOn);
   } catch (e) {}
+
+  // 2. Restore Instant Theme Palette Snapshot at 0ms (zero white/dark flash)
+  var s = null;
+  try { s = JSON.parse((ls && ls.getItem('awraad_instant_boot_v1')) || 'null'); } catch (e) {}
+  var hasCustomBg = !!(ls && ls.getItem('app_custom_bg'));
+  var isDarkPref = !!(ls && ls.getItem('theme') === 'dark');
+
+  if (s && s.tokens) {
+    var dk = !!s.dark;
+    d.classList.toggle('dark-mode', dk);
+    if (s.id) d.setAttribute('data-aw-palette', s.id);
+    if (s.hue) d.setAttribute('data-aw-hue', s.hue);
+    for (var k in s.tokens) {
+      if (Object.prototype.hasOwnProperty.call(s.tokens, k)) {
+        if (k === '--aw-surface-card' && String(s.tokens[k]).indexOf('0.16') !== -1) continue;
+        d.style.setProperty(k, s.tokens[k]);
+      }
+    }
+    if (s.sc) {
+      for (var sk in s.sc) {
+        if (Object.prototype.hasOwnProperty.call(s.sc, sk)) d.style.setProperty(sk, s.sc[sk]);
+      }
+    }
+    if (s.tokens['--aw-bg-gradient'] && !hasCustomBg) {
+      d.style.background = s.tokens['--aw-bg-gradient'];
+    }
+    var syncBody = function (b) {
+      if (!b) return;
+      b.classList.add('awraad-modern-ui');
+      b.classList.toggle('dark-mode', dk);
+      if (s.id) b.setAttribute('data-aw-palette', s.id);
+      if (s.hue) b.setAttribute('data-aw-hue', s.hue);
+    };
+    if (document.body) {
+      syncBody(document.body);
+    } else if (typeof MutationObserver !== 'undefined') {
+      var bodyObs = new MutationObserver(function () {
+        if (document.body) {
+          syncBody(document.body);
+          bodyObs.disconnect();
+        }
+      });
+      bodyObs.observe(d, { childList: true });
+    }
+  } else if (isDarkPref) {
+    d.classList.add('dark-mode');
+  }
+
+  // 3. Synchronously Restore ALL Font Families, Font Sizes, Line Height & Custom Colors at 0ms (Zero Font Flash)
+  if (ls) {
+    try {
+      var arSz = ls.getItem('app_arabic_font_size') || ls.getItem('app_font_size');
+      if (arSz && /^\d+(\.\d+)?$/.test(arSz)) {
+        d.style.setProperty('--user-arabic-size', arSz + 'px');
+        d.classList.add('custom-arabic-size-active');
+      }
+      var urSz = ls.getItem('app_urdu_font_size');
+      if (urSz && /^\d+(\.\d+)?$/.test(urSz)) {
+        d.style.setProperty('--user-urdu-size', urSz + 'px');
+        d.classList.add('custom-urdu-size-active');
+      }
+      var lh = ls.getItem('app_line_height');
+      if (lh && /^\d+(\.\d+)?$/.test(lh)) {
+        d.style.setProperty('--user-line-height', String(lh));
+        d.style.setProperty('--user-urdu-line-height', String(Math.max(1.75, +lh)));
+        d.classList.add('custom-line-height-active');
+      }
+      var arFont = ls.getItem('app_arabic_font') || ls.getItem('app_content_font');
+      if (arFont && arFont !== 'default') {
+        d.style.setProperty('--user-arabic-font', arFont);
+        d.classList.add('custom-arabic-font-active');
+      }
+      var rawUrFont = ls.getItem('app_urdu_font');
+      var urFont = rawUrFont === "'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif"
+        ? "'Siasat Noori Nastaleeq', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif"
+        : rawUrFont;
+      if (urFont && urFont !== 'default') {
+        d.style.setProperty('--user-urdu-font', urFont);
+        d.classList.add('custom-urdu-font-active');
+      }
+      var rawAppFont = ls.getItem('app_ui_font');
+      var appFont = rawAppFont === "'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif"
+        ? "'Siasat Noori Nastaleeq', 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif"
+        : rawAppFont;
+      if (appFont && appFont !== 'default') {
+        d.style.setProperty('--user-app-font', appFont);
+        d.classList.add('custom-app-font-active');
+      }
+
+      var cTxt = ls.getItem('app_custom_text');
+      if (cTxt && /^#[0-9a-fA-F]{3,8}$/.test(cTxt)) {
+        d.style.setProperty('--user-text-color', cTxt);
+        d.classList.add('custom-text-active');
+      }
+      var cBg = ls.getItem('app_custom_bg');
+      if (cBg && /^#[0-9a-fA-F]{3,8}$/.test(cBg)) {
+        d.style.setProperty('--user-bg-color', cBg);
+        d.style.background = cBg;
+        d.classList.add('custom-bg-active');
+      }
+
+      // Restore cached font snapshot attributes/classes/vars
+      var snap = null;
+      try { snap = JSON.parse(ls.getItem('awraad_font_boot_v1') || 'null'); } catch (e) {}
+      if (snap && typeof snap === 'object') {
+        if (snap.vars) {
+          for (var vk in snap.vars) {
+            if (Object.prototype.hasOwnProperty.call(snap.vars, vk) && !d.style.getPropertyValue(vk)) {
+              d.style.setProperty(vk, snap.vars[vk]);
+            }
+          }
+        }
+        if (snap.attrs) {
+          for (var ak in snap.attrs) {
+            if (Object.prototype.hasOwnProperty.call(snap.attrs, ak)) d.setAttribute(ak, snap.attrs[ak]);
+          }
+        }
+        if (snap.classes && snap.classes.length) {
+          for (var ci = 0; ci < snap.classes.length; ci++) d.classList.add(snap.classes[ci]);
+        }
+      }
+
+      // Smart Tajweed Default Boot
+      if (!ls.getItem('aw_tj_smart_default_v1')) {
+        ls.setItem('app_tajweed_colors', hasCustomBg ? 'true' : 'false');
+        ls.setItem('aw_tj_smart_default_v1', '1');
+      }
+      var tjPref = ls.getItem('app_tajweed_colors');
+      var tjOff = (tjPref === null) ? !hasCustomBg : (tjPref === 'false');
+      d.classList.toggle('tajweed-colors-off', tjOff);
+
+      // Sacred Name Color Boot
+      var sacredOn = ls.getItem('awraad_sacred_name_color') === 'on';
+      d.classList.toggle('aw-sacred-off', !sacredOn);
+
+      var saveSnap = function () {
+        try {
+          var out = { vars: {}, attrs: {}, classes: [] };
+          var stList = d.style;
+          for (var i = 0; i < stList.length; i++) {
+            var prop = stList[i];
+            if (prop && prop.indexOf('--') === 0 && /font|size|line|urdu|arabic|naskh|nastaliq/i.test(prop)) {
+              out.vars[prop] = stList.getPropertyValue(prop).trim();
+            }
+          }
+          for (var j = 0; j < d.attributes.length; j++) {
+            var at = d.attributes[j];
+            if (at && /^data-.*(font|size|line|urdu|arabic)/i.test(at.name)) {
+              out.attrs[at.name] = at.value;
+            }
+          }
+          d.classList.forEach(function (cl) {
+            if (cl !== 'tajweed-colors-off' && /font|urdu|arabic|nastaliq|naskh|gulzar|amiri/i.test(cl)) {
+              out.classes.push(cl);
+            }
+          });
+          ls.setItem('awraad_font_boot_v1', JSON.stringify(out));
+        } catch (e) {}
+      };
+      window.addEventListener('pagehide', saveSnap);
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') saveSnap();
+      });
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { setTimeout(saveSnap, 500); });
+      } else {
+        setTimeout(saveSnap, 500);
+      }
+    } catch (e) {}
+  }
+
+  // 4. Atomic Reveal: wait for DOMContentLoaded (deferred scripts + navbar/banner/section switch done)
+  //    AND bundled local fonts (capped at 160ms) + 1 rAF so ZERO flash, ZERO font jump, ZERO position shift occurs.
+  var revealed = false;
+  function revealNow() {
+    if (revealed) return;
+    revealed = true;
+    d.classList.remove('aw-prepaint');
+    requestAnimationFrame(function () {
+      d.classList.remove('aw-booting');
+    });
+  }
+  window.__awRevealPage = revealNow;
+
+  function scheduleAtomicReveal() {
+    var fontPromise = (document.fonts && document.fonts.ready)
+      ? Promise.race([
+          document.fonts.ready,
+          new Promise(function (res) { setTimeout(res, 160); })
+        ])
+      : Promise.resolve();
+
+    fontPromise.then(function () {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(revealNow);
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleAtomicReveal, { once: true });
+  } else {
+    scheduleAtomicReveal();
+  }
+
+  // Hard failsafe: page can NEVER stay hidden even on slow/older WebViews
+  setTimeout(revealNow, 260);
 })();
-/* === AW_SACRED_BOOT_V2_END === */

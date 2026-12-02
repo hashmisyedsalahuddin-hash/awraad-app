@@ -2292,3 +2292,23 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   }
 }
 /* === AW_1HTML_BOXES_AND_BG_V1_END === */
+
+/* === AW_ZERO_FLASH_REVEAL_V1_START === */
+@media screen {
+  html.aw-prepaint .continuous-frame,
+  html.aw-prepaint #injected-app-navbar,
+  html.aw-prepaint .awraad-bottom-dock,
+  html.aw-prepaint .floating-reading-fab-group,
+  html.aw-prepaint .autoscroll-bar {
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+  html.aw-booting,
+  html.aw-booting *,
+  html.aw-booting *::before,
+  html.aw-booting *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* === AW_ZERO_FLASH_REVEAL_V1_END === */
