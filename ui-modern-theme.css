@@ -2762,3 +2762,46 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   }
 }
 /* === AW_BOTTOM_SHEET_POPUPS_V1_END === */
+
+/* === AW_DOCK_RAIL_ANIM_V1_START === */
+@media screen {
+  @keyframes awDockRailSlideUp {
+    0% {
+      transform: translate3d(0, 100%, 0);
+    }
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  /* Awraad Bottom-Sheet Rail Glide (Open & Close) */
+  .aw-dock-popup-overlay {
+    transition: opacity 0.45s ease, visibility 0.45s ease !important;
+  }
+  .aw-dock-popup-sheet {
+    will-change: transform;
+    transform: translate3d(0, 100%, 0) !important;
+    transition: transform 0.68s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  }
+  .aw-dock-popup-overlay.show .aw-dock-popup-sheet {
+    transform: translate3d(0, 0, 0) !important;
+  }
+
+  /* Prayer, Calendar/Events, Tasbeeh & Settings Rail Glide (works even with display:none -> flex) */
+  html body #settingsModal .settings-card,
+  html body #prayerTimesModal .prayer-card,
+  html body #eventsModal .events-card,
+  html body #tasbeehModal .tasbeeh-card {
+    will-change: transform;
+    transform: translate3d(0, 100%, 0) !important;
+    transition: transform 0.68s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  }
+  html body #settingsModal.show .settings-card,
+  html body #prayerTimesModal.show .prayer-card,
+  html body #eventsModal.show .events-card,
+  html body #tasbeehModal.show .tasbeeh-card {
+    transform: translate3d(0, 0, 0) !important;
+    animation: awDockRailSlideUp 0.68s cubic-bezier(0.25, 0.46, 0.45, 0.94) both !important;
+  }
+}
+/* === AW_DOCK_RAIL_ANIM_V1_END === */
