@@ -2925,44 +2925,80 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
 
 /* === AW_SHAJARA_WAZAIF_TABLE_FIX_V1_START === */
 @media screen {
-  /* 1. Shajara-e-Shareef Mashaykheen Name Cell: 25px Font Size Across All Devices & Settings */
-  html body .shijra-table.shajara-names-table td:nth-child(2),
-  html body .shijra-table.shajara-names-table td:nth-child(2) span,
-  html.custom-arabic-size-active body .shijra-table.shajara-names-table td:nth-child(2),
-  html.custom-arabic-size-active body .shijra-table.shajara-names-table td:nth-child(2) span,
-  html body.custom-arabic-size-active .shijra-table.shajara-names-table td:nth-child(2),
-  html body.custom-arabic-size-active .shijra-table.shajara-names-table td:nth-child(2) span {
+  /* 1. Shajara-e-Shareef Mashaykheen Cell: 25px Font Size Across All Devices & Settings */
+  html body table.shijra-table.shajara-names-table tr td:nth-child(2),
+  html body table.shijra-table.shajara-names-table tr td:nth-child(2) span,
+  html.custom-arabic-size-active body table.shijra-table.shajara-names-table tr td:nth-child(2),
+  html.custom-arabic-size-active body table.shijra-table.shajara-names-table tr td:nth-child(2) span,
+  html body.custom-arabic-size-active table.shijra-table.shajara-names-table tr td:nth-child(2),
+  html body.custom-arabic-size-active table.shijra-table.shajara-names-table tr td:nth-child(2) span {
     font-size: 25px !important;
     line-height: 1.9 !important;
   }
 
-  /* 2. Mashaykheen Names in Active Arabic Font Color (Light, Dark, Dynamic & Custom Themes) */
-  html body .shijra-table.shajara-names-table td:nth-child(2),
-  html body .shijra-table.shajara-names-table td:nth-child(2) .prophet-name {
-    color: var(--aw-text-arabic, #050505) !important;
+  /* 2. "اِلٰهِيْ بحرمت حضرت الشیخ..." & "رحمۃ اللہ علیہ / رضی اللہ عنہ" in Urdu Font Color */
+  html body table.shijra-table.shajara-names-table tr td:nth-child(2),
+  html body table.shijra-table.shajara-names-table tr td:nth-child(2) .allah-name {
+    color: var(--aw-text-primary, #1a365d) !important;
+    text-shadow: none !important;
   }
 
-  html body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .shijra-table.shajara-names-table td:nth-child(2),
-  html body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .shijra-table.shajara-names-table td:nth-child(2) .prophet-name {
-    color: var(--aw-text-arabic, #8c6d23) !important;
+  html.dark-mode body table.shijra-table.shajara-names-table tr td:nth-child(2),
+  html.dark-mode body table.shijra-table.shajara-names-table tr td:nth-child(2) .allah-name,
+  html body.dark-mode table.shijra-table.shajara-names-table tr td:nth-child(2),
+  html body.dark-mode table.shijra-table.shajara-names-table tr td:nth-child(2) .allah-name {
+    color: var(--aw-text-primary, #e0e0e0) !important;
+    text-shadow: none !important;
   }
 
-  html.dark-mode body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .shijra-table.shajara-names-table td:nth-child(2),
-  html.dark-mode body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .shijra-table.shajara-names-table td:nth-child(2) .prophet-name {
-    color: var(--aw-text-arabic, #D4AF37) !important;
+  html body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) table.shijra-table.shajara-names-table tr td:nth-child(2),
+  html body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) table.shijra-table.shajara-names-table tr td:nth-child(2) .allah-name,
+  html:not(.aw-sacred-off) body.awraad-modern-ui:not(.aw-sacred-off):not(.custom-bg-active):not(.custom-text-active) table.shijra-table.shajara-names-table tr td:nth-child(2) .allah-name {
+    color: var(--aw-text-primary, #1B2624) !important;
+    text-shadow: none !important;
   }
 
-  html body.custom-bg-active:not(.custom-text-active) .shijra-table.shajara-names-table td:nth-child(2),
-  html body.custom-bg-active:not(.custom-text-active) .shijra-table.shajara-names-table td:nth-child(2) .prophet-name {
+  html body.custom-bg-active:not(.custom-text-active) table.shijra-table.shajara-names-table tr td:nth-child(2),
+  html body.custom-bg-active:not(.custom-text-active) table.shijra-table.shajara-names-table tr td:nth-child(2) .allah-name {
     color: var(--auto-text) !important;
+    text-shadow: none !important;
   }
 
-  html body.custom-text-active .shijra-table.shajara-names-table td:nth-child(2),
-  html body.custom-text-active .shijra-table.shajara-names-table td:nth-child(2) .prophet-name {
+  html body.custom-text-active table.shijra-table.shajara-names-table tr td:nth-child(2),
+  html body.custom-text-active table.shijra-table.shajara-names-table tr td:nth-child(2) .allah-name {
     color: var(--user-text-color) !important;
+    text-shadow: none !important;
   }
 
-  /* 3. Wazaif Tables Clean Direct-in-Cell Text Layout (No Inner Box) */
+  /* 3. ONLY Mashaykheen Names (.prophet-name) in Arabic Font Color */
+  html body table.shijra-table.shajara-names-table tr td:nth-child(2) .prophet-name {
+    color: var(--aw-text-arabic, #8c6d23) !important;
+    text-shadow: none !important;
+  }
+
+  html body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) table.shijra-table.shajara-names-table tr td:nth-child(2) .prophet-name,
+  html:not(.aw-sacred-off) body.awraad-modern-ui:not(.aw-sacred-off):not(.custom-bg-active):not(.custom-text-active) table.shijra-table.shajara-names-table tr td:nth-child(2) .prophet-name {
+    color: var(--aw-text-arabic, #8c6d23) !important;
+    text-shadow: none !important;
+  }
+
+  html.dark-mode body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) table.shijra-table.shajara-names-table tr td:nth-child(2) .prophet-name,
+  html.dark-mode:not(.aw-sacred-off) body.awraad-modern-ui:not(.aw-sacred-off):not(.custom-bg-active):not(.custom-text-active) table.shijra-table.shajara-names-table tr td:nth-child(2) .prophet-name {
+    color: var(--aw-text-arabic, #D4AF37) !important;
+    text-shadow: none !important;
+  }
+
+  html body.custom-bg-active:not(.custom-text-active) table.shijra-table.shajara-names-table tr td:nth-child(2) .prophet-name {
+    color: var(--aw-text-arabic, var(--auto-text)) !important;
+    text-shadow: none !important;
+  }
+
+  html body.custom-text-active table.shijra-table.shajara-names-table tr td:nth-child(2) .prophet-name {
+    color: var(--user-text-color) !important;
+    text-shadow: none !important;
+  }
+
+  /* 4. Wazaif Tables Clean Direct-in-Cell Text Layout (No Inner Box) */
   html body .shijra-table.wazaif-table td:nth-child(2) {
     text-align: right !important;
     font-weight: 700 !important;
