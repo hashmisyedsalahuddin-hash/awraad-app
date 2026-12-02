@@ -3380,40 +3380,17 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_DOCK_AWRAAD_SHEET_V1_START === */
 (function () {
-  var FALLBACK_LINKS = {"rozana":"./Shajara_e_Alaviyya.html#rozana","harNamaaz":"./Shajara_e_Alaviyya.html#har-namaz","fajrMaghrib":"./Shajara_e_Alaviyya.html#fajr-maghrib","haftwaar":"./Shajara_e_Alaviyya.html#haftawari"};
-  var slideTimer = null;
-
-  function triggerDockSlideUp() {
-    var root = document.documentElement;
-    root.classList.remove('aw-dock-slide-up');
-    void root.offsetWidth;
-    root.classList.add('aw-dock-slide-up');
-    if (slideTimer) clearTimeout(slideTimer);
-    slideTimer = setTimeout(function () {
-      root.classList.remove('aw-dock-slide-up');
-    }, 650);
-  }
-
-  function resolveAwraadHrefs() {
-    var out = {
-      rozana: FALLBACK_LINKS.rozana,
-      harNamaaz: FALLBACK_LINKS.harNamaaz,
-      fajrMaghrib: FALLBACK_LINKS.fajrMaghrib,
-      haftwaar: FALLBACK_LINKS.haftwaar
-    };
-    var sub = document.getElementById('submenu-awraad');
-    if (sub) {
-      var links = sub.querySelectorAll('a[href]');
-      for (var i = 0; i < links.length; i++) {
-        var h = links[i].getAttribute('href') || '';
-        var t = (links[i].textContent || '').toLowerCase();
-        if (t.indexOf('rozana') !== -1 || t.indexOf('daily') !== -1) out.rozana = h;
-        else if (t.indexOf('namaaz') !== -1 || t.indexOf('namaz') !== -1 || t.indexOf('prayer') !== -1) out.harNamaaz = h;
-        else if (t.indexOf('fajr') !== -1 || t.indexOf('maghrib') !== -1) out.fajrMaghrib = h;
-        else if (t.indexOf('haft') !== -1 || t.indexOf('weekly') !== -1) out.haftwaar = h;
-      }
-    }
-    return out;
+  function getTodayHizbHref() {
+    var map = [
+      './Sunday_Hizb_Locked.html',
+      './Monday_Hizb1.html',
+      './Tuesday_Hizb_Locked.html',
+      './Wednesday_Hizb_Locked.html',
+      './Thursday_Hizb_Locked.html',
+      './Friday_Hizb_Locked.html',
+      './Saturday_Hizb_Locked.html'
+    ];
+    return map[new Date().getDay()] || './Monday_Hizb1.html';
   }
 
   function closeAwraadSheet() {
@@ -3425,9 +3402,8 @@ function getSequencePaletteIndex(now) {
 
   function ensureAwraadSheet() {
     var existing = document.getElementById('awDockAwraadSheet');
-    if (existing) existing.remove();
+    if (existing) return existing;
 
-    var hrefs = resolveAwraadHrefs();
     var sheet = document.createElement('div');
     sheet.id = 'awDockAwraadSheet';
     sheet.className = 'aw-dock-awraad-sheet print-none';
@@ -3438,10 +3414,12 @@ function getSequencePaletteIndex(now) {
         '<button type="button" class="aw-dock-awraad-close" aria-label="Close">&times;</button>' +
       '</div>' +
       '<div class="aw-dock-awraad-grid">' +
-        '<a href="' + hrefs.rozana + '" class="aw-dock-awraad-link">Rozana</a>' +
-        '<a href="' + hrefs.harNamaaz + '" class="aw-dock-awraad-link">Har Namaaz</a>' +
-        '<a href="' + hrefs.fajrMaghrib + '" class="aw-dock-awraad-link">Fajr / Maghrib</a>' +
-        '<a href="' + hrefs.haftwaar + '" class="aw-dock-awraad-link">Haftwaar</a>' +
+        '<a href="' + getTodayHizbHref() + '" class="aw-dock-awraad-link aw-gold-link">Today&#39;s Dalail Hizb (Auto)</a>' +
+        '<a href="./index.html" class="aw-dock-awraad-link">Main Menu</a>' +
+        '<a href="./Bashair_ul_Khairaat.html" class="aw-dock-awraad-link">Bashair-ul-Khairaat</a>' +
+        '<a href="./Daily.html" class="aw-dock-awraad-link">Daily Litanies</a>' +
+        '<a href="./Usboo_e_Shareef.html" class="aw-dock-awraad-link">Weekly Litanies</a>' +
+        '<a href="./Shajara_e_Alaviyya.html" class="aw-dock-awraad-link">Shajara-e-Shareef</a>' +
       '</div>';
 
     document.body.appendChild(sheet);
@@ -3455,31 +3433,19 @@ function getSequencePaletteIndex(now) {
   }
 
   document.addEventListener('click', function (e) {
-    var dockBtn = e.target && e.target.closest ? e.target.closest('#awraadBottomDock .awraad-dock-btn') : null;
-    if (dockBtn) {
-      triggerDockSlideUp();
-    }
-
     var awBtn = e.target && e.target.closest ? e.target.closest('#awDockAwraadBtn') : null;
     if (awBtn) {
       e.preventDefault();
       e.stopPropagation();
-      var sh = document.getElementById('awDockAwraadSheet') || ensureAwraadSheet();
+      var sh = ensureAwraadSheet();
       var opening = !sh.classList.contains('open');
-      if (opening) {
-        sh.classList.remove('open');
-        void sh.offsetWidth;
-        sh.classList.add('open');
-      } else {
-        sh.classList.remove('open');
-      }
+      sh.classList.toggle('open', opening);
       awBtn.classList.toggle('active', opening);
       if (opening && window.AWRAAD_I18N && typeof window.AWRAAD_I18N.apply === 'function') {
         window.AWRAAD_I18N.apply();
       }
       return;
     }
-
     var sh = document.getElementById('awDockAwraadSheet');
     if (sh && sh.classList.contains('open')) {
       if (!e.target || !e.target.closest || !e.target.closest('#awDockAwraadSheet')) {

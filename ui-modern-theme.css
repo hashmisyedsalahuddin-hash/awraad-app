@@ -2735,29 +2735,3 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   }
 }
 /* === AW_DRAWER_NAV_DOCK_FIX_V1_END === */
-
-/* === AW_DOCK_SLIDEUP_CSS_V1_START === */
-@media screen {
-  /* Awraad Dock Sheet: Pure Bottom-to-Top Slide */
-  .aw-dock-awraad-sheet {
-    transform: translate3d(0, 115%, 0) !important;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0.22s ease !important;
-  }
-  .aw-dock-awraad-sheet.open {
-    transform: translate3d(0, 0, 0) !important;
-  }
-
-  /* All Dockbar-triggered Modals (Prayer, Calendar, Tasbeeh, Settings): Bottom-to-Top Slide */
-  @keyframes awDockModalFromBottom {
-    0%   { transform: translate3d(0, 100vh, 0); opacity: 0.35; }
-    100% { transform: translate3d(0, 0, 0); opacity: 1; }
-  }
-  html.aw-dock-slide-up #prayerTimesModal.show .prayer-card,
-  html.aw-dock-slide-up #eventsModal.show .events-card,
-  html.aw-dock-slide-up #tasbeehModal.show .tasbeeh-card,
-  html.aw-dock-slide-up #settingsModal.show .settings-card,
-  html.aw-dock-slide-up .ux-modal.show .ux-modal-card {
-    animation: awDockModalFromBottom 0.30s cubic-bezier(0.22, 1, 0.36, 1) both !important;
-  }
-}
-/* === AW_DOCK_SLIDEUP_CSS_V1_END === */
