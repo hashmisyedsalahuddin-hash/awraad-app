@@ -2631,7 +2631,7 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important;
   }
   .aw-dock-popup-overlay.show .aw-dock-popup-sheet {
-    transform: translateY(0) !important;
+    transform: translate3d(0, 0, 0);
   }
   .aw-dock-popup-head {
     padding: 14px 16px !important;
@@ -2751,57 +2751,75 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
     margin: 0 !important;
     border-radius: 26px 26px 0 0 !important;
     border-bottom: none !important;
-    transform: translateY(100%) !important;
+    transform: translate3d(0, 100%, 0);
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
   html body #settingsModal.show .settings-card,
   html body #prayerTimesModal.show .prayer-card,
   html body #eventsModal.show .events-card,
   html body #tasbeehModal.show .tasbeeh-card {
-    transform: translateY(0) !important;
+    transform: translate3d(0, 0, 0);
   }
 }
 /* === AW_BOTTOM_SHEET_POPUPS_V1_END === */
 
 /* === AW_DOCK_RAIL_ANIM_V1_START === */
-@media screen {
-  @keyframes awDockRailSlideUp {
-    0% {
-      transform: translate3d(0, 100%, 0);
-    }
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
+@keyframes awDockRailSlideUp {
+  0% {
+    transform: translate3d(0, 105%, 0);
   }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
 
-  /* Awraad Bottom-Sheet Rail Glide (Open & Close) */
-  .aw-dock-popup-overlay {
+@keyframes awDockBackdropFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media screen {
+  /* 1. Awraad Bottom-Sheet: Smooth Slow Rail Glide (Open & Close) */
+  html body #awDockAwraadModal.aw-dock-popup-overlay {
     transition: opacity 0.45s ease, visibility 0.45s ease !important;
   }
-  .aw-dock-popup-sheet {
+  html body #awDockAwraadModal.aw-dock-popup-overlay .aw-dock-popup-sheet {
     will-change: transform;
-    transform: translate3d(0, 100%, 0) !important;
-    transition: transform 0.68s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    transform: translate3d(0, 105%, 0);
+    transition: transform 0.78s cubic-bezier(0.22, 0.61, 0.36, 1) !important;
   }
-  .aw-dock-popup-overlay.show .aw-dock-popup-sheet {
-    transform: translate3d(0, 0, 0) !important;
+  html body #awDockAwraadModal.aw-dock-popup-overlay.show .aw-dock-popup-sheet {
+    transform: translate3d(0, 0, 0);
   }
 
-  /* Prayer, Calendar/Events, Tasbeeh & Settings Rail Glide (works even with display:none -> flex) */
+  /* 2. Prayer, Calendar/Events & Settings: True Bottom-to-Top Slow Rail Glide (NO !important on transform!) */
+  html body #settingsModal.show,
+  html body #prayerTimesModal.show,
+  html body #eventsModal.show {
+    animation: awDockBackdropFade 0.42s ease-out both !important;
+  }
   html body #settingsModal .settings-card,
   html body #prayerTimesModal .prayer-card,
-  html body #eventsModal .events-card,
-  html body #tasbeehModal .tasbeeh-card {
+  html body #eventsModal .events-card {
     will-change: transform;
-    transform: translate3d(0, 100%, 0) !important;
-    transition: transform 0.68s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    transform: none;
+    transition: none !important;
   }
   html body #settingsModal.show .settings-card,
   html body #prayerTimesModal.show .prayer-card,
-  html body #eventsModal.show .events-card,
-  html body #tasbeehModal.show .tasbeeh-card {
-    transform: translate3d(0, 0, 0) !important;
-    animation: awDockRailSlideUp 0.68s cubic-bezier(0.25, 0.46, 0.45, 0.94) both !important;
+  html body #eventsModal.show .events-card {
+    transform: none;
+    animation: awDockRailSlideUp 0.78s cubic-bezier(0.22, 0.61, 0.36, 1) both !important;
+  }
+
+  /* 3. Tasbeeh Popup: Slow Rail Glide Up on Open (fill-mode: none keeps drag 100% free afterwards) */
+  html body #tasbeehModal.show #tasbeehContentBox.tasbeeh-content {
+    will-change: transform;
+    animation: awDockRailSlideUp 0.78s cubic-bezier(0.22, 0.61, 0.36, 1) 1 !important;
   }
 }
 /* === AW_DOCK_RAIL_ANIM_V1_END === */

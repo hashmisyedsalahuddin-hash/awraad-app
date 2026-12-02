@@ -3468,6 +3468,7 @@ function getSequencePaletteIndex(now) {
       e.stopPropagation();
       var m = ensureAwraadModal();
       var opening = !m.classList.contains('show');
+      if (opening) { void m.offsetWidth; }
       m.classList.toggle('show', opening);
       awBtn.classList.toggle('active', opening);
       if (opening && window.AWRAAD_I18N && typeof window.AWRAAD_I18N.apply === 'function') {
