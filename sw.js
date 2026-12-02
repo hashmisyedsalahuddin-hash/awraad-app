@@ -1,4 +1,4 @@
-const CACHE_NAME = "awraad-live-v189";
+const CACHE_NAME = "awraad-live-v190";
 const CORE_ASSETS = [
   "./",
   "./Asma_Un_Nabi.html",
@@ -89,6 +89,8 @@ const CORE_ASSETS = [
   "./ui-modern-theme.js",
   "./universal-nav-scroll.css",
   "./universal-nav-scroll.js",
+  "./widget-data.json",
+  "./widget-translations.json",
   "./yaad_tawwuz.mp3"
 ];
 

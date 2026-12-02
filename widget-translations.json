@@ -1,0 +1,10 @@
+{
+  "_note": "Add verified Urdu (ur) and English (en) translations keyed by item id or common phrase.",
+  "common": {
+    "bismillah": {
+      "ur": "اللہ کے نام سے شروع جو نہایت مہربان رحم والا ہے۔",
+      "en": "In the Name of Allah, the Most Gracious, the Most Merciful."
+    }
+  },
+  "byId": {}
+}

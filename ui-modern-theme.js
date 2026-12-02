@@ -2855,3 +2855,296 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AW_YAAD_E_HAQ_REMINDER_V1_END === */
+
+/* === AW_HOME_WIDGET_SETTINGS_V1_START === */
+(function () {
+  var STORAGE_KEY = 'awraad_home_widget_cfg_v1';
+
+  function getPlugin() {
+    return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AwraadWidget) || null;
+  }
+
+  function isIOSOnly() {
+    if (getPlugin()) return false;
+    var ua = navigator.userAgent || '';
+    return /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  function loadCfg() {
+    var def = {
+      source: 'auto_hizb',
+      intervalMin: 10,
+      displayMode: 'ar_only',
+      fontSizeSp: 20,
+      widgetTheme: 'dark'
+    };
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return def;
+      var p = JSON.parse(raw);
+      return {
+        source: ['auto_hizb', 'bashair', 'daily', 'mix'].indexOf(p.source) !== -1 ? p.source : 'auto_hizb',
+        intervalMin: [0, 5, 10, 15, 30, 60].indexOf(parseInt(p.intervalMin, 10)) !== -1 ? parseInt(p.intervalMin, 10) : 10,
+        displayMode: ['ar_only', 'ar_ur', 'ar_en', 'ur_only', 'en_only'].indexOf(p.displayMode) !== -1 ? p.displayMode : 'ar_only',
+        fontSizeSp: [16, 20, 24].indexOf(parseInt(p.fontSizeSp, 10)) !== -1 ? parseInt(p.fontSizeSp, 10) : 20,
+        widgetTheme: p.widgetTheme === 'light' ? 'light' : 'dark'
+      };
+    } catch (e) {
+      return def;
+    }
+  }
+
+  function saveCfgLocal(cfg) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
+  }
+
+  function syncNative(cfg, cb) {
+    saveCfgLocal(cfg);
+    var plg = getPlugin();
+    if (!plg || typeof plg.saveConfig !== 'function') {
+      if (cb) cb(null);
+      return;
+    }
+    plg.saveConfig(cfg).then(function (res) {
+      if (cb) cb(res || null);
+    }).catch(function () {
+      if (cb) cb(null);
+    });
+  }
+
+  function checkPendingWidgetNav() {
+    var plg = getPlugin();
+    if (!plg || typeof plg.consumePendingPage !== 'function') return;
+    plg.consumePendingPage().then(function (res) {
+      if (!res || !res.page) return;
+      var target = String(res.page).trim();
+      if (!target || target.indexOf('.html') === -1) return;
+      try {
+        var curFile = (window.location.pathname.split('/').pop() || 'index.html');
+        var curHash = window.location.hash || '';
+        var cleanTarget = target.indexOf('./') === 0 ? target.slice(2) : target;
+        if ((curFile + curHash) !== cleanTarget) {
+          window.location.href = target;
+        }
+      } catch (e) {}
+    }).catch(function () {});
+  }
+
+  function injectWidgetCard(settingsModal) {
+    if (!settingsModal || isIOSOnly()) return;
+    if (settingsModal.querySelector('#awHomeWidgetCatCard')) return;
+    var body = settingsModal.querySelector('.settings-body');
+    if (!body) return;
+
+    var cfg = loadCfg();
+    var card = document.createElement('div');
+    card.id = 'awHomeWidgetCatCard';
+    card.className = 'aw-settings-cat-card gold-accent aw-widget-cat-card';
+
+    card.innerHTML =
+      '<div class="aw-settings-cat-head">' +
+        '<span class="aw-settings-cat-icon">📿</span>' +
+        '<span class="aw-settings-cat-title">Daily Hizb &amp; Bashair Widget</span>' +
+      '</div>' +
+      '<div class="aw-settings-cat-body yaad-body">' +
+        '<p class="yaad-desc">Aaj ke Dalail-ul-Khairat Hizb, Bashair-ul-Khairaat aur Awraad ke seeghay Home Screen Widget mein auto-rotate honge taake din bhar mein poora Hizb mukammal ho sake. Screen off par zero battery drain.</p>' +
+
+        '<div class="yaad-perm-box">' +
+          '<div class="yaad-perm-status" id="awWidgetProgressTxt">Aaj ka Hizb Widget ready hai</div>' +
+          '<button type="button" class="yaad-perm-btn" id="awWidgetPinBtn">+ Home Screen par Lagayein</button>' +
+        '</div>' +
+
+        '<div class="yaad-controls-wrap">' +
+          '<div class="yaad-grid-2">' +
+            '<div class="yaad-field">' +
+              '<label for="awWidgetSourceSel">Widget Content</label>' +
+              '<select id="awWidgetSourceSel" class="settings-font-select yaad-select">' +
+                '<option value="auto_hizb">Aaj ka Dalail Hizb (Auto)</option>' +
+                '<option value="bashair">Bashair-ul-Khairaat</option>' +
+                '<option value="daily">Daily Awraad + Usboo</option>' +
+                '<option value="mix">Mix (Hizb + Bashair + Daily)</option>' +
+              '</select>' +
+            '</div>' +
+            '<div class="yaad-field">' +
+              '<label for="awWidgetIntervalSel">Auto-Change Time</label>' +
+              '<select id="awWidgetIntervalSel" class="settings-font-select yaad-select">' +
+                '<option value="5">Every 5 minutes</option>' +
+                '<option value="10">Every 10 minutes</option>' +
+                '<option value="15">Every 15 minutes</option>' +
+                '<option value="30">Every 30 minutes</option>' +
+                '<option value="60">Every 60 minutes</option>' +
+                '<option value="0">Manual Only</option>' +
+              '</select>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="yaad-field">' +
+            '<label for="awWidgetDisplaySel">Display Mode (Arabic / Tarjuma)</label>' +
+            '<select id="awWidgetDisplaySel" class="settings-font-select yaad-select">' +
+              '<option value="ar_only">Sirf Arabic Seegha</option>' +
+              '<option value="ar_ur">Arabic + Urdu Tarjuma</option>' +
+              '<option value="ar_en">Arabic + English Tarjuma</option>' +
+              '<option value="ur_only">Sirf Urdu Tarjuma</option>' +
+              '<option value="en_only">Sirf English Tarjuma</option>' +
+            '</select>' +
+            '<div class="yaad-row-sub">Tarjuma jahan add nahi hua wahan Arabic seegha fallback mein dikhega.</div>' +
+          '</div>' +
+
+          '<div class="yaad-grid-2">' +
+            '<div class="yaad-field">' +
+              '<label for="awWidgetSizeSel">Widget Font Size</label>' +
+              '<select id="awWidgetSizeSel" class="settings-font-select yaad-select">' +
+                '<option value="16">Small (16sp)</option>' +
+                '<option value="20">Medium (20sp)</option>' +
+                '<option value="24">Large (24sp)</option>' +
+              '</select>' +
+            '</div>' +
+            '<div class="yaad-field">' +
+              '<label for="awWidgetThemeSel">Widget Style</label>' +
+              '<select id="awWidgetThemeSel" class="settings-font-select yaad-select">' +
+                '<option value="dark">Emerald &amp; Gold (Dark)</option>' +
+                '<option value="light">Ivory &amp; Gold (Light)</option>' +
+              '</select>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="aw-widget-footer-row">' +
+            '<span class="yaad-row-sub" id="awWidgetPinHint">Home Screen par ✓ Padh Liya daba kar agla seegha padhein.</span>' +
+            '<button type="button" class="yaad-preview-btn" id="awWidgetResetTodayBtn">Reset Today</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    var yaadCard = body.querySelector('#yaadReminderCatCard');
+    var resetBtn = body.querySelector('#resetSettingsBtn, .settings-default-btn, .settings-reset-wrap');
+    if (yaadCard && yaadCard.parentNode === body) {
+      yaadCard.insertAdjacentElement('afterend', card);
+    } else if (resetBtn && resetBtn.parentNode === body) {
+      body.insertBefore(card, resetBtn);
+    } else {
+      body.appendChild(card);
+    }
+
+    var progressTxt = card.querySelector('#awWidgetProgressTxt');
+    var pinBtn = card.querySelector('#awWidgetPinBtn');
+    var pinHint = card.querySelector('#awWidgetPinHint');
+    var sourceSel = card.querySelector('#awWidgetSourceSel');
+    var intervalSel = card.querySelector('#awWidgetIntervalSel');
+    var displaySel = card.querySelector('#awWidgetDisplaySel');
+    var sizeSel = card.querySelector('#awWidgetSizeSel');
+    var themeSel = card.querySelector('#awWidgetThemeSel');
+    var resetTodayBtn = card.querySelector('#awWidgetResetTodayBtn');
+
+    sourceSel.value = cfg.source;
+    intervalSel.value = String(cfg.intervalMin);
+    displaySel.value = cfg.displayMode;
+    sizeSel.value = String(cfg.fontSizeSp);
+    themeSel.value = cfg.widgetTheme;
+
+    function updateStatusUI(info) {
+      var plg = getPlugin();
+      if (!plg) {
+        progressTxt.textContent = 'Android APK Home Screen Widget (settings saved)';
+        pinBtn.style.display = 'none';
+        return;
+      }
+      pinBtn.style.display = 'inline-flex';
+      if (info && info.totalToday > 0) {
+        var lbl = info.activeLabel || 'Daily Hizb';
+        var done = info.completedToday || 0;
+        var tot = info.totalToday || 0;
+        var wCount = info.widgetCount || 0;
+        progressTxt.textContent = lbl + ' • ' + done + ' / ' + tot + ' Mukammal' + (wCount > 0 ? (' • ' + wCount + ' Active') : '');
+      } else {
+        progressTxt.textContent = 'Widget ready — Home Screen par add karein';
+      }
+    }
+
+    function refreshFromNative() {
+      var plg = getPlugin();
+      if (!plg || typeof plg.getConfig !== 'function') {
+        updateStatusUI(null);
+        return;
+      }
+      plg.getConfig().then(function (nat) {
+        if (!nat) return;
+        updateStatusUI(nat);
+      }).catch(function () { updateStatusUI(null); });
+    }
+
+    function applyChange() {
+      var cur = {
+        source: sourceSel.value,
+        intervalMin: parseInt(intervalSel.value, 10) || 0,
+        displayMode: displaySel.value,
+        fontSizeSp: parseInt(sizeSel.value, 10) || 20,
+        widgetTheme: themeSel.value
+      };
+      syncNative(cur, updateStatusUI);
+    }
+
+    sourceSel.addEventListener('change', applyChange);
+    intervalSel.addEventListener('change', applyChange);
+    displaySel.addEventListener('change', applyChange);
+    sizeSel.addEventListener('change', applyChange);
+    themeSel.addEventListener('change', applyChange);
+
+    pinBtn.addEventListener('click', function () {
+      var plg = getPlugin();
+      if (!plg || typeof plg.requestPinWidget !== 'function') return;
+      plg.requestPinWidget().then(function (res) {
+        if (res && res.requested) {
+          pinHint.textContent = '✅ Home Screen confirmation popup mein "Add" tap karein.';
+        } else {
+          pinHint.textContent = 'ℹ️ Home Screen par long-press → Widgets → Awraad e Alaviya Nooriya chunein.';
+        }
+      }).catch(function () {
+        pinHint.textContent = 'ℹ️ Home Screen par long-press → Widgets → Awraad e Alaviya Nooriya chunein.';
+      });
+    });
+
+    resetTodayBtn.addEventListener('click', function () {
+      var plg = getPlugin();
+      if (plg && typeof plg.resetTodayProgress === 'function') {
+        plg.resetTodayProgress().then(function (res) {
+          updateStatusUI(res);
+          pinHint.textContent = '✅ Aaj ka widget progress reset ho gaya (Seegha 1).';
+        }).catch(function () {});
+      }
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') refreshFromNative();
+    });
+    window.addEventListener('focus', refreshFromNative);
+
+    refreshFromNative();
+  }
+
+  function hookModal() {
+    var modal = document.getElementById('settingsModal');
+    if (modal && modal.dataset.modernCategorized === '1') {
+      injectWidgetCard(modal);
+    }
+  }
+
+  function bootWidgetUI() {
+    hookModal();
+    checkPendingWidgetNav();
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      var obs = new MutationObserver(function () { hookModal(); });
+      obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-modern-categorized', 'class'] });
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') checkPendingWidgetNav();
+    });
+    window.addEventListener('focus', checkPendingWidgetNav);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootWidgetUI);
+  } else {
+    bootWidgetUI();
+  }
+})();
+/* === AW_HOME_WIDGET_SETTINGS_V1_END === */

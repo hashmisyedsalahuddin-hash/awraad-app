@@ -2530,3 +2530,16 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   }
 }
 /* === AW_YAAD_E_HAQ_CSS_V1_END === */
+
+/* === AW_HOME_WIDGET_CSS_V1_START === */
+@media screen {
+  .aw-widget-footer-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding-top: 6px !important;
+    border-top: 1px dashed var(--aw-border-subtle, rgba(13, 67, 52, 0.16)) !important;
+  }
+}
+/* === AW_HOME_WIDGET_CSS_V1_END === */
