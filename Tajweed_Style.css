@@ -6357,9 +6357,6 @@ html.dark-mode .rub-el-hizb-note {
 /* Uniform 0.28em Ayat & Tight Waqf Spacing in Bashair */
 .dua-entry.bashair-text {
   word-spacing: 0.06em !important;
-  contain: layout style paint;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 340px;
 }
 .bashair-text .ayat-sym.aw-sym-end {
   margin: 0 !important;
@@ -6413,16 +6410,7 @@ html.dark-mode .bashair-ref {
   will-change: transform;
 }
 
-/* Zero-Lag Auto-Scroll Paint Suppression */
-html[data-aw-scrolling="1"] *,
-html[data-aw-scrolling="1"] *::before,
-html[data-aw-scrolling="1"] *::after {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-html[data-aw-scrolling="1"] .dua-entry {
-  box-shadow: none !important;
-}
+/* Lightweight Auto-Scroll (no universal * reflow) */
 /* === AW_BASHAIR_AND_SCROLL_FIX_V1_END === */
 
 /* === AW_BASHAIR_NORMAL_FONT_LOCK_V1_START === */
