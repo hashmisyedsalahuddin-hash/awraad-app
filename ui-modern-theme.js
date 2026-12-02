@@ -3213,6 +3213,7 @@ function getSequencePaletteIndex(now) {
     '#awraadSideDrawer',
     '#awraadShortcutRail',
     '.awraad-bottom-dock',
+    '#awDockAwraadModal',
     '.awraad-theme-banner',
     '#settingsModal',
     '#prayerTimesModal',
@@ -3376,3 +3377,105 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AW_PRO_NAMING_I18N_V1_END === */
+
+/* === AW_DOCK_AWRAAD_SHEET_V1_START === */
+(function () {
+  function getDrawerAwraadLinks() {
+    var fallback = [
+      { key: 'rozana', label: 'Rozana', sub: 'Daily Litanies', href: './Shajara_e_Alaviyya.html#rozana' },
+      { key: 'harnamaaz', label: 'Har Namaaz', sub: 'After Every Prayer', href: './Shajara_e_Alaviyya.html#har-namaaz' },
+      { key: 'fajrmaghrib', label: 'Fajr / Maghrib', sub: 'Fajr & Maghrib', href: './Shajara_e_Alaviyya.html#fajr-maghrib' },
+      { key: 'haftwaar', label: 'Haftwaar', sub: 'Weekly Litanies', href: './Shajara_e_Alaviyya.html#haftwaar' }
+    ];
+    try {
+      var sub = document.getElementById('submenu-awraad');
+      if (!sub) return fallback;
+      var anchors = sub.querySelectorAll('a[href]');
+      for (var i = 0; i < anchors.length; i++) {
+        var txt = (anchors[i].getAttribute('data-i18n-orig') || anchors[i].textContent || '').toLowerCase();
+        var href = anchors[i].getAttribute('href');
+        if (!href) continue;
+        if (txt.indexOf('rozana') !== -1 || txt.indexOf('daily') !== -1) fallback[0].href = href;
+        else if (txt.indexOf('namaaz') !== -1 || txt.indexOf('namaz') !== -1 || txt.indexOf('prayer') !== -1) fallback[1].href = href;
+        else if (txt.indexOf('fajr') !== -1 || txt.indexOf('maghrib') !== -1) fallback[2].href = href;
+        else if (txt.indexOf('haft') !== -1 || txt.indexOf('weekly') !== -1) fallback[3].href = href;
+      }
+    } catch (e) {}
+    return fallback;
+  }
+
+  function closeAwraadModal() {
+    var m = document.getElementById('awDockAwraadModal');
+    if (m) m.classList.remove('show');
+    var btn = document.getElementById('awDockAwraadBtn');
+    if (btn) btn.classList.remove('active');
+    if (typeof window.awraadSyncScrollLock === 'function') window.awraadSyncScrollLock();
+  }
+
+  function ensureAwraadModal() {
+    var existing = document.getElementById('awDockAwraadModal');
+    if (existing) return existing;
+
+    var links = getDrawerAwraadLinks();
+    var I = window.AWRAAD_SVG || {};
+    var modal = document.createElement('div');
+    modal.id = 'awDockAwraadModal';
+    modal.className = 'aw-dock-popup-overlay print-none';
+    modal.setAttribute('dir', 'ltr');
+
+    var itemsHtml = links.map(function (item) {
+      return '<a href="' + item.href + '" class="aw-dock-awraad-row">' +
+        '<span class="aw-dock-awraad-ic">' + (I.book || '📖') + '</span>' +
+        '<span class="aw-dock-awraad-txt">' +
+          '<span class="aw-dock-awraad-lbl">' + item.label + '</span>' +
+        '</span>' +
+        '<span class="aw-dock-awraad-chev">›</span>' +
+      '</a>';
+    }).join('');
+
+    modal.innerHTML =
+      '<div class="aw-dock-popup-sheet">' +
+        '<div class="aw-dock-popup-head">' +
+          '<div class="aw-dock-popup-head-left">' +
+            '<span class="aw-dock-popup-badge">' + (I.book || '📖') + '</span>' +
+            '<div>' +
+              '<div class="aw-dock-popup-title">Awraad &amp; Wazaif</div>' +
+              '<div class="aw-dock-popup-sub">Select Awraad Subsection</div>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" class="aw-dock-popup-close" aria-label="Close">&times;</button>' +
+        '</div>' +
+        '<div class="aw-dock-popup-body">' + itemsHtml + '</div>' +
+      '</div>';
+
+    document.body.appendChild(modal);
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeAwraadModal();
+    });
+    var closeBtn = modal.querySelector('.aw-dock-popup-close');
+    if (closeBtn) closeBtn.addEventListener('click', closeAwraadModal);
+    modal.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', closeAwraadModal);
+    });
+    return modal;
+  }
+
+  document.addEventListener('click', function (e) {
+    var awBtn = e.target && e.target.closest ? e.target.closest('#awDockAwraadBtn') : null;
+    if (awBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var m = ensureAwraadModal();
+      var opening = !m.classList.contains('show');
+      m.classList.toggle('show', opening);
+      awBtn.classList.toggle('active', opening);
+      if (opening && window.AWRAAD_I18N && typeof window.AWRAAD_I18N.apply === 'function') {
+        window.AWRAAD_I18N.apply();
+      }
+      if (typeof window.awraadSyncScrollLock === 'function') window.awraadSyncScrollLock();
+      return;
+    }
+  }, true);
+})();
+/* === AW_DOCK_AWRAAD_SHEET_V1_END === */
