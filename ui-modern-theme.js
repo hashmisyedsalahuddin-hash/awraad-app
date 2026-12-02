@@ -2858,7 +2858,7 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_HOME_WIDGET_SETTINGS_V1_START === */
 (function () {
-  var STORAGE_KEY = 'awraad_home_widget_cfg_v1';
+  var STORAGE_KEY = 'awraad_home_widget_cfg_v2';
 
   function getPlugin() {
     return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AwraadWidget) || null;
@@ -2875,18 +2875,22 @@ function getSequencePaletteIndex(now) {
       source: 'auto_hizb',
       intervalMin: 10,
       displayMode: 'ar_only',
-      fontSizeSp: 20,
+      fontSizeSp: 0,
+      scrollMode: 'normal',
       widgetTheme: 'dark'
     };
     try {
-      var raw = localStorage.getItem(STORAGE_KEY);
+      var raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('awraad_home_widget_cfg_v1');
       if (!raw) return def;
       var p = JSON.parse(raw);
+      var hasV2 = Boolean(localStorage.getItem(STORAGE_KEY));
+      var fsVal = hasV2 ? parseInt(p.fontSizeSp, 10) : 0;
       return {
         source: ['auto_hizb', 'bashair', 'daily', 'mix'].indexOf(p.source) !== -1 ? p.source : 'auto_hizb',
         intervalMin: [0, 5, 10, 15, 30, 60].indexOf(parseInt(p.intervalMin, 10)) !== -1 ? parseInt(p.intervalMin, 10) : 10,
         displayMode: ['ar_only', 'ar_ur', 'ar_en', 'ur_only', 'en_only'].indexOf(p.displayMode) !== -1 ? p.displayMode : 'ar_only',
-        fontSizeSp: [16, 20, 24].indexOf(parseInt(p.fontSizeSp, 10)) !== -1 ? parseInt(p.fontSizeSp, 10) : 20,
+        fontSizeSp: [0, 16, 20, 24].indexOf(fsVal) !== -1 ? fsVal : 0,
+        scrollMode: ['normal', 'fast', 'slow', 'manual'].indexOf(p.scrollMode) !== -1 ? p.scrollMode : 'normal',
         widgetTheme: p.widgetTheme === 'light' ? 'light' : 'dark'
       };
     } catch (e) {
@@ -2947,7 +2951,7 @@ function getSequencePaletteIndex(now) {
         '<span class="aw-settings-cat-title">Daily Hizb &amp; Bashair Widget</span>' +
       '</div>' +
       '<div class="aw-settings-cat-body yaad-body">' +
-        '<p class="yaad-desc">Aaj ke Dalail-ul-Khairat Hizb, Bashair-ul-Khairaat aur Awraad ke seeghay Home Screen Widget mein auto-rotate honge taake din bhar mein poora Hizb mukammal ho sake. Screen off par zero battery drain.</p>' +
+        '<p class="yaad-desc">Aaj ke Dalail-ul-Khairat Hizb, Bashair-ul-Khairaat aur Awraad ke seeghay Home Screen Widget mein dikhenge. Font size widget ke size ke hisaab se Auto adjust hota hai aur bada Durood smooth auto-scroll hota hai.</p>' +
 
         '<div class="yaad-perm-box">' +
           '<div class="yaad-perm-status" id="awWidgetProgressTxt">Aaj ka Hizb Widget ready hai</div>' +
@@ -2966,7 +2970,7 @@ function getSequencePaletteIndex(now) {
               '</select>' +
             '</div>' +
             '<div class="yaad-field">' +
-              '<label for="awWidgetIntervalSel">Auto-Change Time</label>' +
+              '<label for="awWidgetIntervalSel">Seegha Change Time</label>' +
               '<select id="awWidgetIntervalSel" class="settings-font-select yaad-select">' +
                 '<option value="5">Every 5 minutes</option>' +
                 '<option value="10">Every 10 minutes</option>' +
@@ -2978,25 +2982,36 @@ function getSequencePaletteIndex(now) {
             '</div>' +
           '</div>' +
 
-          '<div class="yaad-field">' +
-            '<label for="awWidgetDisplaySel">Display Mode (Arabic / Tarjuma)</label>' +
-            '<select id="awWidgetDisplaySel" class="settings-font-select yaad-select">' +
-              '<option value="ar_only">Sirf Arabic Seegha</option>' +
-              '<option value="ar_ur">Arabic + Urdu Tarjuma</option>' +
-              '<option value="ar_en">Arabic + English Tarjuma</option>' +
-              '<option value="ur_only">Sirf Urdu Tarjuma</option>' +
-              '<option value="en_only">Sirf English Tarjuma</option>' +
-            '</select>' +
-            '<div class="yaad-row-sub">Tarjuma jahan add nahi hua wahan Arabic seegha fallback mein dikhega.</div>' +
-          '</div>' +
-
           '<div class="yaad-grid-2">' +
             '<div class="yaad-field">' +
               '<label for="awWidgetSizeSel">Widget Font Size</label>' +
               '<select id="awWidgetSizeSel" class="settings-font-select yaad-select">' +
+                '<option value="0">Auto (Widget Size)</option>' +
                 '<option value="16">Small (16sp)</option>' +
                 '<option value="20">Medium (20sp)</option>' +
                 '<option value="24">Large (24sp)</option>' +
+              '</select>' +
+            '</div>' +
+            '<div class="yaad-field">' +
+              '<label for="awWidgetScrollSel">Long Durood Scroll</label>' +
+              '<select id="awWidgetScrollSel" class="settings-font-select yaad-select">' +
+                '<option value="normal">Auto-Scroll (Normal)</option>' +
+                '<option value="fast">Auto-Scroll (Fast)</option>' +
+                '<option value="slow">Auto-Scroll (Slow)</option>' +
+                '<option value="manual">Manual Scroll</option>' +
+              '</select>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="yaad-grid-2">' +
+            '<div class="yaad-field">' +
+              '<label for="awWidgetDisplaySel">Arabic / Tarjuma</label>' +
+              '<select id="awWidgetDisplaySel" class="settings-font-select yaad-select">' +
+                '<option value="ar_only">Sirf Arabic Seegha</option>' +
+                '<option value="ar_ur">Arabic + Urdu Tarjuma</option>' +
+                '<option value="ar_en">Arabic + English Tarjuma</option>' +
+                '<option value="ur_only">Sirf Urdu Tarjuma</option>' +
+                '<option value="en_only">Sirf English Tarjuma</option>' +
               '</select>' +
             '</div>' +
             '<div class="yaad-field">' +
@@ -3009,7 +3024,7 @@ function getSequencePaletteIndex(now) {
           '</div>' +
 
           '<div class="aw-widget-footer-row">' +
-            '<span class="yaad-row-sub" id="awWidgetPinHint">Home Screen par ✓ Padh Liya daba kar agla seegha padhein.</span>' +
+            '<span class="yaad-row-sub" id="awWidgetPinHint">Widget resize karne par font &amp; auto-scroll khud adjust honge.</span>' +
             '<button type="button" class="yaad-preview-btn" id="awWidgetResetTodayBtn">Reset Today</button>' +
           '</div>' +
         '</div>' +
@@ -3032,6 +3047,7 @@ function getSequencePaletteIndex(now) {
     var intervalSel = card.querySelector('#awWidgetIntervalSel');
     var displaySel = card.querySelector('#awWidgetDisplaySel');
     var sizeSel = card.querySelector('#awWidgetSizeSel');
+    var scrollSel = card.querySelector('#awWidgetScrollSel');
     var themeSel = card.querySelector('#awWidgetThemeSel');
     var resetTodayBtn = card.querySelector('#awWidgetResetTodayBtn');
 
@@ -3039,6 +3055,7 @@ function getSequencePaletteIndex(now) {
     intervalSel.value = String(cfg.intervalMin);
     displaySel.value = cfg.displayMode;
     sizeSel.value = String(cfg.fontSizeSp);
+    scrollSel.value = cfg.scrollMode;
     themeSel.value = cfg.widgetTheme;
 
     function updateStatusUI(info) {
@@ -3077,7 +3094,8 @@ function getSequencePaletteIndex(now) {
         source: sourceSel.value,
         intervalMin: parseInt(intervalSel.value, 10) || 0,
         displayMode: displaySel.value,
-        fontSizeSp: parseInt(sizeSel.value, 10) || 20,
+        fontSizeSp: parseInt(sizeSel.value, 10) || 0,
+        scrollMode: scrollSel.value || 'normal',
         widgetTheme: themeSel.value
       };
       syncNative(cur, updateStatusUI);
@@ -3087,6 +3105,7 @@ function getSequencePaletteIndex(now) {
     intervalSel.addEventListener('change', applyChange);
     displaySel.addEventListener('change', applyChange);
     sizeSel.addEventListener('change', applyChange);
+    scrollSel.addEventListener('change', applyChange);
     themeSel.addEventListener('change', applyChange);
 
     pinBtn.addEventListener('click', function () {
