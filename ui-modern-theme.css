@@ -2589,3 +2589,176 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   }
 }
 /* === AW_PRO_I18N_CSS_V1_END === */
+
+/* === AW_BOTTOM_SHEET_POPUPS_V1_START === */
+@media screen {
+  /* 1. 1.html-Style Bottom-Sheet Awraad Modal */
+  .aw-dock-popup-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 100040 !important;
+    background: rgba(3, 12, 14, 0.62) !important;
+    backdrop-filter: blur(5px) !important;
+    -webkit-backdrop-filter: blur(5px) !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease !important;
+  }
+  .aw-dock-popup-overlay.show {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  .aw-dock-popup-sheet {
+    width: 100% !important;
+    max-width: 480px !important;
+    max-height: 82vh !important;
+    border-top-left-radius: 26px !important;
+    border-top-right-radius: 26px !important;
+    border: 1px solid var(--aw-border-gold, rgba(212, 175, 55, 0.65)) !important;
+    border-bottom: none !important;
+    background: var(--aw-surface-modal, rgba(250, 252, 249, 0.98)) !important;
+    box-shadow: 0 -18px 48px rgba(0, 0, 0, 0.45) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important;
+  }
+  .aw-dock-popup-overlay.show .aw-dock-popup-sheet {
+    transform: translateY(0) !important;
+  }
+  .aw-dock-popup-head {
+    padding: 14px 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background: linear-gradient(135deg, #0B3B2E, #123D42) !important;
+    border-bottom: 1.5px solid rgba(212, 175, 55, 0.65) !important;
+  }
+  .aw-dock-popup-head-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  .aw-dock-popup-badge {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 11px !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(212, 175, 55, 0.55) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #F2D785 !important;
+  }
+  .aw-dock-popup-title {
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    line-height: 1.2 !important;
+  }
+  .aw-dock-popup-sub {
+    font-size: 10.5px !important;
+    color: #E6CE84 !important;
+    margin-top: 2px !important;
+  }
+  .aw-dock-popup-close {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    color: #FFFFFF !important;
+    font-size: 19px !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+  }
+  .aw-dock-popup-body {
+    padding: 14px 14px calc(18px + env(safe-area-inset-bottom, 0px)) 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    overflow-y: auto !important;
+  }
+  .aw-dock-awraad-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 12px 14px !important;
+    border-radius: 16px !important;
+    text-decoration: none !important;
+    background: var(--aw-surface-card, rgba(255, 255, 255, 0.90)) !important;
+    border: 1px solid var(--aw-border-gold, rgba(188, 148, 42, 0.48)) !important;
+    box-shadow: var(--aw-shadow-card, 0 8px 20px -10px rgba(10, 46, 36, 0.18)) !important;
+    color: var(--aw-text-primary, #102B23) !important;
+    transition: transform 0.14s ease !important;
+  }
+  .aw-dock-awraad-row:active {
+    transform: scale(0.98) !important;
+  }
+  .aw-dock-awraad-ic {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 11px !important;
+    background: linear-gradient(135deg, #0D4B3A, #154046) !important;
+    border: 1px solid rgba(212, 175, 55, 0.5) !important;
+    color: #F2D785 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+  .aw-dock-awraad-txt {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  .aw-dock-awraad-lbl {
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    color: var(--aw-text-primary, #102B23) !important;
+  }
+  .aw-dock-awraad-chev {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: var(--aw-accent-gold, #B08722) !important;
+  }
+
+  /* 2. Make ALL Dockbar Modals (Prayer, Calendar/Events, Tasbeeh, Settings) Open Bottom-to-Top Like 1.html */
+  html body #settingsModal,
+  html body #prayerTimesModal,
+  html body #eventsModal,
+  html body #tasbeehModal {
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+  html body #settingsModal .settings-card,
+  html body #prayerTimesModal .prayer-card,
+  html body #eventsModal .events-card,
+  html body #tasbeehModal .tasbeeh-card {
+    width: 100% !important;
+    max-width: 520px !important;
+    max-height: 89vh !important;
+    margin: 0 !important;
+    border-radius: 26px 26px 0 0 !important;
+    border-bottom: none !important;
+    transform: translateY(100%) !important;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  html body #settingsModal.show .settings-card,
+  html body #prayerTimesModal.show .prayer-card,
+  html body #eventsModal.show .events-card,
+  html body #tasbeehModal.show .tasbeeh-card {
+    transform: translateY(0) !important;
+  }
+}
+/* === AW_BOTTOM_SHEET_POPUPS_V1_END === */
