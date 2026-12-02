@@ -5,7 +5,7 @@ if(s&&s.tokens){
 var dk=!!s.dark;d.classList.toggle('dark-mode',dk);
 if(s.id)d.setAttribute('data-aw-palette',s.id);
 if(s.hue)d.setAttribute('data-aw-hue',s.hue);
-for(var k in s.tokens)if(s.tokens.hasOwnProperty(k))d.style.setProperty(k,s.tokens[k]);
+for(var k in s.tokens)if(s.tokens.hasOwnProperty(k)){if(k==='--aw-surface-card'&&String(s.tokens[k]).indexOf('0.16')!==-1)continue;d.style.setProperty(k,s.tokens[k]);}
 if(s.sc)for(var k in s.sc)if(s.sc.hasOwnProperty(k))d.style.setProperty(k,s.sc[k]);
 if(s.tokens['--aw-bg-gradient']&&!localStorage.getItem('app_custom_bg'))d.style.background=s.tokens['--aw-bg-gradient'];
 var sb=function(b){if(!b)return;b.classList.add('awraad-modern-ui');b.classList.toggle('dark-mode',dk);if(s.id)b.setAttribute('data-aw-palette',s.id);if(s.hue)b.setAttribute('data-aw-hue',s.hue)};

@@ -2164,3 +2164,146 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   font-weight: bold !important;
 }
 /* === AW_BASHAIR_NORMAL_FONT_LOCK_V1_END === */
+
+/* === AW_1HTML_BOXES_AND_BG_V1_START === */
+@media screen {
+  /* 1. Exact 1.html 3-Layer Glossy Ambient Background (GPU Fixed, Zero Scroll Repaint Lag) */
+  html.awraad-modern-ui:not(.custom-bg-active),
+  body.awraad-modern-ui:not(.custom-bg-active) {
+    background: var(--aw-bg-gradient) !important;
+    background-attachment: scroll !important;
+  }
+
+  .awraad-bg-layer {
+    position: fixed;
+    inset: 0;
+    background: var(--aw-bg-gradient) !important;
+    pointer-events: none;
+    z-index: 0;
+    transform: translateZ(0);
+    will-change: transform;
+    transition: background 0.45s ease;
+  }
+
+  .awraad-gloss-layer {
+    position: fixed;
+    inset: 0;
+    background: var(--aw-bg-gloss), var(--aw-bg-gloss-secondary) !important;
+    opacity: var(--aw-gloss-opacity, 0.55) !important;
+    pointer-events: none;
+    z-index: 0;
+    transform: translateZ(0);
+    will-change: transform;
+    transition: opacity 0.45s ease, background 0.45s ease;
+  }
+
+  .awraad-shine-sweep {
+    position: fixed;
+    top: -35%;
+    left: -25%;
+    width: 150%;
+    height: 65%;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 65%) !important;
+    transform: rotate(-8deg) translateZ(0);
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+  }
+
+  body.custom-bg-active .awraad-bg-layer,
+  body.custom-bg-active .awraad-gloss-layer,
+  body.custom-bg-active .awraad-shine-sweep {
+    display: none !important;
+  }
+
+  /* 2. Exact 1.html Standard Frosted Glass Content Boxes (.theme-card match) */
+  body.awraad-modern-ui:not(.custom-bg-active) .dua-entry,
+  body.awraad-modern-ui:not(.custom-bg-active) .malfooz-card,
+  body.awraad-modern-ui:not(.custom-bg-active) .continue-reading-card,
+  body.awraad-modern-ui:not(.custom-bg-active) .intro-box,
+  body.awraad-modern-ui:not(.custom-bg-active) .rule-card,
+  body.awraad-modern-ui:not(.custom-bg-active) .timer-card,
+  body.awraad-modern-ui:not(.custom-bg-active) .muqaddima-urdu,
+  body.awraad-modern-ui:not(.custom-bg-active) .bashair-urdu-block,
+  body.awraad-modern-ui:not(.custom-bg-active) .shijra-table {
+    background: var(--aw-surface-card) !important;
+    border: 1px solid var(--aw-border-subtle) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--aw-shadow-card) !important;
+    transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+  }
+
+  /* 3. Exact 1.html Gold-Accented Highlighted & Navigation Boxes (.theme-card-gold match) */
+  body.awraad-modern-ui:not(.custom-bg-active) .screen-header,
+  body.awraad-modern-ui:not(.custom-bg-active) .title-box,
+  body.awraad-modern-ui:not(.custom-bg-active) .section-heading,
+  body.awraad-modern-ui:not(.custom-bg-active) .awraad-theme-banner,
+  body.awraad-modern-ui:not(.custom-bg-active) .nav-card,
+  body.awraad-modern-ui:not(.custom-bg-active) .sub-nav-card,
+  body.awraad-modern-ui:not(.custom-bg-active) .bashair-nav-card,
+  body.awraad-modern-ui:not(.custom-bg-active) .name-card,
+  body.awraad-modern-ui:not(.custom-bg-active) .dua-entry.tasmiyyah-spacing,
+  body.awraad-modern-ui:not(.custom-bg-active) .durood-repeat-box,
+  body.awraad-modern-ui:not(.custom-bg-active) .fourteen-times-box,
+  body.awraad-modern-ui:not(.custom-bg-active) .abyat-box,
+  body.awraad-modern-ui:not(.custom-bg-active) .sher-box,
+  body.awraad-modern-ui:not(.custom-bg-active) .burdah-green-block,
+  body.awraad-modern-ui:not(.custom-bg-active) .daily-malfooz-container,
+  body.awraad-modern-ui:not(.custom-bg-active) .malfooz-topic {
+    background: var(--aw-surface-card) !important;
+    border: 1px solid var(--aw-border-gold) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--aw-shadow-card) !important;
+    transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+  }
+
+  /* Keep subtle inner sections inside Tajweed rule cards & Shajara tables clean (zero double-boxing) */
+  body.awraad-modern-ui:not(.custom-bg-active) .rule-card .rule-header,
+  body.awraad-modern-ui:not(.custom-bg-active) .rule-card .rule-examples {
+    background: var(--aw-control-bg) !important;
+    border-color: var(--aw-border-subtle) !important;
+  }
+  body.awraad-modern-ui .shijra-table .dua-entry {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 4px 2px !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Settings Live Preview Box mirrors exact 1.html surface over active gradient */
+  body.awraad-modern-ui:not(.custom-bg-active) #settingsPreviewBox,
+  body.awraad-modern-ui:not(.custom-bg-active) .settings-preview-box {
+    background: var(--aw-surface-card) !important;
+    border: 1px solid var(--aw-border-gold) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--aw-shadow-card) !important;
+  }
+
+  /* Frosted Glass Chrome for Static Bars & Modals (disabled automatically while auto-scrolling) */
+  body.awraad-modern-ui:not(.custom-bg-active) .awraad-theme-banner,
+  body.awraad-modern-ui:not(.custom-bg-active) .awraad-bottom-dock {
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+  }
+
+  /* Re-assert zero-lag auto-scroll paint suppression */
+  html[data-aw-scrolling="1"] body.awraad-modern-ui .dua-entry,
+  html[data-aw-scrolling="1"] body.awraad-modern-ui .malfooz-card,
+  html[data-aw-scrolling="1"] body.awraad-modern-ui .awraad-theme-banner,
+  html[data-aw-scrolling="1"] body.awraad-modern-ui .awraad-bottom-dock {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+@media print {
+  .awraad-bg-layer,
+  .awraad-gloss-layer,
+  .awraad-shine-sweep {
+    display: none !important;
+  }
+}
+/* === AW_1HTML_BOXES_AND_BG_V1_END === */

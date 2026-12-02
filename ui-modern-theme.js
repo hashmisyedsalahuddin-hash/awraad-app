@@ -10,10 +10,8 @@ window.awApplySmartContrast=function(pal,mode){
   var lightAr=(pal&&pal.swatchNight)?pal.swatchNight:'#0B3A2E';
   tk['--aw-light-arabic']=lightAr;
   tk['--aw-dark-arabic']='#EFD687';
-  if(!dk)tk['--aw-surface-card']='rgba(255, 255, 255, 0.16)';
   r.style.setProperty('--aw-light-arabic',lightAr);
   r.style.setProperty('--aw-dark-arabic','#EFD687');
-  if(!dk)r.style.setProperty('--aw-surface-card','rgba(255, 255, 255, 0.16)');
   if(tk['--aw-bg-gradient']&&!localStorage.getItem('app_custom_bg'))r.style.background=tk['--aw-bg-gradient'];
   else r.style.removeProperty('background');
   try{localStorage.setItem('awraad_instant_boot_v1',JSON.stringify({id:pal.id,dark:dk,tokens:tk}))}catch(e){}
@@ -1445,13 +1443,24 @@ function getSequencePaletteIndex(now) {
 
     function injectAmbientAndChrome() {
         // 1. Ambient Gloss Layers
+        if (!document.querySelector('.awraad-bg-layer')) {
+            var bgLyr = document.createElement('div');
+            bgLyr.className = 'awraad-bg-layer print-none';
+            document.body.insertBefore(bgLyr, document.body.firstChild);
+        }
         if (!document.querySelector('.awraad-gloss-layer')) {
             var gloss = document.createElement('div');
             gloss.className = 'awraad-gloss-layer print-none';
             var shine = document.createElement('div');
             shine.className = 'awraad-shine-sweep print-none';
-            document.body.insertBefore(shine, document.body.firstChild);
-            document.body.insertBefore(gloss, document.body.firstChild);
+            var refBg = document.querySelector('.awraad-bg-layer');
+            if (refBg && refBg.parentNode === document.body) {
+                refBg.insertAdjacentElement('afterend', shine);
+                refBg.insertAdjacentElement('afterend', gloss);
+            } else {
+                document.body.insertBefore(shine, document.body.firstChild);
+                document.body.insertBefore(gloss, document.body.firstChild);
+            }
         }
 
         // 2. Compact Theme Banner (below .screen-header)
