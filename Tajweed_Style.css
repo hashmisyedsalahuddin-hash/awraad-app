@@ -6372,14 +6372,15 @@ html.dark-mode .rub-el-hizb-note {
   font-size: 0.78em !important;
 }
 .bashair-text .ayat-sym.aw-sym-waqf {
-  margin: 0 !important;
-  margin-inline-start: 0.14em !important;
-  margin-inline-end: 0 !important;
-  padding: 0 !important;
-  display: inline !important;
-  white-space: nowrap !important;
-  vertical-align: baseline !important;
+  display: inline-block !important;
+  min-width: 0.9em !important;
+  text-align: center !important;
+  margin: 0 0.14em !important;
+  padding: 0 0.08em !important;
   font-size: 0.6em !important;
+  line-height: 1 !important;
+  vertical-align: baseline !important;
+  white-space: nowrap !important;
 }
 
 /* Uniform Surah Reference Brackets */
@@ -6425,7 +6426,7 @@ html[data-aw-scrolling="1"] .dua-entry {
 /* === AW_BASHAIR_AND_SCROLL_FIX_V1_END === */
 
 /* === AW_BASHAIR_NORMAL_FONT_LOCK_V1_START === */
-/* Lock Normal Arabic Font Size & Family on ALL Words/Letters inside Bashair Duroods (incl. .no-tajweed) */
+/* Lock Normal Arabic Font Size & Family on Words/Letters inside Bashair Duroods (preserving .wasl-wrapper & .noon-qutni) */
 html body .dua-entry.bashair-text,
 html body.awraad-modern-ui .dua-entry.bashair-text {
   -webkit-text-size-adjust: 100% !important;
@@ -6433,12 +6434,27 @@ html body.awraad-modern-ui .dua-entry.bashair-text {
 }
 html body .dua-entry.bashair-text .ruled-text,
 html body.awraad-modern-ui .dua-entry.bashair-text .ruled-text,
-html body .dua-entry.bashair-text .ruled-text span:not(.ayat-sym):not(.rub-el-hizb):not(.rub-waqf-top):not(.bashair-ref):not(.noon-qutni):not(.waqf-mark),
-html body.awraad-modern-ui .dua-entry.bashair-text .ruled-text span:not(.ayat-sym):not(.rub-el-hizb):not(.rub-waqf-top):not(.bashair-ref):not(.noon-qutni):not(.waqf-mark),
-html.custom-urdu-size-active body .dua-entry.bashair-text .ruled-text .no-tajweed:not(.ayat-sym):not(.rub-el-hizb):not(.rub-waqf-top):not(.bashair-ref),
-html.custom-urdu-font-active body .dua-entry.bashair-text .ruled-text .no-tajweed:not(.ayat-sym):not(.rub-el-hizb):not(.rub-waqf-top):not(.bashair-ref) {
+html body .dua-entry.bashair-text .ruled-text span:not(.ayat-sym):not(.rub-el-hizb):not(.rub-hizb-stack):not(.rub-waqf-top):not(.bashair-ref):not(.wasl-wrapper):not(.noon-qutni):not(.waqf-mark),
+html body.awraad-modern-ui .dua-entry.bashair-text .ruled-text span:not(.ayat-sym):not(.rub-el-hizb):not(.rub-hizb-stack):not(.rub-waqf-top):not(.bashair-ref):not(.wasl-wrapper):not(.noon-qutni):not(.waqf-mark),
+html.custom-urdu-size-active body .dua-entry.bashair-text .ruled-text .no-tajweed:not(.ayat-sym):not(.rub-el-hizb):not(.rub-hizb-stack):not(.rub-waqf-top):not(.bashair-ref):not(.wasl-wrapper):not(.noon-qutni),
+html.custom-urdu-font-active body .dua-entry.bashair-text .ruled-text .no-tajweed:not(.ayat-sym):not(.rub-el-hizb):not(.rub-hizb-stack):not(.rub-waqf-top):not(.bashair-ref):not(.wasl-wrapper):not(.noon-qutni) {
   font-size: inherit !important;
   font-family: inherit !important;
   line-height: inherit !important;
+}
+html body .dua-entry.bashair-text .wasl-wrapper,
+html body.awraad-modern-ui .dua-entry.bashair-text .wasl-wrapper {
+  display: inline-grid !important;
+  justify-items: center !important;
+  vertical-align: baseline !important;
+  line-height: 1 !important;
+}
+html body .dua-entry.bashair-text .noon-qutni,
+html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
+  grid-row: 2 !important;
+  font-size: 0.55em !important;
+  line-height: 0.5 !important;
+  margin-top: -3px !important;
+  font-weight: bold !important;
 }
 /* === AW_BASHAIR_NORMAL_FONT_LOCK_V1_END === */

@@ -11299,7 +11299,7 @@
     // PART 1: ONE-SHOT SPACING NORMALIZER (ZERO SUBTREE MUTATION OBSERVER!)
     var STAR_RE = /^[*٭✱✳✴]+$/;
     var END_SYM_RE = /[۝❀]/;
-    var WAQF_SYM_RE = /[ؕۙۚۖۗۘۛ]/;
+    var WAQF_SYM_RE = /[۪ؕۙۚۖۗۘۛ۫]/;
 
     function getPrevTextNode(node, boundary) {
       var cur = node;
@@ -11381,9 +11381,20 @@
             nextT.nodeValue = nextT.nodeValue.replace(/^[\s\u00A0\u2060]+/, ' ');
             if (!/^ /.test(nextT.nodeValue)) nextT.nodeValue = ' ' + nextT.nodeValue;
           }
-        } else if (END_SYM_RE.test(stxt) || WAQF_SYM_RE.test(stxt)) {
-          sym.classList.add(WAQF_SYM_RE.test(stxt) ? 'aw-sym-waqf' : 'aw-sym-end');
-          sym.classList.remove('aw-sym-star');
+        } else if (WAQF_SYM_RE.test(stxt)) {
+          sym.classList.add('aw-sym-waqf');
+          sym.classList.remove('aw-sym-star', 'aw-sym-end');
+          if (prevT) {
+            prevT.nodeValue = prevT.nodeValue.replace(/[\s\u00A0\u2060]+$/, ' ');
+            if (!/ $/.test(prevT.nodeValue)) prevT.nodeValue += ' ';
+          }
+          if (nextT && nextT.nodeValue.trim().length > 0) {
+            nextT.nodeValue = nextT.nodeValue.replace(/^[\s\u00A0\u2060]+/, ' ');
+            if (!/^ /.test(nextT.nodeValue)) nextT.nodeValue = ' ' + nextT.nodeValue;
+          }
+        } else if (END_SYM_RE.test(stxt)) {
+          sym.classList.add('aw-sym-end');
+          sym.classList.remove('aw-sym-star', 'aw-sym-waqf');
           if (prevT) {
             prevT.nodeValue = prevT.nodeValue.replace(/[\s\u00A0\u2060]+$/, '') + '\u2060';
           }
@@ -11448,9 +11459,20 @@
             nextT.nodeValue = nextT.nodeValue.replace(/^[\s\u00A0\u2060]+/, ' ');
             if (!/^ /.test(nextT.nodeValue)) nextT.nodeValue = ' ' + nextT.nodeValue;
           }
-        } else if (END_SYM_RE.test(stxt) || WAQF_SYM_RE.test(stxt)) {
-          sym.classList.add(WAQF_SYM_RE.test(stxt) ? 'aw-sym-waqf' : 'aw-sym-end');
-          sym.classList.remove('aw-sym-star');
+        } else if (WAQF_SYM_RE.test(stxt)) {
+          sym.classList.add('aw-sym-waqf');
+          sym.classList.remove('aw-sym-star', 'aw-sym-end');
+          if (prevT) {
+            prevT.nodeValue = prevT.nodeValue.replace(/[\s\u00A0\u2060]+$/, ' ');
+            if (!/ $/.test(prevT.nodeValue)) prevT.nodeValue += ' ';
+          }
+          if (nextT && nextT.nodeValue.trim().length > 0) {
+            nextT.nodeValue = nextT.nodeValue.replace(/^[\s\u00A0\u2060]+/, ' ');
+            if (!/^ /.test(nextT.nodeValue)) nextT.nodeValue = ' ' + nextT.nodeValue;
+          }
+        } else if (END_SYM_RE.test(stxt)) {
+          sym.classList.add('aw-sym-end');
+          sym.classList.remove('aw-sym-star', 'aw-sym-waqf');
           if (prevT) {
             prevT.nodeValue = prevT.nodeValue.replace(/[\s\u00A0\u2060]+$/, '') + '\u2060';
           }
