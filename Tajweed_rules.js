@@ -9607,16 +9607,33 @@
 
     let autoScrollMaxY = 0;
     let autoScrollMaxCheckTs = 0;
+    let autoScrollTouchPaused = false;
+    let autoScrollTouchWired = false;
+    let autoScrollExactY = 0;
+
+    function wireAutoScrollTouchPause() {
+        if (autoScrollTouchWired) return;
+        autoScrollTouchWired = true;
+        window.addEventListener('touchstart', () => { autoScrollTouchPaused = true; }, { passive: true });
+        const resumeTouch = () => {
+            autoScrollTouchPaused = false;
+            autoScrollExactY = window.scrollY || window.pageYOffset || 0;
+            autoScrollLastTs = 0;
+        };
+        window.addEventListener('touchend', resumeTouch, { passive: true });
+        window.addEventListener('touchcancel', resumeTouch, { passive: true });
+    }
 
     function refreshAutoScrollMaxY(nowTs) {
         autoScrollMaxY = Math.max(0, Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - window.innerHeight);
+        cachedMaxScrollY = autoScrollMaxY;
         autoScrollMaxCheckTs = nowTs || performance.now();
     }
 
     function stopAutoScroll(markPaused) {
         autoScrollRunning = false;
         autoScrollPaused = Boolean(markPaused);
-        document.documentElement.classList.remove('aw-autoscrolling');
+        document.documentElement.removeAttribute('data-aw-scrolling');
         if (autoScrollRaf) {
             cancelAnimationFrame(autoScrollRaf);
             autoScrollRaf = null;
@@ -9636,24 +9653,29 @@
             return;
         }
         if (!autoScrollLastTs) autoScrollLastTs = ts;
-        const dtSec = Math.min(0.1, (ts - autoScrollLastTs) / 1000);
+        const dtSec = Math.min(0.05, Math.max(0, (ts - autoScrollLastTs) / 1000));
         autoScrollLastTs = ts;
 
-        const pxPerSec = 32 * autoScrollSpeed;
-        autoScrollCarry += pxPerSec * dtSec;
-        const stepPx = Math.floor(autoScrollCarry);
-        if (stepPx >= 1) {
-            autoScrollCarry -= stepPx;
+        if (!autoScrollTouchPaused && dtSec > 0) {
+            const pxPerSec = 32 * autoScrollSpeed;
+            autoScrollExactY += pxPerSec * dtSec;
             const curY = window.scrollY || window.pageYOffset || 0;
-            if (curY >= autoScrollMaxY - 48 || (ts - autoScrollMaxCheckTs) > 1200) {
-                refreshAutoScrollMaxY(ts);
+            // Re-sync if user scrolled manually via wheel/scrollbar
+            if (Math.abs(autoScrollExactY - curY) > 40) {
+                autoScrollExactY = curY;
             }
-            if (curY >= autoScrollMaxY - 2) {
-                stopAutoScroll(false);
-                showQuickToast('Page mukammal ho gaya');
-                return;
+            const targetInt = Math.floor(autoScrollExactY);
+            if (targetInt >= curY + 1) {
+                if (targetInt >= autoScrollMaxY - 64 || (ts - autoScrollMaxCheckTs) > 3000) {
+                    refreshAutoScrollMaxY(ts);
+                }
+                if (curY >= autoScrollMaxY - 2) {
+                    stopAutoScroll(false);
+                    showQuickToast('Page mukammal ho gaya');
+                    return;
+                }
+                window.scrollTo({ top: Math.min(targetInt, autoScrollMaxY), left: 0, behavior: 'instant' });
             }
-            window.scrollBy(0, stepPx);
         }
         autoScrollRaf = requestAnimationFrame(autoScrollStep);
     }
@@ -9664,12 +9686,14 @@
             return;
         }
         if (autoScrollRunning) return;
+        wireAutoScrollTouchPause();
         autoScrollRunning = true;
         autoScrollPaused = false;
         autoScrollLastTs = 0;
         autoScrollCarry = 0;
+        autoScrollExactY = window.scrollY || window.pageYOffset || 0;
         refreshAutoScrollMaxY(performance.now());
-        document.documentElement.classList.add('aw-autoscrolling');
+        document.documentElement.setAttribute('data-aw-scrolling', '1');
         syncAutoScrollUI();
         autoScrollRaf = requestAnimationFrame(autoScrollStep);
     }
@@ -10033,29 +10057,28 @@
                 cachedMaxScrollY = Math.max(0, Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - window.innerHeight);
             }
             const pct = cachedMaxScrollY > 20 ? Math.min(100, Math.max(0, (currY / cachedMaxScrollY) * 100)) : 0;
-            const roundedPct = Math.round(pct * 2) / 2;
+            const roundedPct = Math.round(pct);
 
             if (progressFill && roundedPct !== lastPctRendered) {
                 lastPctRendered = roundedPct;
-                progressFill.style.width = roundedPct + '%';
+                progressFill.style.transform = 'scaleX(' + (roundedPct / 100).toFixed(3) + ')';
             }
             const showTop = currY > 360;
             if (scrollTopBtn && showTop !== lastTopBtnVisible) {
                 lastTopBtnVisible = showTop;
                 scrollTopBtn.classList.toggle('visible', showTop);
             }
-            if (navbar && navbar.classList.contains('navbar-hidden')) {
+            if (!autoScrollRunning && navbar && navbar.classList.contains('navbar-hidden')) {
                 navbar.classList.remove('navbar-hidden');
             }
 
-            if (!resumeRestoreActive || userInteractedSinceLoad) {
-                if (autoScrollRunning) {
-                    const nowTs = performance.now();
-                    if (nowTs - lastAutoProgressSyncTs > 1500) {
-                        lastAutoProgressSyncTs = nowTs;
-                        scheduleSyncReadingProgress();
-                    }
-                } else {
+            // During active auto-scroll, skip frequent localStorage/layout progress writes (saved cleanly on stop/pause)
+            if (!autoScrollRunning && (!resumeRestoreActive || userInteractedSinceLoad)) {
+                scheduleSyncReadingProgress();
+            } else if (autoScrollRunning && (!resumeRestoreActive || userInteractedSinceLoad)) {
+                const nowTs = performance.now();
+                if (nowTs - lastAutoProgressSyncTs > 4500) {
+                    lastAutoProgressSyncTs = nowTs;
                     scheduleSyncReadingProgress();
                 }
             }
@@ -11339,7 +11362,7 @@
         if (txt.length) prevEndedSpace = / $/.test(txt);
       }
 
-      var syms = container.querySelectorAll('.ayat-sym');
+      var syms = container.querySelectorAll('.ayat-sym:not(.rub-waqf-top)');
       for (var i = 0; i < syms.length; i++) {
         var sym = syms[i];
         var stxt = (sym.textContent || '').trim();
@@ -11377,7 +11400,7 @@
       while ((tn = tw.nextNode())) {
         if (!tn.nodeValue || !END_SYM_RE.test(tn.nodeValue)) continue;
         var pe = tn.parentElement;
-        if (pe && pe.closest && pe.closest('.ayat-sym, .rub-el-hizb, .rub-el-hizb-note, script, style, textarea, input, select, option, button')) continue;
+        if (pe && pe.closest && pe.closest('.ayat-sym, .rub-el-hizb, .rub-hizb-stack, .rub-el-hizb-note, script, style, textarea, input, select, option, button')) continue;
         toWrap.push(tn);
       }
       for (var i = 0; i < toWrap.length; i++) {
@@ -11406,7 +11429,7 @@
       var root = document.querySelector('.continuous-inner') || document.body;
       if (!root) return;
       wrapBareEndSymbols(root);
-      var syms = root.querySelectorAll('.ayat-sym');
+      var syms = root.querySelectorAll('.ayat-sym:not(.rub-waqf-top)');
       for (var i = 0; i < syms.length; i++) {
         var sym = syms[i];
         var stxt = (sym.textContent || '').trim();

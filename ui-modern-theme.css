@@ -857,7 +857,7 @@
 
 /* === AWRAAD_ZERO_FLASH_BOOT_CSS === */
 html.aw-booting,html.aw-booting *,html.aw-booting *::before,html.aw-booting *::after{transition:none!important}
-html[data-aw-palette]{background:var(--aw-bg-gradient)!important;background-attachment:fixed!important}
+html[data-aw-palette]{background:var(--aw-bg-gradient)!important;background-attachment:scroll!important}
 
 
 /* === AWRAAD_SOFT_BOX_OPACITY === */
@@ -1169,7 +1169,7 @@ body.awraad-modern-ui .aw-lh-default-lbl {
   body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .dua-entry span[style*="color:grey"],
   body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .dua-entry span[style*="color: gray"],
   body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .dua-entry span[style*="color:gray"],
-  body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .dua-entry span:not(.allah-name):not(.prophet-name):not(.shaykh-name):not(.jazooli-name):not(.noon-qutni):not([class*="tajweed-"]):not(.quran-ayat):not(.malfooz-ayat):not(.ayah-bracket):not(.aw-ornate-text):not(.ayat-sym):not(.rub-el-hizb):not(.rub-el-hizb-note):not(.bashair-ref):not(.dua-note):not(.malfooz-note):not(.repeat-badge):not(.salawat):not(.urdu-sub):not(.urdu-auto-text):not(.aw-urdu-auto):not([class*="badge-"]):not([style*="color: red"]):not([style*="color:red"]):not([style*="color: #FFA500"]):not([style*="color:#FFA500"]):not([style*="color: #1e7e34"]):not([style*="color:#1e7e34"]) {
+  body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .dua-entry span:not(.allah-name):not(.prophet-name):not(.shaykh-name):not(.jazooli-name):not(.noon-qutni):not([class*="tajweed-"]):not(.quran-ayat):not(.malfooz-ayat):not(.ayah-bracket):not(.aw-ornate-text):not(.ayat-sym):not(.rub-el-hizb):not(.rub-hizb-stack):not(.rub-waqf-top):not(.rub-el-hizb-note):not(.bashair-ref):not(.dua-note):not(.malfooz-note):not(.repeat-badge):not(.salawat):not(.urdu-sub):not(.urdu-auto-text):not(.aw-urdu-auto):not([class*="badge-"]):not([style*="color: red"]):not([style*="color:red"]):not([style*="color: #FFA500"]):not([style*="color:#FFA500"]):not([style*="color: #1e7e34"]):not([style*="color:#1e7e34"]) {
     color: inherit !important;
     text-shadow: inherit !important;
     opacity: 1 !important;
@@ -2044,17 +2044,44 @@ body.awraad-modern-ui .aw-lh-default-lbl {
 /* === AWRAAD_TASBEEH_FULL_THEME_SYNC_V2_END === */
 
 /* === AW_BASHAIR_AND_SCROLL_FIX_V1_START === */
+/* Prevent Full-Viewport Scroll Repaints on Android WebView */
+html, html[data-aw-palette], body.awraad-modern-ui {
+  background-attachment: scroll !important;
+}
+body.awraad-modern-ui .awraad-gloss-layer {
+  will-change: transform;
+  transform: translateZ(0);
+}
+body.awraad-modern-ui .app-navbar,
+body.awraad-modern-ui .floating-reading-fab-group,
+body.awraad-modern-ui .autoscroll-bar,
+body.awraad-modern-ui .reading-progress-track {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Modern UI: Silver Rub el Hizb (0.8em) + Stacked Waqf (0.6em) */
 body.awraad-modern-ui:not(.dark-mode) .rub-el-hizb {
   font-family: 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
+  font-size: 0.8em !important;
   color: #7A8694 !important;
   text-shadow: 0 0 1px rgba(0, 0, 0, 0.22) !important;
   opacity: 1 !important;
 }
 body.awraad-modern-ui.dark-mode .rub-el-hizb {
   font-family: 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
+  font-size: 0.8em !important;
   color: #D0D8E0 !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72) !important;
   opacity: 1 !important;
+}
+body.awraad-modern-ui:not(.dark-mode) .rub-hizb-stack .rub-waqf-top {
+  color: #8C6208 !important;
+  font-size: 0.6em !important;
+}
+body.awraad-modern-ui.dark-mode .rub-hizb-stack .rub-waqf-top {
+  color: #F5D576 !important;
+  font-size: 0.6em !important;
 }
 body.awraad-modern-ui:not(.dark-mode) .rub-el-hizb-note {
   color: #6E7A88 !important;
@@ -2078,13 +2105,20 @@ body.awraad-modern-ui:not(.dark-mode) .bashair-text .ayat-sym {
 body.awraad-modern-ui.dark-mode .bashair-text .ayat-sym {
   color: #F5D576 !important;
 }
-body.awraad-modern-ui .bashair-text .no-tajweed:not(.ayat-sym):not(.rub-el-hizb):not(.bashair-ref) {
+body.awraad-modern-ui .bashair-text .no-tajweed:not(.ayat-sym):not(.rub-el-hizb):not(.rub-hizb-stack):not(.bashair-ref) {
   color: inherit !important;
 }
-html.aw-autoscrolling body.awraad-modern-ui .app-navbar,
-html.aw-autoscrolling body.awraad-modern-ui .autoscroll-bar,
-html.aw-autoscrolling body.awraad-modern-ui .floating-fab-btn,
-html.aw-autoscrolling body.awraad-modern-ui .dua-entry {
+
+/* Keep Auto-Scroll Butter Smooth Across All Cards */
+body.awraad-modern-ui .dua-entry.bashair-text {
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+html[data-aw-scrolling="1"] body.awraad-modern-ui .dua-entry,
+html[data-aw-scrolling="1"] body.awraad-modern-ui .dua-entry * {
+  box-shadow: none !important;
+  text-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }

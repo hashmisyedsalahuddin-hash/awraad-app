@@ -6290,10 +6290,10 @@ body.dark-mode .bashair-nav-sub {
   color: #c5d0d8;
 }
 
-/* Authentic 8-Pointed Geometric Rub el Hizb (۞) in Distinct Silver */
+/* Authentic 8-Pointed Geometric Rub el Hizb (۞) at 0.8em in Silver */
 .rub-el-hizb {
   font-family: 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
-  font-size: 1.08em !important;
+  font-size: 0.8em !important;
   font-weight: 400 !important;
   font-style: normal !important;
   color: #7A8694 !important;
@@ -6302,13 +6302,43 @@ body.dark-mode .bashair-nav-sub {
   padding: 0 !important;
   display: inline !important;
   white-space: nowrap !important;
-  vertical-align: -0.04em !important;
+  vertical-align: baseline !important;
   opacity: 1 !important;
 }
 body.dark-mode .rub-el-hizb,
 html.dark-mode .rub-el-hizb {
   color: #D0D8E0 !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72) !important;
+}
+
+/* Stacked Rumooz-e-Awqaaf (0.6em) Centered Directly Above Rub el Hizb (0.8em) */
+.rub-hizb-stack {
+  position: relative !important;
+  display: inline-block !important;
+  vertical-align: baseline !important;
+  line-height: 1 !important;
+  margin: 0 0.24em !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
+.rub-hizb-stack .rub-el-hizb {
+  margin: 0 !important;
+  font-size: 0.8em !important;
+  line-height: 1 !important;
+  display: inline-block !important;
+  vertical-align: baseline !important;
+}
+.rub-hizb-stack .rub-waqf-top {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 0.92em !important;
+  transform: translateX(-50%) !important;
+  font-size: 0.6em !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
 }
 
 /* Ihtiyaat Silver Explanation Text */
@@ -6324,10 +6354,12 @@ html.dark-mode .rub-el-hizb-note {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.70) !important;
 }
 
-/* Uniform 0.28em Ayat & Tight 0.14em Waqf Spacing in Bashair (No Justify Gap) */
+/* Uniform 0.28em Ayat & Tight Waqf Spacing in Bashair */
 .dua-entry.bashair-text {
   word-spacing: 0.06em !important;
-  contain: layout style;
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
 }
 .bashair-text .ayat-sym.aw-sym-end {
   margin: 0 !important;
@@ -6347,7 +6379,7 @@ html.dark-mode .rub-el-hizb-note {
   display: inline !important;
   white-space: nowrap !important;
   vertical-align: baseline !important;
-  font-size: 0.74em !important;
+  font-size: 0.6em !important;
 }
 
 /* Uniform Surah Reference Brackets */
@@ -6367,15 +6399,27 @@ html.dark-mode .bashair-ref {
 }
 
 /* Consistent Arabic Font Color for .no-tajweed Words inside Bashair Duroods */
-.bashair-text .no-tajweed:not(.ayat-sym):not(.rub-el-hizb):not(.bashair-ref) {
+.bashair-text .no-tajweed:not(.ayat-sym):not(.rub-el-hizb):not(.rub-hizb-stack):not(.bashair-ref) {
   color: inherit !important;
 }
 
-/* Zero-Lag Auto-Scroll */
-html.aw-autoscrolling *,
-html.aw-autoscrolling *::before,
-html.aw-autoscrolling *::after {
+/* GPU-Composited Reading Progress Fill (Zero Layout Reflow on Scroll) */
+.reading-progress-fill {
+  width: 100% !important;
+  transform-origin: left center !important;
+  transform: scaleX(0);
+  transition: none !important;
+  will-change: transform;
+}
+
+/* Zero-Lag Auto-Scroll Paint Suppression */
+html[data-aw-scrolling="1"] *,
+html[data-aw-scrolling="1"] *::before,
+html[data-aw-scrolling="1"] *::after {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+}
+html[data-aw-scrolling="1"] .dua-entry {
+  box-shadow: none !important;
 }
 /* === AW_BASHAIR_AND_SCROLL_FIX_V1_END === */
