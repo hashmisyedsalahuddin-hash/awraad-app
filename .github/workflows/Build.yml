@@ -100,9 +100,29 @@ jobs:
 
           rm -f assets/full_splash.png assets/splash.png assets/splash-dark.png
 
-          if [ -f "assets/original_icon.png" ]; then
+          mkdir -p assets
+          if [ ! -s "assets/original_icon.png" ]; then
+            if [ -s "www/assets/icon.jpg" ]; then
+              convert "www/assets/icon.jpg" "assets/original_icon.png"
+              echo "✅ Restored assets/original_icon.png from www/assets/icon.jpg"
+            elif [ -s "www/icon.jpg" ]; then
+              convert "www/icon.jpg" "assets/original_icon.png"
+              echo "✅ Restored assets/original_icon.png from www/icon.jpg"
+            elif [ -s "www/icon-512.png" ]; then
+              cp -f "www/icon-512.png" "assets/original_icon.png"
+              echo "✅ Restored assets/original_icon.png from www/icon-512.png"
+            fi
+          fi
+
+          if [ -s "assets/original_icon.png" ]; then
             convert assets/original_icon.png -resize 760x760 -background "#0c3b2e" -gravity center -extent 1024x1024 assets/icon.png
           fi
+
+          if [ ! -s "assets/icon.png" ]; then
+            echo "❌ ERROR: assets/icon.png missing — aborting so APK is never iconless!"
+            exit 1
+          fi
+          ls -lh assets/original_icon.png assets/icon.png
 
       - name: Setup Java 21
         uses: actions/setup-java@v6
