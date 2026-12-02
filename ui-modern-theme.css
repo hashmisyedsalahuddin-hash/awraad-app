@@ -2783,24 +2783,24 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
 }
 
 @media screen {
-  /* 1. Awraad Bottom-Sheet: 0.50s Smooth Rail Glide (Open & Close) */
+  /* 1. Awraad Bottom-Sheet: 1.5s Slow Rail Glide (Open & Close) */
   html body #awDockAwraadModal.aw-dock-popup-overlay {
-    transition: opacity 0.32s ease, visibility 0.32s ease !important;
+    transition: opacity 0.6s ease, visibility 0.6s ease !important;
   }
   html body #awDockAwraadModal.aw-dock-popup-overlay .aw-dock-popup-sheet {
     will-change: transform;
     transform: translate3d(0, 105%, 0);
-    transition: transform 0.50s cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+    transition: transform 1.5s cubic-bezier(0.22, 0.61, 0.36, 1) !important;
   }
   html body #awDockAwraadModal.aw-dock-popup-overlay.show .aw-dock-popup-sheet {
     transform: translate3d(0, 0, 0);
   }
 
-  /* 2. Prayer, Calendar/Events & Settings: 0.50s Bottom-to-Top Rail Glide */
+  /* 2. Prayer, Calendar/Events & Settings: 1.5s Bottom-to-Top Slow Rail Glide */
   html body #settingsModal.show,
   html body #prayerTimesModal.show,
   html body #eventsModal.show {
-    animation: awDockBackdropFade 0.32s ease-out both !important;
+    animation: awDockBackdropFade 0.6s ease-out both !important;
   }
   html body #settingsModal .settings-card,
   html body #prayerTimesModal .prayer-card,
@@ -2813,13 +2813,13 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   html body #prayerTimesModal.show .prayer-card,
   html body #eventsModal.show .events-card {
     transform: none;
-    animation: awDockRailSlideUp 0.50s cubic-bezier(0.22, 0.61, 0.36, 1) both !important;
+    animation: awDockRailSlideUp 1.5s cubic-bezier(0.22, 0.61, 0.36, 1) both !important;
   }
 
-  /* 3. Tasbeeh Popup: 0.50s Rail Glide Up on Open (drag stays 100% free afterwards) */
+  /* 3. Tasbeeh Popup: 1.5s Rail Glide Up on Open (drag stays 100% free afterwards) */
   html body #tasbeehModal.show #tasbeehContentBox.tasbeeh-content {
     will-change: transform;
-    animation: awDockRailSlideUp 0.50s cubic-bezier(0.22, 0.61, 0.36, 1) 1 !important;
+    animation: awDockRailSlideUp 1.5s cubic-bezier(0.22, 0.61, 0.36, 1) 1 !important;
   }
 }
 /* === AW_DOCK_RAIL_ANIM_V1_END === */
