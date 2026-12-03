@@ -1933,14 +1933,16 @@
             let sec = parseInt(customIntervalInput && customIntervalInput.value, 10);
             if (!sec || sec < 1) sec = 1;
             const th = (typeof window.awGetTasbeehOverlayTheme === "function") ? window.awGetTasbeehOverlayTheme() : {};
+            const tSt = (window.__awZikrTimer && typeof window.__awZikrTimer.getState === "function")
+                ? window.__awZikrTimer.getState()
+                : { activeTab: "counter", timerRunning: false, timerEndTimeMs: 0, timerRemainingSec: 0, timerLastPresetSec: 300 };
             return Object.assign({
-                count: count,
-                target: target,
-                mode: modeSelect ? modeSelect.value : "manual",
-                intervalSec: sec,
-                scalePct: Math.min(115, Math.max(45, parseInt(localStorage.getItem('tasbeeh_overlay_scale_pct') || '45', 10) || 45)),
-                soundEnabled: soundEnabled,
-                vibrateEnabled: vibrateEnabled
+                count: count, target: target, mode: modeSelect ? modeSelect.value : "manual",
+                intervalSec: sec, scalePct: Math.min(115, Math.max(45, parseInt(localStorage.getItem('tasbeeh_overlay_scale_pct') || '45', 10) || 45)),
+                soundEnabled: soundEnabled, vibrateEnabled: vibrateEnabled,
+                activeTab: tSt.activeTab, timerRunning: tSt.timerRunning,
+                timerEndTimeMs: tSt.timerEndTimeMs, timerRemainingSec: tSt.timerRemainingSec,
+                timerLastPresetSec: tSt.timerLastPresetSec
             }, th);
         }
         function syncNativeOverlayIfRunning() {
@@ -1949,6 +1951,7 @@
             if (localStorage.getItem('app_tasbeeh_always_on_top') !== 'true') return;
             try { plg.updateOverlay(buildOverlayPayload()).catch(() => {}); } catch (e) {}
         }
+        window.awraadSyncTasbeehOverlay = syncNativeOverlayIfRunning;
         function pullStateFromNativeOverlay() {
             const plg = getNativeOverlayPlugin();
             if (!plg || typeof plg.getState !== 'function') return;
@@ -1958,6 +1961,7 @@
                     window.__awraadLastOverlaySyncTs = st.updatedAt;
                     count = st.count;
                     if (typeof st.target === 'number' && st.target >= 1) target = st.target;
+                    if (window.__awZikrTimer && typeof window.__awZikrTimer.applyExternalState === 'function') { window.__awZikrTimer.applyExternalState(st); }
                     localStorage.setItem('tasbeeh_count', count);
                     localStorage.setItem('tasbeeh_target', target);
                     if (countDisplay) countDisplay.innerText = count;
@@ -3281,10 +3285,11 @@
         } catch (e) {}
     }
 
-    function saveState() {
+    function saveState(skipOverlayPush) {
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
+        if (!skipOverlayPush && typeof pushTimerToOverlay === 'function') pushTimerToOverlay();
     }
 
     function formatMMSS(sec) {
@@ -3548,7 +3553,13 @@
             saveState();
             stopTick();
             syncUI(true);
-            playDuroodThreeTimes();
+            const plg = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TasbeehOverlay;
+            if (document.hidden && plg && typeof plg.getState === 'function') {
+                plg.getState().then(function(st) {
+                    const handled = Boolean(st && (st.overlayRunning || (st.timerCompletedAt && (Date.now() - st.timerCompletedAt) < 15000)));
+                    if (!handled) playDuroodThreeTimes();
+                }).catch(function() { playDuroodThreeTimes(); });
+            } else { playDuroodThreeTimes(); }
         } else {
             syncUI(false);
         }
@@ -3791,12 +3802,31 @@
         syncUI(false);
     }
 
-    window.__awZikrTimer = {
-        bindUI: bindUI,
-        switchTab: switchTab,
-        openTimer: openTasbeehOnTimerTab,
-        syncUI: syncUI
-    };
+    function getTimerBridgeState() {
+        let rem = state.remainingSec, isRun = state.running, endMs = state.endTimeMs;
+        if (isRun) {
+            const d = Math.ceil((endMs - Date.now()) / 1000);
+            if (d <= 0) { isRun = false; endMs = 0; rem = 0; } else { rem = d; }
+        }
+        return { activeTab: activeTab, timerRunning: isRun, timerEndTimeMs: endMs, timerRemainingSec: rem, timerLastPresetSec: state.lastPresetSec || 300 };
+    }
+    function pushTimerToOverlay() {
+        if (typeof window.awraadSyncTasbeehOverlay === 'function') { window.awraadSyncTasbeehOverlay(); return; }
+        try {
+            const plg = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TasbeehOverlay;
+            if (plg && typeof plg.updateOverlay === 'function') plg.updateOverlay(getTimerBridgeState()).catch(function() {});
+        } catch (e) {}
+    }
+    function applyExternalState(st) {
+        if (!st || typeof st !== 'object') return;
+        if (typeof st.activeTab === 'string') activeTab = st.activeTab === 'timer' ? 'timer' : 'counter';
+        if (typeof st.timerLastPresetSec === 'number' && st.timerLastPresetSec > 0) state.lastPresetSec = Math.floor(st.timerLastPresetSec);
+        const inRun = Boolean(st.timerRunning), inEnd = Number(st.timerEndTimeMs) || 0, inRem = Math.max(0, Math.floor(Number(st.timerRemainingSec) || 0));
+        if (inRun && inEnd > Date.now()) { state.running = true; state.endTimeMs = inEnd; state.remainingSec = Math.max(1, Math.ceil((inEnd - Date.now()) / 1000)); startTick(); }
+        else { state.running = false; state.endTimeMs = 0; state.remainingSec = inRun ? 0 : inRem; stopTick(); }
+        saveState(true); setInputSeconds(state.remainingSec); switchTab(activeTab); syncUI(false);
+    }
+    window.__awZikrTimer = { bindUI: bindUI, switchTab: switchTab, openTimer: openTasbeehOnTimerTab, syncUI: syncUI, getState: getTimerBridgeState, applyExternalState: applyExternalState };
     window.awraadOpenTasbeehTimer = openTasbeehOnTimerTab;
 
     document.addEventListener('click', function(ev) {
