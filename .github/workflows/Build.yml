@@ -1811,7 +1811,7 @@ jobs:
                           wv.evaluateJavascript(
                               "(function(){try{return (typeof window.awraadHandleNativeBack==='function')?window.awraadHandleNativeBack():'FALLBACK';}catch(e){return 'FALLBACK';}})()",
                               value -> {
-                                  String res = value != null ? value.replace("\"", "").trim() : "FALLBACK";
+                                  String res = value != null ? value.replace(String.valueOf((char) 34), "").trim() : "FALLBACK";
                                   if ("HANDLED".equals(res)) return;
                                   if ("EXIT".equals(res)) {
                                       finish();
@@ -3856,7 +3856,7 @@ jobs:
 
       - name: Cache Gradle Dependencies
 
-        uses: actions/cache@v4
+        uses: actions/cache@v5
 
         with:
 
