@@ -5,69 +5,49 @@
    ========================================= */
 @font-face {
     font-family: 'Siasat Noori Nastaleeq';
-    src: local('Jameel Noori Nastaleeq'),
-         local('Jameel Noori Nastaleeq Regular'),
-         url('./fonts/JameelNooriNastaleeq.woff2') format('woff2'),
-         url('./fonts/JameelNooriNastaleeq.ttf') format('truetype');
+    src: local('Jameel Noori Nastaleeq'), local('Jameel Noori Nastaleeq Regular');
     font-weight: 400 700;
     font-style: normal;
     font-display: block;
 }
 @font-face {
     font-family: 'Munsif Noori Kasheeda';
-    src: local('Jameel Noori Nastaleeq Kasheeda'),
-         url('./fonts/JameelNooriNastaleeqKasheeda.woff2') format('woff2'),
-         url('./fonts/JameelNooriNastaleeqKasheeda.ttf') format('truetype'),
-         local('Jameel Noori Nastaleeq'),
-         url('./fonts/JameelNooriNastaleeq.ttf') format('truetype');
+    src: local('Jameel Noori Nastaleeq Kasheeda'), local('Jameel Noori Nastaleeq');
     font-weight: 400 700;
     font-style: normal;
     font-display: block;
 }
 @font-face {
     font-family: 'Faiz Lahori Nastaleeq';
-    src: local('Faiz Lahori Nastaleeq'),
-         url('./fonts/FaizLahoriNastaleeq.woff2') format('woff2'),
-         url('./fonts/FaizLahoriNastaleeq.ttf') format('truetype');
+    src: local('Faiz Lahori Nastaleeq');
     font-weight: 400 700;
     font-style: normal;
     font-display: block;
 }
 @font-face {
     font-family: 'Mehr Nastaliq Web';
-    src: local('Mehr Nastaliq Web'),
-         local('Mehr Nastaliq'),
-         url('./fonts/MehrNastaliqWeb.woff2') format('woff2'),
-         url('./fonts/MehrNastaliqWeb.ttf') format('truetype');
+    src: local('Mehr Nastaliq Web'), local('Mehr Nastaliq');
     font-weight: 400 700;
     font-style: normal;
     font-display: block;
 }
 @font-face {
     font-family: 'AlQalam Taj Nastaleeq';
-    src: local('AlQalam Taj Nastaleeq'),
-         local('AlQalam Taj Nastaleeq Regular'),
-         url('./fonts/AlQalamTajNastaleeq.woff2') format('woff2'),
-         url('./fonts/AlQalamTajNastaleeq.ttf') format('truetype');
+    src: local('AlQalam Taj Nastaleeq'), local('AlQalam Taj Nastaleeq Regular');
     font-weight: 400 700;
     font-style: normal;
     font-display: block;
 }
 @font-face {
     font-family: 'Alvi Nastaleeq';
-    src: local('Alvi Nastaleeq'),
-         url('./fonts/AlviNastaleeq.woff2') format('woff2'),
-         url('./fonts/AlviNastaleeq.ttf') format('truetype');
+    src: local('Alvi Nastaleeq');
     font-weight: 400 700;
     font-style: normal;
     font-display: block;
 }
 @font-face {
     font-family: 'Nafees Web Naskh';
-    src: local('Nafees Web Naskh'),
-         local('Nafees'),
-         url('./fonts/NafeesWebNaskh.woff2') format('woff2'),
-         url('./fonts/NafeesWebNaskh.ttf') format('truetype');
+    src: local('Nafees Web Naskh'), local('Nafees');
     font-weight: 400 700;
     font-style: normal;
     font-display: block;
