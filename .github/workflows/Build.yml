@@ -637,7 +637,9 @@ jobs:
               private Button closeBtn;
               private LinearLayout footerRow;
               private LinearLayout minimizedPill;
+              private View miniExpandView;
               private TextView miniPillText;
+              private TextView miniBeadsView;
               private boolean minimized = false;
               private boolean userDragged = false;
 
@@ -856,7 +858,11 @@ jobs:
                   int cBtnText = parseColorSafe(thBtnText, Color.WHITE);
                   int cResetBg = parseColorSafe(thResetBg, cBtnBg);
 
-                  rootView.setBackground(gradientBg(withAlpha(cBgStart, 248), withAlpha(cBgEnd, 248), cBorder, 1.5f, dp(22)));
+                  if (!minimized) {
+                      rootView.setBackground(gradientBg(withAlpha(cBgStart, 248), withAlpha(cBgEnd, 248), cBorder, 1.5f, dp(22)));
+                  } else {
+                      rootView.setBackground(null);
+                  }
 
                   if (headerRow != null) {
                       headerRow.setBackground(gradientBg(cHdrStart, cHdrEnd, withAlpha(cBorder, 165), 1f, dp(13)));
@@ -901,11 +907,15 @@ jobs:
                       resetBtn.setBackground(gradientBg(cResetBg, cResetBg, cBorder, 1f, dp(11)));
                   }
 
+                  int cPillText = parseColorSafe(thText, thIsDark ? Color.parseColor("#F3FAF6") : Color.parseColor("#0F2A22"));
                   if (minimizedPill != null) {
-                      minimizedPill.setBackground(gradientBg(cHdrStart, cHdrEnd, cBorder, 1.5f, dp(999)));
+                      minimizedPill.setBackground(gradientBg(withAlpha(cBgStart, 248), withAlpha(cBgEnd, 248), cBorder, 1.8f, dp(18)));
                   }
                   if (miniPillText != null) {
-                      miniPillText.setTextColor(cRingAcc);
+                      miniPillText.setTextColor(cPillText);
+                  }
+                  if (miniExpandView != null) {
+                      miniExpandView.invalidate();
                   }
                   if (ringView != null) {
                       ringView.invalidate();
@@ -918,7 +928,7 @@ jobs:
                       private int dInitX, dInitY;
                       private float dTouchX, dTouchY;
                       private boolean dragging = false;
-                      private final int dragSlop = dp(6);
+                      private final int dragSlop = dp(12);
                       @Override
                       public boolean onInterceptTouchEvent(MotionEvent ev) {
                           if (params == null) return false;
@@ -997,10 +1007,10 @@ jobs:
                   titleView.setTypeface(Typeface.DEFAULT_BOLD);
                   headerRow.addView(titleView, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
-                  minusBtn = makeMiniBtn("-");
+                  minusBtn = makeMiniBtn("−");
                   plusBtn = makeMiniBtn("+");
-                  minBtn = makeMiniBtn("_");
-                  closeBtn = makeMiniBtn("x");
+                  minBtn = makeMinimizeBtn();
+                  closeBtn = makeMiniBtn("×");
                   headerRow.addView(minusBtn);
                   headerRow.addView(plusBtn);
                   headerRow.addView(minBtn);
@@ -1091,14 +1101,64 @@ jobs:
                   minimizedPill = new LinearLayout(this);
                   minimizedPill.setOrientation(LinearLayout.HORIZONTAL);
                   minimizedPill.setGravity(Gravity.CENTER_VERTICAL);
-                  minimizedPill.setPadding(dp(12), dp(8), dp(12), dp(8));
+                  minimizedPill.setPadding(dp(14), dp(9), dp(14), dp(9));
                   minimizedPill.setClickable(true);
                   minimizedPill.setVisibility(View.GONE);
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                      minimizedPill.setElevation(dp(6));
+                  }
+
+                  miniExpandView = new View(this) {
+                      private final android.graphics.Paint ep = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                      @Override
+                      protected void onDraw(android.graphics.Canvas canvas) {
+                          super.onDraw(canvas);
+                          float w = getWidth();
+                          float h = getHeight();
+                          if (w <= 0f || h <= 0f) return;
+                          int icCol = parseColorSafe(thText, thIsDark ? Color.parseColor("#F3FAF6") : Color.parseColor("#2B473E"));
+                          ep.setColor(withAlpha(icCol, 215));
+                          ep.setStyle(android.graphics.Paint.Style.STROKE);
+                          ep.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+                          ep.setStrokeWidth(dp(1.6f));
+                          float p = dp(2.2f);
+                          float seg = Math.min(w, h) * 0.27f;
+                          // Top-left corner
+                          canvas.drawLine(p, p, p + seg, p, ep);
+                          canvas.drawLine(p, p, p, p + seg, ep);
+                          // Top-right corner
+                          canvas.drawLine(w - p - seg, p, w - p, p, ep);
+                          canvas.drawLine(w - p, p, w - p, p + seg, ep);
+                          // Bottom-left corner
+                          canvas.drawLine(p, h - p, p + seg, h - p, ep);
+                          canvas.drawLine(p, h - p - seg, p, h - p, ep);
+                          // Bottom-right corner
+                          canvas.drawLine(w - p - seg, h - p, w - p, h - p, ep);
+                          canvas.drawLine(w - p, h - p - seg, w - p, h - p, ep);
+                      }
+                  };
+                  LinearLayout.LayoutParams expLp = new LinearLayout.LayoutParams(dp(19), dp(19));
+                  expLp.setMargins(0, 0, dp(10), 0);
+                  minimizedPill.addView(miniExpandView, expLp);
+
                   miniPillText = new TextView(this);
                   miniPillText.setTypeface(Typeface.DEFAULT_BOLD);
                   miniPillText.setSingleLine(true);
-                  miniPillText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-                  minimizedPill.addView(miniPillText);
+                  miniPillText.setIncludeFontPadding(false);
+                  miniPillText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16.5f);
+                  LinearLayout.LayoutParams txtLp = new LinearLayout.LayoutParams(
+                      LinearLayout.LayoutParams.WRAP_CONTENT,
+                      LinearLayout.LayoutParams.WRAP_CONTENT
+                  );
+                  txtLp.setMargins(0, 0, dp(10), 0);
+                  minimizedPill.addView(miniPillText, txtLp);
+
+                  miniBeadsView = new TextView(this);
+                  miniBeadsView.setText("📿");
+                  miniBeadsView.setIncludeFontPadding(false);
+                  miniBeadsView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
+                  minimizedPill.addView(miniBeadsView);
+
                   rootView.addView(minimizedPill, new LinearLayout.LayoutParams(
                       LinearLayout.LayoutParams.WRAP_CONTENT,
                       LinearLayout.LayoutParams.WRAP_CONTENT
@@ -1121,8 +1181,8 @@ jobs:
                   android.util.DisplayMetrics initDm = getResources().getDisplayMetrics();
                   int initW = Math.max(dp(186), Math.round(initDm.widthPixels * 0.46f));
                   params.gravity = Gravity.TOP | Gravity.LEFT;
-                  params.x = Math.max(0, initDm.widthPixels - initW - dp(10));
-                  params.y = Math.max(dp(40), initDm.heightPixels - dp(235) - dp(16));
+                  params.x = Math.max(0, initDm.widthPixels - initW - dp(8));
+                  params.y = Math.max(dp(40), initDm.heightPixels - dp(235) - dp(148));
 
                   minusBtn.setOnClickListener(v -> {
                       scalePct = Math.max(45, scalePct - 10);
@@ -1179,9 +1239,36 @@ jobs:
                   android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
                   int vw = rootView.getWidth() > 0 ? rootView.getWidth() : params.width;
                   int vh = rootView.getHeight() > 0 ? rootView.getHeight() : dp(235);
-                  params.x = Math.max(0, dm.widthPixels - vw - dp(10));
-                  params.y = Math.max(dp(40), dm.heightPixels - vh - dp(16));
+                  params.x = Math.max(0, dm.widthPixels - vw - dp(8));
+                  params.y = Math.max(dp(40), dm.heightPixels - vh - dp(148));
                   try { windowManager.updateViewLayout(rootView, params); } catch (Exception ignored) {}
+              }
+
+              private Button makeMinimizeBtn() {
+                  Button b = new Button(this) {
+                      private final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+                      @Override
+                      protected void onDraw(android.graphics.Canvas canvas) {
+                          super.onDraw(canvas);
+                          float w = getWidth();
+                          float h = getHeight();
+                          if (w <= 0f || h <= 0f) return;
+                          p.setColor(getCurrentTextColor());
+                          p.setStyle(android.graphics.Paint.Style.STROKE);
+                          p.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+                          p.setStrokeWidth(Math.max(dp(1.8f), w * 0.095f));
+                          float padX = w * 0.28f;
+                          float barY = h * 0.62f;
+                          canvas.drawLine(padX, barY, w - padX, barY, p);
+                      }
+                  };
+                  b.setText("");
+                  b.setPadding(0, 0, 0, 0);
+                  b.setMinWidth(0);
+                  b.setMinimumWidth(0);
+                  b.setMinHeight(0);
+                  b.setMinimumHeight(0);
+                  return b;
               }
 
               private Button makeMiniBtn(String text) {
@@ -1210,16 +1297,35 @@ jobs:
               private void setMinimizedState(boolean min) {
                   minimized = min;
                   if (rootView == null) return;
+                  android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
                   if (minimized) {
+                      int prevW = rootView.getWidth() > 0 ? rootView.getWidth() : (params != null ? params.width : dp(186));
+                      int prevH = rootView.getHeight() > 0 ? rootView.getHeight() : dp(235);
                       if (headerRow != null) headerRow.setVisibility(View.GONE);
                       if (tapRingBox != null) tapRingBox.setVisibility(View.GONE);
                       if (footerRow != null) footerRow.setVisibility(View.GONE);
                       if (minimizedPill != null) minimizedPill.setVisibility(View.VISIBLE);
                       rootView.setPadding(0, 0, 0, 0);
                       rootView.setBackground(null);
+                      applyThemeStyling();
+                      refreshLabels();
                       if (params != null && windowManager != null) {
+                          int pw = dp(164);
+                          int ph = dp(44);
+                          if (minimizedPill != null) {
+                              minimizedPill.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+                              if (minimizedPill.getMeasuredWidth() > 0) pw = minimizedPill.getMeasuredWidth();
+                              if (minimizedPill.getMeasuredHeight() > 0) ph = minimizedPill.getMeasuredHeight();
+                          }
                           params.width = WindowManager.LayoutParams.WRAP_CONTENT;
                           params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                          if (!userDragged) {
+                              params.x = Math.max(0, dm.widthPixels - pw - dp(10));
+                              params.y = Math.max(dp(40), dm.heightPixels - ph - dp(148));
+                          } else {
+                              params.x = Math.max(0, Math.min(dm.widthPixels - pw - dp(6), params.x + Math.max(0, prevW - pw)));
+                              params.y = Math.max(dp(36), Math.min(dm.heightPixels - ph - dp(48), params.y + Math.max(0, prevH - ph)));
+                          }
                           rootView.requestLayout();
                           try { windowManager.updateViewLayout(rootView, params); } catch (Exception ignored) {}
                       }
@@ -1230,8 +1336,21 @@ jobs:
                       if (footerRow != null) footerRow.setVisibility(View.VISIBLE);
                       applyThemeStyling();
                       applyScaleLayout();
+                      refreshLabels();
+                      rootView.post(() -> {
+                          if (minimized || rootView == null || params == null || windowManager == null) return;
+                          int vw = rootView.getWidth() > 0 ? rootView.getWidth() : params.width;
+                          int vh = rootView.getHeight() > 0 ? rootView.getHeight() : dp(235);
+                          if (!userDragged) {
+                              params.x = Math.max(0, dm.widthPixels - vw - dp(8));
+                              params.y = Math.max(dp(40), dm.heightPixels - vh - dp(148));
+                          } else {
+                              params.x = Math.max(0, Math.min(dm.widthPixels - vw - dp(6), params.x));
+                              params.y = Math.max(dp(36), Math.min(dm.heightPixels - vh - dp(48), params.y));
+                          }
+                          try { windowManager.updateViewLayout(rootView, params); } catch (Exception ignored) {}
+                      });
                   }
-                  refreshLabels();
               }
 
               private void applyScaleLayout() {
@@ -1262,7 +1381,7 @@ jobs:
                       titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(11f, 12f * s));
                   }
 
-                  int miniSz = dp(Math.max(23f, 24f * s));
+                  int miniSz = dp(Math.max(22f, 23f * s));
                   int miniMargin = dp(3);
                   Button[] minis = new Button[] { minusBtn, plusBtn, minBtn, closeBtn };
                   for (Button b : minis) {
@@ -1341,12 +1460,12 @@ jobs:
               }
 
               private void refreshLabels() {
-                  if (titleView != null) titleView.setText("⋮⋮ Tasbeeh " + scalePct + "%");
+                  if (titleView != null) titleView.setText((scalePct <= 60 ? "⋮⋮ " : "⋮⋮ Tasbeeh ") + scalePct + "%");
                   if (countView != null) countView.setText(String.valueOf(count));
                   if (targetSubView != null) targetSubView.setText("Target: " + target);
                   if (autoToggleBtn != null) autoToggleBtn.setText(autoRunning ? "Pause" : "Auto");
                   if (miniPillText != null) {
-                      miniPillText.setText("Tasbeeh " + count + "/" + target + (autoRunning ? " ▶" : "") + "  ⤢");
+                      miniPillText.setText(count + " / " + target);
                   }
                   if (ringView != null) ringView.invalidate();
               }
@@ -1666,13 +1785,65 @@ jobs:
           import androidx.core.view.WindowInsetsCompat;
           import androidx.core.view.WindowInsetsControllerCompat;
           import com.getcapacitor.BridgeActivity;
+          import android.widget.Toast;
+          import androidx.activity.OnBackPressedCallback;
           
           public class MainActivity extends BridgeActivity {
               @Override
+              private long lastBackPressMs = 0L;
+
               public void onCreate(Bundle savedInstanceState) {
                   registerPlugin(TasbeehOverlayPlugin.class);
                   super.onCreate(savedInstanceState);
                   applyFullscreenAndNoBounce();
+                  setupNativeBackExitHandler();
+              }
+
+              private void setupNativeBackExitHandler() {
+                  getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                      @Override
+                      public void handleOnBackPressed() {
+                          final WebView wv = (getBridge() != null) ? getBridge().getWebView() : null;
+                          if (wv == null) {
+                              handleNativeDoubleTapExit();
+                              return;
+                          }
+                          wv.evaluateJavascript(
+                              "(function(){try{return (typeof window.awraadHandleNativeBack==='function')?window.awraadHandleNativeBack():'FALLBACK';}catch(e){return 'FALLBACK';}})()",
+                              value -> {
+                                  String res = value != null ? value.replace("\"", "").trim() : "FALLBACK";
+                                  if ("HANDLED".equals(res)) return;
+                                  if ("EXIT".equals(res)) {
+                                      finish();
+                                      return;
+                                  }
+                                  if ("GO_BACK".equals(res)) {
+                                      if (wv.canGoBack()) {
+                                          wv.goBack();
+                                      } else {
+                                          wv.evaluateJavascript("window.location.href='./index.html#main-menu';", null);
+                                      }
+                                      return;
+                                  }
+                                  if (wv.canGoBack()) {
+                                      wv.goBack();
+                                  } else {
+                                      handleNativeDoubleTapExit();
+                                  }
+                              }
+                          );
+                      }
+                  });
+              }
+
+              private void handleNativeDoubleTapExit() {
+                  long now = System.currentTimeMillis();
+                  if (now - lastBackPressMs < 2000L) {
+                      finish();
+                  } else {
+                      lastBackPressMs = now;
+                      Toast.makeText(MainActivity.this, "App band karne ke liye dobara Back dabayein", Toast.LENGTH_SHORT).show();
+                  }
               }
           
               @Override
