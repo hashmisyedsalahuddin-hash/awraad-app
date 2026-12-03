@@ -1715,21 +1715,40 @@
         }
         window.awraadSyncTasbeehDockState = syncDockOpenBodyClass;
 
+        function getDockBottomClearance() {
+            const dockEl = document.getElementById('awraadBottomDock');
+            const dockH = (dockEl && dockEl.offsetHeight > 30) ? dockEl.offsetHeight : 66;
+            return dockH + 10;
+        }
+
+        function placeDetachedAboveDockRight(scaleVal) {
+            tasbeehContent.style.left = '';
+            tasbeehContent.style.top = '';
+            tasbeehContent.style.transform = '';
+            void tasbeehContent.offsetWidth;
+            const baseW = tasbeehContent.offsetWidth || 320;
+            const baseH = tasbeehContent.offsetHeight || 400;
+            const visualScale = getOverlayMatchedScale(scaleVal);
+            const targetLeft = Math.max(8, window.innerWidth - (baseW * visualScale) - 8);
+            const targetTop = Math.max(56, window.innerHeight - (baseH * visualScale) - getDockBottomClearance());
+            applyTasbeehTransform(targetLeft, targetTop, scaleVal);
+        }
+
         function detachTasbeehFromDock() {
             if (!tasbeehModal || !tasbeehContent) return false;
             if (!tasbeehModal.classList.contains('aw-tasbeeh-dock-full')) return false;
             tasbeehModal.classList.remove('aw-tasbeeh-dock-full');
             syncDockOpenBodyClass();
             const detachScale = 0.50;
-            const baseW = tasbeehContent.offsetWidth || 320;
-            const baseH = tasbeehContent.offsetHeight || 400;
-            const visualScale = getOverlayMatchedScale(detachScale);
-            const targetLeft = Math.max(8, window.innerWidth - (baseW * visualScale) - 10);
-            const targetTop = Math.max(56, window.innerHeight - (baseH * visualScale) - 84);
             hasCustomPos = true;
-            applyTasbeehTransform(targetLeft, targetTop, detachScale);
+            placeDetachedAboveDockRight(detachScale);
             showZoomBadge(currentScale);
             saveTasbeehGeometry();
+            requestAnimationFrame(() => {
+                if (!tasbeehModal || !tasbeehModal.classList.contains('show') || tasbeehModal.classList.contains('aw-tasbeeh-dock-full')) return;
+                placeDetachedAboveDockRight(detachScale);
+                saveTasbeehGeometry();
+            });
             return true;
         }
 
@@ -5754,6 +5773,7 @@
             '.hijri-stepper-modal.show',
             '.pt-submodal.show',
             '.palette-modal.show',
+            '#awDockAwraadModal.show',
             '#quickSearchModal.show',
             '#bookmarksModal.show',
             '.settings-modal.show',
@@ -5777,6 +5797,17 @@
             if (typeof window.awraadCloseShortcutRail === 'function') window.awraadCloseShortcutRail();
             return true;
         }
+        const tbModal = document.getElementById('tasbeehModal');
+        if (tbModal && tbModal.classList.contains('show') && tbModal.classList.contains('aw-tasbeeh-dock-full')) {
+            tbModal.classList.remove('show', 'aw-tasbeeh-dock-full');
+            if (typeof window.awraadSyncTasbeehDockState === 'function') window.awraadSyncTasbeehDockState();
+            const cntEl = document.getElementById('tasbeehCount');
+            const minBar = document.getElementById('tasbeehMinimized');
+            if (minBar && cntEl && parseInt(cntEl.textContent || '0', 10) > 0) {
+                minBar.style.display = 'flex';
+            }
+            return true;
+        }
         const sideDrawer = document.getElementById('awraadSideDrawer');
         if (sideDrawer && sideDrawer.classList.contains('open')) {
             if (typeof window.awraadCloseDrawer === 'function') window.awraadCloseDrawer();
@@ -5784,6 +5815,47 @@
         }
         return false;
     }
+
+    // Native Android MainActivity OnBackPressedCallback bridge (100% reliable Double-Tap Back to Exit)
+    window.awraadHandleNativeBack = function() {
+        try {
+            if (closeTopOpenModal()) return 'HANDLED';
+
+            const path = (window.location.pathname || '').toLowerCase();
+            const isRootPage = path === '' || path === '/' || path.endsWith('/index.html') || path === 'index.html';
+            const hash = (window.location.hash || '').toLowerCase();
+
+            if (window.tasbeehSessionActive && !isMainMenuRoot()) {
+                window.history.back();
+                return 'HANDLED';
+            }
+
+            if (isRootPage && hash && hash !== '#' && hash !== '#main-menu') {
+                try { if (typeof window.awraadFlushReadingProgress === 'function') window.awraadFlushReadingProgress(); } catch (e) {}
+                window.location.hash = '#main-menu';
+                return 'HANDLED';
+            }
+
+            if (!isMainMenuRoot()) {
+                try { if (typeof window.awraadFlushReadingProgress === 'function') window.awraadFlushReadingProgress(); } catch (e) {}
+                return 'GO_BACK';
+            }
+
+            const now = Date.now();
+            if (now - lastCapacitorBackTime < EXIT_WINDOW_MS) {
+                hideExitToast();
+                lastCapacitorBackTime = 0;
+                return 'EXIT';
+            }
+            lastCapacitorBackTime = now;
+            showExitToast('App band karne ke liye dobara Back dabayein');
+            if (exitResetTimer) clearTimeout(exitResetTimer);
+            exitResetTimer = setTimeout(hideExitToast, EXIT_WINDOW_MS);
+            return 'HANDLED';
+        } catch (err) {
+            return 'FALLBACK';
+        }
+    };
 
     function armExitGuard() {
         if (window.tasbeehSessionActive) return;
