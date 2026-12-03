@@ -1436,6 +1436,7 @@
 
     let refreshTasbeehLayoutRef = null;
 
+    window.__awEnsureTasbeehModal = ensureTasbeehModal;
     function ensureTasbeehModal() {
         if (tasbeehInitialized && document.getElementById('tasbeehModal')) return;
         tasbeehInitialized = true;
@@ -1446,7 +1447,7 @@
                 <div id="tasbeehDragHandle" class="tasbeeh-drag-handle" title="Drag to move">
                     <span class="tasbeeh-drag-title">
                         <span class="tasbeeh-grip-icon">⋮⋮</span>
-                        <span>Tasbeeh Counter</span>
+                        <span id="tasbeehDragTitleText">Tasbeeh Counter</span>
                     </span>
                     <div class="tasbeeh-header-actions">
                         <button type="button" id="tasbeehZoomOutBtn" class="tasbeeh-icon-btn" title="Decrease Size (min 45%)">&minus;</button>
@@ -1456,53 +1457,85 @@
                     </div>
                 </div>
 
+                <div id="tasbeehModeTabs" class="aw-tb-tabs" role="tablist">
+                    <button type="button" id="tbTabCounter" class="aw-tb-tab-btn active" role="tab" aria-selected="true" data-tb-tab="counter">📿 Tasbeeh</button>
+                    <button type="button" id="tbTabTimer" class="aw-tb-tab-btn" role="tab" aria-selected="false" data-tb-tab="timer">⏱️ Timer <span id="tbTimerTabBadge" class="aw-tb-tab-badge"></span></button>
+                </div>
+
                 <div id="tasbeehZoomIndicator" class="tasbeeh-zoom-indicator">100%</div>
 
-                <div class="tasbeeh-controls">
-                    <select id="tasbeehTarget">
-                        <option value="100">Target: 100</option>
-                        <option value="custom">Custom</option>
-                    </select>
-                    <input type="number" id="tasbeehCustomTarget" placeholder="Target" min="1" style="display:none; width:80px;">
+                <div id="tasbeehPanelCounter" class="aw-tb-panel active">
+                    <div class="tasbeeh-controls">
+                        <select id="tasbeehTarget">
+                            <option value="100">Target: 100</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                        <input type="number" id="tasbeehCustomTarget" placeholder="Target" min="1" style="display:none; width:80px;">
+                    </div>
+
+                    <div class="tasbeeh-controls">
+                        <select id="tasbeehMode">
+                            <option value="manual">Manual Mode</option>
+                            <option value="auto">Auto Mode</option>
+                        </select>
+
+                        <select id="tasbeehInterval" style="display:none;">
+                            <option value="custom" selected>Custom</option>
+                        </select>
+                        <input type="number" id="tasbeehCustomInterval" placeholder="Secs" min="1" style="display:none; width:70px;">
+                    </div>
+
+                    <div class="tasbeeh-count-display" id="tasbeehCount">0</div>
+
+                    <div class="tasbeeh-progress-bg">
+                        <div id="tasbeehProgressBar" class="tasbeeh-progress-bar"></div>
+                    </div>
+
+                    <button id="tasbeehMainBtn" class="tasbeeh-btn-large">TAP</button>
+
+                    <div class="tasbeeh-controls">
+                        <button id="tasbeehStartBtn" style="display:none; background-color:#1e7e34;">Start</button>
+                        <button id="tasbeehPauseBtn" style="display:none; background-color:#c0392b;">Pause</button>
+                        <button id="tasbeehResumeBtn" style="display:none; background-color:#f39c12;">Resume</button>
+                        <button id="tasbeehResetBtn">Reset</button>
+                        <button id="tasbeehSoundBtn">Sound: ON</button>
+                        <button id="tasbeehVibrateBtn">Vibrate: ON</button>
+                    </div>
                 </div>
 
-                <div class="tasbeeh-controls">
-                    <select id="tasbeehMode">
-                        <option value="manual">Manual Mode</option>
-                        <option value="auto">Auto Mode</option>
-                    </select>
-
-                    <select id="tasbeehInterval" style="display:none;">
-                        <option value="custom" selected>Custom</option>
-                    </select>
-                    <input type="number" id="tasbeehCustomInterval" placeholder="Secs" min="1" style="display:none; width:70px;">
-                </div>
-
-                <div class="tasbeeh-count-display" id="tasbeehCount">0</div>
-
-                <div class="tasbeeh-progress-bg">
-                    <div id="tasbeehProgressBar" class="tasbeeh-progress-bar"></div>
-                </div>
-
-                <button id="tasbeehMainBtn" class="tasbeeh-btn-large">TAP</button>
-
-                <div class="tasbeeh-controls">
-                    <button id="tasbeehStartBtn" style="display:none; background-color:#1e7e34;">Start</button>
-                    <button id="tasbeehPauseBtn" style="display:none; background-color:#c0392b;">Pause</button>
-                    <button id="tasbeehResumeBtn" style="display:none; background-color:#f39c12;">Resume</button>
-                    <button id="tasbeehResetBtn">Reset</button>
-                    <button id="tasbeehSoundBtn">Sound: ON</button>
-                    <button id="tasbeehVibrateBtn">Vibrate: ON</button>
+                <div id="tasbeehPanelTimer" class="aw-tb-panel aw-tb-timer-panel">
+                    <div class="aw-tb-timer-presets">
+                        <button type="button" class="aw-tb-preset-btn" data-sec="60">1m</button>
+                        <button type="button" class="aw-tb-preset-btn" data-sec="180">3m</button>
+                        <button type="button" class="aw-tb-preset-btn" data-sec="300">5m</button>
+                        <button type="button" class="aw-tb-preset-btn" data-sec="600">10m</button>
+                        <button type="button" class="aw-tb-preset-btn" data-sec="900">15m</button>
+                    </div>
+                    <div class="timer-inputs aw-tb-timer-inputs">
+                        <input type="number" id="tbTimerMin" class="zikr-minutes" placeholder="00" min="0" max="999">
+                        <span class="timer-colon">:</span>
+                        <input type="number" id="tbTimerSec" class="zikr-seconds" placeholder="00" min="0" max="59">
+                    </div>
+                    <div id="tbTimerDisplay" class="zikr-display aw-tb-timer-display">00:00</div>
+                    <div class="aw-tb-timer-status" id="tbTimerStatus">3x Allah audio alert on finish</div>
+                    <div class="timer-buttons aw-tb-timer-actions">
+                        <button type="button" id="tbTimerStartBtn" class="btn-start zikr-startBtn aw-tb-timer-primary">Start</button>
+                        <button type="button" id="tbTimerResetBtn" class="btn-reset zikr-resetBtn aw-tb-timer-secondary">Reset</button>
+                    </div>
                 </div>
             </div>
         </div>
         <div id="tasbeehMinimized" class="tasbeeh-minimized print-none" style="display:none;" title="Drag ya Tap karke open karein">
             <span class="menu-icon" style="font-size:20px;">📿</span>
             <span id="minimizedCount">0 / 100</span>
+            <span id="minimizedTimerBadge" class="aw-min-timer-badge" style="display:none;"></span>
             <button id="maximizeTasbeehBtn">⛶</button>
         </div>
         `;
         document.body.insertAdjacentHTML('beforeend', tasbeehHTML);
+        if (window.__awZikrTimer && typeof window.__awZikrTimer.bindUI === 'function') {
+            window.__awZikrTimer.bindUI();
+        }
 
         const tasbeehModal = document.getElementById('tasbeehModal');
         const tasbeehContent = document.getElementById('tasbeehContentBox');
@@ -3208,11 +3241,12 @@
 })();
 
 // ==========================================
-// PART 7: GLOBAL ZIKR TIMER (MOBILE UPPER/LOWER BUTTONS + 3X ALLAH.MP3 WEB AUDIO ENGINE)
+// PART 7: GLOBAL ZIKR TIMER (INTEGRATED IN TASBEEH TABS + CROSS-PAGE BACKGROUND + 3X ALLAH.MP3)
 // ==========================================
 (function() {
     const AUDIO_CANDIDATES = ['./allah.mp3'];
     const REPEAT_TIMES = 3;
+    const STORAGE_KEY = 'awraad_zikr_timer_v2';
     let audioCtx = null;
     let decodedBuffer = null;
     let decodePromise = null;
@@ -3220,6 +3254,45 @@
     let htmlAudio = null;
     let htmlPlaysLeft = 0;
 
+    let tickInterval = null;
+    let activeTab = 'counter';
+    let state = { running: false, endTimeMs: 0, remainingSec: 0, lastPresetSec: 0 };
+
+    function loadState() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (raw && typeof raw === 'object') {
+                state.running = Boolean(raw.running);
+                state.endTimeMs = Number(raw.endTimeMs) || 0;
+                state.remainingSec = Math.max(0, Math.floor(Number(raw.remainingSec) || 0));
+                state.lastPresetSec = Math.max(0, Math.floor(Number(raw.lastPresetSec) || 0));
+                if (state.running) {
+                    const rem = Math.ceil((state.endTimeMs - Date.now()) / 1000);
+                    if (rem <= 0) {
+                        state.running = false;
+                        state.endTimeMs = 0;
+                        state.remainingSec = 0;
+                        saveState();
+                    } else {
+                        state.remainingSec = rem;
+                    }
+                }
+            }
+        } catch (e) {}
+    }
+
+    function saveState() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+    }
+
+    function formatMMSS(sec) {
+        const safe = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(safe / 60);
+        const s = safe % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
 
     function ensureAudioContext() {
         try {
@@ -3338,6 +3411,11 @@
 
     function playDuroodThreeTimes() {
         stopDuroodAudio();
+        try {
+            if (localStorage.getItem('tasbeeh_vibrate') !== 'false' && navigator && typeof navigator.vibrate === 'function') {
+                navigator.vibrate([180, 100, 180, 100, 220]);
+            }
+        } catch (e) {}
         const ctx = ensureAudioContext();
         if (ctx) {
             preloadDecodedAudio().then(function(buf) {
@@ -3368,177 +3446,383 @@
         }
     }
 
-    function initTimer() {
-        const startBtns = document.querySelectorAll('.zikr-startBtn');
-        const resetBtns = document.querySelectorAll('.zikr-resetBtn');
-        const displays = document.querySelectorAll('.zikr-display');
+    function getInputSeconds() {
+        const minInp = document.getElementById('tbTimerMin');
+        const secInp = document.getElementById('tbTimerSec');
+        const m = Math.max(0, Math.min(999, parseInt(minInp && minInp.value, 10) || 0));
+        const s = Math.max(0, Math.min(59, parseInt(secInp && secInp.value, 10) || 0));
+        return (m * 60) + s;
+    }
 
-        if (startBtns.length === 0) return;
+    function setInputSeconds(totalSec) {
+        const minInp = document.getElementById('tbTimerMin');
+        const secInp = document.getElementById('tbTimerSec');
+        const safe = Math.max(0, Math.floor(totalSec || 0));
+        const m = Math.floor(safe / 60);
+        const s = safe % 60;
+        if (minInp) minInp.value = safe > 0 ? String(m).padStart(2, '0') : '';
+        if (secInp) secInp.value = safe > 0 ? String(s).padStart(2, '0') : '';
+    }
 
-        let timerInterval = null;
-        let totalSeconds = 0;
+    function syncUI(justCompleted) {
+        const secToShow = state.running
+            ? state.remainingSec
+            : (state.remainingSec > 0 ? state.remainingSec : getInputSeconds());
+        const text = formatMMSS(secToShow);
 
-        function updateAllDisplays() {
-            const m = Math.floor(totalSeconds / 60);
-            const s = totalSeconds % 60;
-            const timeText = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-            displays.forEach(function(display) {
-                display.innerText = timeText;
-            });
+        const disp = document.getElementById('tbTimerDisplay');
+        if (disp) {
+            disp.textContent = text;
+            disp.classList.toggle('is-running', state.running);
+            disp.classList.toggle('is-done', Boolean(justCompleted));
         }
 
-        function previewCardInputs(card) {
-            if (!card || timerInterval) return;
-            const minInput = card.querySelector('.zikr-minutes');
-            const secInput = card.querySelector('.zikr-seconds');
-            const m = Math.max(0, Math.min(999, parseInt(minInput && minInput.value, 10) || 0));
-            const s = Math.max(0, Math.min(59, parseInt(secInput && secInput.value, 10) || 0));
-            const disp = card.querySelector('.zikr-display');
-            if (disp) {
-                disp.innerText = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        const startBtn = document.getElementById('tbTimerStartBtn');
+        if (startBtn) {
+            startBtn.textContent = state.running ? 'Pause' : (state.remainingSec > 0 ? 'Resume' : 'Start');
+            startBtn.classList.toggle('is-paused-mode', state.running);
+        }
+
+        const statusEl = document.getElementById('tbTimerStatus');
+        if (statusEl) {
+            if (justCompleted) {
+                statusEl.textContent = 'Completed • Playing 3x Allah audio';
+            } else if (state.running) {
+                statusEl.textContent = 'Running in background • Safe to minimize';
+            } else if (state.remainingSec > 0) {
+                statusEl.textContent = 'Paused • Tap Resume to continue';
+            } else {
+                statusEl.textContent = '3x Allah audio alert on finish';
             }
         }
 
-        function attachMobileSteppers() {
-            document.querySelectorAll('.timer-card').forEach(function(card) {
-                const specs = [
-                    { sel: '.zikr-minutes', min: 0, max: 999, wrap: false, label: 'Min' },
-                    { sel: '.zikr-seconds', min: 0, max: 59, wrap: true, label: 'Sec' }
-                ];
-
-                specs.forEach(function(spec) {
-                    const inp = card.querySelector(spec.sel);
-                    if (!inp || inp.closest('.mobile-timer-stepper')) return;
-
-                    inp.setAttribute('min', String(spec.min));
-                    inp.setAttribute('max', String(spec.max));
-                    inp.setAttribute('inputmode', 'numeric');
-
-                    const box = document.createElement('div');
-                    box.className = 'mobile-timer-stepper';
-
-                    const upBtn = document.createElement('button');
-                    upBtn.type = 'button';
-                    upBtn.className = 'mobile-timer-btn mobile-timer-up';
-                    upBtn.setAttribute('aria-label', 'Increase ' + spec.label);
-                    upBtn.innerHTML = '&#9650;';
-
-                    const downBtn = document.createElement('button');
-                    downBtn.type = 'button';
-                    downBtn.className = 'mobile-timer-btn mobile-timer-down';
-                    downBtn.setAttribute('aria-label', 'Decrease ' + spec.label);
-                    downBtn.innerHTML = '&#9660;';
-
-                    const unitLbl = document.createElement('span');
-                    unitLbl.className = 'mobile-timer-unit';
-                    unitLbl.textContent = spec.label;
-
-                    function stepValue(delta) {
-                        let cur = parseInt(inp.value, 10);
-                        if (isNaN(cur)) cur = 0;
-                        let next = cur + delta;
-                        if (spec.wrap) {
-                            if (next > spec.max) next = spec.min;
-                            if (next < spec.min) next = spec.max;
-                        } else {
-                            next = Math.max(spec.min, Math.min(spec.max, next));
-                        }
-                        inp.value = String(next).padStart(2, '0');
-                        previewCardInputs(card);
-                    }
-
-                    function bindHold(btn, delta) {
-                        let holdDelay = null;
-                        let holdRepeat = null;
-
-                        function stopHold() {
-                            if (holdDelay) { clearTimeout(holdDelay); holdDelay = null; }
-                            if (holdRepeat) { clearInterval(holdRepeat); holdRepeat = null; }
-                        }
-
-                        btn.addEventListener('pointerdown', function(ev) {
-                            ev.preventDefault();
-                            stepValue(delta);
-                            stopHold();
-                            holdDelay = setTimeout(function() {
-                                holdRepeat = setInterval(function() { stepValue(delta); }, 110);
-                            }, 360);
-                        });
-                        btn.addEventListener('pointerup', stopHold);
-                        btn.addEventListener('pointerleave', stopHold);
-                        btn.addEventListener('pointercancel', stopHold);
-                    }
-
-                    bindHold(upBtn, 1);
-                    bindHold(downBtn, -1);
-
-                    inp.addEventListener('input', function() { previewCardInputs(card); });
-
-                    inp.parentNode.insertBefore(box, inp);
-                    box.appendChild(upBtn);
-                    box.appendChild(inp);
-                    box.appendChild(downBtn);
-                    box.appendChild(unitLbl);
-                });
-            });
+        const tabBadge = document.getElementById('tbTimerTabBadge');
+        if (tabBadge) {
+            if (state.running || state.remainingSec > 0) {
+                tabBadge.textContent = text;
+                tabBadge.style.display = 'inline-flex';
+            } else {
+                tabBadge.textContent = '';
+                tabBadge.style.display = 'none';
+            }
         }
 
-        attachMobileSteppers();
-        window.addEventListener('awraad:sectionchange', attachMobileSteppers);
-        window.addEventListener('hashchange', attachMobileSteppers);
+        const minBadge = document.getElementById('minimizedTimerBadge');
+        if (minBadge) {
+            if (state.running || state.remainingSec > 0) {
+                minBadge.textContent = '⏱ ' + text;
+                minBadge.style.display = 'inline-flex';
+            } else {
+                minBadge.textContent = '';
+                minBadge.style.display = 'none';
+            }
+        }
 
-        startBtns.forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                clearInterval(timerInterval);
-                timerInterval = null;
-                stopDuroodAudio();
-                unlockAudioOnTap();
-
-                const card = btn.closest('.timer-card');
-                const minInput = card ? card.querySelector('.zikr-minutes') : null;
-                const secInput = card ? card.querySelector('.zikr-seconds') : null;
-
-                const m = parseInt(minInput && minInput.value, 10) || 0;
-                const s = parseInt(secInput && secInput.value, 10) || 0;
-
-                if (m > 0 || s > 0) {
-                    totalSeconds = (m * 60) + s;
-                    updateAllDisplays();
-                }
-
-                if (totalSeconds <= 0) return;
-
-                timerInterval = setInterval(function() {
-                    totalSeconds--;
-                    updateAllDisplays();
-
-                    if (totalSeconds <= 0) {
-                        clearInterval(timerInterval);
-                        timerInterval = null;
-                        playDuroodThreeTimes();
-                    }
-                }, 1000);
-            });
-        });
-
-        resetBtns.forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                clearInterval(timerInterval);
-                timerInterval = null;
-                stopDuroodAudio();
-                totalSeconds = 0;
-                updateAllDisplays();
-
-                document.querySelectorAll('.zikr-minutes').forEach(function(input) { input.value = ''; });
-                document.querySelectorAll('.zikr-seconds').forEach(function(input) { input.value = ''; });
-            });
+        document.querySelectorAll('.aw-open-zikr-timer-btn').forEach(function(btn) {
+            btn.textContent = state.running ? ('⏱️ Timer: ' + text) : '⏱️ Zikr Timer';
+            btn.classList.toggle('is-running', state.running);
         });
     }
 
+    function stopTick() {
+        if (tickInterval) {
+            clearInterval(tickInterval);
+            tickInterval = null;
+        }
+    }
+
+    function handleTick() {
+        if (!state.running) {
+            stopTick();
+            return;
+        }
+        const rem = Math.max(0, Math.ceil((state.endTimeMs - Date.now()) / 1000));
+        if (rem !== state.remainingSec) {
+            state.remainingSec = rem;
+            saveState();
+        }
+        if (rem <= 0) {
+            state.running = false;
+            state.endTimeMs = 0;
+            state.remainingSec = 0;
+            saveState();
+            stopTick();
+            syncUI(true);
+            playDuroodThreeTimes();
+        } else {
+            syncUI(false);
+        }
+    }
+
+    function startTick() {
+        stopTick();
+        tickInterval = setInterval(handleTick, 350);
+    }
+
+    function startOrPause() {
+        unlockAudioOnTap();
+        if (state.running) {
+            state.remainingSec = Math.max(0, Math.ceil((state.endTimeMs - Date.now()) / 1000));
+            state.running = false;
+            state.endTimeMs = 0;
+            stopTick();
+            saveState();
+            syncUI(false);
+            return;
+        }
+
+        stopDuroodAudio();
+        let sec = state.remainingSec > 0 ? state.remainingSec : getInputSeconds();
+        if (sec <= 0) {
+            sec = state.lastPresetSec > 0 ? state.lastPresetSec : 60;
+            setInputSeconds(sec);
+        }
+        state.lastPresetSec = sec;
+        state.remainingSec = sec;
+        state.endTimeMs = Date.now() + (sec * 1000);
+        state.running = true;
+        saveState();
+        startTick();
+        syncUI(false);
+    }
+
+    function resetTimer() {
+        stopTick();
+        stopDuroodAudio();
+        state.running = false;
+        state.endTimeMs = 0;
+        state.remainingSec = 0;
+        saveState();
+        setInputSeconds(0);
+        syncUI(false);
+    }
+
+    function switchTab(tabName) {
+        activeTab = (tabName === 'timer') ? 'timer' : 'counter';
+        const btnCounter = document.getElementById('tbTabCounter');
+        const btnTimer = document.getElementById('tbTabTimer');
+        const panCounter = document.getElementById('tasbeehPanelCounter');
+        const panTimer = document.getElementById('tasbeehPanelTimer');
+        const titleEl = document.getElementById('tasbeehDragTitleText');
+        const isTimer = activeTab === 'timer';
+
+        if (btnCounter) { btnCounter.classList.toggle('active', !isTimer); btnCounter.setAttribute('aria-selected', String(!isTimer)); }
+        if (btnTimer) { btnTimer.classList.toggle('active', isTimer); btnTimer.setAttribute('aria-selected', String(isTimer)); }
+        if (panCounter) panCounter.classList.toggle('active', !isTimer);
+        if (panTimer) panTimer.classList.toggle('active', isTimer);
+        if (titleEl) titleEl.textContent = isTimer ? 'Zikr Timer' : 'Tasbeeh Counter';
+        syncUI(false);
+
+        // Keep detached window cleanly inside viewport bounds after tab height change
+        const modal = document.getElementById('tasbeehModal');
+        if (modal && modal.classList.contains('show') && !modal.classList.contains('aw-tasbeeh-dock-full')) {
+            requestAnimationFrame(function() {
+                if (typeof refreshTasbeehLayoutRef === 'function') refreshTasbeehLayoutRef();
+            });
+        }
+    }
+
+    function attachPanelSteppers(panel) {
+        if (!panel) return;
+        const specs = [
+            { sel: '#tbTimerMin', min: 0, max: 999, wrap: false, label: 'Min' },
+            { sel: '#tbTimerSec', min: 0, max: 59, wrap: true, label: 'Sec' }
+        ];
+        specs.forEach(function(spec) {
+            const inp = panel.querySelector(spec.sel);
+            if (!inp || inp.closest('.mobile-timer-stepper')) return;
+            inp.setAttribute('inputmode', 'numeric');
+
+            const box = document.createElement('div');
+            box.className = 'mobile-timer-stepper aw-tb-stepper';
+
+            const upBtn = document.createElement('button');
+            upBtn.type = 'button';
+            upBtn.className = 'mobile-timer-btn mobile-timer-up';
+            upBtn.setAttribute('aria-label', 'Increase ' + spec.label);
+            upBtn.innerHTML = '&#9650;';
+
+            const downBtn = document.createElement('button');
+            downBtn.type = 'button';
+            downBtn.className = 'mobile-timer-btn mobile-timer-down';
+            downBtn.setAttribute('aria-label', 'Decrease ' + spec.label);
+            downBtn.innerHTML = '&#9660;';
+
+            const unitLbl = document.createElement('span');
+            unitLbl.className = 'mobile-timer-unit';
+            unitLbl.textContent = spec.label;
+
+            function stepValue(delta) {
+                if (state.running) {
+                    state.running = false;
+                    state.endTimeMs = 0;
+                    stopTick();
+                }
+                let cur = parseInt(inp.value, 10);
+                if (isNaN(cur)) cur = 0;
+                let next = cur + delta;
+                if (spec.wrap) {
+                    if (next > spec.max) next = spec.min;
+                    if (next < spec.min) next = spec.max;
+                } else {
+                    next = Math.max(spec.min, Math.min(spec.max, next));
+                }
+                inp.value = String(next).padStart(2, '0');
+                state.remainingSec = getInputSeconds();
+                saveState();
+                syncUI(false);
+            }
+
+            function bindHold(btn, delta) {
+                let holdDelay = null;
+                let holdRepeat = null;
+                function stopHold() {
+                    if (holdDelay) { clearTimeout(holdDelay); holdDelay = null; }
+                    if (holdRepeat) { clearInterval(holdRepeat); holdRepeat = null; }
+                }
+                btn.addEventListener('pointerdown', function(ev) {
+                    ev.preventDefault();
+                    stepValue(delta);
+                    stopHold();
+                    holdDelay = setTimeout(function() {
+                        holdRepeat = setInterval(function() { stepValue(delta); }, 110);
+                    }, 360);
+                });
+                btn.addEventListener('pointerup', stopHold);
+                btn.addEventListener('pointerleave', stopHold);
+                btn.addEventListener('pointercancel', stopHold);
+            }
+
+            bindHold(upBtn, 1);
+            bindHold(downBtn, -1);
+
+            inp.addEventListener('input', function() {
+                if (!state.running) {
+                    state.remainingSec = getInputSeconds();
+                    saveState();
+                    syncUI(false);
+                }
+            });
+
+            inp.parentNode.insertBefore(box, inp);
+            box.appendChild(upBtn);
+            box.appendChild(inp);
+            box.appendChild(downBtn);
+            box.appendChild(unitLbl);
+        });
+    }
+
+    function bindUI() {
+        const panel = document.getElementById('tasbeehPanelTimer');
+        if (!panel || panel.dataset.awTimerBound === '1') {
+            syncUI(false);
+            return;
+        }
+        panel.dataset.awTimerBound = '1';
+        attachPanelSteppers(panel);
+
+        const tabsWrap = document.getElementById('tasbeehModeTabs');
+        if (tabsWrap) {
+            tabsWrap.addEventListener('click', function(ev) {
+                const btn = ev.target && ev.target.closest ? ev.target.closest('.aw-tb-tab-btn') : null;
+                if (!btn) return;
+                switchTab(btn.getAttribute('data-tb-tab'));
+            });
+        }
+
+        panel.querySelectorAll('.aw-tb-preset-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                unlockAudioOnTap();
+                stopDuroodAudio();
+                const sec = parseInt(btn.getAttribute('data-sec'), 10) || 60;
+                state.running = false;
+                state.endTimeMs = 0;
+                stopTick();
+                state.remainingSec = sec;
+                state.lastPresetSec = sec;
+                setInputSeconds(sec);
+                saveState();
+                syncUI(false);
+            });
+        });
+
+        const startBtn = document.getElementById('tbTimerStartBtn');
+        const resetBtn = document.getElementById('tbTimerResetBtn');
+        if (startBtn) startBtn.addEventListener('click', startOrPause);
+        if (resetBtn) resetBtn.addEventListener('click', resetTimer);
+
+        if (state.remainingSec > 0) {
+            setInputSeconds(state.remainingSec);
+        }
+        switchTab(activeTab);
+        syncUI(false);
+    }
+
+    function openTasbeehOnTimerTab(presetSec) {
+        if (typeof window.__awEnsureTasbeehModal === 'function') {
+            window.__awEnsureTasbeehModal();
+        }
+        bindUI();
+        if (typeof presetSec === 'number' && presetSec > 0 && !state.running) {
+            state.remainingSec = presetSec;
+            state.lastPresetSec = presetSec;
+            setInputSeconds(presetSec);
+            saveState();
+        }
+        switchTab('timer');
+
+        const modal = document.getElementById('tasbeehModal');
+        const box = document.getElementById('tasbeehContentBox');
+        const minBar = document.getElementById('tasbeehMinimized');
+        if (!modal) return;
+        if (minBar) minBar.style.display = 'none';
+
+        if (!modal.classList.contains('show')) {
+            modal.classList.add('aw-tasbeeh-dock-full', 'show');
+            if (box) {
+                box.style.left = '';
+                box.style.top = '';
+                box.style.transform = '';
+            }
+            if (typeof window.awraadSyncTasbeehDockState === 'function') {
+                window.awraadSyncTasbeehDockState();
+            }
+        }
+        syncUI(false);
+    }
+
+    window.__awZikrTimer = {
+        bindUI: bindUI,
+        switchTab: switchTab,
+        openTimer: openTasbeehOnTimerTab,
+        syncUI: syncUI
+    };
+    window.awraadOpenTasbeehTimer = openTasbeehOnTimerTab;
+
+    document.addEventListener('click', function(ev) {
+        const btn = ev.target && ev.target.closest ? ev.target.closest('.aw-open-zikr-timer-btn') : null;
+        if (!btn) return;
+        ev.preventDefault();
+        openTasbeehOnTimerTab();
+    });
+
+    document.addEventListener('visibilitychange', function() {
+        if (!document.hidden && state.running) handleTick();
+    });
+
+    function bootZikrTimer() {
+        loadState();
+        if (state.running) {
+            startTick();
+        }
+        bindUI();
+        syncUI(false);
+    }
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initTimer);
+        document.addEventListener('DOMContentLoaded', bootZikrTimer);
     } else {
-        initTimer();
+        bootZikrTimer();
     }
 })();
 
