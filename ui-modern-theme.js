@@ -3590,3 +3590,541 @@ function getSequencePaletteIndex(now) {
   }, true);
 })();
 /* === AW_DOCK_TASBEEH_FULL_V1_END === */
+
+/* === AW_TV_DPAD_NAV_V1_START === */
+(function () {
+  if (window.__awTvDpadNavLoaded) return;
+  window.__awTvDpadNavLoaded = true;
+
+  var OVERLAY_SPECS = [
+    { sel: '#navWarningModal', openCls: 'show' },
+    { sel: '#resetAllConfirmModal', openCls: 'show' },
+    { sel: '.hijri-stepper-modal', openCls: 'show' },
+    { sel: '.pt-submodal', openCls: 'show' },
+    { sel: '.palette-modal', openCls: 'show' },
+    { sel: '#awDockAwraadModal', openCls: 'show' },
+    { sel: '#quickSearchModal', openCls: 'show' },
+    { sel: '#bookmarksModal', openCls: 'show' },
+    { sel: '#settingsModal', openCls: 'show' },
+    { sel: '#eventsModal', openCls: 'show' },
+    { sel: '#prayerTimesModal', openCls: 'show' },
+    { sel: '#tasbeehModal', openCls: 'show' },
+    { sel: '.ux-modal', openCls: 'show' },
+    { sel: '#awraadShortcutFlyout', openCls: 'open' },
+    { sel: '#awraadShortcutRail', openCls: 'open' },
+    { sel: '#awraadSideDrawer', openCls: 'open' },
+    { sel: '#autoScrollBar', openCls: 'show' }
+  ];
+
+  var FOCUSABLE_SEL = [
+    'a[href]',
+    'button',
+    'input:not([type="hidden"])',
+    'select',
+    'textarea',
+    '[role="button"]',
+    '.nav-card',
+    '.sub-nav-card',
+    '.bashair-nav-card',
+    '.bookmark-item-card',
+    '.search-result-item',
+    '.cal-day-cell',
+    '.aw-palette-chip',
+    '.pt-check-item',
+    '.aw-dock-awraad-row',
+    '.continue-reading-card',
+    '.yaad-app-chip',
+    '.yaad-clip-item',
+    '.aw-lang-pill',
+    '.settings-nav-row',
+    '#tasbeehMinimized'
+  ].join(', ');
+
+  var lastOverlayScope = null;
+  var focusReturnStack = [];
+  var syncTimer = null;
+
+  function setContainerInert(el, isInert) {
+    if (!el) return;
+    try { el.inert = isInert; } catch (e) {}
+    if (isInert) {
+      el.setAttribute('aria-hidden', 'true');
+      el.setAttribute('data-aw-inert', '1');
+    } else {
+      el.removeAttribute('aria-hidden');
+      el.removeAttribute('data-aw-inert');
+    }
+  }
+
+  function syncOverlayInertState() {
+    for (var i = 0; i < OVERLAY_SPECS.length; i++) {
+      var spec = OVERLAY_SPECS[i];
+      var nodes = document.querySelectorAll(spec.sel);
+      for (var j = 0; j < nodes.length; j++) {
+        var el = nodes[j];
+        var isOpen = el.classList.contains(spec.openCls);
+        setContainerInert(el, !isOpen);
+      }
+    }
+    var subs = document.querySelectorAll('#awraadSideDrawer .drawer-submenu');
+    for (var k = 0; k < subs.length; k++) {
+      setContainerInert(subs[k], !subs[k].classList.contains('open'));
+    }
+  }
+
+  function isElementVisible(el) {
+    if (!el || !el.isConnected) return false;
+    if (el.disabled || el.getAttribute('aria-disabled') === 'true') return false;
+    if (el.closest('[data-aw-inert="1"], [inert], [aria-hidden="true"]')) return false;
+    var cs;
+    try { cs = window.getComputedStyle(el); } catch (e) { return false; }
+    if (!cs || cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) <= 0.05) return false;
+    if (cs.pointerEvents === 'none') return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 2 && r.height > 2;
+  }
+
+  function getActiveScope() {
+    for (var i = 0; i < OVERLAY_SPECS.length; i++) {
+      var spec = OVERLAY_SPECS[i];
+      if (spec.sel === '#autoScrollBar') continue;
+      var nodes = document.querySelectorAll(spec.sel + '.' + spec.openCls);
+      for (var j = nodes.length - 1; j >= 0; j--) {
+        var el = nodes[j];
+        if (el.id === 'tasbeehModal' && el.classList.contains('tasbeeh-compact') && !el.classList.contains('aw-tasbeeh-dock-full')) {
+          if (document.activeElement && el.contains(document.activeElement)) return el;
+          continue;
+        }
+        if (isElementVisible(el)) return el;
+      }
+    }
+    return document.body;
+  }
+
+  function getFocusableList(scope) {
+    if (!scope) return [];
+    var raw = scope.querySelectorAll(FOCUSABLE_SEL);
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var el = raw[i];
+      if (!isElementVisible(el)) continue;
+      var tag = el.tagName;
+      if (tag !== 'A' && tag !== 'BUTTON' && tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'TEXTAREA') {
+        if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+      } else if (el.getAttribute('tabindex') === '-1') {
+        continue;
+      }
+      out.push(el);
+    }
+    return out;
+  }
+
+  function findScrollableContainer(el, scope) {
+    var cur = el;
+    while (cur && cur !== document.body && cur !== document.documentElement) {
+      if (scope && scope !== document.body && !scope.contains(cur)) break;
+      try {
+        var cs = window.getComputedStyle(cur);
+        var oy = cs.overflowY;
+        if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && cur.scrollHeight > cur.clientHeight + 8) {
+          return cur;
+        }
+      } catch (e) {}
+      if (cur === scope) break;
+      cur = cur.parentElement;
+    }
+    if (scope && scope !== document.body) {
+      var bodyCandidate = scope.querySelector('.drawer-body, .settings-body, .ux-modal-body, .prayer-body, .events-body, .aw-dock-awraad-list, .yaad-installed-list');
+      if (bodyCandidate && bodyCandidate.scrollHeight > bodyCandidate.clientHeight + 8) return bodyCandidate;
+      return scope;
+    }
+    return document.scrollingElement || document.documentElement;
+  }
+
+  function canScrollDir(scroller, dir) {
+    if (!scroller) return false;
+    var isDoc = (scroller === document.scrollingElement || scroller === document.documentElement || scroller === document.body);
+    var top = isDoc ? (window.pageYOffset || document.documentElement.scrollTop || 0) : scroller.scrollTop;
+    var maxScroll = isDoc
+      ? Math.max(0, (document.documentElement.scrollHeight || 0) - window.innerHeight)
+      : Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+    if (dir === 'down') return top < maxScroll - 6;
+    if (dir === 'up') return top > 6;
+    return false;
+  }
+
+  function scrollByStep(scroller, dir) {
+    var isDoc = (scroller === document.scrollingElement || scroller === document.documentElement || scroller === document.body);
+    var step = Math.round((isDoc ? window.innerHeight : scroller.clientHeight) * 0.45);
+    var delta = dir === 'down' ? step : -step;
+    try {
+      if (isDoc) {
+        window.scrollBy({ top: delta, behavior: 'smooth' });
+      } else {
+        scroller.scrollBy({ top: delta, behavior: 'smooth' });
+      }
+    } catch (e) {
+      if (isDoc) window.scrollBy(0, delta);
+      else scroller.scrollTop += delta;
+    }
+  }
+
+  function scrollElementIntoViewSafe(el) {
+    if (!el) return;
+    try {
+      if (el.closest('#injected-app-navbar, #awraadBottomDock, .awraad-bottom-dock')) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+    } catch (e) {
+      try { el.scrollIntoView(false); } catch (e2) {}
+    }
+  }
+
+  function focusEl(el) {
+    if (!el) return false;
+    try {
+      el.focus({ preventScroll: true });
+    } catch (e) {
+      try { el.focus(); } catch (e2) {}
+    }
+    scrollElementIntoViewSafe(el);
+    return true;
+  }
+
+  function findBestCandidate(current, dir, candidates) {
+    var curRect = current.getBoundingClientRect();
+    var cx = curRect.left + curRect.width / 2;
+    var cy = curRect.top + curRect.height / 2;
+
+    var best = null;
+    var bestScore = Infinity;
+
+    for (var i = 0; i < candidates.length; i++) {
+      var cand = candidates[i];
+      if (cand === current) continue;
+
+      var r = cand.getBoundingClientRect();
+      var rx = r.left + r.width / 2;
+      var ry = r.top + r.height / 2;
+
+      // Avoid bouncing between a card and its own descendant unless moving sideways to an inner action button
+      if (cand.contains(current)) continue;
+      if (current.contains(cand)) {
+        if (dir !== 'left' && dir !== 'right') continue;
+      }
+
+      var dPrimary = 0;
+      var dCross = 0;
+      var centerOffset = 0;
+
+      if (dir === 'up') {
+        if (!(r.bottom <= curRect.top + 8 || (r.top < curRect.top - 4 && ry < cy - 4))) continue;
+        dPrimary = Math.max(0, curRect.top - r.bottom);
+        var overlapX = Math.min(curRect.right, r.right) - Math.max(curRect.left, r.left);
+        dCross = overlapX > 0 ? 0 : Math.min(Math.abs(curRect.left - r.right), Math.abs(r.left - curRect.right));
+        centerOffset = Math.abs(cx - rx);
+      } else if (dir === 'down') {
+        if (!(r.top >= curRect.bottom - 8 || (r.bottom > curRect.bottom + 4 && ry > cy + 4))) continue;
+        dPrimary = Math.max(0, r.top - curRect.bottom);
+        var overlapX2 = Math.min(curRect.right, r.right) - Math.max(curRect.left, r.left);
+        dCross = overlapX2 > 0 ? 0 : Math.min(Math.abs(curRect.left - r.right), Math.abs(r.left - curRect.right));
+        centerOffset = Math.abs(cx - rx);
+      } else if (dir === 'left') {
+        if (!(r.right <= curRect.left + 8 || (r.left < curRect.left - 4 && rx < cx - 4))) continue;
+        dPrimary = Math.max(0, curRect.left - r.right);
+        var overlapY = Math.min(curRect.bottom, r.bottom) - Math.max(curRect.top, r.top);
+        dCross = overlapY > 0 ? 0 : Math.min(Math.abs(curRect.top - r.bottom), Math.abs(r.top - curRect.bottom));
+        centerOffset = Math.abs(cy - ry);
+      } else if (dir === 'right') {
+        if (!(r.left >= curRect.right - 8 || (r.right > curRect.right + 4 && rx > cx + 4))) continue;
+        dPrimary = Math.max(0, r.left - curRect.right);
+        var overlapY2 = Math.min(curRect.bottom, r.bottom) - Math.max(curRect.top, r.top);
+        dCross = overlapY2 > 0 ? 0 : Math.min(Math.abs(curRect.top - r.bottom), Math.abs(r.top - curRect.bottom));
+        centerOffset = Math.abs(cy - ry);
+      }
+
+      var score = dPrimary + dCross * 2.8 + centerOffset * 0.22;
+      if (score < bestScore) {
+        bestScore = score;
+        best = cand;
+      }
+    }
+    return best;
+  }
+
+  function handleScopeTransition() {
+    syncOverlayInertState();
+    var scope = getActiveScope();
+    if (scope === lastOverlayScope) return;
+
+    var prevScope = lastOverlayScope;
+    lastOverlayScope = scope;
+
+    if (scope !== document.body) {
+      if (prevScope === document.body && document.activeElement && document.activeElement !== document.body) {
+        focusReturnStack.push(document.activeElement);
+      }
+      if (document.body.classList.contains('aw-tv-dpad-active')) {
+        setTimeout(function () {
+          var list = getFocusableList(scope);
+          var firstNonInput = null;
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].tagName !== 'INPUT' && list[i].tagName !== 'TEXTAREA') {
+              firstNonInput = list[i];
+              break;
+            }
+          }
+          if (firstNonInput) focusEl(firstNonInput);
+          else if (list.length) focusEl(list[0]);
+        }, 70);
+      }
+    } else if (prevScope && prevScope !== document.body && document.body.classList.contains('aw-tv-dpad-active')) {
+      setTimeout(function () {
+        while (focusReturnStack.length) {
+          var prevEl = focusReturnStack.pop();
+          if (isElementVisible(prevEl)) {
+            focusEl(prevEl);
+            return;
+          }
+        }
+        var list = getFocusableList(document.body);
+        if (list.length) focusEl(list[0]);
+      }, 70);
+    }
+  }
+
+  function closeTopOverlayForTvBack() {
+    var active = document.activeElement;
+    // 1. If focused inside an open drawer submenu, collapse submenu & return focus to its toggle
+    if (active && active.closest) {
+      var openSub = active.closest('#awraadSideDrawer .drawer-submenu.open');
+      if (openSub && openSub.id) {
+        var tog = document.querySelector('#awraadSideDrawer .drawer-submenu-toggle[data-target="' + openSub.id + '"]');
+        openSub.classList.remove('open');
+        if (tog) tog.classList.remove('active');
+        syncOverlayInertState();
+        if (tog) focusEl(tog);
+        return true;
+      }
+    }
+
+    // 2. Close active top-most modal / overlay / drawer
+    var scope = getActiveScope();
+    if (scope && scope !== document.body) {
+      if (scope.id === 'awraadSideDrawer' && typeof window.awraadCloseDrawer === 'function') {
+        window.awraadCloseDrawer();
+        handleScopeTransition();
+        return true;
+      }
+      if ((scope.id === 'awraadShortcutRail' || scope.id === 'awraadShortcutFlyout') && typeof window.awraadCloseShortcutRail === 'function') {
+        window.awraadCloseShortcutRail();
+        handleScopeTransition();
+        return true;
+      }
+      var closeBtn = scope.querySelector('.settings-close-btn, .prayer-close-btn, .events-close-btn, .ux-modal-close, .aw-dock-popup-close, #closeTasbeehBtn, #closeDrawerBtn, [data-close-modal]');
+      if (closeBtn) {
+        closeBtn.click();
+        setTimeout(handleScopeTransition, 50);
+        return true;
+      }
+      scope.classList.remove('show', 'open', 'aw-tasbeeh-dock-full');
+      handleScopeTransition();
+      return true;
+    }
+    return false;
+  }
+
+  function mapKeyToDir(e) {
+    var k = e.key || '';
+    var kc = e.keyCode || 0;
+    if (k === 'ArrowUp' || k === 'Up' || kc === 38 || kc === 19) return 'up';
+    if (k === 'ArrowDown' || k === 'Down' || kc === 40 || kc === 20) return 'down';
+    if (k === 'ArrowLeft' || k === 'Left' || kc === 37 || kc === 21) return 'left';
+    if (k === 'ArrowRight' || k === 'Right' || kc === 39 || kc === 22) return 'right';
+    return null;
+  }
+
+  // Turn off TV focus outline on touch/mouse interaction so mobile stays spotless
+  window.addEventListener('pointerdown', function (e) {
+    if (e && (e.pointerType === 'touch' || e.pointerType === 'mouse')) {
+      document.body.classList.remove('aw-tv-dpad-active');
+    }
+  }, { passive: true });
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key || '';
+    var kc = e.keyCode || 0;
+    var dir = mapKeyToDir(e);
+    var isSelectKey = (k === 'Enter' || k === 'NumpadEnter' || k === 'Accept' || kc === 13 || kc === 23);
+    var isBackKey = (k === 'Escape' || k === 'BrowserBack' || k === 'GoBack' || kc === 27 || kc === 461 || kc === 10009);
+    var isMenuKey = (k === 'ContextMenu' || kc === 82);
+
+    if (!dir && !isSelectKey && !isBackKey && !isMenuKey) return;
+
+    document.body.classList.add('aw-tv-dpad-active');
+    syncOverlayInertState();
+
+    var active = document.activeElement;
+    var activeTag = active ? active.tagName : '';
+    var activeType = (activeTag === 'INPUT' && active.type) ? active.type.toLowerCase() : '';
+    var isTextInput = (activeTag === 'TEXTAREA' || (activeTag === 'INPUT' && ['text', 'search', 'number', 'email', 'url', 'tel', 'password'].indexOf(activeType) !== -1));
+    var isRangeInput = (activeTag === 'INPUT' && activeType === 'range');
+
+    if (isMenuKey) {
+      e.preventDefault();
+      var drawer = document.getElementById('awraadSideDrawer');
+      if (drawer && drawer.classList.contains('open')) {
+        if (typeof window.awraadCloseDrawer === 'function') window.awraadCloseDrawer();
+      } else if (typeof window.awraadOpenDrawer === 'function') {
+        window.awraadOpenDrawer();
+      }
+      setTimeout(handleScopeTransition, 50);
+      return;
+    }
+
+    if (isBackKey) {
+      if (isTextInput) {
+        active.blur();
+      }
+      if (closeTopOverlayForTvBack()) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      return;
+    }
+
+    if (isSelectKey) {
+      if (!active || active === document.body) {
+        var initList = getFocusableList(getActiveScope());
+        if (initList.length) {
+          e.preventDefault();
+          focusEl(initList[0]);
+        }
+        return;
+      }
+      // Allow native Enter on <select>, <textarea>, <input type=text>, <a>, <button>
+      if (activeTag === 'SELECT' || activeTag === 'TEXTAREA' || isTextInput) return;
+      if (activeTag === 'INPUT' && (activeType === 'checkbox' || activeType === 'radio')) {
+        e.preventDefault();
+        active.click();
+        return;
+      }
+      if (activeTag !== 'A' && activeTag !== 'BUTTON') {
+        e.preventDefault();
+        active.click();
+        setTimeout(handleScopeTransition, 60);
+      } else {
+        // After clicking a drawer toggle or bookmark delete, recover focus if target disappeared
+        setTimeout(function () {
+          syncOverlayInertState();
+          if (!document.activeElement || document.activeElement === document.body || !isElementVisible(document.activeElement)) {
+            var sc = getActiveScope();
+            var list = getFocusableList(sc);
+            if (list.length) focusEl(list[0]);
+          }
+        }, 90);
+      }
+      return;
+    }
+
+    // Directional D-Pad Handling
+    if (isRangeInput && (dir === 'left' || dir === 'right')) {
+      return; // Let Left/Right adjust slider smoothly; Up/Down exits slider!
+    }
+    if (isTextInput && (dir === 'left' || dir === 'right')) {
+      return; // Let Left/Right move text cursor; Up/Down exits search input!
+    }
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    var scope = getActiveScope();
+    var candidates = getFocusableList(scope);
+    if (!candidates.length) {
+      var scrollerOnly = findScrollableContainer(active || scope, scope);
+      if (dir === 'up' || dir === 'down') scrollByStep(scrollerOnly, dir);
+      return;
+    }
+
+    if (!active || active === document.body || !scope.contains(active) || !isElementVisible(active)) {
+      // Pick first visible item currently inside viewport, fallback to first candidate
+      var vh = window.innerHeight || 720;
+      var inView = null;
+      for (var i = 0; i < candidates.length; i++) {
+        var rr = candidates[i].getBoundingClientRect();
+        if (rr.top >= 0 && rr.bottom <= vh) { inView = candidates[i]; break; }
+      }
+      focusEl(inView || candidates[0]);
+      return;
+    }
+
+    var next = findBestCandidate(active, dir, candidates);
+    var scroller = findScrollableContainer(active, scope);
+
+    if ((dir === 'down' || dir === 'up') && canScrollDir(scroller, dir)) {
+      if (!next) {
+        scrollByStep(scroller, dir);
+        return;
+      }
+      var curR = active.getBoundingClientRect();
+      var nextR = next.getBoundingClientRect();
+      var gap = dir === 'down' ? (nextR.top - curR.bottom) : (curR.top - nextR.bottom);
+      var isFromTopNav = Boolean(active.closest('#injected-app-navbar'));
+      var isFromDock = Boolean(active.closest('#awraadBottomDock, .awraad-bottom-dock'));
+      // On long reading pages with no nearby links, scroll first instead of jumping straight across entire screen
+      if (!isFromTopNav && !isFromDock && gap > (window.innerHeight * 0.68)) {
+        scrollByStep(scroller, dir);
+        return;
+      }
+      if (isFromTopNav && dir === 'down' && next.closest('#awraadBottomDock, .awraad-bottom-dock')) {
+        scrollByStep(scroller, dir);
+        return;
+      }
+      if (isFromDock && dir === 'up' && next.closest('#injected-app-navbar')) {
+        scrollByStep(scroller, dir);
+        return;
+      }
+    }
+
+    if (next) {
+      focusEl(next);
+      return;
+    }
+
+    // Fallback: if moving up/down in a list/drawer and no direct candidate, step sequentially in DOM order
+    if (dir === 'down' || dir === 'up') {
+      var idx = candidates.indexOf(active);
+      if (idx !== -1) {
+        var stepIdx = dir === 'down' ? idx + 1 : idx - 1;
+        if (stepIdx >= 0 && stepIdx < candidates.length) {
+          focusEl(candidates[stepIdx]);
+        }
+      }
+    }
+  }, true);
+
+  function scheduleSync() {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(handleScopeTransition, 45);
+  }
+
+  function bootTvNav() {
+    syncOverlayInertState();
+    lastOverlayScope = getActiveScope();
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      var mo = new MutationObserver(scheduleSync);
+      mo.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class', 'style']
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootTvNav);
+  } else {
+    bootTvNav();
+  }
+})();
+/* === AW_TV_DPAD_NAV_V1_END === */

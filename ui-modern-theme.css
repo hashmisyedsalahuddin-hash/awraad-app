@@ -3070,3 +3070,252 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   }
 }
 /* === AW_DOCK_TASBEEH_FULL_CSS_V1_END === */
+
+/* === AW_RESPONSIVE_NAV_AND_TV_DPAD_V1_START === */
+@media screen {
+  /* =========================================================================
+     1. AUTO-ADJUSTING NAV CARDS & GRIDS (MOBILE, TABLET, DESKTOP & SMART TV)
+     ========================================================================= */
+  .index-nav-grid,
+  .shijra-grid,
+  .bashair-default-grid,
+  .names-grid {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    align-items: stretch !important;
+  }
+
+  .index-nav-grid > *,
+  .shijra-grid > *,
+  .bashair-default-grid > *,
+  .names-grid > * {
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .nav-card,
+  .sub-nav-card,
+  .bashair-nav-card {
+    height: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Small Mobile Phones (<= 479px) */
+  @media (max-width: 479px) {
+    .index-nav-grid,
+    .bashair-default-grid {
+      grid-template-columns: 1fr !important;
+      gap: 12px !important;
+    }
+    .shijra-grid {
+      grid-template-columns: 1fr !important;
+      gap: 10px !important;
+    }
+    .nav-card,
+    .bashair-nav-card {
+      padding: 16px 12px !important;
+      font-size: clamp(20px, 5.5vw, 24px) !important;
+    }
+    .nav-card .urdu-sub,
+    .bashair-nav-sub {
+      font-size: clamp(14px, 3.8vw, 17px) !important;
+    }
+    .sub-nav-card {
+      padding: 12px 10px !important;
+      font-size: clamp(18px, 4.7vw, 20px) !important;
+    }
+  }
+
+  /* Large Mobile / Phablets (480px - 767px) */
+  @media (min-width: 480px) and (max-width: 767px) {
+    .index-nav-grid,
+    .bashair-default-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+      gap: 14px !important;
+    }
+    .shijra-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 11px !important;
+    }
+    .nav-card,
+    .bashair-nav-card {
+      padding: 18px 14px !important;
+      font-size: clamp(21px, 3.6vw, 25px) !important;
+    }
+    .nav-card .urdu-sub,
+    .bashair-nav-sub {
+      font-size: clamp(15px, 2.7vw, 18px) !important;
+    }
+    .sub-nav-card {
+      padding: 13px 10px !important;
+      font-size: clamp(18px, 3.2vw, 21px) !important;
+    }
+  }
+
+  /* Tablets & Landscape Phones (768px - 1199px) */
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .continuous-frame,
+    body.awraad-modern-ui .continuous-frame {
+      max-width: min(94vw, 1060px) !important;
+    }
+    .index-nav-grid,
+    .bashair-default-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+      gap: 18px !important;
+    }
+    .shijra-grid {
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)) !important;
+      gap: 14px !important;
+    }
+    .names-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 12px !important;
+    }
+    .nav-card,
+    .bashair-nav-card {
+      padding: 22px 16px !important;
+      font-size: clamp(23px, 2.4vw, 27px) !important;
+      min-height: 104px;
+    }
+    .nav-card .urdu-sub,
+    .bashair-nav-sub {
+      font-size: clamp(16px, 1.8vw, 19px) !important;
+    }
+    .sub-nav-card {
+      padding: 16px 12px !important;
+      font-size: clamp(19px, 2.1vw, 22px) !important;
+      min-height: 68px;
+    }
+  }
+
+  /* Smart TV HD / Desktop (1200px - 1749px) */
+  @media (min-width: 1200px) and (max-width: 1749px) {
+    .continuous-frame,
+    body.awraad-modern-ui .continuous-frame {
+      max-width: min(92vw, 1440px) !important;
+    }
+    .index-nav-grid,
+    .bashair-default-grid {
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)) !important;
+      gap: 22px !important;
+    }
+    .shijra-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+      gap: 16px !important;
+    }
+    .names-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      gap: 14px !important;
+    }
+    .nav-card,
+    .bashair-nav-card {
+      padding: 26px 20px !important;
+      font-size: clamp(26px, 2vw, 31px) !important;
+      min-height: 122px;
+    }
+    .nav-card .urdu-sub,
+    .bashair-nav-sub {
+      font-size: clamp(18px, 1.4vw, 22px) !important;
+    }
+    .sub-nav-card {
+      padding: 18px 16px !important;
+      font-size: clamp(21px, 1.65vw, 25px) !important;
+      min-height: 76px;
+    }
+    #awraadBottomDock .awraad-dock-btn {
+      max-width: 148px;
+    }
+  }
+
+  /* Large Smart TV / 4K Displays (>= 1750px) */
+  @media (min-width: 1750px) {
+    .continuous-frame,
+    body.awraad-modern-ui .continuous-frame {
+      max-width: min(90vw, 1760px) !important;
+    }
+    .index-nav-grid,
+    .bashair-default-grid {
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)) !important;
+      gap: 26px !important;
+    }
+    .shijra-grid {
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)) !important;
+      gap: 20px !important;
+    }
+    .names-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+      gap: 16px !important;
+    }
+    .nav-card,
+    .bashair-nav-card {
+      padding: 30px 24px !important;
+      font-size: 33px !important;
+      min-height: 138px;
+    }
+    .nav-card .urdu-sub,
+    .bashair-nav-sub {
+      font-size: 23px !important;
+    }
+    .sub-nav-card {
+      padding: 22px 18px !important;
+      font-size: 26px !important;
+      min-height: 86px;
+    }
+    #awraadBottomDock .awraad-dock-btn {
+      max-width: 172px;
+    }
+  }
+
+  /* =========================================================================
+     2. SMART TV REMOTE / D-PAD HIGH-VISIBILITY FOCUS STYLES (ZERO-STUCK)
+     ========================================================================= */
+  body.aw-tv-dpad-active a:focus,
+  body.aw-tv-dpad-active button:focus,
+  body.aw-tv-dpad-active input:focus,
+  body.aw-tv-dpad-active select:focus,
+  body.aw-tv-dpad-active textarea:focus,
+  body.aw-tv-dpad-active [tabindex]:focus {
+    outline: 3px solid #FFD86B !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.38), 0 8px 22px rgba(0, 0, 0, 0.36) !important;
+    position: relative;
+    z-index: 4;
+  }
+
+  body.aw-tv-dpad-active .nav-card:focus,
+  body.aw-tv-dpad-active .sub-nav-card:focus,
+  body.aw-tv-dpad-active .bashair-nav-card:focus {
+    transform: translateY(-3px) scale(1.02) !important;
+    border-color: #FFD86B !important;
+    transition: transform 0.14s ease, box-shadow 0.14s ease !important;
+  }
+
+  body.aw-tv-dpad-active #awraadSideDrawer .drawer-item:focus,
+  body.aw-tv-dpad-active #awraadSideDrawer .drawer-submenu-toggle:focus,
+  body.aw-tv-dpad-active #awraadSideDrawer .drawer-submenu a:focus,
+  body.aw-tv-dpad-active #awraadSideDrawer .drawer-close-btn:focus {
+    background: rgba(242, 215, 133, 0.22) !important;
+    outline: 2.5px solid #FFD86B !important;
+    outline-offset: -2px !important;
+    border-radius: 10px !important;
+  }
+
+  body.aw-tv-dpad-active #awraadBottomDock .awraad-dock-btn:focus,
+  body.aw-tv-dpad-active #injected-app-navbar .nav-btn:focus {
+    background: rgba(242, 215, 133, 0.22) !important;
+    border-radius: 12px !important;
+    outline: 2.5px solid #FFD86B !important;
+    outline-offset: 1px !important;
+  }
+
+  body.aw-tv-dpad-active .bookmark-item-card:focus,
+  body.aw-tv-dpad-active .search-result-item:focus,
+  body.aw-tv-dpad-active .aw-dock-awraad-row:focus,
+  body.aw-tv-dpad-active .cal-day-cell:focus {
+    outline: 2.5px solid #FFD86B !important;
+    outline-offset: 1px !important;
+    background: rgba(212, 175, 55, 0.16) !important;
+  }
+}
+/* === AW_RESPONSIVE_NAV_AND_TV_DPAD_V1_END === */
