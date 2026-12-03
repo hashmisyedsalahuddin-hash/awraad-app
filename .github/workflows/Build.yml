@@ -2000,8 +2000,6 @@ jobs:
             "import android.content.SharedPreferences;",
             "import android.content.pm.ApplicationInfo;",
             "import android.content.pm.PackageManager;",
-            "import java.util.HashSet;",
-            "import java.util.Set;",
             "import android.content.res.AssetFileDescriptor;",
             "import android.media.AudioAttributes;",
             "import android.media.AudioFocusRequest;",
@@ -3935,12 +3933,21 @@ jobs:
           GRADLE_OK=0
           for ATTEMPT in 1 2 3; do
             echo "▶ Gradle build attempt $ATTEMPT/3..."
-            if ./gradlew assembleDebug; then
+            set +e
+            ( set -o pipefail; ./gradlew assembleDebug 2>&1 | tee /tmp/gradle_build.log )
+            G_RC=$?
+            set -e
+            if [ "$G_RC" -eq 0 ]; then
               GRADLE_OK=1
               break
             fi
-            echo "⚠ Gradle attempt $ATTEMPT failed (Maven 429/network); retrying in 20s..."
-            sleep 20
+            if grep -Eqi "status code 429|Too Many Requests|Could not get resource|Could not GET|Could not HEAD|Read timed out|Connection reset|Connection refused|UnknownHostException|502 Bad Gateway|503 Service Unavailable|504 Gateway Timeout" /tmp/gradle_build.log; then
+              echo "⚠ Transient Maven/network error on attempt $ATTEMPT/3; retrying in 20s..."
+              sleep 20
+            else
+              echo "❌ Non-network Gradle/Java build error detected — failing fast without redundant retries."
+              exit "$G_RC"
+            fi
           done
           [ "$GRADLE_OK" -eq 1 ] || exit 1
           cp app/build/outputs/apk/debug/app-debug.apk "../Awraad-e-Alaviya-Nooriya.apk"
