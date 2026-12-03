@@ -635,7 +635,16 @@ jobs:
               private Button plusBtn;
               private Button minBtn;
               private Button closeBtn;
-              private LinearLayout footerRow;
+              private LinearLayout footerRow, tabRow, timerPanel, timerPresetRow, timerDisplayRow, timerActionRow;
+              private Button tabCounterBtn, tabTimerBtn, timerMinusMinBtn, timerPlusMinBtn, timerStartBtn, timerResetBtn;
+              private final Button[] timerPresetBtns = new Button[5];
+              private static final int[] TIMER_PRESET_SECS = new int[] { 60, 180, 300, 600, 900 };
+              private static final String[] TIMER_PRESET_LABELS = new String[] { "1m", "3m", "5m", "10m", "15m" };
+              private TextView timerDisplayView, timerStatusView;
+              private String activeTab = "counter";
+              private boolean timerRunning = false, timerCompletedBanner = false;
+              private long timerEndTimeMs = 0L, timerCompletedAt = 0L;
+              private int timerRemainingSec = 0, timerLastPresetSec = 300;
               private LinearLayout minimizedPill;
               private View miniExpandView;
               private TextView miniPillText;
@@ -676,15 +685,87 @@ jobs:
               private int allahPlaysLeft = 0;
 
               private final Runnable autoTick = new Runnable() {
-                  @Override
-                  public void run() {
+                  @Override public void run() {
                       if (!autoRunning) return;
                       incrementCounter(false);
-                      if (autoRunning) {
-                          handler.postDelayed(this, Math.max(1000L, intervalSec * 1000L));
-                      }
+                      if (autoRunning) handler.postDelayed(this, Math.max(1000L, intervalSec * 1000L));
                   }
               };
+              private final Runnable timerTick = new Runnable() {
+                  @Override public void run() {
+                      if (!timerRunning) return;
+                      long diff = timerEndTimeMs - System.currentTimeMillis();
+                      int rem = diff > 0L ? (int) Math.ceil(diff / 1000.0) : 0;
+                      if (rem != timerRemainingSec) { timerRemainingSec = rem; refreshLabels(); }
+                      if (rem <= 0) {
+                          timerRunning = false; timerEndTimeMs = 0L; timerRemainingSec = 0;
+                          timerCompletedAt = System.currentTimeMillis(); timerCompletedBanner = true;
+                          applyThemeStyling(); refreshLabels(); persistState();
+                          vibrateShort(220); playTimerAllahThreeTimes(); return;
+                      }
+                      handler.postDelayed(this, 350L);
+                  }
+              };
+              private String formatMMSS(int sec) {
+                  int safe = Math.max(0, sec);
+                  return String.format(java.util.Locale.US, "%02d:%02d", safe / 60, safe % 60);
+              }
+              private void startTimerTick() { handler.removeCallbacks(timerTick); handler.postDelayed(timerTick, 250L); }
+              private void stopTimerTick() { handler.removeCallbacks(timerTick); }
+              private void loadTimerFromPrefs() {
+                  SharedPreferences sp = getSharedPreferences(PREFS, MODE_PRIVATE);
+                  activeTab = "timer".equals(sp.getString("activeTab", "counter")) ? "timer" : "counter";
+                  timerLastPresetSec = Math.max(0, sp.getInt("timerLastPresetSec", 300));
+                  timerCompletedAt = sp.getLong("timerCompletedAt", 0L);
+                  boolean sRun = sp.getBoolean("timerRunning", false);
+                  long sEnd = sp.getLong("timerEndTimeMs", 0L);
+                  int sRem = Math.max(0, sp.getInt("timerRemainingSec", 0));
+                  if (sRun && sEnd > System.currentTimeMillis()) {
+                      timerRunning = true; timerEndTimeMs = sEnd;
+                      timerRemainingSec = Math.max(1, (int) Math.ceil((sEnd - System.currentTimeMillis()) / 1000.0));
+                  } else { timerRunning = false; timerEndTimeMs = 0L; timerRemainingSec = sRun ? 0 : sRem; }
+              }
+              private void applyActiveTabVisibility() {
+                  if (minimized) return;
+                  boolean isT = "timer".equals(activeTab);
+                  if (tapRingBox != null) tapRingBox.setVisibility(isT ? View.GONE : View.VISIBLE);
+                  if (footerRow != null) footerRow.setVisibility(isT ? View.GONE : View.VISIBLE);
+                  if (timerPanel != null) timerPanel.setVisibility(isT ? View.VISIBLE : View.GONE);
+              }
+              private void adjustTimerStep(int dir) {
+                  stopAllahAudio();
+                  if (timerRunning) { stopTimerTick(); timerRunning = false; timerEndTimeMs = 0L; }
+                  timerCompletedBanner = false;
+                  if (dir > 0) timerRemainingSec = timerRemainingSec < 30 ? 30 : (timerRemainingSec < 60 ? 60 : Math.min(59940, timerRemainingSec + 60));
+                  else timerRemainingSec = timerRemainingSec <= 30 ? 0 : (timerRemainingSec <= 60 ? 30 : Math.max(60, timerRemainingSec - 60));
+                  if (timerRemainingSec > 0) timerLastPresetSec = timerRemainingSec;
+                  applyThemeStyling(); refreshLabels(); persistState();
+              }
+              private void toggleTimerStartPause() {
+                  stopAllahAudio(); timerCompletedBanner = false;
+                  if (timerRunning) {
+                      long d = timerEndTimeMs - System.currentTimeMillis();
+                      timerRemainingSec = d > 0L ? (int) Math.ceil(d / 1000.0) : 0;
+                      timerRunning = false; timerEndTimeMs = 0L; stopTimerTick();
+                  } else {
+                      int sec = timerRemainingSec > 0 ? timerRemainingSec : (timerLastPresetSec > 0 ? timerLastPresetSec : 60);
+                      timerLastPresetSec = sec; timerRemainingSec = sec;
+                      timerEndTimeMs = System.currentTimeMillis() + (sec * 1000L);
+                      timerRunning = true; startTimerTick();
+                  }
+                  applyThemeStyling(); refreshLabels(); persistState();
+              }
+              private void resetOverlayTimer() {
+                  stopTimerTick(); stopAllahAudio();
+                  timerRunning = false; timerEndTimeMs = 0L; timerRemainingSec = 0; timerCompletedBanner = false;
+                  applyThemeStyling(); refreshLabels(); persistState();
+              }
+              private void switchOverlayTab(String tab) {
+                  activeTab = "timer".equals(tab) ? "timer" : "counter";
+                  applyActiveTabVisibility(); applyThemeStyling(); applyScaleLayout(); refreshLabels(); persistState();
+                  if (!userDragged && rootView != null) rootView.post(this::snapToDockRightCorner);
+              }
+              private void playTimerAllahThreeTimes() { stopAllahAudio(); allahPlaysLeft = 3; playNextAllahShot(); }
 
               @Override
               public IBinder onBind(Intent intent) {
@@ -775,6 +856,7 @@ jobs:
                   }
                   running = true;
                   loadThemeFromPrefs();
+                  if (rootView == null) loadTimerFromPrefs();
                   if (intent != null) {
                       boolean themeOnly = intent.getBooleanExtra("themeOnly", false);
                       if (!themeOnly) {
@@ -787,13 +869,21 @@ jobs:
                           soundEnabled = intent.getBooleanExtra("soundEnabled", soundEnabled);
                           vibrateEnabled = intent.getBooleanExtra("vibrateEnabled", vibrateEnabled);
                           if (count < target) completionPlayed = false;
+                          if (intent.hasExtra("activeTab")) activeTab = "timer".equals(intent.getStringExtra("activeTab")) ? "timer" : "counter";
+                          if (intent.hasExtra("timerLastPresetSec")) { int lp = intent.getIntExtra("timerLastPresetSec", timerLastPresetSec); if (lp > 0) timerLastPresetSec = lp; }
+                          if (intent.hasExtra("timerRunning") || intent.hasExtra("timerRemainingSec")) {
+                              boolean iR = intent.getBooleanExtra("timerRunning", false); long iE = intent.getLongExtra("timerEndTimeMs", 0L); int iRem = Math.max(0, intent.getIntExtra("timerRemainingSec", 0));
+                              timerCompletedBanner = false;
+                              if (iR && iE > System.currentTimeMillis()) { timerRunning = true; timerEndTimeMs = iE; timerRemainingSec = Math.max(1, (int) Math.ceil((iE - System.currentTimeMillis()) / 1000.0)); }
+                              else { timerRunning = false; timerEndTimeMs = 0L; timerRemainingSec = iR ? 0 : iRem; }
+                          }
                       }
                       readThemeFromIntent(intent);
                   }
                   startAsForeground();
-                  if (rootView == null) {
-                      buildOverlayView();
-                  }
+                  if (rootView == null) { buildOverlayView(); }
+                  if (timerRunning) startTimerTick(); else stopTimerTick();
+                  applyActiveTabVisibility();
                   applyThemeStyling();
                   applyScaleLayout();
                   refreshLabels();
@@ -867,9 +957,24 @@ jobs:
                   if (headerRow != null) {
                       headerRow.setBackground(gradientBg(cHdrStart, cHdrEnd, withAlpha(cBorder, 165), 1f, dp(13)));
                   }
-                  if (titleView != null) {
-                      titleView.setTextColor(cTitle);
+                  if (titleView != null) { titleView.setTextColor(cTitle); }
+                  int cTxt = parseColorSafe(thText, thIsDark ? Color.parseColor("#F3FAF6") : Color.parseColor("#0F2A22"));
+                  boolean isTm = "timer".equals(activeTab);
+                  if (tabRow != null) tabRow.setBackground(gradientBg(withAlpha(cBorder, 32), withAlpha(cBorder, 24), withAlpha(cBorder, 140), 1f, dp(10)));
+                  if (tabCounterBtn != null) { tabCounterBtn.setTextColor(!isTm ? cTapText : cTxt); tabCounterBtn.setBackground(!isTm ? gradientBg(cTapStart, cTapEnd, cBorder, 1f, dp(8)) : null); }
+                  if (tabTimerBtn != null) { tabTimerBtn.setTextColor(isTm ? cTapText : (timerRunning ? cRingAcc : cTxt)); tabTimerBtn.setBackground(isTm ? gradientBg(cTapStart, cTapEnd, cBorder, 1f, dp(8)) : null); }
+                  for (int i = 0; i < timerPresetBtns.length; i++) {
+                      Button pb = timerPresetBtns[i]; if (pb == null) continue;
+                      boolean sel = (!timerRunning && timerRemainingSec == TIMER_PRESET_SECS[i]);
+                      pb.setTextColor(sel ? cTapText : cBtnText);
+                      pb.setBackground(sel ? gradientBg(cTapStart, cTapEnd, cBorder, 1f, dp(8)) : gradientBg(cBtnBg, cBtnBg, withAlpha(cBorder, 175), 1f, dp(8)));
                   }
+                  if (timerMinusMinBtn != null) { timerMinusMinBtn.setTextColor(cBtnText); timerMinusMinBtn.setBackground(gradientBg(cBtnBg, cBtnBg, cBorder, 1f, dp(999))); }
+                  if (timerPlusMinBtn != null) { timerPlusMinBtn.setTextColor(cBtnText); timerPlusMinBtn.setBackground(gradientBg(cBtnBg, cBtnBg, cBorder, 1f, dp(999))); }
+                  if (timerDisplayView != null) timerDisplayView.setTextColor(timerRunning ? cRingAcc : cTxt);
+                  if (timerStatusView != null) timerStatusView.setTextColor(withAlpha(cTxt, 196));
+                  if (timerStartBtn != null) { timerStartBtn.setTextColor(cTapText); timerStartBtn.setBackground(gradientBg(cTapStart, cTapEnd, cBorder, 1.2f, dp(11))); }
+                  if (timerResetBtn != null) { timerResetBtn.setTextColor(cBtnText); timerResetBtn.setBackground(gradientBg(cResetBg, cResetBg, cBorder, 1f, dp(11))); }
 
                   Button[] minis = new Button[] { minusBtn, plusBtn, minBtn, closeBtn };
                   for (int i = 0; i < minis.length; i++) {
@@ -1016,6 +1121,9 @@ jobs:
                   headerRow.addView(minBtn);
                   headerRow.addView(closeBtn);
                   rootView.addView(headerRow);
+                  tabRow = new LinearLayout(this); tabRow.setOrientation(LinearLayout.HORIZONTAL); tabRow.setGravity(Gravity.CENTER_VERTICAL);
+                  tabCounterBtn = makeActionBtn("Tasbeeh"); tabTimerBtn = makeActionBtn("Timer");
+                  tabRow.addView(tabCounterBtn); tabRow.addView(tabTimerBtn); rootView.addView(tabRow);
 
                   // 1.html Circular Progress Ring + Count/Target/TAP Circle (Identical to In-App!)
                   tapRingBox = new android.widget.FrameLayout(this);
@@ -1097,6 +1205,22 @@ jobs:
                   footerRow.addView(autoToggleBtn);
                   footerRow.addView(resetBtn);
                   rootView.addView(footerRow);
+                  timerPanel = new LinearLayout(this); timerPanel.setOrientation(LinearLayout.VERTICAL); timerPanel.setGravity(Gravity.CENTER_HORIZONTAL); timerPanel.setVisibility(View.GONE);
+                  timerPresetRow = new LinearLayout(this); timerPresetRow.setOrientation(LinearLayout.HORIZONTAL); timerPresetRow.setGravity(Gravity.CENTER);
+                  for (int i = 0; i < TIMER_PRESET_SECS.length; i++) {
+                      final int pSec = TIMER_PRESET_SECS[i]; Button pb = makeActionBtn(TIMER_PRESET_LABELS[i]);
+                      pb.setOnClickListener(v -> { stopTimerTick(); stopAllahAudio(); timerRunning = false; timerEndTimeMs = 0L; timerRemainingSec = pSec; timerLastPresetSec = pSec; timerCompletedBanner = false; applyThemeStyling(); refreshLabels(); persistState(); });
+                      timerPresetBtns[i] = pb; timerPresetRow.addView(pb);
+                  }
+                  timerPanel.addView(timerPresetRow);
+                  timerDisplayRow = new LinearLayout(this); timerDisplayRow.setOrientation(LinearLayout.HORIZONTAL); timerDisplayRow.setGravity(Gravity.CENTER_VERTICAL);
+                  timerMinusMinBtn = makeMiniBtn("−"); timerDisplayView = new TextView(this); timerDisplayView.setTypeface(Typeface.DEFAULT_BOLD); timerDisplayView.setGravity(Gravity.CENTER); timerDisplayView.setSingleLine(true); timerDisplayView.setIncludeFontPadding(false); timerPlusMinBtn = makeMiniBtn("+");
+                  timerDisplayRow.addView(timerMinusMinBtn); timerDisplayRow.addView(timerDisplayView); timerDisplayRow.addView(timerPlusMinBtn); timerPanel.addView(timerDisplayRow);
+                  timerStatusView = new TextView(this); timerStatusView.setGravity(Gravity.CENTER); timerStatusView.setSingleLine(true); timerStatusView.setEllipsize(android.text.TextUtils.TruncateAt.END); timerStatusView.setIncludeFontPadding(false); timerPanel.addView(timerStatusView);
+                  timerActionRow = new LinearLayout(this); timerActionRow.setOrientation(LinearLayout.HORIZONTAL); timerActionRow.setGravity(Gravity.CENTER);
+                  timerStartBtn = makeActionBtn("Start"); timerResetBtn = makeActionBtn("Reset");
+                  timerActionRow.addView(timerStartBtn); timerActionRow.addView(timerResetBtn); timerPanel.addView(timerActionRow);
+                  rootView.addView(timerPanel);
 
                   minimizedPill = new LinearLayout(this);
                   minimizedPill.setOrientation(LinearLayout.HORIZONTAL);
@@ -1163,7 +1287,13 @@ jobs:
                       LinearLayout.LayoutParams.WRAP_CONTENT,
                       LinearLayout.LayoutParams.WRAP_CONTENT
                   ));
-
+                  tabCounterBtn.setOnClickListener(v -> switchOverlayTab("counter"));
+                  tabTimerBtn.setOnClickListener(v -> switchOverlayTab("timer"));
+                  timerMinusMinBtn.setOnClickListener(v -> adjustTimerStep(-1));
+                  timerPlusMinBtn.setOnClickListener(v -> adjustTimerStep(1));
+                  timerStartBtn.setOnClickListener(v -> toggleTimerStartPause());
+                  timerResetBtn.setOnClickListener(v -> resetOverlayTimer());
+                  applyActiveTabVisibility();
                   applyThemeStyling();
 
                   int layoutType = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
@@ -1198,6 +1328,7 @@ jobs:
                   minimizedPill.setOnClickListener(v -> setMinimizedState(false));
                   closeBtn.setOnClickListener(v -> {
                       stopAuto();
+                      stopTimerTick();
                       stopAllahAudio();
                       persistState();
                       stopSelf();
@@ -1302,8 +1433,10 @@ jobs:
                       int prevW = rootView.getWidth() > 0 ? rootView.getWidth() : (params != null ? params.width : dp(186));
                       int prevH = rootView.getHeight() > 0 ? rootView.getHeight() : dp(235);
                       if (headerRow != null) headerRow.setVisibility(View.GONE);
+                      if (tabRow != null) tabRow.setVisibility(View.GONE);
                       if (tapRingBox != null) tapRingBox.setVisibility(View.GONE);
                       if (footerRow != null) footerRow.setVisibility(View.GONE);
+                      if (timerPanel != null) timerPanel.setVisibility(View.GONE);
                       if (minimizedPill != null) minimizedPill.setVisibility(View.VISIBLE);
                       rootView.setPadding(0, 0, 0, 0);
                       rootView.setBackground(null);
@@ -1332,8 +1465,8 @@ jobs:
                   } else {
                       if (minimizedPill != null) minimizedPill.setVisibility(View.GONE);
                       if (headerRow != null) headerRow.setVisibility(View.VISIBLE);
-                      if (tapRingBox != null) tapRingBox.setVisibility(View.VISIBLE);
-                      if (footerRow != null) footerRow.setVisibility(View.VISIBLE);
+                      if (tabRow != null) tabRow.setVisibility(View.VISIBLE);
+                      applyActiveTabVisibility();
                       applyThemeStyling();
                       applyScaleLayout();
                       refreshLabels();
@@ -1448,6 +1581,27 @@ jobs:
                   resetBtn.setSingleLine(true);
                   resetBtn.setGravity(Gravity.CENTER);
                   resetBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(11.5f, 12.5f * s));
+                  if (tabRow != null) {
+                      LinearLayout.LayoutParams trLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT); trLp.setMargins(0, 0, 0, dp(6f * s)); tabRow.setLayoutParams(trLp);
+                      int tp = dp(2f * s); tabRow.setPadding(tp, tp, tp, tp); int tv = dp(Math.max(4f, 4.5f * s));
+                      LinearLayout.LayoutParams t1 = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f); t1.setMargins(0, 0, dp(2), 0); tabCounterBtn.setLayoutParams(t1); tabCounterBtn.setPadding(dp(2), tv, dp(2), tv); tabCounterBtn.setSingleLine(true); tabCounterBtn.setGravity(Gravity.CENTER); tabCounterBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(10f, 11f * s));
+                      tabTimerBtn.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)); tabTimerBtn.setPadding(dp(2), tv, dp(2), tv); tabTimerBtn.setSingleLine(true); tabTimerBtn.setGravity(Gravity.CENTER); tabTimerBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(10f, 11f * s));
+                  }
+                  if (timerPanel != null) {
+                      timerPanel.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+                      LinearLayout.LayoutParams prLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT); prLp.setMargins(0, dp(2f * s), 0, dp(8f * s)); timerPresetRow.setLayoutParams(prLp);
+                      int pv = dp(Math.max(4f, 4.5f * s));
+                      for (int i = 0; i < timerPresetBtns.length; i++) { Button pb = timerPresetBtns[i]; LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f); if (i < 4) plp.setMargins(0, 0, dp(3), 0); pb.setLayoutParams(plp); pb.setPadding(0, pv, 0, pv); pb.setSingleLine(true); pb.setGravity(Gravity.CENTER); pb.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(9.5f, 10.5f * s)); }
+                      LinearLayout.LayoutParams drLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT); drLp.setMargins(0, dp(4f * s), 0, dp(5f * s)); timerDisplayRow.setLayoutParams(drLp);
+                      int stSz = dp(Math.max(28f, 30f * s));
+                      timerMinusMinBtn.setLayoutParams(new LinearLayout.LayoutParams(stSz, stSz)); timerMinusMinBtn.setGravity(Gravity.CENTER); timerMinusMinBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(14f, 15.5f * s));
+                      timerDisplayView.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)); timerDisplayView.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(24f, 28f * s));
+                      timerPlusMinBtn.setLayoutParams(new LinearLayout.LayoutParams(stSz, stSz)); timerPlusMinBtn.setGravity(Gravity.CENTER); timerPlusMinBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(14f, 15.5f * s));
+                      LinearLayout.LayoutParams sLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT); sLp.setMargins(0, 0, 0, dp(10f * s)); timerStatusView.setLayoutParams(sLp); timerStatusView.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(8.5f, 9.5f * s));
+                      timerActionRow.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+                      LinearLayout.LayoutParams ta1 = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f); ta1.setMargins(0, 0, dp(6), 0); timerStartBtn.setLayoutParams(ta1); timerStartBtn.setPadding(actPadH, actPadV, actPadH, actPadV); timerStartBtn.setSingleLine(true); timerStartBtn.setGravity(Gravity.CENTER); timerStartBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(11.5f, 12.5f * s));
+                      timerResetBtn.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)); timerResetBtn.setPadding(actPadH, actPadV, actPadH, actPadV); timerResetBtn.setSingleLine(true); timerResetBtn.setGravity(Gravity.CENTER); timerResetBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(11.5f, 12.5f * s));
+                  }
 
                   if (params != null && windowManager != null) {
                       params.width = boxWidth;
@@ -1460,13 +1614,17 @@ jobs:
               }
 
               private void refreshLabels() {
-                  if (titleView != null) titleView.setText((scalePct <= 60 ? "⋮⋮ " : "⋮⋮ Tasbeeh ") + scalePct + "%");
+                  boolean isT = "timer".equals(activeTab); String tStr = formatMMSS(timerRemainingSec);
+                  if (titleView != null) titleView.setText((scalePct <= 60 ? "⋮⋮ " : (isT ? "⋮⋮ Timer " : "⋮⋮ Tasbeeh ")) + scalePct + "%");
+                  if (tabCounterBtn != null) tabCounterBtn.setText("Tasbeeh");
+                  if (tabTimerBtn != null) tabTimerBtn.setText((!isT && (timerRunning || timerRemainingSec > 0)) ? ("⏱ " + tStr) : "Timer");
                   if (countView != null) countView.setText(String.valueOf(count));
                   if (targetSubView != null) targetSubView.setText("Target: " + target);
                   if (autoToggleBtn != null) autoToggleBtn.setText(autoRunning ? "Pause" : "Auto");
-                  if (miniPillText != null) {
-                      miniPillText.setText(count + " / " + target);
-                  }
+                  if (timerDisplayView != null) timerDisplayView.setText(tStr);
+                  if (timerStartBtn != null) timerStartBtn.setText(timerRunning ? "Pause" : (timerRemainingSec > 0 ? "Resume" : "Start"));
+                  if (timerStatusView != null) timerStatusView.setText(timerCompletedBanner ? "Done • 3x Allah audio" : (timerRunning ? "Running over apps" : (timerRemainingSec > 0 ? "Paused • Tap Resume" : "3x Allah audio on finish")));
+                  if (miniPillText != null) miniPillText.setText((timerRunning || timerRemainingSec > 0) ? (count + "/" + target + " • ⏱" + tStr) : (count + " / " + target));
                   if (ringView != null) ringView.invalidate();
               }
 
@@ -1475,7 +1633,7 @@ jobs:
                       .putInt("count", count)
                       .putInt("target", target)
                       .putInt("scalePct", scalePct)
-                      .putString("mode", mode)
+                      .putString("mode", mode).putString("activeTab", activeTab).putBoolean("timerRunning", timerRunning).putLong("timerEndTimeMs", timerEndTimeMs).putInt("timerRemainingSec", timerRemainingSec).putInt("timerLastPresetSec", timerLastPresetSec).putLong("timerCompletedAt", timerCompletedAt)
                       .putString("thBgStart", thBgStart)
                       .putString("thBgEnd", thBgEnd)
                       .putString("thHeaderStart", thHeaderStart)
@@ -1588,6 +1746,7 @@ jobs:
               public void onDestroy() {
                   running = false;
                   stopAuto();
+                  stopTimerTick();
                   stopAllahAudio();
                   persistState();
                   if (windowManager != null && rootView != null) {
@@ -1623,6 +1782,24 @@ jobs:
                   "btnBg", "btnTextColor", "resetBg"
               };
 
+              private long getLongSafe(PluginCall call, String k, long d) {
+                  try { if (call.getData() != null && call.getData().has(k) && !call.getData().isNull(k)) return call.getData().optLong(k, d); } catch (Exception ignored) {}
+                  return d;
+              }
+              private void putTimerExtras(Intent svc, PluginCall call) {
+                  if (call.getData().has("activeTab")) svc.putExtra("activeTab", call.getString("activeTab", "counter"));
+                  if (call.getData().has("timerRunning")) svc.putExtra("timerRunning", call.getBoolean("timerRunning", false));
+                  if (call.getData().has("timerEndTimeMs")) svc.putExtra("timerEndTimeMs", getLongSafe(call, "timerEndTimeMs", 0L));
+                  if (call.getData().has("timerRemainingSec")) svc.putExtra("timerRemainingSec", call.getInt("timerRemainingSec", 0));
+                  if (call.getData().has("timerLastPresetSec")) svc.putExtra("timerLastPresetSec", call.getInt("timerLastPresetSec", 300));
+              }
+              private void saveTimerToPrefs(SharedPreferences.Editor ed, PluginCall call) {
+                  if (call.getData().has("activeTab")) ed.putString("activeTab", call.getString("activeTab", "counter"));
+                  if (call.getData().has("timerRunning")) ed.putBoolean("timerRunning", call.getBoolean("timerRunning", false));
+                  if (call.getData().has("timerEndTimeMs")) ed.putLong("timerEndTimeMs", getLongSafe(call, "timerEndTimeMs", 0L));
+                  if (call.getData().has("timerRemainingSec")) ed.putInt("timerRemainingSec", call.getInt("timerRemainingSec", 0));
+                  if (call.getData().has("timerLastPresetSec")) ed.putInt("timerLastPresetSec", call.getInt("timerLastPresetSec", 300));
+              }
               private void putThemeExtras(Intent svc, PluginCall call) {
                   for (String k : THEME_KEYS) {
                       String v = call.getString(k);
@@ -1700,6 +1877,7 @@ jobs:
                   svc.putExtra("scalePct", call.getInt("scalePct", 45));
                   svc.putExtra("soundEnabled", call.getBoolean("soundEnabled", true));
                   svc.putExtra("vibrateEnabled", call.getBoolean("vibrateEnabled", true));
+                  putTimerExtras(svc, call);
                   putThemeExtras(svc, call);
                   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                       ctx.startForegroundService(svc);
@@ -1718,10 +1896,11 @@ jobs:
                   boolean themeOnly = call.getBoolean("themeOnly", false);
                   SharedPreferences.Editor ed = sp.edit();
                   if (!themeOnly) {
-                      ed.putInt("count", call.getInt("count", 0))
-                        .putInt("target", call.getInt("target", 100))
-                        .putInt("scalePct", call.getInt("scalePct", 45))
-                        .putString("mode", call.getString("mode", "manual"));
+                      if (call.getData().has("count")) ed.putInt("count", call.getInt("count", 0));
+                      if (call.getData().has("target")) ed.putInt("target", call.getInt("target", 100));
+                      if (call.getData().has("scalePct")) ed.putInt("scalePct", call.getInt("scalePct", 45));
+                      if (call.getData().has("mode")) ed.putString("mode", call.getString("mode", "manual"));
+                      saveTimerToPrefs(ed, call);
                   }
                   saveThemeToPrefs(ed, call);
                   ed.apply();
@@ -1731,13 +1910,14 @@ jobs:
                       Intent svc = new Intent(ctx, TasbeehOverlayService.class);
                       svc.putExtra("themeOnly", themeOnly);
                       if (!themeOnly) {
-                          svc.putExtra("count", call.getInt("count", 0));
-                          svc.putExtra("target", call.getInt("target", 100));
-                          svc.putExtra("mode", call.getString("mode", "manual"));
-                          svc.putExtra("intervalSec", call.getInt("intervalSec", 1));
-                          svc.putExtra("scalePct", call.getInt("scalePct", 45));
-                          svc.putExtra("soundEnabled", call.getBoolean("soundEnabled", true));
-                          svc.putExtra("vibrateEnabled", call.getBoolean("vibrateEnabled", true));
+                          if (call.getData().has("count")) svc.putExtra("count", call.getInt("count", 0));
+                          if (call.getData().has("target")) svc.putExtra("target", call.getInt("target", 100));
+                          if (call.getData().has("mode")) svc.putExtra("mode", call.getString("mode", "manual"));
+                          if (call.getData().has("intervalSec")) svc.putExtra("intervalSec", call.getInt("intervalSec", 1));
+                          if (call.getData().has("scalePct")) svc.putExtra("scalePct", call.getInt("scalePct", 45));
+                          if (call.getData().has("soundEnabled")) svc.putExtra("soundEnabled", call.getBoolean("soundEnabled", true));
+                          if (call.getData().has("vibrateEnabled")) svc.putExtra("vibrateEnabled", call.getBoolean("vibrateEnabled", true));
+                          putTimerExtras(svc, call);
                       }
                       putThemeExtras(svc, call);
                       try {
@@ -1766,6 +1946,13 @@ jobs:
                   res.put("count", sp.getInt("count", 0));
                   res.put("target", sp.getInt("target", 100));
                   res.put("scalePct", sp.getInt("scalePct", 45));
+                  res.put("activeTab", sp.getString("activeTab", "counter"));
+                  res.put("timerRunning", sp.getBoolean("timerRunning", false));
+                  res.put("timerEndTimeMs", sp.getLong("timerEndTimeMs", 0L));
+                  res.put("timerRemainingSec", sp.getInt("timerRemainingSec", 0));
+                  res.put("timerLastPresetSec", sp.getInt("timerLastPresetSec", 300));
+                  res.put("timerCompletedAt", sp.getLong("timerCompletedAt", 0L));
+                  res.put("overlayRunning", TasbeehOverlayService.isRunning());
                   res.put("updatedAt", sp.getLong("updatedAt", 0L));
                   call.resolve(res);
               }
