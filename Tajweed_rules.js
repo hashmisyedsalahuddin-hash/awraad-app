@@ -1606,29 +1606,73 @@
             return Math.min(MAX_SCALE, Math.max(MIN_SCALE, (window.innerWidth - 12) / baseW));
         }
 
+        function getTopBarClearance() {
+            const topEl = document.querySelector('#awraadTopBar, .awraad-top-bar, header.aw-top-bar, .top-bar');
+            if (topEl) {
+                const r = topEl.getBoundingClientRect();
+                if (r && r.height > 24 && r.bottom > 24 && r.bottom < 140) {
+                    return Math.max(54, Math.round(r.bottom) + 6);
+                }
+            }
+            return 58;
+        }
+
+        function getDockBottomClearance() {
+            const dockEl = document.querySelector('#awraadBottomDock, .awraad-bottom-dock, nav.bottom-dock');
+            if (dockEl) {
+                const r = dockEl.getBoundingClientRect();
+                if (r && r.height > 28 && r.top > 100 && r.top < window.innerHeight) {
+                    return Math.max(70, Math.round(window.innerHeight - r.top) + 10);
+                }
+            }
+            return 76;
+        }
+
         function clampScaledPosition(left, top, scale) {
             const baseW = tasbeehContent.offsetWidth || 320;
             const baseH = tasbeehContent.offsetHeight || 400;
             const visW = baseW * scale;
             const visH = baseH * scale;
+            const topClear = getTopBarClearance();
+            const bottomClear = getDockBottomClearance();
             const maxLeft = Math.max(6, window.innerWidth - visW - 6);
-            const maxTop = Math.max(6, window.innerHeight - visH - 6);
+            const maxTop = Math.max(topClear, window.innerHeight - visH - bottomClear);
             return {
                 left: Math.min(Math.max(6, left), maxLeft),
-                top: Math.min(Math.max(6, top), maxTop)
+                top: Math.min(Math.max(topClear, top), maxTop)
             };
         }
 
         function clampPillPosition(pillEl, left, top) {
-            const rect = pillEl.getBoundingClientRect();
-            const w = rect.width || 160;
-            const h = rect.height || 52;
-            const maxLeft = Math.max(6, window.innerWidth - w - 6);
-            const maxTop = Math.max(6, window.innerHeight - h - 6);
+            if (pillEl) {
+                pillEl.classList.add('aw-pill-positioned');
+                pillEl.style.setProperty('bottom', 'auto', 'important');
+                pillEl.style.setProperty('right', 'auto', 'important');
+                pillEl.style.setProperty('height', 'auto', 'important');
+            }
+            const rect = pillEl ? pillEl.getBoundingClientRect() : null;
+            const w = (rect && rect.width > 40) ? rect.width : 168;
+            const h = (rect && rect.height >= 40) ? rect.height : 48;
+            const topClear = getTopBarClearance();
+            const bottomClear = getDockBottomClearance();
+            const maxLeft = Math.max(8, window.innerWidth - w - 8);
+            const maxTop = Math.max(topClear, window.innerHeight - h - bottomClear);
             return {
-                left: Math.min(Math.max(6, left), maxLeft),
-                top: Math.min(Math.max(6, top), maxTop)
+                left: Math.min(Math.max(8, left), maxLeft),
+                top: Math.min(Math.max(topClear, top), maxTop)
             };
+        }
+
+        function enforceMinimizedPillBounds() {
+            const pillEl = document.getElementById('tasbeehMinimized');
+            if (!pillEl || pillEl.style.display === 'none') return;
+            const rect = pillEl.getBoundingClientRect();
+            if (!rect || rect.width <= 0) return;
+            const curL = Number.isFinite(parseFloat(pillEl.style.left)) ? parseFloat(pillEl.style.left) : rect.left;
+            const curT = Number.isFinite(parseFloat(pillEl.style.top)) ? parseFloat(pillEl.style.top) : rect.top;
+            const clamped = clampPillPosition(pillEl, curL, curT);
+            pillEl.style.left = Math.round(clamped.left) + 'px';
+            pillEl.style.top = Math.round(clamped.top) + 'px';
         }
 
         function updateBackdropMode() {
@@ -1640,19 +1684,26 @@
 
         function applyTasbeehTransform(left, top, scale) {
             if (tasbeehModal && tasbeehModal.classList.contains('aw-tasbeeh-dock-full')) {
+                tasbeehContent.style.animation = '';
                 tasbeehContent.style.left = '';
                 tasbeehContent.style.top = '';
+                tasbeehContent.style.right = '';
+                tasbeehContent.style.bottom = '';
                 tasbeehContent.style.transform = '';
                 return;
             }
-            const clampedScale = Math.min(getMaxAllowedScale(), Math.max(MIN_SCALE, scale));
+            const safeInScale = (typeof scale === 'number' && Number.isFinite(scale)) ? scale : 0.50;
+            const clampedScale = Math.min(getMaxAllowedScale(), Math.max(MIN_SCALE, safeInScale));
             const pos = clampScaledPosition(left, top, clampedScale);
             currentScale = clampedScale;
             currentLeft = pos.left;
             currentTop = pos.top;
 
-            tasbeehContent.style.left = currentLeft + 'px';
-            tasbeehContent.style.top = currentTop + 'px';
+            tasbeehContent.style.animation = 'none';
+            tasbeehContent.style.right = 'auto';
+            tasbeehContent.style.bottom = 'auto';
+            tasbeehContent.style.left = Math.round(currentLeft) + 'px';
+            tasbeehContent.style.top = Math.round(currentTop) + 'px';
             tasbeehContent.style.transform = `scale(${currentScale.toFixed(4)})`;
             updateBackdropMode();
         }
@@ -1667,42 +1718,65 @@
             }
         }
 
+        function applyCurrentTasbeehLayoutNow() {
+            if (!tasbeehModal || !tasbeehContent) return;
+            if (tasbeehModal.classList.contains('aw-tasbeeh-dock-full')) {
+                tasbeehContent.style.animation = '';
+                tasbeehContent.style.left = '';
+                tasbeehContent.style.top = '';
+                tasbeehContent.style.right = '';
+                tasbeehContent.style.bottom = '';
+                tasbeehContent.style.transform = '';
+                return;
+            }
+            const maxAllowed = getMaxAllowedScale();
+            if (!Number.isFinite(currentScale) || currentScale <= 0) currentScale = 0.50;
+            if (currentScale > maxAllowed) currentScale = maxAllowed;
+
+            let savedPos = null;
+            try {
+                savedPos = JSON.parse(localStorage.getItem('tasbeeh_pos') || 'null');
+            } catch (e) {}
+
+            const baseW = tasbeehContent.offsetWidth || 320;
+            const baseH = tasbeehContent.offsetHeight || 400;
+            const defaultLeft = currentScale <= 0.65
+                ? Math.max(8, Math.round(window.innerWidth - (baseW * currentScale) - 8))
+                : Math.round((window.innerWidth - baseW * currentScale) / 2);
+            const defaultTop = currentScale <= 0.65
+                ? Math.max(getTopBarClearance(), Math.round(window.innerHeight - (baseH * currentScale) - getDockBottomClearance()))
+                : Math.round((window.innerHeight - baseH * currentScale) / 2);
+
+            if (savedPos && typeof savedPos.left === 'number' && typeof savedPos.top === 'number') {
+                hasCustomPos = true;
+                applyTasbeehTransform(savedPos.left, savedPos.top, currentScale);
+            } else {
+                hasCustomPos = false;
+                applyTasbeehTransform(defaultLeft, defaultTop, currentScale);
+            }
+        }
+
         function initTasbeehLayout() {
-            requestAnimationFrame(() => {
-                if (tasbeehModal && tasbeehModal.classList.contains('aw-tasbeeh-dock-full')) {
-                    tasbeehContent.style.left = '';
-                    tasbeehContent.style.top = '';
-                    tasbeehContent.style.transform = '';
-                    return;
-                }
-                const maxAllowed = getMaxAllowedScale();
-                if (currentScale > maxAllowed) currentScale = maxAllowed;
-
-                let savedPos = null;
-                try {
-                    savedPos = JSON.parse(localStorage.getItem('tasbeeh_pos') || 'null');
-                } catch (e) {}
-
-                const baseW = tasbeehContent.offsetWidth || 320;
-                const baseH = tasbeehContent.offsetHeight || 400;
-                const defaultLeft = currentScale <= 0.65
-                    ? Math.max(8, window.innerWidth - (baseW * currentScale) - 12)
-                    : (window.innerWidth - baseW * currentScale) / 2;
-                const defaultTop = currentScale <= 0.65
-                    ? 68
-                    : (window.innerHeight - baseH * currentScale) / 2;
-
-                if (savedPos && typeof savedPos.left === 'number' && typeof savedPos.top === 'number') {
-                    hasCustomPos = true;
-                    applyTasbeehTransform(savedPos.left, savedPos.top, currentScale);
-                } else {
-                    hasCustomPos = false;
-                    applyTasbeehTransform(defaultLeft, defaultTop, currentScale);
-                }
-            });
+            // Apply synchronously on frame 0 so restoring from minimized pill never flashes off-screen/cut
+            applyCurrentTasbeehLayoutNow();
+            requestAnimationFrame(applyCurrentTasbeehLayoutNow);
         }
 
         refreshTasbeehLayoutRef = initTasbeehLayout;
+
+        // Guard minimized pill bounds whenever it becomes visible (prevents old saved pos or default CSS from touching Dockbar)
+        const pillWatchEl = document.getElementById('tasbeehMinimized');
+        if (pillWatchEl && !pillWatchEl.dataset.awPillBoundsWired) {
+            pillWatchEl.dataset.awPillBoundsWired = '1';
+            try {
+                new MutationObserver(() => {
+                    if (pillWatchEl.style.display !== 'none') {
+                        requestAnimationFrame(enforceMinimizedPillBounds);
+                    }
+                }).observe(pillWatchEl, { attributes: true, attributeFilter: ['style'] });
+            } catch (e) {}
+            window.addEventListener('resize', enforceMinimizedPillBounds, { passive: true });
+        }
 
         const zoomOutBtn = document.getElementById('tasbeehZoomOutBtn');
         const zoomInBtn = document.getElementById('tasbeehZoomInBtn');
@@ -1715,23 +1789,22 @@
         }
         window.awraadSyncTasbeehDockState = syncDockOpenBodyClass;
 
-        function getDockBottomClearance() {
-            const dockEl = document.getElementById('awraadBottomDock');
-            const dockH = (dockEl && dockEl.offsetHeight > 30) ? dockEl.offsetHeight : 66;
-            return dockH + 10;
-        }
-
         function placeDetachedAboveDockRight(scaleVal) {
-            tasbeehContent.style.left = '';
-            tasbeehContent.style.top = '';
-            tasbeehContent.style.transform = '';
+            const safeScale = (typeof scaleVal === 'number' && Number.isFinite(scaleVal) && scaleVal >= MIN_SCALE && scaleVal <= MAX_SCALE)
+                ? scaleVal
+                : 0.50;
+            tasbeehContent.style.animation = 'none';
+            tasbeehContent.style.right = 'auto';
+            tasbeehContent.style.bottom = 'auto';
+            tasbeehContent.style.left = '0px';
+            tasbeehContent.style.top = '0px';
+            tasbeehContent.style.transform = 'scale(1)';
             void tasbeehContent.offsetWidth;
             const baseW = tasbeehContent.offsetWidth || 320;
             const baseH = tasbeehContent.offsetHeight || 400;
-            const visualScale = getOverlayMatchedScale(scaleVal);
-            const targetLeft = Math.max(8, window.innerWidth - (baseW * visualScale) - 8);
-            const targetTop = Math.max(56, window.innerHeight - (baseH * visualScale) - getDockBottomClearance());
-            applyTasbeehTransform(targetLeft, targetTop, scaleVal);
+            const targetLeft = Math.max(8, Math.round(window.innerWidth - (baseW * safeScale) - 8));
+            const targetTop = Math.max(getTopBarClearance(), Math.round(window.innerHeight - (baseH * safeScale) - getDockBottomClearance()));
+            applyTasbeehTransform(targetLeft, targetTop, safeScale);
         }
 
         function detachTasbeehFromDock() {

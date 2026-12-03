@@ -2816,10 +2816,13 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
     animation: awDockRailSlideUp 1.5s cubic-bezier(0.22, 0.61, 0.36, 1) both !important;
   }
 
-  /* 3. Tasbeeh Popup: 1.5s Rail Glide Up on Open (drag stays 100% free afterwards) */
-  html body #tasbeehModal.show #tasbeehContentBox.tasbeeh-content {
+  /* 3. Tasbeeh Popup: Rail Glide Up ONLY in Dockbar Sheet Mode (zero override on detached/restored scale) */
+  html body #tasbeehModal.aw-tasbeeh-dock-full.show #tasbeehContentBox.tasbeeh-content {
     will-change: transform;
-    animation: awDockRailSlideUp 1.5s cubic-bezier(0.22, 0.61, 0.36, 1) 1 !important;
+    animation: awDockRailSlideUp 0.42s cubic-bezier(0.22, 0.61, 0.36, 1) 1 !important;
+  }
+  html body #tasbeehModal.show:not(.aw-tasbeeh-dock-full) #tasbeehContentBox.tasbeeh-content {
+    animation: none !important;
   }
 }
 /* === AW_DOCK_RAIL_ANIM_V1_END === */
@@ -3418,3 +3421,70 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   }
 }
 /* === AW_TASBEEH_DOCK_SCROLL_CONTROLS_V1_END === */
+
+/* === AW_TASBEEH_LAYERING_AND_BOUNDS_V1_START === */
+/* Detached In-App Tasbeeh & Minimized Pill stay cleanly BEHIND Settings, Prayer, Calendar, Awraad & Drawer */
+html body #tasbeehModal.tasbeeh-modal.show:not(.aw-tasbeeh-dock-full),
+html body.awraad-aot-enabled #tasbeehModal.tasbeeh-modal.show:not(.aw-tasbeeh-dock-full),
+html body #tasbeehModal.tasbeeh-modal.tasbeeh-aot-active.show:not(.aw-tasbeeh-dock-full) {
+  z-index: 100012 !important;
+}
+html body #tasbeehModal.show:not(.aw-tasbeeh-dock-full) #tasbeehContentBox,
+html body.awraad-aot-enabled #tasbeehModal.show:not(.aw-tasbeeh-dock-full) #tasbeehContentBox {
+  z-index: 100013 !important;
+  animation: none !important;
+}
+html body #tasbeehMinimized.tasbeeh-minimized,
+html body.awraad-aot-enabled #tasbeehMinimized,
+html body.awraad-aot-enabled #tasbeehMinimized.tasbeeh-minimized {
+  z-index: 100012 !important;
+  height: auto !important;
+  min-height: 46px !important;
+  width: auto !important;
+  max-width: calc(100vw - 16px) !important;
+  padding: 8px 16px !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  bottom: 80px;
+  right: 12px;
+}
+html body #tasbeehMinimized.tasbeeh-minimized.aw-pill-positioned {
+  bottom: auto !important;
+  right: auto !important;
+}
+html body #tasbeehMinimized.tasbeeh-minimized > * {
+  flex-shrink: 0 !important;
+  line-height: 1 !important;
+}
+/* All App Menu Sheets & Drawers always open ON TOP of Detached/Minimized Tasbeeh */
+html body #awraadDrawerBackdrop.open,
+html body .awraad-drawer-backdrop.open {
+  z-index: 100040 !important;
+}
+html body #settingsModal.show,
+html body .settings-modal.show,
+html body #prayerTimesModal.show,
+html body .prayer-modal.show,
+html body #eventsModal.show,
+html body .events-modal.show,
+html body #awDockAwraadModal.show,
+html body #quickSearchModal.show,
+html body #bookmarksModal.show,
+html body #awraadSideDrawer.open,
+html body .awraad-side-drawer.open {
+  z-index: 100042 !important;
+}
+html body .palette-modal.show,
+html body .pt-submodal.show,
+html body .hijri-stepper-modal.show,
+html body #navWarningModal.show,
+html body #resetAllConfirmModal.show,
+html body #awraadExitToast {
+  z-index: 100055 !important;
+}
+/* === AW_TASBEEH_LAYERING_AND_BOUNDS_V1_END === */
