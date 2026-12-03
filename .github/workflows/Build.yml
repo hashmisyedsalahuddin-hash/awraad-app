@@ -618,7 +618,12 @@ jobs:
               private Button resetBtn;
               private Button minusBtn;
               private Button plusBtn;
+              private Button minBtn;
               private Button closeBtn;
+              private LinearLayout footerRow;
+              private LinearLayout minimizedPill;
+              private TextView miniPillText;
+              private boolean minimized = false;
 
               private int count = 0;
               private int target = 100;
@@ -844,7 +849,7 @@ jobs:
                       titleView.setTextColor(cTitle);
                   }
 
-                  Button[] minis = new Button[] { minusBtn, plusBtn, closeBtn };
+                  Button[] minis = new Button[] { minusBtn, plusBtn, minBtn, closeBtn };
                   for (int i = 0; i < minis.length; i++) {
                       Button b = minis[i];
                       if (b == null) continue;
@@ -880,6 +885,12 @@ jobs:
                       resetBtn.setBackground(gradientBg(cResetBg, cResetBg, cBorder, 1f, dp(11)));
                   }
 
+                  if (minimizedPill != null) {
+                      minimizedPill.setBackground(gradientBg(cHdrStart, cHdrEnd, cBorder, 1.5f, dp(999)));
+                  }
+                  if (miniPillText != null) {
+                      miniPillText.setTextColor(cRingAcc);
+                  }
                   if (ringView != null) {
                       ringView.invalidate();
                   }
@@ -971,9 +982,11 @@ jobs:
 
                   minusBtn = makeMiniBtn("-");
                   plusBtn = makeMiniBtn("+");
+                  minBtn = makeMiniBtn("_");
                   closeBtn = makeMiniBtn("x");
                   headerRow.addView(minusBtn);
                   headerRow.addView(plusBtn);
+                  headerRow.addView(minBtn);
                   headerRow.addView(closeBtn);
                   rootView.addView(headerRow);
 
@@ -1048,15 +1061,31 @@ jobs:
                   tapRingBox.addView(tapCircleView, new android.widget.FrameLayout.LayoutParams(dp(96), dp(96), Gravity.CENTER));
                   rootView.addView(tapRingBox);
 
-                  LinearLayout footer = new LinearLayout(this);
-                  footer.setOrientation(LinearLayout.HORIZONTAL);
-                  footer.setGravity(Gravity.CENTER);
+                  footerRow = new LinearLayout(this);
+                  footerRow.setOrientation(LinearLayout.HORIZONTAL);
+                  footerRow.setGravity(Gravity.CENTER);
 
                   autoToggleBtn = makeActionBtn("Auto");
                   resetBtn = makeActionBtn("Reset");
-                  footer.addView(autoToggleBtn);
-                  footer.addView(resetBtn);
-                  rootView.addView(footer);
+                  footerRow.addView(autoToggleBtn);
+                  footerRow.addView(resetBtn);
+                  rootView.addView(footerRow);
+
+                  minimizedPill = new LinearLayout(this);
+                  minimizedPill.setOrientation(LinearLayout.HORIZONTAL);
+                  minimizedPill.setGravity(Gravity.CENTER_VERTICAL);
+                  minimizedPill.setPadding(dp(12), dp(8), dp(12), dp(8));
+                  minimizedPill.setClickable(true);
+                  minimizedPill.setVisibility(View.GONE);
+                  miniPillText = new TextView(this);
+                  miniPillText.setTypeface(Typeface.DEFAULT_BOLD);
+                  miniPillText.setSingleLine(true);
+                  miniPillText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+                  minimizedPill.addView(miniPillText);
+                  rootView.addView(minimizedPill, new LinearLayout.LayoutParams(
+                      LinearLayout.LayoutParams.WRAP_CONTENT,
+                      LinearLayout.LayoutParams.WRAP_CONTENT
+                  ));
 
                   applyThemeStyling();
 
@@ -1088,6 +1117,8 @@ jobs:
                       applyScaleLayout();
                       persistState();
                   });
+                  minBtn.setOnClickListener(v -> setMinimizedState(true));
+                  minimizedPill.setOnClickListener(v -> setMinimizedState(false));
                   closeBtn.setOnClickListener(v -> {
                       stopAuto();
                       stopAllahAudio();
@@ -1155,8 +1186,36 @@ jobs:
                   return b;
               }
 
+              private void setMinimizedState(boolean min) {
+                  minimized = min;
+                  if (rootView == null) return;
+                  if (minimized) {
+                      if (headerRow != null) headerRow.setVisibility(View.GONE);
+                      if (tapRingBox != null) tapRingBox.setVisibility(View.GONE);
+                      if (footerRow != null) footerRow.setVisibility(View.GONE);
+                      if (minimizedPill != null) minimizedPill.setVisibility(View.VISIBLE);
+                      rootView.setPadding(0, 0, 0, 0);
+                      rootView.setBackground(null);
+                      if (params != null && windowManager != null) {
+                          params.width = WindowManager.LayoutParams.WRAP_CONTENT;
+                          params.height = WindowManager.LayoutParams.WRAP_CONTENT;
+                          rootView.requestLayout();
+                          try { windowManager.updateViewLayout(rootView, params); } catch (Exception ignored) {}
+                      }
+                  } else {
+                      if (minimizedPill != null) minimizedPill.setVisibility(View.GONE);
+                      if (headerRow != null) headerRow.setVisibility(View.VISIBLE);
+                      if (tapRingBox != null) tapRingBox.setVisibility(View.VISIBLE);
+                      if (footerRow != null) footerRow.setVisibility(View.VISIBLE);
+                      applyThemeStyling();
+                      applyScaleLayout();
+                  }
+                  refreshLabels();
+              }
+
               private void applyScaleLayout() {
                   if (rootView == null) return;
+                  if (minimized) return;
                   android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
                   int clampedPct = Math.max(45, Math.min(115, scalePct));
                   float frac = (clampedPct - 45f) / 70f;
@@ -1184,7 +1243,7 @@ jobs:
 
                   int miniSz = dp(Math.max(23f, 24f * s));
                   int miniMargin = dp(3);
-                  Button[] minis = new Button[] { minusBtn, plusBtn, closeBtn };
+                  Button[] minis = new Button[] { minusBtn, plusBtn, minBtn, closeBtn };
                   for (Button b : minis) {
                       LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(miniSz, miniSz);
                       lp.setMargins(miniMargin, 0, 0, 0);
@@ -1265,6 +1324,9 @@ jobs:
                   if (countView != null) countView.setText(String.valueOf(count));
                   if (targetSubView != null) targetSubView.setText("Target: " + target);
                   if (autoToggleBtn != null) autoToggleBtn.setText(autoRunning ? "Pause" : "Auto");
+                  if (miniPillText != null) {
+                      miniPillText.setText("Tasbeeh " + count + "/" + target + (autoRunning ? " ▶" : "") + "  ⤢");
+                  }
                   if (ringView != null) ringView.invalidate();
               }
 
@@ -1662,6 +1724,9 @@ jobs:
           if (!xml.includes("android.permission.PACKAGE_USAGE_STATS")) {
             xml = xml.replace("<application", '    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />\n    <application');
           }
+          if (!xml.includes("android.permission.QUERY_ALL_PACKAGES")) {
+            xml = xml.replace("<application", '    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />\n    <application');
+          }
           if (!xml.includes("android.permission.RECEIVE_BOOT_COMPLETED")) {
             xml = xml.replace("<application", '    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <application');
           }
@@ -1727,7 +1792,10 @@ jobs:
             "import android.content.Intent;",
             "import android.content.IntentFilter;",
             "import android.content.SharedPreferences;",
+            "import android.content.pm.ApplicationInfo;",
             "import android.content.pm.PackageManager;",
+            "import java.util.HashSet;",
+            "import java.util.Set;",
             "import android.content.res.AssetFileDescriptor;",
             "import android.media.AudioAttributes;",
             "import android.media.AudioFocusRequest;",
@@ -2289,29 +2357,88 @@ jobs:
             "        call.resolve();",
             "    }",
             "",
+            "    private String detectInstallerSource(PackageManager pm, String pkg, boolean isSystem) {",
+            "        String inst = null;",
+            "        try {",
+            "            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {",
+            "                inst = pm.getInstallSourceInfo(pkg).getInstallingPackageName();",
+            "            } else {",
+            "                inst = pm.getInstallerPackageName(pkg);",
+            "            }",
+            "        } catch (Exception ignored) {}",
+            "        if (inst != null) {",
+            "            String low = inst.toLowerCase();",
+            "            if (low.contains(\"android.vending\")) return \"Play Store\";",
+            "            if (low.contains(\"samsungapps\")) return \"Galaxy Store\";",
+            "            if (low.contains(\"amazon\") || low.contains(\"appgallery\") || low.contains(\"heytap\") || low.contains(\"mipicks\") || low.contains(\"indus\") || low.contains(\"aurora\") || low.contains(\"fdroid\") || low.contains(\"aptoide\") || low.contains(\"apkpure\") || low.contains(\"uptodown\") || low.contains(\"store\") || low.contains(\"market\")) return \"App Store\";",
+            "        }",
+            "        return isSystem ? \"Phone App\" : \"Third-Party\";",
+            "    }",
+            "",
             "    @PluginMethod",
             "    public void getInstalledApps(PluginCall call) {",
             "        Context ctx = getContext();",
             "        PackageManager pm = ctx.getPackageManager();",
-            "        Intent mainIntent = new Intent(Intent.ACTION_MAIN, null);",
-            "        mainIntent.addCategory(Intent.CATEGORY_LAUNCHER);",
-            "        List<ResolveInfo> resolved = pm.queryIntentActivities(mainIntent, 0);",
-            "        Map<String, String> unique = new HashMap<>();",
             "        String selfPkg = ctx.getPackageName();",
-            "        for (ResolveInfo ri : resolved) {",
-            "            if (ri == null || ri.activityInfo == null || ri.activityInfo.packageName == null) continue;",
-            "            String pkg = ri.activityInfo.packageName;",
-            "            if (selfPkg.equals(pkg) || unique.containsKey(pkg)) continue;",
-            "            CharSequence lbl = ri.loadLabel(pm);",
-            "            unique.put(pkg, lbl != null ? lbl.toString() : pkg);",
+            "        Map<String, String> labels = new HashMap<>();",
+            "        Map<String, String> sources = new HashMap<>();",
+            "        Map<String, Boolean> userFlags = new HashMap<>();",
+            "        Set<String> launcherPkgs = new HashSet<>();",
+            "        try {",
+            "            Intent mainIntent = new Intent(Intent.ACTION_MAIN, null);",
+            "            mainIntent.addCategory(Intent.CATEGORY_LAUNCHER);",
+            "            int qFlags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PackageManager.MATCH_ALL : 0;",
+            "            List<ResolveInfo> resolved = pm.queryIntentActivities(mainIntent, qFlags);",
+            "            for (ResolveInfo ri : resolved) {",
+            "                if (ri == null || ri.activityInfo == null || ri.activityInfo.packageName == null) continue;",
+            "                String pkg = ri.activityInfo.packageName;",
+            "                if (selfPkg.equals(pkg)) continue;",
+            "                launcherPkgs.add(pkg);",
+            "                if (!labels.containsKey(pkg)) {",
+            "                    CharSequence lbl = ri.loadLabel(pm);",
+            "                    labels.put(pkg, lbl != null && lbl.length() > 0 ? lbl.toString() : pkg);",
+            "                }",
+            "            }",
+            "        } catch (Exception ignored) {}",
+            "        try {",
+            "            List<ApplicationInfo> allApps = pm.getInstalledApplications(PackageManager.GET_META_DATA);",
+            "            for (ApplicationInfo ai : allApps) {",
+            "                if (ai == null || ai.packageName == null) continue;",
+            "                String pkg = ai.packageName;",
+            "                if (selfPkg.equals(pkg)) continue;",
+            "                boolean isSys = (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0;",
+            "                boolean isUpdatedSys = (ai.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0;",
+            "                boolean hasLaunch = launcherPkgs.contains(pkg) || pm.getLaunchIntentForPackage(pkg) != null;",
+            "                if (!hasLaunch && isSys) continue;",
+            "                if (!labels.containsKey(pkg)) {",
+            "                    CharSequence lbl = pm.getApplicationLabel(ai);",
+            "                    labels.put(pkg, lbl != null && lbl.length() > 0 ? lbl.toString() : pkg);",
+            "                }",
+            "                String src = detectInstallerSource(pm, pkg, isSys);",
+            "                sources.put(pkg, src);",
+            "                userFlags.put(pkg, (!isSys) || isUpdatedSys || !\"Phone App\".equals(src));",
+            "            }",
+            "        } catch (Exception ignored) {}",
+            "        for (String pkg : launcherPkgs) {",
+            "            if (!sources.containsKey(pkg)) {",
+            "                sources.put(pkg, \"Phone App\");",
+            "                userFlags.put(pkg, false);",
+            "            }",
             "        }",
-            "        List<String> pkgs = new ArrayList<>(unique.keySet());",
-            "        Collections.sort(pkgs, (a, b) -> unique.get(a).compareToIgnoreCase(unique.get(b)));",
+            "        List<String> pkgs = new ArrayList<>(labels.keySet());",
+            "        Collections.sort(pkgs, (a, b) -> {",
+            "            boolean ua = Boolean.TRUE.equals(userFlags.get(a));",
+            "            boolean ub = Boolean.TRUE.equals(userFlags.get(b));",
+            "            if (ua != ub) return ua ? -1 : 1;",
+            "            return labels.get(a).compareToIgnoreCase(labels.get(b));",
+            "        });",
             "        JSArray apps = new JSArray();",
             "        for (String pkg : pkgs) {",
             "            JSObject o = new JSObject();",
             "            o.put(\"pkg\", pkg);",
-            "            o.put(\"label\", unique.get(pkg));",
+            "            o.put(\"label\", labels.get(pkg));",
+            "            o.put(\"source\", sources.get(pkg) != null ? sources.get(pkg) : \"Phone App\");",
+            "            o.put(\"isUserApp\", Boolean.TRUE.equals(userFlags.get(pkg)));",
             "            apps.put(o);",
             "        }",
             "        JSObject res = new JSObject();",
@@ -2426,22 +2553,27 @@ jobs:
             "</shape>"
           ].join("\n") + "\n", "utf8");
 
-          // 2. Smooth Upward Auto-Scroll ObjectAnimators for AdapterViewFlipper (100% RemoteViews-safe)
-          fs.writeFileSync(path.join(resDir, "animator", "widget_scroll_in.xml"), [
-            "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
-            "<set xmlns:android=\"http://schemas.android.com/apk/res/android\" android:ordering=\"together\">",
-            "    <objectAnimator android:propertyName=\"alpha\" android:valueFrom=\"0.0\" android:valueTo=\"1.0\" android:valueType=\"floatType\" android:duration=\"450\" />",
-            "    <objectAnimator android:propertyName=\"translationY\" android:valueFrom=\"42.0\" android:valueTo=\"0.0\" android:valueType=\"floatType\" android:duration=\"450\" />",
-            "</set>"
-          ].join("\n") + "\n", "utf8");
-
-          fs.writeFileSync(path.join(resDir, "animator", "widget_scroll_out.xml"), [
-            "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
-            "<set xmlns:android=\"http://schemas.android.com/apk/res/android\" android:ordering=\"together\">",
-            "    <objectAnimator android:propertyName=\"alpha\" android:valueFrom=\"1.0\" android:valueTo=\"0.0\" android:valueType=\"floatType\" android:duration=\"380\" />",
-            "    <objectAnimator android:propertyName=\"translationY\" android:valueFrom=\"0.0\" android:valueTo=\"-42.0\" android:valueType=\"floatType\" android:duration=\"380\" />",
-            "</set>"
-          ].join("\n") + "\n", "utf8");
+          // 2. Smooth Top-to-Bottom Float View Animations for ViewFlipper (Fast / Normal / Slow)
+          fs.mkdirSync(path.join(resDir, "anim"), { recursive: true });
+          function writeFloatAnimPair(tag, durMs) {
+            fs.writeFileSync(path.join(resDir, "anim", "widget_float_in_" + tag + ".xml"), [
+              "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+              "<set xmlns:android=\"http://schemas.android.com/apk/res/android\" android:interpolator=\"@android:anim/accelerate_decelerate_interpolator\">",
+              "    <translate android:fromYDelta=\"-100%p\" android:toYDelta=\"0%p\" android:duration=\"" + durMs + "\" />",
+              "    <alpha android:fromAlpha=\"0.15\" android:toAlpha=\"1.0\" android:duration=\"" + durMs + "\" />",
+              "</set>"
+            ].join("\n") + "\n", "utf8");
+            fs.writeFileSync(path.join(resDir, "anim", "widget_float_out_" + tag + ".xml"), [
+              "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+              "<set xmlns:android=\"http://schemas.android.com/apk/res/android\" android:interpolator=\"@android:anim/accelerate_decelerate_interpolator\">",
+              "    <translate android:fromYDelta=\"0%p\" android:toYDelta=\"100%p\" android:duration=\"" + durMs + "\" />",
+              "    <alpha android:fromAlpha=\"1.0\" android:toAlpha=\"0.15\" android:duration=\"" + durMs + "\" />",
+              "</set>"
+            ].join("\n") + "\n", "utf8");
+          }
+          writeFloatAnimPair("fast", 950);
+          writeFloatAnimPair("normal", 1450);
+          writeFloatAnimPair("slow", 2000);
 
           // 3. Widget Provider Info XML
           fs.writeFileSync(path.join(resDir, "xml", "awraad_widget_info.xml"), [
@@ -2549,25 +2681,23 @@ jobs:
             ].join("\n") + "\n";
           }
 
-          function makeFlipperBody(intervalMs) {
+          function makeFlipperBody(intervalMs, speedTag) {
             return [
-              "    <AdapterViewFlipper",
+              "    <ViewFlipper",
               "        android:id=\"@+id/widget_flipper\"",
               "        android:layout_width=\"match_parent\"",
               "        android:layout_height=\"0dp\"",
               "        android:layout_weight=\"1\"",
               "        android:autoStart=\"true\"",
-              "        android:loopViews=\"true\"",
-              "        android:animateFirstView=\"false\"",
               "        android:flipInterval=\"" + intervalMs + "\"",
-              "        android:inAnimation=\"@animator/widget_scroll_in\"",
-              "        android:outAnimation=\"@animator/widget_scroll_out\" />"
+              "        android:inAnimation=\"@anim/widget_float_in_" + speedTag + "\"",
+              "        android:outAnimation=\"@anim/widget_float_out_" + speedTag + "\" />"
             ];
           }
 
-          fs.writeFileSync(path.join(resDir, "layout", "awraad_widget_layout.xml"), makeWidgetLayoutXml(makeFlipperBody(6000)), "utf8");
-          fs.writeFileSync(path.join(resDir, "layout", "awraad_widget_layout_fast.xml"), makeWidgetLayoutXml(makeFlipperBody(4200)), "utf8");
-          fs.writeFileSync(path.join(resDir, "layout", "awraad_widget_layout_slow.xml"), makeWidgetLayoutXml(makeFlipperBody(9000)), "utf8");
+          fs.writeFileSync(path.join(resDir, "layout", "awraad_widget_layout.xml"), makeWidgetLayoutXml(makeFlipperBody(5200, "normal")), "utf8");
+          fs.writeFileSync(path.join(resDir, "layout", "awraad_widget_layout_fast.xml"), makeWidgetLayoutXml(makeFlipperBody(3200, "fast")), "utf8");
+          fs.writeFileSync(path.join(resDir, "layout", "awraad_widget_layout_slow.xml"), makeWidgetLayoutXml(makeFlipperBody(8000, "slow")), "utf8");
           fs.writeFileSync(path.join(resDir, "layout", "awraad_widget_layout_manual.xml"), makeWidgetLayoutXml([
             "    <ListView",
             "        android:id=\"@+id/widget_list_view\"",
@@ -2811,10 +2941,11 @@ jobs:
             ""
           ].join("\n");
 
-          // 7. AwraadWidgetService.java (Auto Font Size from Widget Dimensions + Dynamic Multi-Slide Auto-Scroll)
+          // 7. AwraadWidgetService.java (App Font Size Auto-Fit + Top-to-Bottom Float Slides & Manual ListView)
           const svcJava = [
             "package " + appId + ";",
             "",
+            "import android.app.PendingIntent;",
             "import android.appwidget.AppWidgetManager;",
             "import android.content.Context;",
             "import android.content.Intent;",
@@ -2828,250 +2959,245 @@ jobs:
             "import java.util.List;",
             "",
             "public class AwraadWidgetService extends RemoteViewsService {",
+            "    public static class Slide {",
+            "        public String ar = \"\";",
+            "        public String ur = \"\";",
+            "        public String en = \"\";",
+            "        public String hint = \"\";",
+            "    }",
+            "",
+            "    public static class SlideBundle {",
+            "        public List<Slide> slides = new ArrayList<>();",
+            "        public int effectiveArSp = 26;",
+            "        public int effectiveUrSp = 20;",
+            "        public boolean isLight = false;",
+            "    }",
+            "",
+            "    private static boolean isArabicMark(char c) {",
+            "        return (c >= 0x064B && c <= 0x065F) || c == 0x0670 || (c >= 0x06D6 && c <= 0x06ED) || (c >= 0x0610 && c <= 0x061A);",
+            "    }",
+            "",
+            "    private static int countBaseChars(String s) {",
+            "        if (s == null) return 0;",
+            "        int n = 0;",
+            "        for (int i = 0; i < s.length(); i++) {",
+            "            if (!isArabicMark(s.charAt(i))) n++;",
+            "        }",
+            "        return n;",
+            "    }",
+            "",
+            "    private static List<String> splitToChunks(String text, int maxBase) {",
+            "        List<String> out = new ArrayList<>();",
+            "        if (text == null) return out;",
+            "        String trimmed = text.trim();",
+            "        if (trimmed.isEmpty()) return out;",
+            "        int safeCap = Math.max(16, maxBase);",
+            "        String[] words = trimmed.split(\"\\s+\");",
+            "        StringBuilder cur = new StringBuilder();",
+            "        int curBase = 0;",
+            "        for (String w : words) {",
+            "            int wBase = countBaseChars(w);",
+            "            if (cur.length() > 0 && (curBase + 1 + wBase) > safeCap) {",
+            "                out.add(cur.toString().trim());",
+            "                cur.setLength(0);",
+            "                curBase = 0;",
+            "            }",
+            "            if (cur.length() > 0) { cur.append(' '); curBase++; }",
+            "            cur.append(w);",
+            "            curBase += wBase;",
+            "        }",
+            "        if (cur.length() > 0) out.add(cur.toString().trim());",
+            "        return out;",
+            "    }",
+            "",
+            "    public static SlideBundle buildSlides(Context ctx, int widgetId) {",
+            "        SlideBundle bundle = new SlideBundle();",
+            "        AwraadWidgetData.ensureTodayReset(ctx);",
+            "        SharedPreferences sp = ctx.getSharedPreferences(AwraadWidgetData.PREFS, Context.MODE_PRIVATE);",
+            "        String displayMode = sp.getString(\"displayMode\", \"ar_only\");",
+            "        String scrollMode = sp.getString(\"scrollMode\", \"normal\");",
+            "        int prefFontSp = sp.getInt(\"fontSizeSp\", 0);",
+            "        int appArSp = Math.max(14, Math.min(44, sp.getInt(\"appArabicSizeSp\", 26)));",
+            "        int appUrSp = Math.max(12, Math.min(36, sp.getInt(\"appUrduSizeSp\", Math.max(14, appArSp - 4))));",
+            "        bundle.isLight = \"light\".equals(sp.getString(\"widgetTheme\", \"dark\"));",
+            "",
+            "        if (prefFontSp <= 0) {",
+            "            // Auto Fit: Match exact App Arabic & Urdu font size",
+            "            bundle.effectiveArSp = appArSp;",
+            "            bundle.effectiveUrSp = appUrSp;",
+            "        } else {",
+            "            bundle.effectiveArSp = Math.max(14, Math.min(44, prefFontSp));",
+            "            bundle.effectiveUrSp = Math.max(12, bundle.effectiveArSp - 4);",
+            "        }",
+            "",
+            "        int wDp = sp.getInt(\"w_\" + widgetId, sp.getInt(\"lastWDp\", 280));",
+            "        int hDp = sp.getInt(\"h_\" + widgetId, sp.getInt(\"lastHDp\", 180));",
+            "",
+            "        AwraadWidgetData.Playlist pl = AwraadWidgetData.getActivePlaylist(ctx);",
+            "        if (pl.items.isEmpty()) return bundle;",
+            "        int idx = sp.getInt(\"currentIndex\", 0);",
+            "        if (idx < 0 || idx >= pl.items.size()) idx = 0;",
+            "        AwraadWidgetData.Entry cur = pl.items.get(idx);",
+            "",
+            "        boolean hasUr = cur.ur != null && !cur.ur.isEmpty();",
+            "        boolean hasEn = cur.en != null && !cur.en.isEmpty();",
+            "        boolean showAr = true;",
+            "        boolean showUr = false;",
+            "        boolean showEn = false;",
+            "        String baseHint = \"\";",
+            "",
+            "        if (\"ar_ur\".equals(displayMode)) {",
+            "            showAr = true; showUr = hasUr;",
+            "            if (!hasUr) baseHint = \"Urdu tarjuma jald add kiya jayega\";",
+            "        } else if (\"ar_en\".equals(displayMode)) {",
+            "            showAr = true; showEn = hasEn;",
+            "            if (!hasEn) baseHint = \"English translation coming soon\";",
+            "        } else if (\"ur_only\".equals(displayMode)) {",
+            "            if (hasUr) { showAr = false; showUr = true; }",
+            "            else { showAr = true; baseHint = \"Urdu tarjuma jald add kiya jayega (Arabic shown)\"; }",
+            "        } else if (\"en_only\".equals(displayMode)) {",
+            "            if (hasEn) { showAr = false; showEn = true; }",
+            "            else { showAr = true; baseHint = \"English translation coming soon (Arabic shown)\"; }",
+            "        }",
+            "",
+            "        // Manual mode: single scrollable ListView item containing full Durood",
+            "        if (\"manual\".equals(scrollMode)) {",
+            "            Slide s = new Slide();",
+            "            if (showAr) s.ar = cur.ar;",
+            "            if (showUr) s.ur = cur.ur;",
+            "            if (showEn) s.en = cur.en;",
+            "            s.hint = baseHint;",
+            "            bundle.slides.add(s);",
+            "            return bundle;",
+            "        }",
+            "",
+            "        // Auto-Scroll (Fast/Normal/Slow): compute visible capacity at effectiveArSp",
+            "        int bodyW = Math.max(120, wDp - 24);",
+            "        int bodyH = Math.max(54, hDp - 80);",
+            "        float lineH = bundle.effectiveArSp * 1.52f;",
+            "        int maxLines = Math.max(2, (int) Math.floor((bodyH - 16f) / lineH));",
+            "        int charsPerLine = Math.max(9, (int) Math.floor((bodyW - 10f) / (bundle.effectiveArSp * 0.64f)));",
+            "        int slideArCap = Math.max(18, (int) (maxLines * charsPerLine * 0.78f));",
+            "        int slideTrCap = Math.max(28, (int) (slideArCap * 1.35f));",
+            "",
+            "        // Keep total ViewFlipper slides lightweight (<= 14) for IPC safety",
+            "        int totalBase = (showAr ? countBaseChars(cur.ar) : 0) + (showUr ? countBaseChars(cur.ur) : 0) + (showEn ? countBaseChars(cur.en) : 0);",
+            "        if (totalBase > slideArCap * 12) {",
+            "            slideArCap = Math.max(slideArCap, (int) Math.ceil(totalBase / 12.0));",
+            "            slideTrCap = Math.max(slideTrCap, (int) (slideArCap * 1.25f));",
+            "        }",
+            "",
+            "        if (showAr) {",
+            "            List<String> arParts = splitToChunks(cur.ar, slideArCap);",
+            "            for (String part : arParts) {",
+            "                Slide s = new Slide();",
+            "                s.ar = part;",
+            "                bundle.slides.add(s);",
+            "            }",
+            "        }",
+            "        if (showUr) {",
+            "            List<String> urParts = splitToChunks(cur.ur, slideTrCap);",
+            "            for (String part : urParts) {",
+            "                Slide s = new Slide();",
+            "                s.ur = part;",
+            "                bundle.slides.add(s);",
+            "            }",
+            "        }",
+            "        if (showEn) {",
+            "            List<String> enParts = splitToChunks(cur.en, slideTrCap);",
+            "            for (String part : enParts) {",
+            "                Slide s = new Slide();",
+            "                s.en = part;",
+            "                bundle.slides.add(s);",
+            "            }",
+            "        }",
+            "",
+            "        int origCount = bundle.slides.size();",
+            "        for (int i = 0; i < origCount; i++) {",
+            "            Slide s = bundle.slides.get(i);",
+            "            if (origCount > 1) {",
+            "                String tag = \"↓ \" + (i + 1) + \"/\" + origCount;",
+            "                s.hint = baseHint.isEmpty() ? tag : (tag + \" • \" + baseHint);",
+            "            } else {",
+            "                s.hint = baseHint;",
+            "            }",
+            "        }",
+            "        // If Durood fits on 1 slide, duplicate so ViewFlipper still floats Top-to-Bottom & repeats same Durood",
+            "        if (origCount == 1) {",
+            "            Slide first = bundle.slides.get(0);",
+            "            Slide copy = new Slide();",
+            "            copy.ar = first.ar; copy.ur = first.ur; copy.en = first.en; copy.hint = first.hint;",
+            "            bundle.slides.add(copy);",
+            "        }",
+            "        return bundle;",
+            "    }",
+            "",
+            "    public static RemoteViews renderSlideRemoteView(Context ctx, Slide sl, int effectiveArSp, int effectiveUrSp, boolean isLight, PendingIntent clickPi) {",
+            "        RemoteViews rv = new RemoteViews(ctx.getPackageName(), R.layout.awraad_widget_item);",
+            "        int arColor = isLight ? Color.parseColor(\"#0A3327\") : Color.parseColor(\"#FDF5DB\");",
+            "        int urColor = isLight ? Color.parseColor(\"#2B473E\") : Color.parseColor(\"#E8D59C\");",
+            "        int enColor = isLight ? Color.parseColor(\"#3B584E\") : Color.parseColor(\"#C5DFD5\");",
+            "        int hintColor = isLight ? Color.parseColor(\"#6A7F76\") : Color.parseColor(\"#96B8AC\");",
+            "",
+            "        boolean showAr = sl.ar != null && !sl.ar.isEmpty();",
+            "        boolean showUr = sl.ur != null && !sl.ur.isEmpty();",
+            "        boolean showEn = sl.en != null && !sl.en.isEmpty();",
+            "        boolean showHint = sl.hint != null && !sl.hint.isEmpty();",
+            "",
+            "        rv.setViewVisibility(R.id.widget_item_arabic, showAr ? View.VISIBLE : View.GONE);",
+            "        rv.setTextViewText(R.id.widget_item_arabic, showAr ? sl.ar : \"\");",
+            "        rv.setTextColor(R.id.widget_item_arabic, arColor);",
+            "        rv.setTextViewTextSize(R.id.widget_item_arabic, TypedValue.COMPLEX_UNIT_SP, (float) effectiveArSp);",
+            "",
+            "        rv.setViewVisibility(R.id.widget_item_urdu, showUr ? View.VISIBLE : View.GONE);",
+            "        rv.setTextViewText(R.id.widget_item_urdu, showUr ? sl.ur : \"\");",
+            "        rv.setTextColor(R.id.widget_item_urdu, urColor);",
+            "        rv.setTextViewTextSize(R.id.widget_item_urdu, TypedValue.COMPLEX_UNIT_SP, (float) effectiveUrSp);",
+            "",
+            "        rv.setViewVisibility(R.id.widget_item_english, showEn ? View.VISIBLE : View.GONE);",
+            "        rv.setTextViewText(R.id.widget_item_english, showEn ? sl.en : \"\");",
+            "        rv.setTextColor(R.id.widget_item_english, enColor);",
+            "        rv.setTextViewTextSize(R.id.widget_item_english, TypedValue.COMPLEX_UNIT_SP, (float) Math.max(12, effectiveUrSp - 1));",
+            "",
+            "        rv.setViewVisibility(R.id.widget_item_hint, showHint ? View.VISIBLE : View.GONE);",
+            "        rv.setTextViewText(R.id.widget_item_hint, showHint ? sl.hint : \"\");",
+            "        rv.setTextColor(R.id.widget_item_hint, hintColor);",
+            "",
+            "        if (clickPi != null) {",
+            "            rv.setOnClickPendingIntent(R.id.widget_item_root, clickPi);",
+            "        } else {",
+            "            rv.setOnClickFillInIntent(R.id.widget_item_root, new Intent());",
+            "        }",
+            "        return rv;",
+            "    }",
+            "",
             "    @Override",
             "    public RemoteViewsFactory onGetViewFactory(Intent intent) {",
             "        int wid = intent != null ? intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID) : AppWidgetManager.INVALID_APPWIDGET_ID;",
             "        return new ItemFactory(getApplicationContext(), wid);",
             "    }",
             "",
-            "    private static class Slide {",
-            "        String ar = \"\";",
-            "        String ur = \"\";",
-            "        String en = \"\";",
-            "        String hint = \"\";",
-            "    }",
-            "",
             "    private static class ItemFactory implements RemoteViewsFactory {",
             "        private final Context ctx;",
             "        private final int widgetId;",
-            "        private final List<Slide> slides = new ArrayList<>();",
-            "        private int effectiveSp = 19;",
-            "        private boolean isLight = false;",
+            "        private SlideBundle bundle = new SlideBundle();",
             "",
-            "        ItemFactory(Context ctx, int widgetId) {",
-            "            this.ctx = ctx;",
-            "            this.widgetId = widgetId;",
-            "        }",
-            "",
-            "        @Override public void onCreate() { loadSlides(); }",
-            "        @Override public void onDataSetChanged() { loadSlides(); }",
-            "        @Override public void onDestroy() { slides.clear(); }",
-            "        @Override public int getCount() { return slides.size(); }",
+            "        ItemFactory(Context ctx, int widgetId) { this.ctx = ctx; this.widgetId = widgetId; }",
+            "        @Override public void onCreate() { bundle = buildSlides(ctx, widgetId); }",
+            "        @Override public void onDataSetChanged() { bundle = buildSlides(ctx, widgetId); }",
+            "        @Override public void onDestroy() { bundle.slides.clear(); }",
+            "        @Override public int getCount() { return bundle.slides.size(); }",
             "        @Override public RemoteViews getLoadingView() { return null; }",
             "        @Override public int getViewTypeCount() { return 1; }",
             "        @Override public long getItemId(int position) { return position; }",
             "        @Override public boolean hasStableIds() { return false; }",
             "",
-            "        private static boolean isArabicMark(char c) {",
-            "            return (c >= 0x064B && c <= 0x065F) || c == 0x0670 || (c >= 0x06D6 && c <= 0x06ED) || (c >= 0x0610 && c <= 0x061A);",
-            "        }",
-            "",
-            "        private static int countBaseChars(String s) {",
-            "            if (s == null) return 0;",
-            "            int n = 0;",
-            "            for (int i = 0; i < s.length(); i++) {",
-            "                if (!isArabicMark(s.charAt(i))) n++;",
-            "            }",
-            "            return n;",
-            "        }",
-            "",
-            "        private static List<String> splitToChunks(String text, int maxBase) {",
-            "            List<String> out = new ArrayList<>();",
-            "            if (text == null || text.trim().isEmpty()) return out;",
-            "            String clean = text.trim();",
-            "            if (countBaseChars(clean) <= maxBase) {",
-            "                out.add(clean);",
-            "                return out;",
-            "            }",
-            "            String[] words = clean.split(\"\\s+\");",
-            "            StringBuilder cur = new StringBuilder();",
-            "            int curBase = 0;",
-            "            for (String w : words) {",
-            "                int wb = countBaseChars(w);",
-            "                if (cur.length() > 0 && (curBase + 1 + wb) > maxBase) {",
-            "                    out.add(cur.toString().trim());",
-            "                    cur.setLength(0);",
-            "                    curBase = 0;",
-            "                }",
-            "                if (cur.length() > 0) {",
-            "                    cur.append(' ');",
-            "                    curBase++;",
-            "                }",
-            "                cur.append(w);",
-            "                curBase += wb;",
-            "            }",
-            "            if (cur.length() > 0) out.add(cur.toString().trim());",
-            "            return out;",
-            "        }",
-            "",
-            "        private int computeAutoSp(int wDp, int hDp, int totalBaseChars, boolean dualLang) {",
-            "            int bodyW = Math.max(120, wDp - 24);",
-            "            int bodyH = Math.max(54, hDp - 78);",
-            "            float hScore = 13.5f + (Math.min(bodyH, 260f) / 260f) * 11.5f;",
-            "            float wCap = Math.max(14f, Math.min(26f, bodyW / 12.0f));",
-            "            float sp = Math.min(hScore, wCap);",
-            "            if (totalBaseChars <= 65 && bodyH >= 90) sp += 2.0f;",
-            "            else if (dualLang && bodyH < 115) sp -= 1.5f;",
-            "            return Math.max(14, Math.min(26, Math.round(sp)));",
-            "        }",
-            "",
-            "        private void loadSlides() {",
-            "            slides.clear();",
-            "            AwraadWidgetData.ensureTodayReset(ctx);",
-            "            SharedPreferences sp = ctx.getSharedPreferences(AwraadWidgetData.PREFS, Context.MODE_PRIVATE);",
-            "            String displayMode = sp.getString(\"displayMode\", \"ar_only\");",
-            "            String scrollMode = sp.getString(\"scrollMode\", \"normal\");",
-            "            int prefFontSp = sp.getInt(\"fontSizeSp\", 0);",
-            "            isLight = \"light\".equals(sp.getString(\"widgetTheme\", \"dark\"));",
-            "",
-            "            int wDp = sp.getInt(\"w_\" + widgetId, sp.getInt(\"lastWDp\", 280));",
-            "            int hDp = sp.getInt(\"h_\" + widgetId, sp.getInt(\"lastHDp\", 180));",
-            "",
-            "            AwraadWidgetData.Playlist pl = AwraadWidgetData.getActivePlaylist(ctx);",
-            "            if (pl.items.isEmpty()) return;",
-            "            int idx = sp.getInt(\"currentIndex\", 0);",
-            "            if (idx < 0 || idx >= pl.items.size()) idx = 0;",
-            "            AwraadWidgetData.Entry cur = pl.items.get(idx);",
-            "",
-            "            boolean hasUr = cur.ur != null && !cur.ur.isEmpty();",
-            "            boolean hasEn = cur.en != null && !cur.en.isEmpty();",
-            "            boolean showAr = true;",
-            "            boolean showUr = false;",
-            "            boolean showEn = false;",
-            "            String baseHint = \"\";",
-            "",
-            "            if (\"ar_ur\".equals(displayMode)) {",
-            "                showAr = true; showUr = hasUr;",
-            "                if (!hasUr) baseHint = \"Urdu tarjuma jald add kiya jayega\";",
-            "            } else if (\"ar_en\".equals(displayMode)) {",
-            "                showAr = true; showEn = hasEn;",
-            "                if (!hasEn) baseHint = \"English translation coming soon\";",
-            "            } else if (\"ur_only\".equals(displayMode)) {",
-            "                if (hasUr) { showAr = false; showUr = true; }",
-            "                else { showAr = true; baseHint = \"Urdu tarjuma jald add kiya jayega (Arabic shown)\"; }",
-            "            } else if (\"en_only\".equals(displayMode)) {",
-            "                if (hasEn) { showAr = false; showEn = true; }",
-            "                else { showAr = true; baseHint = \"English translation coming soon (Arabic shown)\"; }",
-            "            }",
-            "",
-            "            int arBase = showAr ? countBaseChars(cur.ar) : 0;",
-            "            int urBase = showUr ? countBaseChars(cur.ur) : 0;",
-            "            int enBase = showEn ? countBaseChars(cur.en) : 0;",
-            "            boolean dualLang = showAr && (showUr || showEn);",
-            "",
-            "            if (prefFontSp <= 0) {",
-            "                effectiveSp = computeAutoSp(wDp, hDp, arBase + urBase + enBase, dualLang);",
-            "            } else {",
-            "                effectiveSp = Math.max(14, Math.min(28, prefFontSp));",
-            "            }",
-            "",
-            "            // Manual mode: single scrollable ListView item containing full Durood",
-            "            if (\"manual\".equals(scrollMode)) {",
-            "                Slide s = new Slide();",
-            "                if (showAr) s.ar = cur.ar;",
-            "                if (showUr) s.ur = cur.ur;",
-            "                if (showEn) s.en = cur.en;",
-            "                s.hint = baseHint;",
-            "                slides.add(s);",
-            "                return;",
-            "            }",
-            "",
-            "            // Auto-Scroll mode: compute exact visible capacity for this widget size & font",
-            "            int bodyW = Math.max(120, wDp - 24);",
-            "            int bodyH = Math.max(54, hDp - 80);",
-            "            float lineH = effectiveSp * 1.48f;",
-            "            int maxLines = Math.max(2, (int) Math.floor((bodyH - 16f) / lineH));",
-            "            int charsPerLine = Math.max(11, (int) Math.floor((bodyW - 8f) / (effectiveSp * 0.62f)));",
-            "            int slideArCap = Math.max(24, (int) (maxLines * charsPerLine * 0.80f));",
-            "            int slideTrCap = Math.max(36, (int) (slideArCap * 1.35f));",
-            "",
-            "            // If everything fits comfortably inside 1 screen, keep steady (no flipping)",
-            "            int combinedLoad = arBase + (int) ((urBase + enBase) * 0.72f);",
-            "            if (combinedLoad <= slideArCap) {",
-            "                Slide s = new Slide();",
-            "                if (showAr) s.ar = cur.ar;",
-            "                if (showUr) s.ur = cur.ur;",
-            "                if (showEn) s.en = cur.en;",
-            "                s.hint = baseHint;",
-            "                slides.add(s);",
-            "                return;",
-            "            }",
-            "",
-            "            // Long Durood: split cleanly on word boundaries into auto-scrolling slides",
-            "            if (showAr) {",
-            "                List<String> arParts = splitToChunks(cur.ar, slideArCap);",
-            "                for (String part : arParts) {",
-            "                    Slide s = new Slide();",
-            "                    s.ar = part;",
-            "                    slides.add(s);",
-            "                }",
-            "            }",
-            "            if (showUr) {",
-            "                List<String> urParts = splitToChunks(cur.ur, slideTrCap);",
-            "                for (String part : urParts) {",
-            "                    Slide s = new Slide();",
-            "                    s.ur = part;",
-            "                    slides.add(s);",
-            "                }",
-            "            }",
-            "            if (showEn) {",
-            "                List<String> enParts = splitToChunks(cur.en, slideTrCap);",
-            "                for (String part : enParts) {",
-            "                    Slide s = new Slide();",
-            "                    s.en = part;",
-            "                    slides.add(s);",
-            "                }",
-            "            }",
-            "",
-            "            int totalSlides = slides.size();",
-            "            for (int i = 0; i < totalSlides; i++) {",
-            "                Slide s = slides.get(i);",
-            "                if (totalSlides > 1) {",
-            "                    String tag = \"↕ Auto-Scroll \" + (i + 1) + \"/\" + totalSlides;",
-            "                    s.hint = baseHint.isEmpty() ? tag : (tag + \" • \" + baseHint);",
-            "                } else {",
-            "                    s.hint = baseHint;",
-            "                }",
-            "            }",
-            "        }",
-            "",
             "        @Override",
             "        public RemoteViews getViewAt(int position) {",
-            "            RemoteViews rv = new RemoteViews(ctx.getPackageName(), R.layout.awraad_widget_item);",
-            "            if (position < 0 || position >= slides.size()) return rv;",
-            "            Slide sl = slides.get(position);",
-            "",
-            "            int arColor = isLight ? Color.parseColor(\"#0A3327\") : Color.parseColor(\"#FDF5DB\");",
-            "            int urColor = isLight ? Color.parseColor(\"#2B473E\") : Color.parseColor(\"#E8D59C\");",
-            "            int enColor = isLight ? Color.parseColor(\"#3B584E\") : Color.parseColor(\"#C5DFD5\");",
-            "            int hintColor = isLight ? Color.parseColor(\"#6A7F76\") : Color.parseColor(\"#96B8AC\");",
-            "",
-            "            boolean showAr = sl.ar != null && !sl.ar.isEmpty();",
-            "            boolean showUr = sl.ur != null && !sl.ur.isEmpty();",
-            "            boolean showEn = sl.en != null && !sl.en.isEmpty();",
-            "            boolean showHint = sl.hint != null && !sl.hint.isEmpty();",
-            "",
-            "            rv.setViewVisibility(R.id.widget_item_arabic, showAr ? View.VISIBLE : View.GONE);",
-            "            rv.setTextViewText(R.id.widget_item_arabic, showAr ? sl.ar : \"\");",
-            "            rv.setTextColor(R.id.widget_item_arabic, arColor);",
-            "            rv.setTextViewTextSize(R.id.widget_item_arabic, TypedValue.COMPLEX_UNIT_SP, (float) effectiveSp);",
-            "",
-            "            rv.setViewVisibility(R.id.widget_item_urdu, showUr ? View.VISIBLE : View.GONE);",
-            "            rv.setTextViewText(R.id.widget_item_urdu, showUr ? sl.ur : \"\");",
-            "            rv.setTextColor(R.id.widget_item_urdu, urColor);",
-            "            rv.setTextViewTextSize(R.id.widget_item_urdu, TypedValue.COMPLEX_UNIT_SP, (float) Math.max(13, effectiveSp - 4));",
-            "",
-            "            rv.setViewVisibility(R.id.widget_item_english, showEn ? View.VISIBLE : View.GONE);",
-            "            rv.setTextViewText(R.id.widget_item_english, showEn ? sl.en : \"\");",
-            "            rv.setTextColor(R.id.widget_item_english, enColor);",
-            "            rv.setTextViewTextSize(R.id.widget_item_english, TypedValue.COMPLEX_UNIT_SP, (float) Math.max(12, effectiveSp - 5));",
-            "",
-            "            rv.setViewVisibility(R.id.widget_item_hint, showHint ? View.VISIBLE : View.GONE);",
-            "            rv.setTextViewText(R.id.widget_item_hint, showHint ? sl.hint : \"\");",
-            "            rv.setTextColor(R.id.widget_item_hint, hintColor);",
-            "",
-            "            rv.setOnClickFillInIntent(R.id.widget_item_root, new Intent());",
-            "            return rv;",
+            "            if (position < 0 || position >= bundle.slides.size()) {",
+            "                return new RemoteViews(ctx.getPackageName(), R.layout.awraad_widget_item);",
+            "            }",
+            "            return renderSlideRemoteView(ctx, bundle.slides.get(position), bundle.effectiveArSp, bundle.effectiveUrSp, bundle.isLight, null);",
             "        }",
             "    }",
             "}",
@@ -3212,17 +3338,28 @@ jobs:
             "        rv.setTextColor(R.id.widget_btn_open, isLight ? Color.parseColor(\"#0E4E3B\") : Color.parseColor(\"#F2D785\"));",
             "        rv.setTextColor(R.id.widget_btn_prev, isLight ? Color.parseColor(\"#0E4E3B\") : Color.parseColor(\"#F2D785\"));",
             "",
-            "        Intent svcIntent = new Intent(ctx, AwraadWidgetService.class);",
-            "        svcIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId);",
-            "        svcIntent.setData(Uri.parse(\"awraad://widget/\" + widgetId + \"/\" + idx + \"/\" + scrollMode + \"/\" + sp.getInt(\"w_\" + widgetId, 0) + \"x\" + sp.getInt(\"h_\" + widgetId, 0) + \"/\" + sp.getInt(\"fontSizeSp\", 0)));",
-            "        rv.setRemoteAdapter(adapterViewId, svcIntent);",
-            "",
             "        Intent openIntent = new Intent(ctx, MainActivity.class);",
             "        openIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);",
             "        openIntent.putExtra(\"awraad_widget_page\", targetPage);",
             "        PendingIntent openPi = PendingIntent.getActivity(ctx, 5510 + widgetId, openIntent, immutableFlags());",
             "        rv.setOnClickPendingIntent(R.id.widget_btn_open, openPi);",
-            "        rv.setPendingIntentTemplate(adapterViewId, openPi);",
+            "",
+            "        if (\"manual\".equals(scrollMode)) {",
+            "            Intent svcIntent = new Intent(ctx, AwraadWidgetService.class);",
+            "            svcIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId);",
+            "            svcIntent.setData(Uri.parse(\"awraad://widget/\" + widgetId + \"/\" + idx + \"/\" + scrollMode + \"/\" + sp.getInt(\"w_\" + widgetId, 0) + \"x\" + sp.getInt(\"h_\" + widgetId, 0) + \"/\" + sp.getInt(\"fontSizeSp\", 0) + \"/\" + sp.getInt(\"appArabicSizeSp\", 26)));",
+            "            rv.setRemoteAdapter(adapterViewId, svcIntent);",
+            "            rv.setPendingIntentTemplate(adapterViewId, openPi);",
+            "        } else {",
+            "            rv.removeAllViews(R.id.widget_flipper);",
+            "            AwraadWidgetService.SlideBundle bundle = AwraadWidgetService.buildSlides(ctx, widgetId);",
+            "            for (AwraadWidgetService.Slide sl : bundle.slides) {",
+            "                RemoteViews slideRv = AwraadWidgetService.renderSlideRemoteView(ctx, sl, bundle.effectiveArSp, bundle.effectiveUrSp, bundle.isLight, openPi);",
+            "                rv.addView(R.id.widget_flipper, slideRv);",
+            "            }",
+            "            int flipMs = \"fast\".equals(scrollMode) ? 3200 : (\"slow\".equals(scrollMode) ? 8000 : 5200);",
+            "            rv.setInt(R.id.widget_flipper, \"setFlipInterval\", flipMs);",
+            "        }",
             "",
             "        Intent prevIntent = new Intent(ctx, AwraadWidgetProvider.class);",
             "        prevIntent.setAction(ACTION_PREV);",
@@ -3233,7 +3370,9 @@ jobs:
             "        rv.setOnClickPendingIntent(R.id.widget_btn_next, PendingIntent.getBroadcast(ctx, 5503, nextIntent, immutableFlags()));",
             "",
             "        awm.updateAppWidget(widgetId, rv);",
-            "        awm.notifyAppWidgetViewDataChanged(widgetId, adapterViewId);",
+            "        if (\"manual\".equals(scrollMode)) {",
+            "            awm.notifyAppWidgetViewDataChanged(widgetId, adapterViewId);",
+            "        }",
             "    }",
             "",
             "    @Override",
@@ -3338,6 +3477,8 @@ jobs:
             "        res.put(\"intervalMin\", sp.getInt(\"intervalMin\", 10));",
             "        res.put(\"displayMode\", sp.getString(\"displayMode\", \"ar_only\"));",
             "        res.put(\"fontSizeSp\", sp.getInt(\"fontSizeSp\", 0));",
+            "        res.put(\"appArabicSizeSp\", sp.getInt(\"appArabicSizeSp\", 26));",
+            "        res.put(\"appUrduSizeSp\", sp.getInt(\"appUrduSizeSp\", 20));",
             "        res.put(\"scrollMode\", sp.getString(\"scrollMode\", \"normal\"));",
             "        res.put(\"widgetTheme\", sp.getString(\"widgetTheme\", \"dark\"));",
             "        res.put(\"currentIndex\", sp.getInt(\"currentIndex\", 0));",
@@ -3364,6 +3505,8 @@ jobs:
             "            .putInt(\"intervalMin\", call.getInt(\"intervalMin\", 10))",
             "            .putString(\"displayMode\", call.getString(\"displayMode\", \"ar_only\"))",
             "            .putInt(\"fontSizeSp\", call.getInt(\"fontSizeSp\", 0))",
+            "            .putInt(\"appArabicSizeSp\", call.getInt(\"appArabicSizeSp\", sp.getInt(\"appArabicSizeSp\", 26)))",
+            "            .putInt(\"appUrduSizeSp\", call.getInt(\"appUrduSizeSp\", sp.getInt(\"appUrduSizeSp\", 20)))",
             "            .putString(\"scrollMode\", call.getString(\"scrollMode\", \"normal\"))",
             "            .putString(\"widgetTheme\", call.getString(\"widgetTheme\", \"dark\"));",
             "        if (!newSource.equals(prevSource)) {",
