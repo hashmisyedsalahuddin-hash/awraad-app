@@ -3138,7 +3138,7 @@
 // PART 7: GLOBAL ZIKR TIMER (MOBILE UPPER/LOWER BUTTONS + 3X ALLAH.MP3 WEB AUDIO ENGINE)
 // ==========================================
 (function() {
-    const AUDIO_CANDIDATES = ['./allah.mp3', './timer-durood.mp3'];
+    const AUDIO_CANDIDATES = ['./allah.mp3'];
     const REPEAT_TIMES = 3;
     let audioCtx = null;
     let decodedBuffer = null;
