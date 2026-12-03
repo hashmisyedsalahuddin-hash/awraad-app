@@ -624,12 +624,13 @@ jobs:
               private LinearLayout minimizedPill;
               private TextView miniPillText;
               private boolean minimized = false;
+              private boolean userDragged = false;
 
               private int count = 0;
               private int target = 100;
               private String mode = "manual";
               private int intervalSec = 1;
-              private int scalePct = 45;
+              private int scalePct = 55;
               private boolean soundEnabled = true;
               private boolean vibrateEnabled = true;
               private boolean completionPlayed = false;
@@ -943,6 +944,7 @@ jobs:
                                       dragging = true;
                                   }
                                   if (dragging) {
+                                      userDragged = true;
                                       android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
                                       int vw = getWidth() > 0 ? getWidth() : params.width;
                                       int vh = getHeight() > 0 ? getHeight() : dp(210);
@@ -1102,10 +1104,10 @@ jobs:
                       PixelFormat.TRANSLUCENT
                   );
                   android.util.DisplayMetrics initDm = getResources().getDisplayMetrics();
-                  int initW = Math.max(dp(186), Math.round(initDm.widthPixels * 0.46f));
+                  int initW = Math.max(dp(186), Math.round(initDm.widthPixels * 0.523f));
                   params.gravity = Gravity.TOP | Gravity.LEFT;
                   params.x = Math.max(0, initDm.widthPixels - initW - dp(10));
-                  params.y = Math.max(dp(40), initDm.heightPixels - dp(235) - dp(152));
+                  params.y = Math.max(dp(40), initDm.heightPixels - dp(255) - dp(84));
 
                   minusBtn.setOnClickListener(v -> {
                       scalePct = Math.max(45, scalePct - 10);
@@ -1152,15 +1154,19 @@ jobs:
                   });
 
                   windowManager.addView(rootView, params);
-                  rootView.post(() -> {
-                      if (rootView == null || params == null || windowManager == null) return;
-                      android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
-                      int vw = rootView.getWidth() > 0 ? rootView.getWidth() : params.width;
-                      int vh = rootView.getHeight() > 0 ? rootView.getHeight() : dp(235);
-                      params.x = Math.max(0, dm.widthPixels - vw - dp(10));
-                      params.y = Math.max(dp(40), dm.heightPixels - vh - dp(152));
-                      try { windowManager.updateViewLayout(rootView, params); } catch (Exception ignored) {}
-                  });
+                  userDragged = false;
+                  rootView.post(this::snapToDockRightCorner);
+                  handler.postDelayed(this::snapToDockRightCorner, 120);
+              }
+
+              private void snapToDockRightCorner() {
+                  if (userDragged || rootView == null || params == null || windowManager == null) return;
+                  android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
+                  int vw = rootView.getWidth() > 0 ? rootView.getWidth() : params.width;
+                  int vh = rootView.getHeight() > 0 ? rootView.getHeight() : dp(255);
+                  params.x = Math.max(0, dm.widthPixels - vw - dp(10));
+                  params.y = Math.max(dp(40), dm.heightPixels - vh - dp(84));
+                  try { windowManager.updateViewLayout(rootView, params); } catch (Exception ignored) {}
               }
 
               private Button makeMiniBtn(String text) {
@@ -1320,7 +1326,7 @@ jobs:
               }
 
               private void refreshLabels() {
-                  if (titleView != null) titleView.setText("Tasbeeh " + scalePct + "%");
+                  if (titleView != null) titleView.setText("⋮⋮ Tasbeeh " + scalePct + "%");
                   if (countView != null) countView.setText(String.valueOf(count));
                   if (targetSubView != null) targetSubView.setText("Target: " + target);
                   if (autoToggleBtn != null) autoToggleBtn.setText(autoRunning ? "Pause" : "Auto");
@@ -1557,7 +1563,7 @@ jobs:
                   svc.putExtra("target", call.getInt("target", 100));
                   svc.putExtra("mode", call.getString("mode", "manual"));
                   svc.putExtra("intervalSec", call.getInt("intervalSec", 1));
-                  svc.putExtra("scalePct", call.getInt("scalePct", 45));
+                  svc.putExtra("scalePct", call.getInt("scalePct", 55));
                   svc.putExtra("soundEnabled", call.getBoolean("soundEnabled", true));
                   svc.putExtra("vibrateEnabled", call.getBoolean("vibrateEnabled", true));
                   putThemeExtras(svc, call);
@@ -1580,7 +1586,7 @@ jobs:
                   if (!themeOnly) {
                       ed.putInt("count", call.getInt("count", 0))
                         .putInt("target", call.getInt("target", 100))
-                        .putInt("scalePct", call.getInt("scalePct", 45))
+                        .putInt("scalePct", call.getInt("scalePct", 55))
                         .putString("mode", call.getString("mode", "manual"));
                   }
                   saveThemeToPrefs(ed, call);
