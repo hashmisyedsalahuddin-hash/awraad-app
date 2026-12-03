@@ -1789,9 +1789,9 @@ jobs:
           import androidx.activity.OnBackPressedCallback;
           
           public class MainActivity extends BridgeActivity {
-              @Override
               private long lastBackPressMs = 0L;
 
+              @Override
               public void onCreate(Bundle savedInstanceState) {
                   registerPlugin(TasbeehOverlayPlugin.class);
                   super.onCreate(savedInstanceState);
