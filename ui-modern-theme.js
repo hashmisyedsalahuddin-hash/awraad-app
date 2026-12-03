@@ -3589,6 +3589,10 @@ function getSequencePaletteIndex(now) {
       box.style.transform = '';
       void box.offsetWidth;
       modal.classList.add('show');
+      document.body.classList.add('aw-tasbeeh-dock-open');
+      if (typeof window.awraadShowAutoScrollForTasbeeh === 'function') {
+        window.awraadShowAutoScrollForTasbeeh(true);
+      }
 
       if (typeof window.awSyncTasbeehThemeColors === 'function') {
         window.awSyncTasbeehThemeColors();

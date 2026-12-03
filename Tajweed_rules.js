@@ -1528,7 +1528,7 @@
 
         const MIN_SCALE = 0.45;
         const MAX_SCALE = 1.15;
-        const DEFAULT_SCALE = 0.45;
+        const DEFAULT_SCALE = 0.50;
 
         let count = parseInt(localStorage.getItem('tasbeeh_count')) || 0;
         let target = parseInt(localStorage.getItem('tasbeeh_target')) || 100;
@@ -1706,12 +1706,84 @@
 
         const zoomOutBtn = document.getElementById('tasbeehZoomOutBtn');
         const zoomInBtn = document.getElementById('tasbeehZoomInBtn');
+        function syncDockOpenBodyClass() {
+            const isDockOpen = Boolean(tasbeehModal && tasbeehModal.classList.contains('show') && tasbeehModal.classList.contains('aw-tasbeeh-dock-full'));
+            document.body.classList.toggle('aw-tasbeeh-dock-open', isDockOpen);
+            if (!isDockOpen && typeof window.awraadShowAutoScrollForTasbeeh === 'function') {
+                window.awraadShowAutoScrollForTasbeeh(false);
+            }
+        }
+        window.awraadSyncTasbeehDockState = syncDockOpenBodyClass;
+
+        function detachTasbeehFromDock() {
+            if (!tasbeehModal || !tasbeehContent) return false;
+            if (!tasbeehModal.classList.contains('aw-tasbeeh-dock-full')) return false;
+            tasbeehModal.classList.remove('aw-tasbeeh-dock-full');
+            syncDockOpenBodyClass();
+            const detachScale = 0.50;
+            const baseW = tasbeehContent.offsetWidth || 320;
+            const baseH = tasbeehContent.offsetHeight || 400;
+            const visualScale = getOverlayMatchedScale(detachScale);
+            const targetLeft = Math.max(8, window.innerWidth - (baseW * visualScale) - 10);
+            const targetTop = Math.max(56, window.innerHeight - (baseH * visualScale) - 84);
+            hasCustomPos = true;
+            applyTasbeehTransform(targetLeft, targetTop, detachScale);
+            showZoomBadge(currentScale);
+            saveTasbeehGeometry();
+            return true;
+        }
+
+        // Detach to 50% above Dockbar right side when dragging or tapping the grip header in Dockbar mode
+        if (dragHandle && !dragHandle.dataset.awDockDetachWired) {
+            dragHandle.dataset.awDockDetachWired = '1';
+            let dockDragActive = false;
+            let dockMoved = false;
+            let dStartX = 0, dStartY = 0, dInitL = 0, dInitT = 0;
+            dragHandle.addEventListener('pointerdown', (e) => {
+                if (!tasbeehModal || !tasbeehModal.classList.contains('aw-tasbeeh-dock-full')) return;
+                if (e.target && e.target.closest && e.target.closest('button')) return;
+                e.stopImmediatePropagation();
+                dockDragActive = true;
+                dockMoved = false;
+                dStartX = e.clientX;
+                dStartY = e.clientY;
+                try { dragHandle.setPointerCapture(e.pointerId); } catch (err) {}
+            }, true);
+            dragHandle.addEventListener('pointermove', (e) => {
+                if (!dockDragActive) return;
+                e.stopImmediatePropagation();
+                const dx = e.clientX - dStartX;
+                const dy = e.clientY - dStartY;
+                if (!dockMoved && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+                    dockMoved = true;
+                    detachTasbeehFromDock();
+                    dInitL = currentLeft;
+                    dInitT = currentTop;
+                    dStartX = e.clientX;
+                    dStartY = e.clientY;
+                } else if (dockMoved) {
+                    applyTasbeehTransform(dInitL + (e.clientX - dStartX), dInitT + (e.clientY - dStartY), currentScale);
+                }
+            }, true);
+            const finishDockDrag = (e) => {
+                if (!dockDragActive) return;
+                e.stopImmediatePropagation();
+                dockDragActive = false;
+                try { dragHandle.releasePointerCapture(e.pointerId); } catch (err) {}
+                if (!dockMoved) {
+                    detachTasbeehFromDock();
+                } else {
+                    saveTasbeehGeometry();
+                }
+            };
+            dragHandle.addEventListener('pointerup', finishDockDrag, true);
+            dragHandle.addEventListener('pointercancel', finishDockDrag, true);
+        }
+
         function stepTasbeehScale(delta) {
             if (tasbeehModal && tasbeehModal.classList.contains('aw-tasbeeh-dock-full')) {
-                tasbeehModal.classList.remove('aw-tasbeeh-dock-full');
-                currentScale = 1;
-                currentLeft = Math.max(8, (window.innerWidth - (tasbeehContent.offsetWidth || 320)) / 2);
-                currentTop = Math.max(60, (window.innerHeight - (tasbeehContent.offsetHeight || 400)) / 2);
+                detachTasbeehFromDock();
+                return;
             }
             hasCustomPos = true;
             const targetScale = Math.min(getMaxAllowedScale(), Math.max(MIN_SCALE, +(currentScale + delta).toFixed(2)));
@@ -1728,13 +1800,9 @@
                 return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TasbeehOverlay) || null;
             } catch (e) { return null; }
         }
-        if (!localStorage.getItem('tasbeeh_overlay_default_55_v1')) {
-            const savedS = parseFloat(localStorage.getItem('tasbeeh_scale') || '0');
-            if (!savedS || savedS <= 0.46) {
-                currentScale = 0.55;
-                localStorage.setItem('tasbeeh_scale', '0.550');
-            }
-            localStorage.setItem('tasbeeh_overlay_default_55_v1', '1');
+        if (!localStorage.getItem('tasbeeh_overlay_default_45_v2')) {
+            localStorage.setItem('tasbeeh_overlay_scale_pct', '45');
+            localStorage.setItem('tasbeeh_overlay_default_45_v2', '1');
         }
         function buildOverlayPayload() {
             let sec = parseInt(customIntervalInput && customIntervalInput.value, 10);
@@ -1745,7 +1813,7 @@
                 target: target,
                 mode: modeSelect ? modeSelect.value : "manual",
                 intervalSec: sec,
-                scalePct: Math.round(currentScale * 100),
+                scalePct: Math.min(115, Math.max(45, parseInt(localStorage.getItem('tasbeeh_overlay_scale_pct') || '45', 10) || 45)),
                 soundEnabled: soundEnabled,
                 vibrateEnabled: vibrateEnabled
             }, th);
@@ -1769,11 +1837,7 @@
                     localStorage.setItem('tasbeeh_target', target);
                     if (countDisplay) countDisplay.innerText = count;
                     if (typeof st.scalePct === 'number' && st.scalePct >= 45 && st.scalePct <= 115) {
-                        currentScale = st.scalePct / 100;
-                        localStorage.setItem('tasbeeh_scale', currentScale.toFixed(3));
-                        if (tasbeehModal && tasbeehModal.classList.contains('show')) {
-                            applyTasbeehTransform(currentLeft, currentTop, currentScale);
-                        }
+                        localStorage.setItem('tasbeeh_overlay_scale_pct', String(Math.round(st.scalePct)));
                     }
                     updateProgress();
                 }
@@ -2008,14 +2072,14 @@
         if (minimizeTasbeehBtn) {
             minimizeTasbeehBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                tasbeehModal.classList.remove('show', 'aw-tasbeeh-dock-full');
+                tasbeehModal.classList.remove('show', 'aw-tasbeeh-dock-full'); if (typeof window.awraadSyncTasbeehDockState === 'function') window.awraadSyncTasbeehDockState();
                 tasbeehMinimized.style.display = 'flex';
             });
         }
 
         closeTasbeehBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            tasbeehModal.classList.remove('show', 'aw-tasbeeh-dock-full');
+            tasbeehModal.classList.remove('show', 'aw-tasbeeh-dock-full'); if (typeof window.awraadSyncTasbeehDockState === 'function') window.awraadSyncTasbeehDockState();
             pauseAuto();
             stopTasbeehAllah();
             const plg = getNativeOverlayPlugin();
@@ -2026,7 +2090,7 @@
 
         tasbeehModal.addEventListener('click', (e) => {
             if (e.target === tasbeehModal && (tasbeehModal.classList.contains('aw-tasbeeh-dock-full') || !tasbeehModal.classList.contains('tasbeeh-compact'))) {
-                tasbeehModal.classList.remove('show', 'aw-tasbeeh-dock-full');
+                tasbeehModal.classList.remove('show', 'aw-tasbeeh-dock-full'); if (typeof window.awraadSyncTasbeehDockState === 'function') window.awraadSyncTasbeehDockState();
                 if (tasbeehMinimized && count > 0) {
                     tasbeehMinimized.style.display = 'flex';
                 }

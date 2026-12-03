@@ -3385,3 +3385,36 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   }
 }
 /* === AW_BASHAIR_60FPS_SCROLL_PERF_V1_END === */
+
+/* === AW_TASBEEH_DOCK_SCROLL_CONTROLS_V1_START === */
+@media screen {
+  /* Keep Page Auto-Scroll Play/Pause Bar & Scroll FAB clearly visible and clickable while Dockbar Tasbeeh is open */
+  body.aw-tasbeeh-dock-open #autoScrollBar.autoscroll-bar.show {
+    z-index: 100060 !important;
+    top: calc(58px + env(safe-area-inset-top, 0px)) !important;
+    bottom: auto !important;
+    left: 50% !important;
+    transform: translateX(-50%) translateY(0) !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  body.aw-tasbeeh-dock-open #floatingReadingFabs.floating-reading-fab-group {
+    z-index: 100060 !important;
+    top: calc(112px + env(safe-area-inset-top, 0px)) !important;
+    bottom: auto !important;
+    left: 12px !important;
+    pointer-events: none !important;
+  }
+
+  body.aw-tasbeeh-dock-open #floatingReadingFabs #fabAutoScrollBtn {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+  }
+
+  body.aw-tasbeeh-dock-open #floatingReadingFabs #scrollToTopBtn.visible {
+    pointer-events: auto !important;
+  }
+}
+/* === AW_TASBEEH_DOCK_SCROLL_CONTROLS_V1_END === */
