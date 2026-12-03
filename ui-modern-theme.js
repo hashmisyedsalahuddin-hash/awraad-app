@@ -2757,19 +2757,19 @@ function getSequencePaletteIndex(now) {
       var cur = loadCfg();
       var selectedSet = new Set(cur.packages);
       var filtered = installedAppsCache.filter(function (item) {
-        return !q || item.label.toLowerCase().indexOf(q) !== -1 || item.pkg.toLowerCase().indexOf(q) !== -1;
+        return !q || item.label.toLowerCase().indexOf(q) !== -1 || item.pkg.toLowerCase().indexOf(q) !== -1 || String(item.source || '').toLowerCase().indexOf(q) !== -1;
       });
       if (!filtered.length) {
         installedListEl.innerHTML = '<div class="yaad-empty">No matching apps found</div>';
         return;
       }
-      installedListEl.innerHTML = filtered.slice(0, 80).map(function (item) {
+      installedListEl.innerHTML = filtered.map(function (item) {
         var isSel = selectedSet.has(item.pkg);
         var safeLabel = item.label.replace(/[<>&"]/g, function (c) { return ({ '<':'&lt;', '>':'&gt;', '&':'&amp;', '"':'&quot;' })[c]; });
         var safePkg = item.pkg.replace(/[<>&"]/g, '');
         return '<label class="yaad-inst-row">' +
           '<input type="checkbox" class="yaad-inst-cb" data-pkg="' + safePkg + '"' + (isSel ? ' checked' : '') + '>' +
-          '<span class="yaad-inst-name">' + safeLabel + '</span>' +
+          '<span class="yaad-inst-name">' + safeLabel + (item.source ? ' <small class="yaad-inst-src">(' + String(item.source).replace(/[<>&"]/g, '') + ')</small>' : '') + '</span>' +
         '</label>';
       }).join('');
 
@@ -2794,7 +2794,7 @@ function getSequencePaletteIndex(now) {
       var opening = installedWrap.style.display === 'none';
       installedWrap.style.display = opening ? 'block' : 'none';
       if (!opening) return;
-      if (installedAppsCache) {
+      if (installedAppsCache && installedAppsCache.length > 0) {
         renderInstalledList(searchInput.value);
         return;
       }
@@ -2902,6 +2902,18 @@ function getSequencePaletteIndex(now) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
   }
 
+  function getAppFontSizesForWidget() {
+    var ar = 26;
+    var ur = 20;
+    try {
+      var rawAr = parseInt(localStorage.getItem('app_arabic_font_size') || localStorage.getItem('app_font_size') || '26', 10);
+      if (rawAr >= 14 && rawAr <= 44) ar = rawAr;
+      var rawUr = parseInt(localStorage.getItem('app_urdu_font_size') || '0', 10);
+      ur = (rawUr >= 12 && rawUr <= 36) ? rawUr : Math.max(14, ar - 4);
+    } catch (e) {}
+    return { appArabicSizeSp: ar, appUrduSizeSp: ur };
+  }
+
   function syncNative(cfg, cb) {
     saveCfgLocal(cfg);
     var plg = getPlugin();
@@ -2909,7 +2921,9 @@ function getSequencePaletteIndex(now) {
       if (cb) cb(null);
       return;
     }
-    plg.saveConfig(cfg).then(function (res) {
+    var sizes = getAppFontSizesForWidget();
+    var payload = Object.assign({}, cfg, sizes);
+    plg.saveConfig(payload).then(function (res) {
       if (cb) cb(res || null);
     }).catch(function () {
       if (cb) cb(null);
@@ -2986,7 +3000,7 @@ function getSequencePaletteIndex(now) {
             '<div class="yaad-field">' +
               '<label for="awWidgetSizeSel">Font Size</label>' +
               '<select id="awWidgetSizeSel" class="settings-font-select yaad-select">' +
-                '<option value="0">Auto (Fit Widget)</option>' +
+                '<option value="0">Auto Fit (App Font Size)</option>' +
                 '<option value="16">Small (16sp)</option>' +
                 '<option value="20">Medium (20sp)</option>' +
                 '<option value="24">Large (24sp)</option>' +
@@ -3150,6 +3164,18 @@ function getSequencePaletteIndex(now) {
   function bootWidgetUI() {
     hookModal();
     checkPendingWidgetNav();
+    try { syncNative(loadCfg()); } catch (e) {}
+    var fontSyncTimer = null;
+    document.addEventListener('input', function (ev) {
+      var id = ev.target && ev.target.id;
+      if (id === 'arabicFontSizeSlider' || id === 'urduFontSizeSlider') {
+        clearTimeout(fontSyncTimer);
+        fontSyncTimer = setTimeout(function () {
+          var c = loadCfg();
+          if (c.fontSizeSp === 0) syncNative(c);
+        }, 280);
+      }
+    });
     if (typeof MutationObserver !== 'undefined' && document.body) {
       var obs = new MutationObserver(function () { hookModal(); });
       obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-modern-categorized', 'class'] });
@@ -3518,3 +3544,49 @@ function getSequencePaletteIndex(now) {
   }, true);
 })();
 /* === AW_DOCK_AWRAAD_SHEET_V1_END === */
+
+/* === AW_DOCK_TASBEEH_FULL_V1_START === */
+(function () {
+  document.addEventListener('click', function (e) {
+    var dockBtn = e.target && e.target.closest ? e.target.closest('#awraadBottomDock [data-trigger="openTasbeehBtn"]') : null;
+    if (!dockBtn) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    var trigger = document.getElementById('openTasbeehBtn');
+    if (trigger) trigger.click();
+
+    var applyFull = function () {
+      var modal = document.getElementById('tasbeehModal');
+      var box = document.getElementById('tasbeehContentBox');
+      var minBar = document.getElementById('tasbeehMinimized');
+      if (minBar) minBar.style.display = 'none';
+      if (!modal || !box) return;
+
+      modal.classList.remove('show');
+      modal.classList.add('aw-tasbeeh-dock-full');
+      box.style.left = '';
+      box.style.top = '';
+      box.style.transform = '';
+      void box.offsetWidth;
+      modal.classList.add('show');
+
+      if (typeof window.awSyncTasbeehThemeColors === 'function') {
+        window.awSyncTasbeehThemeColors();
+      }
+    };
+
+    applyFull();
+    setTimeout(function () {
+      var modal = document.getElementById('tasbeehModal');
+      var box = document.getElementById('tasbeehContentBox');
+      if (modal && box && modal.classList.contains('aw-tasbeeh-dock-full')) {
+        box.style.left = '';
+        box.style.top = '';
+        box.style.transform = '';
+      }
+    }, 60);
+  }, true);
+})();
+/* === AW_DOCK_TASBEEH_FULL_V1_END === */

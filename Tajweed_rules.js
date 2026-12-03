@@ -1639,6 +1639,12 @@
         }
 
         function applyTasbeehTransform(left, top, scale) {
+            if (tasbeehModal && tasbeehModal.classList.contains('aw-tasbeeh-dock-full')) {
+                tasbeehContent.style.left = '';
+                tasbeehContent.style.top = '';
+                tasbeehContent.style.transform = '';
+                return;
+            }
             const clampedScale = Math.min(getMaxAllowedScale(), Math.max(MIN_SCALE, scale));
             const pos = clampScaledPosition(left, top, clampedScale);
             currentScale = clampedScale;
@@ -1663,6 +1669,12 @@
 
         function initTasbeehLayout() {
             requestAnimationFrame(() => {
+                if (tasbeehModal && tasbeehModal.classList.contains('aw-tasbeeh-dock-full')) {
+                    tasbeehContent.style.left = '';
+                    tasbeehContent.style.top = '';
+                    tasbeehContent.style.transform = '';
+                    return;
+                }
                 const maxAllowed = getMaxAllowedScale();
                 if (currentScale > maxAllowed) currentScale = maxAllowed;
 
@@ -1695,6 +1707,12 @@
         const zoomOutBtn = document.getElementById('tasbeehZoomOutBtn');
         const zoomInBtn = document.getElementById('tasbeehZoomInBtn');
         function stepTasbeehScale(delta) {
+            if (tasbeehModal && tasbeehModal.classList.contains('aw-tasbeeh-dock-full')) {
+                tasbeehModal.classList.remove('aw-tasbeeh-dock-full');
+                currentScale = 1;
+                currentLeft = Math.max(8, (window.innerWidth - (tasbeehContent.offsetWidth || 320)) / 2);
+                currentTop = Math.max(60, (window.innerHeight - (tasbeehContent.offsetHeight || 400)) / 2);
+            }
             hasCustomPos = true;
             const targetScale = Math.min(getMaxAllowedScale(), Math.max(MIN_SCALE, +(currentScale + delta).toFixed(2)));
             applyTasbeehTransform(currentLeft, currentTop, targetScale);
@@ -1982,14 +2000,14 @@
         if (minimizeTasbeehBtn) {
             minimizeTasbeehBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                tasbeehModal.classList.remove('show');
+                tasbeehModal.classList.remove('show', 'aw-tasbeeh-dock-full');
                 tasbeehMinimized.style.display = 'flex';
             });
         }
 
         closeTasbeehBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            tasbeehModal.classList.remove('show');
+            tasbeehModal.classList.remove('show', 'aw-tasbeeh-dock-full');
             pauseAuto();
             stopTasbeehAllah();
             const plg = getNativeOverlayPlugin();
@@ -1999,9 +2017,9 @@
         });
 
         tasbeehModal.addEventListener('click', (e) => {
-            if (!tasbeehModal.classList.contains('tasbeeh-compact') && e.target === tasbeehModal) {
-                tasbeehModal.classList.remove('show');
-                if (tasbeehMinimized) {
+            if (e.target === tasbeehModal && (tasbeehModal.classList.contains('aw-tasbeeh-dock-full') || !tasbeehModal.classList.contains('tasbeeh-compact'))) {
+                tasbeehModal.classList.remove('show', 'aw-tasbeeh-dock-full');
+                if (tasbeehMinimized && count > 0) {
                     tasbeehMinimized.style.display = 'flex';
                 }
             }

@@ -3015,3 +3015,58 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   }
 }
 /* === AW_SHAJARA_WAZAIF_TABLE_FIX_V1_END === */
+
+/* === AW_DOCK_TASBEEH_FULL_CSS_V1_START === */
+@media screen {
+  /* 1. Dockbar Tasbeeh: Complete Full-Size Bottom-Sheet Rising Smoothly from Dockbar (1.5s) */
+  html body #tasbeehModal.tasbeeh-modal.aw-tasbeeh-dock-full.show,
+  html body.awraad-aot-enabled #tasbeehModal.tasbeeh-modal.aw-tasbeeh-dock-full.show,
+  html body #tasbeehModal.tasbeeh-modal.tasbeeh-aot-active.aw-tasbeeh-dock-full.show,
+  html body #tasbeehModal.tasbeeh-modal.tasbeeh-compact.aw-tasbeeh-dock-full.show {
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    background: rgba(3, 12, 14, 0.56) !important;
+    pointer-events: auto !important;
+    z-index: 100045 !important;
+    animation: awDockBackdropFade 0.55s ease-out both !important;
+  }
+
+  html body #tasbeehModal.tasbeeh-modal.aw-tasbeeh-dock-full.show #tasbeehContentBox.tasbeeh-content,
+  html body.awraad-aot-enabled #tasbeehModal.tasbeeh-modal.aw-tasbeeh-dock-full.show #tasbeehContentBox.tasbeeh-content {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+    margin: 0 !important;
+    border-radius: 26px 26px 0 0 !important;
+    border-bottom: none !important;
+    padding: 0 18px calc(22px + env(safe-area-inset-bottom, 0px)) 18px !important;
+    box-sizing: border-box !important;
+    touch-action: pan-y !important;
+    transform-origin: center bottom !important;
+    transform: none;
+    will-change: transform;
+    animation: awDockRailSlideUp 1.5s cubic-bezier(0.22, 0.61, 0.36, 1) both !important;
+  }
+
+  html body #tasbeehModal.tasbeeh-modal.aw-tasbeeh-dock-full.show #tasbeehDragHandle.tasbeeh-drag-handle {
+    margin: 0 -18px 10px -18px !important;
+    padding: 14px 16px !important;
+  }
+
+  /* 2. Yaad-e-Haq Installed Apps Source Badge (Play Store / Galaxy Store / App Store / Third-Party) */
+  .yaad-inst-src {
+    font-size: 10.5px !important;
+    opacity: 0.72 !important;
+    font-weight: 600 !important;
+    margin-left: 4px !important;
+  }
+}
+/* === AW_DOCK_TASBEEH_FULL_CSS_V1_END === */
