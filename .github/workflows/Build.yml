@@ -3645,6 +3645,24 @@ jobs:
           WIDGET_SETUP_EOF
           node /tmp/setup_awraad_widget.js
 
+      - name: Cache Gradle Dependencies
+
+        uses: actions/cache@v4
+
+        with:
+
+          path: |
+
+            ~/.gradle/caches
+
+            ~/.gradle/wrapper
+
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/gradle-wrapper.properties', '**/*.gradle*', 'package-lock.json') }}
+
+          restore-keys: |
+
+            ${{ runner.os }}-gradle-
+
       - name: Compile Android APK
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -3688,7 +3706,34 @@ jobs:
 
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          mkdir -p "$HOME/.gradle/init.d"
+          printf '%s\n' \
+            'def addGoogleMirror = { repos ->' \
+            '    try {' \
+            '        def m = repos.maven { name = "GoogleMavenCentralMirror"; url = "https://maven-central.storage-download.googleapis.com/maven2" }' \
+            '        repos.remove(m)' \
+            '        repos.addFirst(m)' \
+            '    } catch (Exception ignored) {}' \
+            '}' \
+            'gradle.settingsEvaluated { s ->' \
+            '    addGoogleMirror(s.pluginManagement.repositories)' \
+            '    if (s.dependencyResolutionManagement != null) { addGoogleMirror(s.dependencyResolutionManagement.repositories) }' \
+            '}' \
+            'gradle.allprojects { p ->' \
+            '    addGoogleMirror(p.buildscript.repositories)' \
+            '    addGoogleMirror(p.repositories)' \
+            '}' > "$HOME/.gradle/init.d/awraad-mirror.gradle"
+          GRADLE_OK=0
+          for ATTEMPT in 1 2 3; do
+            echo "▶ Gradle build attempt $ATTEMPT/3..."
+            if ./gradlew assembleDebug; then
+              GRADLE_OK=1
+              break
+            fi
+            echo "⚠ Gradle attempt $ATTEMPT failed (Maven 429/network); retrying in 20s..."
+            sleep 20
+          done
+          [ "$GRADLE_OK" -eq 1 ] || exit 1
           cp app/build/outputs/apk/debug/app-debug.apk "../Awraad-e-Alaviya-Nooriya.apk"
           ls -lh "../Awraad-e-Alaviya-Nooriya.apk"
 
