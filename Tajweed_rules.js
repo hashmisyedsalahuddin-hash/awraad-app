@@ -3034,7 +3034,7 @@
                 htmlContent = htmlContent.replace('###PROTECT_' + i + '###', protectedItems[i]);
             }
 
-            // IQLAAB & NOON-E-QUTNI WORD LOCK (only run split when actually needed!)
+            // IQLAAB & NOON-E-QUTNI WORD LOCK (WebKit/CoreText-safe: normal ASCII space + inline nowrap, zero U+00A0/inline-block)
             if (htmlContent.indexOf('tajweed-iqlab-meem') !== -1 || htmlContent.indexOf('class="wasl-wrapper"') !== -1) {
                 var tokens = htmlContent.split(/((?![^<]*>)\s+)/);
                 for (var t = 0; t < tokens.length; t++) {
@@ -3052,12 +3052,12 @@
                         var combined = "";
                         for (var j = startIdx; j <= endIdx; j++) {
                             if (tokens[j]) {
-                                var safePart = tokens[j].replace(/(?![^<]*>)\s/g, '\u00A0');
+                                var safePart = tokens[j].replace(/(?![^<]*>)[\s\u00A0\u2060]+/g, ' ');
                                 combined += safePart;
                                 tokens[j] = "";
                             }
                         }
-                        tokens[t] = '<span class="word-lock tajweed-force-fix" style="white-space: nowrap !important; display: inline-block !important;">' + combined + '</span>';
+                        tokens[t] = '<span class="word-lock tajweed-force-fix" style="white-space: nowrap !important; display: inline !important;">' + combined + '</span>';
                     }
                 }
                 htmlContent = tokens.join('');
@@ -11570,6 +11570,82 @@
       return null;
     }
 
+    function lockEndSymbolWithPrevWord(sym, boundary) {
+      if (!sym || !sym.parentNode) return;
+      var parent = sym.parentNode;
+      var prevT = getPrevTextNode(sym, boundary || parent);
+      if (prevT) {
+        prevT.nodeValue = prevT.nodeValue.replace(/[\u2060]/g, '').replace(/\u00A0/g, ' ').replace(/[ \t\r\n]+$/, '');
+      }
+      if ((parent.classList && parent.classList.contains('aw-end-lock')) || (sym.closest && sym.closest('.aw-end-lock, .word-lock, .bashair-nowrap'))) {
+        if (prevT && !/ $/.test(prevT.nodeValue)) prevT.nodeValue += ' ';
+        return;
+      }
+
+      var trailingSpaces = [];
+      var cur = sym.previousSibling;
+      while (cur && cur.nodeType === 3 && /^[\s\u00A0\u2060]*$/.test(cur.nodeValue || '')) {
+        trailingSpaces.push(cur);
+        cur = cur.previousSibling;
+      }
+
+      var wordNodes = [];
+      var sawWordContent = false;
+      while (cur) {
+        if (cur.nodeType === 3) {
+          var val = (cur.nodeValue || '').replace(/\u2060/g, '').replace(/\u00A0/g, ' ');
+          if (val !== cur.nodeValue) cur.nodeValue = val;
+          if (!val) { cur = cur.previousSibling; continue; }
+          var lastSpaceIdx = val.search(/\s[^\s]*$/);
+          if (lastSpaceIdx !== -1) {
+            var afterPart = val.slice(lastSpaceIdx + 1);
+            var beforePart = val.slice(0, lastSpaceIdx + 1);
+            if (afterPart.length > 0) {
+              cur.nodeValue = beforePart;
+              wordNodes.unshift(document.createTextNode(afterPart));
+              sawWordContent = true;
+            }
+            break;
+          } else {
+            wordNodes.unshift(cur);
+            sawWordContent = true;
+            cur = cur.previousSibling;
+          }
+        } else if (cur.nodeType === 1) {
+          if (cur.classList && (cur.classList.contains('ayat-sym') || cur.classList.contains('aw-end-lock') || cur.classList.contains('rub-el-hizb') || cur.classList.contains('rub-hizb-stack'))) {
+            break;
+          }
+          var elText = (cur.textContent || '').replace(/\u2060/g, '').replace(/\u00A0/g, ' ');
+          if (!elText.trim() || /\s/.test(elText.trim())) {
+            break;
+          }
+          wordNodes.unshift(cur);
+          sawWordContent = true;
+          cur = cur.previousSibling;
+        } else {
+          break;
+        }
+      }
+
+      for (var s = 0; s < trailingSpaces.length; s++) {
+        if (trailingSpaces[s].parentNode) trailingSpaces[s].parentNode.removeChild(trailingSpaces[s]);
+      }
+
+      if (!sawWordContent || wordNodes.length === 0) {
+        parent.insertBefore(document.createTextNode(' '), sym);
+        return;
+      }
+
+      var lock = document.createElement('span');
+      lock.className = 'aw-end-lock';
+      parent.insertBefore(lock, sym);
+      for (var w = 0; w < wordNodes.length; w++) {
+        lock.appendChild(wordNodes[w]);
+      }
+      lock.appendChild(document.createTextNode(' '));
+      lock.appendChild(sym);
+    }
+
     function normalizeSpacingInContainer(container) {
       if (!container) return;
       var tjDone = container.dataset.tajweedDone === '1';
@@ -11580,10 +11656,10 @@
       var tn;
       while ((tn = tw.nextNode())) {
         var par = tn.parentElement;
-        if (par && par.closest && par.closest('.word-lock, .wasl-wrapper, .ayat-sym')) continue;
+        if (par && par.closest && par.closest('.wasl-wrapper, .ayat-sym')) continue;
         var v = tn.nodeValue;
         if (!v) continue;
-        var nv = v.replace(/\u00A0/g, ' ').replace(/[ \t\r\n]{2,}/g, ' ');
+        var nv = v.replace(/\u2060/g, '').replace(/\u00A0/g, ' ').replace(/[ \t\r\n]{2,}/g, ' ');
         if (nv !== v) tn.nodeValue = nv;
       }
 
@@ -11591,7 +11667,7 @@
       var prevEndedSpace = false;
       while ((tn = tw2.nextNode())) {
         var p2 = tn.parentElement;
-        if (p2 && p2.closest && p2.closest('.word-lock, .wasl-wrapper')) {
+        if (p2 && p2.closest && p2.closest('.word-lock, .wasl-wrapper, .aw-end-lock')) {
           prevEndedSpace = false;
           continue;
         }
@@ -11636,11 +11712,9 @@
         } else if (END_SYM_RE.test(stxt)) {
           sym.classList.add('aw-sym-end');
           sym.classList.remove('aw-sym-star', 'aw-sym-waqf');
-          if (prevT) {
-            prevT.nodeValue = prevT.nodeValue.replace(/[\s\u00A0\u2060]+$/, '') + '\u2060';
-          }
+          lockEndSymbolWithPrevWord(sym, container);
           if (nextT && nextT.nodeValue.trim().length > 0) {
-            nextT.nodeValue = nextT.nodeValue.replace(/^[\s\u00A0]+/, ' ');
+            nextT.nodeValue = nextT.nodeValue.replace(/^[\s\u00A0\u2060]+/, ' ');
           }
         }
       }
@@ -11714,11 +11788,9 @@
         } else if (END_SYM_RE.test(stxt)) {
           sym.classList.add('aw-sym-end');
           sym.classList.remove('aw-sym-star', 'aw-sym-waqf');
-          if (prevT) {
-            prevT.nodeValue = prevT.nodeValue.replace(/[\s\u00A0\u2060]+$/, '') + '\u2060';
-          }
+          lockEndSymbolWithPrevWord(sym, boundary);
           if (nextT && nextT.nodeValue.trim().length > 0) {
-            nextT.nodeValue = nextT.nodeValue.replace(/^[\s\u00A0]+/, ' ');
+            nextT.nodeValue = nextT.nodeValue.replace(/^[\s\u00A0\u2060]+/, ' ');
           }
         }
       }

@@ -128,7 +128,7 @@ body { background-color: var(--user-bg-color, #faf5e8); color: var(--user-text-c
 .ayah-bracket, .quran-ayat { color: #808080 !important; font-weight: 700; }
 .repeat-badge { display: inline-block; color: #1e7e34; background: rgba(30, 126, 52, 0.09); border: 1.2px solid #1e7e34; padding: 0 8px; border-radius: 4px; font-size: 0.8em; margin: 0 4px; vertical-align: middle; }
 .tasmiyyah-spacing, .salat-before-author, .salat-un-nabi-content { text-align: center; margin-bottom: 10px; }
-.word-lock { white-space: nowrap; display: inline-block; }
+.word-lock { white-space: nowrap !important; display: inline !important; }
 
 /* =========================================
    6. TAJWEED COLORS
@@ -6680,3 +6680,20 @@ body.aw-pg-index .muqaddima-list li {
             margin-bottom: 10px;
         }
 /* === AW_EXTRACTED_PAGE_STYLES_V1_END === */
+
+/* === AW_IOS_ARABIC_SHAPING_FIX_V1_START === */
+.word-lock,
+.aw-end-lock,
+.bashair-nowrap {
+  display: inline !important;
+  white-space: nowrap !important;
+}
+.ayat-sym.aw-sym-end,
+.bashair-text .ayat-sym.aw-sym-end {
+  margin: 0 !important;
+  margin-inline-start: 0.08em !important;
+  margin-inline-end: 0 !important;
+  padding: 0 !important;
+  display: inline !important;
+}
+/* === AW_IOS_ARABIC_SHAPING_FIX_V1_END === */

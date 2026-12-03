@@ -1161,6 +1161,7 @@ body.awraad-modern-ui .aw-lh-default-lbl {
 
   /* 4. MODERN UI GREY WORDS & NOWRAP / WORD-LOCK / WASL INHERITANCE (Old theme stays GREY!) */
   body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .word-lock,
+  body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .aw-end-lock,
   body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .tajweed-force-fix,
   body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .wasl-wrapper,
   body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .dua-entry span[style*="white-space: nowrap"],
