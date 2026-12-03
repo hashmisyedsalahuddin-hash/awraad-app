@@ -1728,6 +1728,14 @@
                 return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TasbeehOverlay) || null;
             } catch (e) { return null; }
         }
+        if (!localStorage.getItem('tasbeeh_overlay_default_55_v1')) {
+            const savedS = parseFloat(localStorage.getItem('tasbeeh_scale') || '0');
+            if (!savedS || savedS <= 0.46) {
+                currentScale = 0.55;
+                localStorage.setItem('tasbeeh_scale', '0.550');
+            }
+            localStorage.setItem('tasbeeh_overlay_default_55_v1', '1');
+        }
         function buildOverlayPayload() {
             let sec = parseInt(customIntervalInput && customIntervalInput.value, 10);
             if (!sec || sec < 1) sec = 1;
