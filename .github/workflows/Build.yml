@@ -507,6 +507,21 @@ jobs:
               );
             }
           }
+          if (!xml.includes("android.hardware.touchscreen")) {
+            xml = xml.replace("<application", '    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />\n    <application');
+          }
+          if (!xml.includes("android.software.leanback")) {
+            xml = xml.replace("<application", '    <uses-feature android:name="android.software.leanback" android:required="false" />\n    <application');
+          }
+          if (!xml.includes("android:banner=")) {
+            xml = xml.replace("<application", '<application android:banner="@mipmap/ic_launcher"');
+          }
+          if (!xml.includes("android.intent.category.LEANBACK_LAUNCHER")) {
+            xml = xml.replace(
+              '<category android:name="android.intent.category.LAUNCHER" />',
+              '<category android:name="android.intent.category.LAUNCHER" />\n                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />'
+            );
+          }
           fs.writeFileSync(p, xml, "utf8");
           PERM_EOF
           node /tmp/add_perms.js
@@ -1664,6 +1679,20 @@ jobs:
               public void onResume() {
                   super.onResume();
                   applyFullscreenAndNoBounce();
+                  ensureTvWebViewFocus();
+              }
+
+              private void ensureTvWebViewFocus() {
+                  try {
+                      if (getBridge() != null && getBridge().getWebView() != null) {
+                          android.webkit.WebView wv = getBridge().getWebView();
+                          wv.setFocusable(true);
+                          wv.setFocusableInTouchMode(true);
+                          if (!wv.hasFocus()) {
+                              wv.requestFocus();
+                          }
+                      }
+                  } catch (Exception ignored) {}
               }
           
               @Override
