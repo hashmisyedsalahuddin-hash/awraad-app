@@ -4148,6 +4148,81 @@ jobs:
           fi
           echo "✅ APK SIGNATURE VERIFIED MATCH"
 
+      - name: Compile Google Play Store Signed Bundle (.aab)
+        env:
+          PLAY_KEYSTORE_BASE64: ${{ secrets.PLAY_KEYSTORE_BASE64 }}
+          PLAY_STORE_PASSWORD: ${{ secrets.PLAY_STORE_PASSWORD }}
+          PLAY_KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
+          PLAY_KEY_PASSWORD: ${{ secrets.PLAY_KEY_PASSWORD }}
+        run: |
+          if [ -z "$PLAY_KEYSTORE_BASE64" ] || [ -z "$PLAY_STORE_PASSWORD" ] || [ -z "$PLAY_KEY_ALIAS" ] || [ -z "$PLAY_KEY_PASSWORD" ]; then
+            echo "❌ Missing Play Store signing secrets — aborting .aab build"
+            exit 1
+          fi
+
+          # 1. Switch Capacitor to 100% offline local bundle (zero server.url for Play Store compliance)
+          node -e 'const fs=require("fs"),c=JSON.parse(fs.readFileSync("capacitor.config.json","utf8"));c.server={androidScheme:"https"};fs.writeFileSync("capacitor.config.json",JSON.stringify(c,null,2));'
+          npx cap copy android
+
+          # 2. Remove restricted QUERY_ALL_PACKAGES permission (keep Play-safe <queries> launcher filter)
+          sed -i '/android\.permission\.QUERY_ALL_PACKAGES/d' android/app/src/main/AndroidManifest.xml
+
+          # 3. Target API 35 & set unique versionName + auto-increment versionCode
+          sed -i 's/compileSdkVersion = [0-9]\+/compileSdkVersion = 35/g; s/targetSdkVersion = [0-9]\+/targetSdkVersion = 35/g' android/variables.gradle
+          grep -q 'suppressUnsupportedCompileSdk' android/gradle.properties || echo 'android.suppressUnsupportedCompileSdk=35' >> android/gradle.properties
+          sed -i "s/versionCode [0-9]\+/versionCode ${{ github.run_number }}/g" android/app/build.gradle
+          sed -i "s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/g" android/app/build.gradle
+
+          # 4. Decode & verify Play Store Upload Keystore
+          printf "%s" "$PLAY_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > android/app/play-release.jks
+          PLAY_FP=$(keytool -list -keystore android/app/play-release.jks -storepass "$PLAY_STORE_PASSWORD" -alias "$PLAY_KEY_ALIAS" | grep -oE '([0-9A-F]{2}:){31}[0-9A-F]{2}' | head -n1)
+          echo "🔐 Play Release Keystore verified (SHA-256: $PLAY_FP)"
+
+          if ! grep -q "playRelease" android/app/build.gradle; then
+            cat << 'PLAY_SIGN_EOF' >> android/app/build.gradle
+
+          android {
+              signingConfigs {
+                  playRelease {
+                      storeFile file('play-release.jks')
+                      storePassword System.getenv('PLAY_STORE_PASSWORD')
+                      keyAlias System.getenv('PLAY_KEY_ALIAS')
+                      keyPassword System.getenv('PLAY_KEY_PASSWORD')
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.playRelease
+                      minifyEnabled false
+                      shrinkResources false
+                  }
+              }
+          }
+          PLAY_SIGN_EOF
+          fi
+
+          # 5. Build Signed Release Android App Bundle (.aab)
+          cd android
+          AAB_OK=0
+          for ATTEMPT in 1 2 3; do
+            echo "▶ Gradle bundleRelease attempt $ATTEMPT/3..."
+            set +e
+            ( set -o pipefail; ./gradlew bundleRelease 2>&1 | tee /tmp/gradle_aab.log )
+            G_RC=$?
+            set -e
+            if [ "$G_RC" -eq 0 ]; then AAB_OK=1; break; fi
+            if grep -Eqi "status code 429|Too Many Requests|Could not get resource|Read timed out|Connection reset|502 Bad Gateway|503 Service Unavailable|504 Gateway Timeout" /tmp/gradle_aab.log; then
+              sleep 20
+            else
+              exit "$G_RC"
+            fi
+          done
+          [ "$AAB_OK" -eq 1 ] || exit 1
+          cp app/build/outputs/bundle/release/app-release.aab "../Awraad-e-Alaviya-Nooriya-PlayStore.aab"
+          jarsigner -verify "../Awraad-e-Alaviya-Nooriya-PlayStore.aab"
+          ls -lh "../Awraad-e-Alaviya-Nooriya-PlayStore.aab"
+          echo "✅ PLAY STORE SIGNED .AAB READY"
+
       - name: Deploy 2-in-1 Live Web App to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
@@ -4163,7 +4238,7 @@ jobs:
           gh api -X DELETE "repos/${{ github.repository }}/git/refs/tags/latest" >/dev/null 2>&1 || true
           sleep 2
 
-          gh release create latest "Awraad-e-Alaviya-Nooriya.apk" \
+          gh release create latest "Awraad-e-Alaviya-Nooriya.apk" "Awraad-e-Alaviya-Nooriya-PlayStore.aab" \
             --target "${{ github.sha }}" \
             --title "Awraad e Alaviya Nooriya (Latest APK)" \
             --notes "**Permanent Auto-Updating Android APK (Build #${{ github.run_number }})**
