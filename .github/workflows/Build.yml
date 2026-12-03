@@ -1181,8 +1181,8 @@ jobs:
                   android.util.DisplayMetrics initDm = getResources().getDisplayMetrics();
                   int initW = Math.max(dp(186), Math.round(initDm.widthPixels * 0.46f));
                   params.gravity = Gravity.TOP | Gravity.LEFT;
-                  params.x = Math.max(0, initDm.widthPixels - initW - dp(8));
-                  params.y = Math.max(dp(40), initDm.heightPixels - dp(235) - dp(148));
+                  params.x = Math.max(0, initDm.widthPixels - initW - dp(6));
+                  params.y = Math.max(dp(40), initDm.heightPixels - dp(235) - dp(82));
 
                   minusBtn.setOnClickListener(v -> {
                       scalePct = Math.max(45, scalePct - 10);
@@ -1239,8 +1239,8 @@ jobs:
                   android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
                   int vw = rootView.getWidth() > 0 ? rootView.getWidth() : params.width;
                   int vh = rootView.getHeight() > 0 ? rootView.getHeight() : dp(235);
-                  params.x = Math.max(0, dm.widthPixels - vw - dp(8));
-                  params.y = Math.max(dp(40), dm.heightPixels - vh - dp(148));
+                  params.x = Math.max(0, dm.widthPixels - vw - dp(6));
+                  params.y = Math.max(dp(40), dm.heightPixels - vh - dp(82));
                   try { windowManager.updateViewLayout(rootView, params); } catch (Exception ignored) {}
               }
 
@@ -1321,7 +1321,7 @@ jobs:
                           params.height = WindowManager.LayoutParams.WRAP_CONTENT;
                           if (!userDragged) {
                               params.x = Math.max(0, dm.widthPixels - pw - dp(10));
-                              params.y = Math.max(dp(40), dm.heightPixels - ph - dp(148));
+                              params.y = Math.max(dp(40), dm.heightPixels - ph - dp(82));
                           } else {
                               params.x = Math.max(0, Math.min(dm.widthPixels - pw - dp(6), params.x + Math.max(0, prevW - pw)));
                               params.y = Math.max(dp(36), Math.min(dm.heightPixels - ph - dp(48), params.y + Math.max(0, prevH - ph)));
@@ -1342,8 +1342,8 @@ jobs:
                           int vw = rootView.getWidth() > 0 ? rootView.getWidth() : params.width;
                           int vh = rootView.getHeight() > 0 ? rootView.getHeight() : dp(235);
                           if (!userDragged) {
-                              params.x = Math.max(0, dm.widthPixels - vw - dp(8));
-                              params.y = Math.max(dp(40), dm.heightPixels - vh - dp(148));
+                              params.x = Math.max(0, dm.widthPixels - vw - dp(6));
+                              params.y = Math.max(dp(40), dm.heightPixels - vh - dp(82));
                           } else {
                               params.x = Math.max(0, Math.min(dm.widthPixels - vw - dp(6), params.x));
                               params.y = Math.max(dp(36), Math.min(dm.heightPixels - vh - dp(48), params.y));
