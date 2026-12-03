@@ -2829,8 +2829,17 @@ function getSequencePaletteIndex(now) {
   function bootYaad() {
     hookSettingsModal();
     if (typeof MutationObserver !== 'undefined' && document.body) {
-      var obs = new MutationObserver(function () { hookSettingsModal(); });
-      obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-modern-categorized', 'class'] });
+      var obs = new MutationObserver(function () {
+        if (document.getElementById('yaadReminderCatCard')) { obs.disconnect(); return; }
+        if (document.getElementById('settingsModal')) hookSettingsModal();
+      });
+      obs.observe(document.body, { childList: true, subtree: false });
+      document.addEventListener('click', function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest('#openSettingsBtn, [data-trigger="openSettingsBtn"], #awTbSettingsBtn')) {
+          setTimeout(hookSettingsModal, 80);
+          setTimeout(hookSettingsModal, 240);
+        }
+      }, true);
     }
     var cfg = loadCfg();
     var plg = getPlugin();
@@ -3177,8 +3186,17 @@ function getSequencePaletteIndex(now) {
       }
     });
     if (typeof MutationObserver !== 'undefined' && document.body) {
-      var obs = new MutationObserver(function () { hookModal(); });
-      obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-modern-categorized', 'class'] });
+      var obs = new MutationObserver(function () {
+        if (document.getElementById('awHomeWidgetCatCard')) { obs.disconnect(); return; }
+        if (document.getElementById('settingsModal')) hookModal();
+      });
+      obs.observe(document.body, { childList: true, subtree: false });
+      document.addEventListener('click', function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest('#openSettingsBtn, [data-trigger="openSettingsBtn"], #awTbSettingsBtn')) {
+          setTimeout(hookModal, 100);
+          setTimeout(hookModal, 260);
+        }
+      }, true);
     }
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible') checkPendingWidgetNav();
@@ -4111,12 +4129,27 @@ function getSequencePaletteIndex(now) {
     syncOverlayInertState();
     lastOverlayScope = getActiveScope();
     if (typeof MutationObserver !== 'undefined' && document.body) {
-      var mo = new MutationObserver(scheduleSync);
+      var mo = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var m = mutations[i];
+          var t = m.target;
+          if (m.type === 'childList') {
+            if (t === document.body) { scheduleSync(); return; }
+          } else if (m.type === 'attributes' && t && t.nodeType === 1) {
+            var id = t.id || '';
+            var cls = typeof t.className === 'string' ? t.className : '';
+            if (/Modal|Drawer|Rail|Flyout|autoScroll/i.test(id) || /modal|drawer-submenu|side-drawer|shortcut-/i.test(cls)) {
+              scheduleSync();
+              return;
+            }
+          }
+        }
+      });
       mo.observe(document.body, {
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ['class', 'style']
+        attributeFilter: ['class']
       });
     }
   }

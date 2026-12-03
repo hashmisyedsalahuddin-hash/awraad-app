@@ -3319,3 +3319,69 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   }
 }
 /* === AW_RESPONSIVE_NAV_AND_TV_DPAD_V1_END === */
+
+/* === AW_BASHAIR_60FPS_SCROLL_PERF_V1_START === */
+@media screen {
+  /* 1. Pause off-screen Drawer Marquee animation when drawer is closed (saves GPU frames while reading) */
+  html body #awraadSideDrawer:not(.open) .drawer-pt-marquee-track,
+  html body.awraad-modern-ui #awraadSideDrawer:not(.open) .drawer-pt-marquee-track {
+    animation-play-state: paused !important;
+    will-change: auto !important;
+  }
+
+  /* 2. Eliminate redundant fixed-layer overdraw on high-DPI screens */
+  html.awraad-modern-ui,
+  body.awraad-modern-ui:not(.custom-bg-active) {
+    background-attachment: scroll !important;
+  }
+  .awraad-shine-sweep {
+    display: none !important;
+  }
+  .awraad-gloss-layer {
+    will-change: auto !important;
+  }
+
+  /* 3. Keep reading progress bar isolated on GPU compositor */
+  #readingProgressTrack,
+  #readingProgressFill {
+    contain: strict;
+    will-change: transform;
+  }
+
+  /* 4. Fast touch scroll handoff & layout/style containment on dense Arabic reading cards (never clip diacritics) */
+  .continuous-frame,
+  .continuous-inner,
+  .dua-entry,
+  .bashair-urdu-block,
+  .malfooz-card {
+    touch-action: pan-y;
+  }
+
+  body.awraad-modern-ui .dua-entry,
+  body.awraad-modern-ui .bashair-urdu-block,
+  body.awraad-modern-ui .malfooz-card {
+    contain: layout style;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14) !important;
+    transition: none !important;
+  }
+
+  /* 5. Remove expensive per-glyph text-shadow on long Arabic passages (massive Skia speedup on Bashair) */
+  body.awraad-modern-ui.dark-mode .dua-entry,
+  body.awraad-modern-ui.dark-mode .dua-entry span,
+  body.awraad-modern-ui.dark-mode .bashair-urdu-block,
+  body.awraad-modern-ui.dark-mode .bashair-urdu-block p,
+  body.awraad-modern-ui.dark-mode .malfooz-card {
+    text-shadow: none !important;
+  }
+
+  /* 6. Replace per-line linear-gradient shader on Bashair .ruled-text with fast native border hairline */
+  body.awraad-modern-ui:not(.dark-mode) .dua-entry.bashair-text .ruled-text {
+    background-image: none !important;
+    border-bottom: 1px solid rgba(15, 35, 30, 0.14) !important;
+  }
+  body.awraad-modern-ui.dark-mode .dua-entry.bashair-text .ruled-text {
+    background-image: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+}
+/* === AW_BASHAIR_60FPS_SCROLL_PERF_V1_END === */

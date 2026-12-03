@@ -9236,7 +9236,7 @@
     // Idle debounce (450ms after scroll stops) so ZERO heavy work happens while finger is scrolling!
     function scheduleSyncReadingProgress() {
         if (progressTimer) clearTimeout(progressTimer);
-        progressTimer = setTimeout(() => syncSubSectionReadingProgress(false), 450);
+        progressTimer = setTimeout(() => syncSubSectionReadingProgress(false), 650);
     }
 
     // Centralized flush API called by ALL navigation methods (Navbar Back/Forward, Phone Back, Hash Switch, Sidebar)
@@ -10243,8 +10243,8 @@
         }, { passive: true });
 
         window.addEventListener('touchend', () => {
-            if (userInteractedSinceLoad && !isMainIndexPage() && !isSubIndexView(false)) {
-                syncSubSectionReadingProgress(true);
+            if (userInteractedSinceLoad && !isMainIndexPage()) {
+                scheduleSyncReadingProgress();
             }
         }, { passive: true });
 
