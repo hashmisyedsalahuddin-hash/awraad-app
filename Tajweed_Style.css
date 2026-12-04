@@ -6787,3 +6787,145 @@ body.aw-pg-index .muqaddima-list li {
   }
 }
 /* === AW_BASHAIR_NATIVE_INLINE_PERF_V1_END === */
+
+/* === AW_UNIVERSAL_UNBREAKABLE_WORDS_QUTNI_IQLAB_V1_START === */
+/* 1. UNIVERSAL UNBREAKABLE WORDS (ALL SCREENS, ALL BROWSERS, ALL THEMES & PRINT)
+      Prevents ANY Arabic/Urdu word from ever splitting mid-word across lines */
+.dua-entry,
+.dua-entry .ruled-text,
+.durood-repeat-box,
+.durood-repeat-box .ruled-text,
+.fourteen-times-box,
+.fourteen-times-box .ruled-text,
+.name-card,
+.sher-box,
+.abyat-grid,
+.abyat-grid .misra,
+.malfooz-card,
+.malfooz-text,
+.bashair-urdu-block,
+.urdu-text,
+.translation-text,
+.section-heading,
+.title-main,
+.title-sub,
+.shijra-table th,
+.shijra-table td,
+.intro-box,
+.rule-card,
+.daily-malfooz-text {
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  word-wrap: normal !important;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  -moz-hyphens: none !important;
+  -ms-hyphens: none !important;
+  line-break: strict !important;
+}
+
+/* 2. PRESERVE ARABIC CURSIVE SHAPING ACROSS ALL TAJWEED & SACRED SPANS (Safari/CoreText + Android/Blink + Firefox)
+      Zero letter-spacing, zero font-weight jumps, zero inline-block boxes mid-word */
+.dua-entry,
+.dua-entry .ruled-text,
+.name-card,
+.section-heading,
+.title-main,
+.title-sub,
+.sher-box,
+.abyat-grid .misra {
+  letter-spacing: 0 !important;
+  font-variant-ligatures: common-ligatures contextual !important;
+}
+
+.dua-entry [class*="tajweed-"]:not(.tajweed-iqlab-meem):not(.tajweed-force-fix),
+.dua-entry .allah-name,
+.dua-entry .prophet-name {
+  display: inline !important;
+  font-weight: inherit !important;
+  font-style: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  letter-spacing: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+}
+
+/* 3. UNBREAKABLE PHRASE LOCKS (NOON-E-QUTNI & IQLAAB PAIRS NEVER SPLIT ACROSS LINES) */
+.word-lock,
+.tajweed-force-fix,
+.aw-end-lock,
+.bashair-nowrap {
+  display: inline !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  word-wrap: normal !important;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+}
+
+/* 4. GLOBAL PURE-INLINE NOON-E-QUTNI (ALL PAGES: HIZBS, BASHAIR, SHAJARA, USBOO, INDEX, GUIDE, PRINT)
+      Eliminates inline-grid / inline-flex breaks everywhere across the entire app */
+html body .wasl-wrapper,
+html body.awraad-modern-ui .wasl-wrapper {
+  display: inline !important;
+  position: relative !important;
+  white-space: nowrap !important;
+  vertical-align: baseline !important;
+  line-height: inherit !important;
+}
+html body .wasl-wrapper .noon-qutni,
+html body.awraad-modern-ui .wasl-wrapper .noon-qutni {
+  position: absolute !important;
+  bottom: -0.44em !important;
+  left: 50% !important;
+  width: 1.5em !important;
+  margin-left: -0.75em !important;
+  margin-top: 0 !important;
+  text-align: center !important;
+  font-size: 0.55em !important;
+  line-height: 1 !important;
+  font-weight: 700 !important;
+  pointer-events: none !important;
+}
+
+/* 5. PURE OUT-OF-FLOW IQLAAB MEEM (ZERO INLINE-BLOCK, ZERO CURSIVE BREAK BETWEEN ن AND ب) */
+html body .aw-iqlab-mid-host,
+html body .aw-iqlab-end-host {
+  display: inline !important;
+  position: relative !important;
+  white-space: nowrap !important;
+}
+html body .tajweed-iqlab-meem {
+  position: absolute !important;
+  display: inline !important;
+  top: -0.44em !important;
+  font-size: 0.72em !important;
+  line-height: 1 !important;
+  font-weight: 700 !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  z-index: 10 !important;
+}
+html body .tajweed-iqlab-meem.aw-iqlab-meem-mid {
+  left: 50% !important;
+  width: 1.2em !important;
+  margin-left: -0.6em !important;
+  text-align: center !important;
+}
+html body .tajweed-iqlab-meem.aw-iqlab-meem-end {
+  left: 0 !important;
+  width: 1em !important;
+  margin-left: -0.35em !important;
+  text-align: center !important;
+}
+
+/* 6. NARROW SCREEN SAFETY FOR ASMA NAME CARDS (NO MID-WORD BREAK EVEN ON 320px PHONES) */
+@media screen and (max-width: 375px) {
+  .names-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+/* === AW_UNIVERSAL_UNBREAKABLE_WORDS_QUTNI_IQLAB_V1_END === */

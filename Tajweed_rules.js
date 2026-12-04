@@ -3075,6 +3075,224 @@
             return false;
         }
 
+        /* AW_DOM_WORDLOCK_V1 */
+        function lockAwraadUnbreakablePhrases(rootEl) {
+            if (!rootEl || !rootEl.querySelectorAll) return;
+            var anchors = rootEl.querySelectorAll(".wasl-wrapper, .tajweed-iqlab-meem");
+            if (!anchors.length) return;
+            var wsRe = /[\s\u00A0]+/;
+            var arRe = /[\u0621-\u064A\u06CC\u06A9]/;
+
+            function isInlineBoundaryContainer(el) {
+                return el === rootEl || (el && el.classList && (el.classList.contains("ruled-text") || el.classList.contains("dua-entry")));
+            }
+            function getContainer(el) {
+                var cur = el;
+                while (cur && cur !== rootEl) {
+                    if (cur.classList && cur.classList.contains("ruled-text")) return cur;
+                    cur = cur.parentNode;
+                }
+                return rootEl;
+            }
+            function getTopChildIn(container, node) {
+                var cur = node;
+                while (cur && cur.parentNode && cur.parentNode !== container) {
+                    cur = cur.parentNode;
+                }
+                return (cur && cur.parentNode === container) ? cur : null;
+            }
+            function nodeHasArabic(n) {
+                return n && arRe.test(n.textContent || "");
+            }
+            function isWhitespaceOnly(n) {
+                return n && n.nodeType === 3 && !/[^\s\u00A0]/.test(n.nodeValue || "");
+            }
+            function isHardStop(n) {
+                if (!n) return true;
+                if (n.nodeType === 1 && n.tagName === "BR") return true;
+                if (n.nodeType === 1 && n.classList && (n.classList.contains("ayat-sym") || n.classList.contains("rub-hizb-stack") || n.classList.contains("bashair-ref"))) return true;
+                return false;
+            }
+
+            function extendBackwardOneWord(container, startNode) {
+                // Step left across leading whitespace, then include the preceding complete word
+                var cur = startNode.previousSibling;
+                var first = startNode;
+                // If startNode already has non-space text immediately before it inside same TextNode? No, startNode is a child of container.
+                var skippedSpace = false;
+                while (cur) {
+                    if (isHardStop(cur)) break;
+                    if (cur.nodeType === 3) {
+                        var v = cur.nodeValue || "";
+                        if (!v.length) { cur = cur.previousSibling; continue; }
+                        if (!/[^\s\u00A0]/.test(v)) {
+                            if (!skippedSpace) { skippedSpace = true; first = cur; cur = cur.previousSibling; continue; }
+                            break;
+                        }
+                        // TextNode ends with whitespace and we have not yet crossed the single word gap
+                        var trimmedEnd = v.replace(/[\s\u00A0]+$/, "");
+                        var hadTrailingWs = trimmedEnd.length < v.length;
+                        if (hadTrailingWs && skippedSpace) {
+                            // We already skipped a space node; stop after this trailing space
+                            break;
+                        }
+                        if (hadTrailingWs) skippedSpace = true;
+                        // Find last whitespace before the preceding word inside trimmedEnd
+                        var m = trimmedEnd.match(/[\s\u00A0]+(?=[^\s\u00A0]+$)/);
+                        if (m) {
+                            var splitPos = m.index + m[0].length;
+                            if (splitPos > 0) {
+                                var rightPart = cur.splitText(splitPos);
+                                first = rightPart;
+                                break;
+                            }
+                        }
+                        first = cur;
+                        cur = cur.previousSibling;
+                        continue;
+                    }
+                    // Element sibling (e.g. .prophet-name or .tajweed-*)
+                    var txt = cur.textContent || "";
+                    if (/^[\s\u00A0]*$/.test(txt)) {
+                        if (!skippedSpace) { skippedSpace = true; first = cur; cur = cur.previousSibling; continue; }
+                        break;
+                    }
+                    first = cur;
+                    // Keep stepping left ONLY while attached to same word (no space before this element)
+                    var prev = cur.previousSibling;
+                    if (prev && prev.nodeType === 3 && /[\s\u00A0]$/.test(prev.nodeValue || "")) break;
+                    if (prev && isWhitespaceOnly(prev)) break;
+                    cur = prev;
+                }
+                return first;
+            }
+
+            function extendToCurrentWordStart(startNode) {
+                var cur = startNode.previousSibling;
+                var first = startNode;
+                while (cur) {
+                    if (isHardStop(cur)) break;
+                    if (cur.nodeType === 3) {
+                        var v = cur.nodeValue || "";
+                        if (!v.length) { cur = cur.previousSibling; continue; }
+                        if (/[\s\u00A0]$/.test(v)) break;
+                        var m = v.match(/[\s\u00A0]+(?=[^\s\u00A0]+$)/);
+                        if (m) {
+                            var splitPos = m.index + m[0].length;
+                            first = cur.splitText(splitPos);
+                            break;
+                        }
+                        first = cur;
+                        cur = cur.previousSibling;
+                        continue;
+                    }
+                    if (/[\s\u00A0]$/.test(cur.textContent || "")) break;
+                    first = cur;
+                    cur = cur.previousSibling;
+                }
+                return first;
+            }
+
+            function extendForward(endNode, allowCrossOneSpace) {
+                var cur = endNode.nextSibling;
+                var last = endNode;
+                var crossedSpace = false;
+                var consumedWordAfterSpace = false;
+                while (cur) {
+                    if (isHardStop(cur)) break;
+                    if (cur.nodeType === 3) {
+                        var v = cur.nodeValue || "";
+                        if (!v.length) { cur = cur.nextSibling; continue; }
+                        var leadWsM = v.match(/^[\s\u00A0]+/);
+                        if (leadWsM) {
+                            if (!allowCrossOneSpace || crossedSpace) break;
+                            // Only cross this space if an Arabic word follows it
+                            var rest = v.slice(leadWsM[0].length);
+                            if (!rest.length) {
+                                if (!cur.nextSibling || isHardStop(cur.nextSibling) || !nodeHasArabic(cur.nextSibling)) break;
+                                crossedSpace = true;
+                                last = cur;
+                                cur = cur.nextSibling;
+                                continue;
+                            }
+                            if (!arRe.test(rest.charAt(0))) break;
+                            crossedSpace = true;
+                            var nextWsM = rest.match(/[\s\u00A0]/);
+                            if (nextWsM) {
+                                cur.splitText(leadWsM[0].length + nextWsM.index);
+                                last = cur;
+                                break;
+                            }
+                            last = cur;
+                            consumedWordAfterSpace = true;
+                            cur = cur.nextSibling;
+                            continue;
+                        }
+                        // Attached text (no leading space)
+                        var wsIdx = v.search(wsRe);
+                        if (wsIdx !== -1) {
+                            if (wsIdx > 0) {
+                                cur.splitText(wsIdx);
+                                last = cur;
+                            }
+                            break;
+                        }
+                        last = cur;
+                        if (crossedSpace) consumedWordAfterSpace = true;
+                        cur = cur.nextSibling;
+                        continue;
+                    }
+                    // Element sibling
+                    var etxt = cur.textContent || "";
+                    if (/^[\s\u00A0]+$/.test(etxt)) {
+                        if (!allowCrossOneSpace || crossedSpace) break;
+                        crossedSpace = true;
+                        last = cur;
+                        cur = cur.nextSibling;
+                        continue;
+                    }
+                    if (crossedSpace && /^[\s\u00A0]/.test(etxt)) break;
+                    last = cur;
+                    if (crossedSpace) consumedWordAfterSpace = true;
+                    if (/[\s\u00A0]$/.test(etxt)) break;
+                    cur = cur.nextSibling;
+                }
+                return last;
+            }
+
+            for (var a = 0; a < anchors.length; a++) {
+                var anchor = anchors[a];
+                if (!anchor || !anchor.isConnected) continue;
+                if (anchor.closest(".word-lock, .bashair-nowrap")) continue;
+
+                var isWasl = anchor.classList.contains("wasl-wrapper");
+                var isEndIqlab = anchor.classList.contains("aw-iqlab-meem-end");
+                var container = getContainer(anchor);
+                var topChild = getTopChildIn(container, anchor);
+                if (!topChild) continue;
+
+                var firstNode = isWasl ? extendBackwardOneWord(container, topChild) : extendToCurrentWordStart(topChild);
+                // For Wasl: if immediately attached to next letters (e.g. انِلَّذِيْ), stop after that word; if space follows (Saturday L31), cross 1 space to lock next word too
+                var waslNeedsCrossSpace = false;
+                if (isWasl) {
+                    var ns = topChild.nextSibling;
+                    if (ns && ns.nodeType === 3 && /^[\s\u00A0]/.test(ns.nodeValue || "")) waslNeedsCrossSpace = true;
+                }
+                var lastNode = extendForward(topChild, isEndIqlab || waslNeedsCrossSpace);
+
+                // Avoid wrapping an existing .word-lock inside another
+                var lockSpan = document.createElement("span");
+                lockSpan.className = "word-lock tajweed-force-fix";
+                container.insertBefore(lockSpan, firstNode);
+                var move = firstNode;
+                while (move) {
+                    var nextMove = (move === lastNode) ? null : move.nextSibling;
+                    lockSpan.appendChild(move);
+                    move = nextMove;
+                }
+            }
+        }
+
         function processSingleEntry(entry) {
             if (!entry || entry.dataset.tajweedDone === '1') return;
             entry.dataset.tajweedDone = '1';
@@ -3135,14 +3353,22 @@
                     return (sep === "") ? '<span class="tajweed-ikhfa tajweed-ghunnah">' + p1 + p2 + p3 + '</span>' : '<span class="tajweed-ikhfa tajweed-ghunnah">' + p1 + '</span>' + sep + '<span class="tajweed-ikhfa tajweed-ghunnah">' + p2 + p3 + '</span>';
                 });
 
-                htmlContent = htmlContent.replace(iqlaabRegex, function(match, p1, sep, p2, p3) {
+                /* AW_IQLAB_PURE_INLINE_V1 */
+                htmlContent = htmlContent.replace(iqlaabRegex, function(match, p1, sep, p2, p3, offset, fullStr) {
                     var cleanP1 = p1.replace('\u06E2', '');
                     if (sep === "") {
-                        var coloredMeem = '\u200D<span class="tajweed-iqlab-meem" style="display: inline-block; width: 0; line-height: 0; position: relative; top: -0.4em; font-weight: bold; overflow: visible; z-index: 10;">\u200D\u06E2</span>\u200D';
-                        return '<span class="tajweed-iqlab tajweed-ghunnah">' + cleanP1 + coloredMeem + p2 + p3 + '</span>';
+                        // Mid-word Iqlaab (e.g. أَنْبِيَاء, يَنْبَغِيْ): keep cleanP1+p2+p3 as ONE unbroken string
+                        // so ن and ب stay 100% cursively joined in Chrome, Android WebView, Safari & Firefox!
+                        var afterChar = fullStr.charAt(offset + match.length);
+                        var joinAfter = /[\u0622-\u064A\u06CC\u06A9]/.test(afterChar);
+                        var zwjIn = joinAfter ? '\u200D' : '';
+                        var zwjOut = joinAfter ? '\u200D' : '';
+                        var meemMid = '<span class="tajweed-iqlab-meem aw-iqlab-meem-mid" aria-hidden="true">\u200C\u06E2</span>';
+                        return '<span class="tajweed-iqlab tajweed-ghunnah aw-iqlab-mid-host">' + cleanP1 + p2 + p3 + zwjIn + meemMid + '</span>' + zwjOut;
                     } else {
-                        var coloredMeem = '<span class="tajweed-iqlab-meem" style="display: inline-block; width: 0; line-height: 0; position: relative; top: -0.4em; font-weight: bold; overflow: visible; z-index: 10;">\u200C\u06E2</span>';
-                        return '<span class="tajweed-iqlab tajweed-ghunnah">' + cleanP1 + coloredMeem + '</span>' + sep + '<span class="tajweed-iqlab tajweed-ghunnah">' + p2 + p3 + '</span>';
+                        // Two-word Iqlaab (e.g. نُوْرًا بَيْنَ, مِنْ بَيْنِ): out-of-flow Meem at end of Word 1
+                        var meemEnd = '<span class="tajweed-iqlab-meem aw-iqlab-meem-end" aria-hidden="true">\u200C\u06E2</span>';
+                        return '<span class="tajweed-iqlab tajweed-ghunnah aw-iqlab-end-host">' + cleanP1 + meemEnd + '</span>' + sep + '<span class="tajweed-iqlab tajweed-ghunnah">' + p2 + p3 + '</span>';
                     }
                 });
 
@@ -3214,21 +3440,21 @@
                     if (hasFathaDamma) { isPur = true; } else if (hasKasra) { isBaareek = true; } else if (isSakin || h2 === "") {
                         if (/[\u064E\u064F\u064B\u064C\u0670\u0657]/.test(h1)) { isPur = true; } else if (/[\u0650\u064D\u0656]/.test(h1)) { isBaareek = true; } else { isPur = true; }
                     }
-                    if (isPur) { return p1 + t1 + h1 + sep + '<span class="tajweed-ra-pur" style="font-weight: bold;">' + ra + t2 + h2 + '</span>'; }
-                    else if (isBaareek) { return p1 + t1 + h1 + sep + '<span class="tajweed-ra-baareek" style="font-weight: bold;">' + ra + t2 + h2 + '</span>'; }
+                    if (isPur) { return p1 + t1 + h1 + sep + '<span class="tajweed-ra-pur">' + ra + t2 + h2 + '</span>'; }
+                    else if (isBaareek) { return p1 + t1 + h1 + sep + '<span class="tajweed-ra-baareek">' + ra + t2 + h2 + '</span>'; }
                     return match;
                 });
 
                 htmlContent = htmlContent.replace(mustaliyahRegex, function(match, letter, tags, harakaat) {
-                    return '<span class="tajweed-mustaliyah" style="font-weight: bold;">' + letter + tags + harakaat + '</span>';
+                    return '<span class="tajweed-mustaliyah">' + letter + tags + harakaat + '</span>';
                 });
 
                 htmlContent = htmlContent.replace(qalqalahSukoonRegex, function(match, letter, tags, sukoon) {
-                    return '<span class="tajweed-qalqalah" style="font-weight: bold;">' + letter + tags + sukoon + '</span>';
+                    return '<span class="tajweed-qalqalah">' + letter + tags + sukoon + '</span>';
                 });
 
                 htmlContent = htmlContent.replace(qalqalahWaqfRegex, function(match, letter, tags, harakaat, waqfMarker) {
-                    return '<span class="tajweed-qalqalah" style="font-weight: bold;">' + letter + tags + harakaat + '</span>' + waqfMarker;
+                    return '<span class="tajweed-qalqalah">' + letter + tags + harakaat + '</span>' + waqfMarker;
                 });
             }
 
@@ -3237,36 +3463,9 @@
                 htmlContent = htmlContent.replace('###PROTECT_' + i + '###', protectedItems[i]);
             }
 
-            // IQLAAB & NOON-E-QUTNI WORD LOCK (WebKit/CoreText-safe: normal ASCII space + inline nowrap, zero U+00A0/inline-block)
-            if (htmlContent.indexOf('tajweed-iqlab-meem') !== -1 || htmlContent.indexOf('class="wasl-wrapper"') !== -1) {
-                var tokens = htmlContent.split(/((?![^<]*>)\s+)/);
-                for (var t = 0; t < tokens.length; t++) {
-                    if (tokens[t].indexOf('tajweed-iqlab-meem') !== -1 || tokens[t].indexOf('class="wasl-wrapper"') !== -1) {
-                        var startIdx = t; var endIdx = t;
-                        var targetStr = tokens[t].indexOf('tajweed-iqlab-meem') !== -1 ? 'tajweed-iqlab-meem' : 'class="wasl-wrapper"';
-                        var targetIndex = tokens[t].indexOf(targetStr);
-
-                        var textBefore = tokens[t].substring(0, targetIndex).replace(/<[^>]+>/g, '');
-                        if (!arabicCheckRegex.test(textBefore) && t >= 2) { startIdx = t - 2; }
-
-                        var textAfter = tokens[t].substring(targetIndex).replace(/<[^>]+>/g, '');
-                        if (!arabicCheckRegex.test(textAfter) && t + 2 < tokens.length) { endIdx = t + 2; }
-
-                        var combined = "";
-                        for (var j = startIdx; j <= endIdx; j++) {
-                            if (tokens[j]) {
-                                var safePart = tokens[j].replace(/(?![^<]*>)[\s\u00A0\u2060]+/g, ' ');
-                                combined += safePart;
-                                tokens[j] = "";
-                            }
-                        }
-                        tokens[t] = '<span class="word-lock tajweed-force-fix" style="white-space: nowrap !important; display: inline !important;">' + combined + '</span>';
-                    }
-                }
-                htmlContent = tokens.join('');
-            }
-
+            // IQLAAB & NOON-E-QUTNI WORD LOCK (DOM-Safe: Zero broken tags, 100% Safari/Android/Chrome/Firefox unbroken)
             entry.innerHTML = htmlContent;
+            lockAwraadUnbreakablePhrases(entry);
         }
 
         function applyTajweedToContainer(rootNode, immediate) {
@@ -3342,8 +3541,18 @@
             }
         }
 
-        if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", applyTajweedOnBoot); }
-        else { applyTajweedOnBoot(); }
+        /* AW_LOCK_NON_DUA_WASL_V1 */
+        function lockStandaloneWaslContainers() {
+            try {
+                document.querySelectorAll(".wasl-wrapper").forEach(function(w) {
+                    if (w.closest(".dua-entry, .word-lock, .bashair-nowrap")) return;
+                    var p = w.parentElement;
+                    if (p) lockAwraadUnbreakablePhrases(p);
+                });
+            } catch (e) {}
+        }
+        if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", function() { applyTajweedOnBoot(); lockStandaloneWaslContainers(); }); }
+        else { applyTajweedOnBoot(); lockStandaloneWaslContainers(); }
     } catch (error) { console.error("Tajweed Execution Error: ", error); }
 })();
 
