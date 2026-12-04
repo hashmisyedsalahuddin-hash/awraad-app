@@ -452,7 +452,7 @@ jobs:
               <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
                   <item name="colorPrimary">#0c3b2e</item>
                   <item name="colorPrimaryDark">#0c3b2e</item>
-                  <item name="colorAccent">#d4af37</item>
+                  <item name="colorAccent">#F2D384</item>
               </style>
               <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
                   <item name="windowActionBar">false</item>
@@ -667,11 +667,11 @@ jobs:
               private String thBgEnd = "#0D3C30";
               private String thHeaderStart = "#0B3B2E";
               private String thHeaderEnd = "#123D42";
-              private String thBorder = "#D4AF37";
+              private String thBorder = "#F2D384";
               private String thTitle = "#FFFFFF";
               private String thText = "#F3FAF6";
-              private String thAccent = "#F2D785";
-              private String thRingAccent = "#F2D785";
+              private String thAccent = "#F2D384";
+              private String thRingAccent = "#F2D384";
               private String thTapStart = "#156A51";
               private String thTapEnd = "#0A382B";
               private String thTapText = "#FFFFFF";
@@ -947,9 +947,9 @@ jobs:
                   int cBgEnd = parseColorSafe(thBgEnd, Color.parseColor("#0D3C30"));
                   int cHdrStart = parseColorSafe(thHeaderStart, Color.parseColor("#0B3B2E"));
                   int cHdrEnd = parseColorSafe(thHeaderEnd, Color.parseColor("#123D42"));
-                  int cBorder = parseColorSafe(thBorder, Color.parseColor("#D4AF37"));
+                  int cBorder = parseColorSafe(thBorder, Color.parseColor("#F2D384"));
                   int cTitle = parseColorSafe(thTitle, Color.WHITE);
-                  int cRingAcc = parseColorSafe(thRingAccent, Color.parseColor("#F2D785"));
+                  int cRingAcc = parseColorSafe(thRingAccent, Color.parseColor("#F2D384"));
                   int cTapStart = parseColorSafe(thTapStart, Color.parseColor("#156A51"));
                   int cTapEnd = parseColorSafe(thTapEnd, Color.parseColor("#0A382B"));
                   int cTapText = parseColorSafe(thTapText, Color.WHITE);
@@ -1150,7 +1150,7 @@ jobs:
                           float pad = sw / 2f + dp(1.5f);
                           oval.set(pad, pad, w - pad, h - pad);
 
-                          int cRingAcc = parseColorSafe(thRingAccent, Color.parseColor("#F2D785"));
+                          int cRingAcc = parseColorSafe(thRingAccent, Color.parseColor("#F2D384"));
                           int cBorder = parseColorSafe(thBorder, cRingAcc);
                           int cTapStart = parseColorSafe(thTapStart, cBorder);
 
@@ -2931,7 +2931,7 @@ jobs:
             "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
             "<shape xmlns:android=\"http://schemas.android.com/apk/res/android\" android:shape=\"rectangle\">",
             "    <gradient android:angle=\"315\" android:startColor=\"#EE072820\" android:centerColor=\"#EE0D3C30\" android:endColor=\"#EE102A3A\" />",
-            "    <stroke android:width=\"1.5dp\" android:color=\"#CCDAAB3A\" />",
+            "    <stroke android:width=\"1.5dp\" android:color=\"#CCF2D384\" />",
             "    <corners android:radius=\"18dp\" />",
             "</shape>"
           ].join("\n") + "\n", "utf8");
@@ -2940,7 +2940,7 @@ jobs:
             "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
             "<shape xmlns:android=\"http://schemas.android.com/apk/res/android\" android:shape=\"rectangle\">",
             "    <gradient android:angle=\"315\" android:startColor=\"#F5F8FAF4\" android:centerColor=\"#F5EEF4EA\" android:endColor=\"#F5E2ECE0\" />",
-            "    <stroke android:width=\"1.5dp\" android:color=\"#CCB8922E\" />",
+            "    <stroke android:width=\"1.5dp\" android:color=\"#CCF2D384\" />",
             "    <corners android:radius=\"18dp\" />",
             "</shape>"
           ].join("\n") + "\n", "utf8");
@@ -2949,7 +2949,7 @@ jobs:
             "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
             "<shape xmlns:android=\"http://schemas.android.com/apk/res/android\" android:shape=\"rectangle\">",
             "    <gradient android:angle=\"315\" android:startColor=\"#0D4B3A\" android:endColor=\"#166C53\" />",
-            "    <stroke android:width=\"1dp\" android:color=\"#D4AF37\" />",
+            "    <stroke android:width=\"1dp\" android:color=\"#F2D384\" />",
             "    <corners android:radius=\"12dp\" />",
             "</shape>"
           ].join("\n") + "\n", "utf8");
@@ -2957,8 +2957,8 @@ jobs:
           fs.writeFileSync(path.join(resDir, "drawable", "widget_btn_subtle.xml"), [
             "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
             "<shape xmlns:android=\"http://schemas.android.com/apk/res/android\" android:shape=\"rectangle\">",
-            "    <solid android:color=\"#26D4AF37\" />",
-            "    <stroke android:width=\"1dp\" android:color=\"#77D4AF37\" />",
+            "    <solid android:color=\"#26F2D384\" />",
+            "    <stroke android:width=\"1dp\" android:color=\"#77F2D384\" />",
             "    <corners android:radius=\"12dp\" />",
             "</shape>"
           ].join("\n") + "\n", "utf8");
@@ -3023,7 +3023,7 @@ jobs:
               "            android:layout_height=\"wrap_content\"",
               "            android:layout_weight=\"1\"",
               "            android:text=\"Awraad Daily Hizb\"",
-              "            android:textColor=\"#F2D785\"",
+              "            android:textColor=\"#F2D384\"",
               "            android:textSize=\"12sp\"",
               "            android:textStyle=\"bold\"",
               "            android:singleLine=\"true\"",
@@ -3043,7 +3043,7 @@ jobs:
               "            android:layout_width=\"wrap_content\"",
               "            android:layout_height=\"wrap_content\"",
               "            android:text=\"Open\"",
-              "            android:textColor=\"#F2D785\"",
+              "            android:textColor=\"#F2D384\"",
               "            android:textSize=\"11sp\"",
               "            android:textStyle=\"bold\"",
               "            android:paddingLeft=\"9dp\"",
@@ -3064,7 +3064,7 @@ jobs:
               "            android:layout_width=\"wrap_content\"",
               "            android:layout_height=\"wrap_content\"",
               "            android:text=\"‹ Prev\"",
-              "            android:textColor=\"#F2D785\"",
+              "            android:textColor=\"#F2D384\"",
               "            android:textSize=\"11.5sp\"",
               "            android:textStyle=\"bold\"",
               "            android:paddingLeft=\"11dp\"",
@@ -3144,7 +3144,7 @@ jobs:
             "        android:layout_width=\"match_parent\"",
             "        android:layout_height=\"wrap_content\"",
             "        android:paddingTop=\"5dp\"",
-            "        android:textColor=\"#E6D5A7\"",
+            "        android:textColor=\"#F2D384\"",
             "        android:textSize=\"14sp\"",
             "        android:lineSpacingMultiplier=\"1.30\"",
             "        android:gravity=\"right\"",
@@ -3545,7 +3545,7 @@ jobs:
             "    public static RemoteViews renderSlideRemoteView(Context ctx, Slide sl, int effectiveArSp, int effectiveUrSp, boolean isLight, PendingIntent clickPi) {",
             "        RemoteViews rv = new RemoteViews(ctx.getPackageName(), R.layout.awraad_widget_item);",
             "        int arColor = isLight ? Color.parseColor(\"#0A3327\") : Color.parseColor(\"#FDF5DB\");",
-            "        int urColor = isLight ? Color.parseColor(\"#2B473E\") : Color.parseColor(\"#E8D59C\");",
+            "        int urColor = isLight ? Color.parseColor(\"#2B473E\") : Color.parseColor(\"#F2D384\");",
             "        int enColor = isLight ? Color.parseColor(\"#3B584E\") : Color.parseColor(\"#C5DFD5\");",
             "        int hintColor = isLight ? Color.parseColor(\"#6A7F76\") : Color.parseColor(\"#96B8AC\");",
             "",
@@ -3742,11 +3742,11 @@ jobs:
             "        RemoteViews rv = new RemoteViews(ctx.getPackageName(), layoutRes);",
             "        rv.setInt(R.id.widget_root, \"setBackgroundResource\", isLight ? R.drawable.widget_bg_light : R.drawable.widget_bg_emerald);",
             "        rv.setTextViewText(R.id.widget_title, title);",
-            "        rv.setTextColor(R.id.widget_title, isLight ? Color.parseColor(\"#0E4E3B\") : Color.parseColor(\"#F2D785\"));",
+            "        rv.setTextColor(R.id.widget_title, isLight ? Color.parseColor(\"#0E4E3B\") : Color.parseColor(\"#F2D384\"));",
             "        rv.setTextViewText(R.id.widget_progress, (total > 0 ? (idx + 1) : 0) + \"/\" + total + (done > 0 ? (\" • ✓\" + done) : \"\"));",
             "        rv.setTextColor(R.id.widget_progress, isLight ? Color.parseColor(\"#3B584E\") : Color.parseColor(\"#C5DFD5\"));",
-            "        rv.setTextColor(R.id.widget_btn_open, isLight ? Color.parseColor(\"#0E4E3B\") : Color.parseColor(\"#F2D785\"));",
-            "        rv.setTextColor(R.id.widget_btn_prev, isLight ? Color.parseColor(\"#0E4E3B\") : Color.parseColor(\"#F2D785\"));",
+            "        rv.setTextColor(R.id.widget_btn_open, isLight ? Color.parseColor(\"#0E4E3B\") : Color.parseColor(\"#F2D384\"));",
+            "        rv.setTextColor(R.id.widget_btn_prev, isLight ? Color.parseColor(\"#0E4E3B\") : Color.parseColor(\"#F2D384\"));",
             "",
             "        Intent openIntent = new Intent(ctx, MainActivity.class);",
             "        openIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);",
