@@ -3794,3 +3794,36 @@ html body.aw-pg-privacy .rule-desc:last-child {
   }
 }
 /* === AW_BASHAIR_60FPS_SCROLL_PERF_V2_END === */
+
+/* === AW_BASHAIR_NATIVE_INLINE_PERF_V1_START === */
+@media screen {
+  /* Keep Bashair Urdu block un-contained so tall Nastaliq container does not trigger monolithic paint stalls */
+  html body.awraad-modern-ui .bashair-urdu-block {
+    contain: style !important;
+    text-align: right !important;
+    text-align-last: right !important;
+    text-justify: auto !important;
+  }
+  /* Fast pure-inline Noon-e-Qutni & Waqf parity in Modern UI */
+  html body.awraad-modern-ui .dua-entry.bashair-text .wasl-wrapper {
+    display: inline !important;
+    position: relative !important;
+  }
+  html body.awraad-modern-ui .dua-entry.bashair-text .ayat-sym.aw-sym-waqf {
+    display: inline !important;
+    min-width: 0 !important;
+    font-family: "Scheherazade New", "Noto Naskh Arabic", "Amiri", serif !important;
+  }
+  html body.awraad-modern-ui .dua-entry.bashair-text .rub-hizb-stack {
+    display: inline !important;
+    position: relative !important;
+  }
+  html body.awraad-modern-ui .dua-entry.bashair-text .rub-hizb-stack .rub-waqf-top {
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    text-align: center !important;
+    font-family: "Scheherazade New", "Noto Naskh Arabic", "Amiri", serif !important;
+  }
+}
+/* === AW_BASHAIR_NATIVE_INLINE_PERF_V1_END === */

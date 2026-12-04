@@ -6702,3 +6702,88 @@ body.aw-pg-index .muqaddima-list li {
   display: inline !important;
 }
 /* === AW_IOS_ARABIC_SHAPING_FIX_V1_END === */
+
+/* === AW_BASHAIR_NATIVE_INLINE_PERF_V1_START === */
+@media screen {
+  /* 1. Replace 30 inline-flex/grid .wasl-wrapper boxes with pure inline + zero-transform absolute Noon-e-Qutni */
+  html body .dua-entry.bashair-text .wasl-wrapper,
+  html body.awraad-modern-ui .dua-entry.bashair-text .wasl-wrapper {
+    display: inline !important;
+    position: relative !important;
+    vertical-align: baseline !important;
+    line-height: inherit !important;
+  }
+  html body .dua-entry.bashair-text .noon-qutni,
+  html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
+    position: absolute !important;
+    bottom: -0.44em !important;
+    left: 50% !important;
+    width: 1.5em !important;
+    margin-left: -0.75em !important;
+    margin-top: 0 !important;
+    text-align: center !important;
+    font-size: 0.55em !important;
+    line-height: 1 !important;
+    font-weight: bold !important;
+    pointer-events: none !important;
+  }
+
+  /* 2. Replace 48 inline-block .aw-sym-waqf boxes with pure inline + bundled Scheherazade New (zero Android font fallback) */
+  html body .bashair-text .ayat-sym.aw-sym-waqf,
+  html body.awraad-modern-ui .bashair-text .ayat-sym.aw-sym-waqf {
+    display: inline !important;
+    min-width: 0 !important;
+    margin: 0 0.16em !important;
+    padding: 0 !important;
+    font-family: "Scheherazade New", "Noto Naskh Arabic", "Amiri", serif !important;
+    font-size: 0.62em !important;
+    line-height: 1 !important;
+    vertical-align: baseline !important;
+    white-space: nowrap !important;
+  }
+
+  /* 3. Replace 9 inline-block + transform .rub-hizb-stack boxes with pure inline + zero-transform centered waqf */
+  html body .bashair-text .rub-hizb-stack,
+  html body.awraad-modern-ui .bashair-text .rub-hizb-stack {
+    display: inline !important;
+    position: relative !important;
+    line-height: inherit !important;
+    margin: 0 0.24em !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+  }
+  html body .bashair-text .rub-hizb-stack .rub-el-hizb,
+  html body.awraad-modern-ui .bashair-text .rub-hizb-stack .rub-el-hizb {
+    display: inline !important;
+    margin: 0 !important;
+    font-family: "Scheherazade New", "Noto Naskh Arabic", serif !important;
+    font-size: 0.80em !important;
+    line-height: inherit !important;
+    text-shadow: none !important;
+  }
+  html body .bashair-text .rub-hizb-stack .rub-waqf-top,
+  html body.awraad-modern-ui .bashair-text .rub-hizb-stack .rub-waqf-top {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0.92em !important;
+    transform: none !important;
+    text-align: center !important;
+    font-family: "Scheherazade New", "Noto Naskh Arabic", "Amiri", serif !important;
+    font-size: 0.60em !important;
+    line-height: 1 !important;
+    pointer-events: none !important;
+  }
+
+  /* 4. Remove double-pass Nastaliq Urdu justification lag on Bashair Fazael & Ehtiyat */
+  html body .bashair-urdu-block,
+  html body .bashair-urdu-block p,
+  html body.awraad-modern-ui .bashair-urdu-block,
+  html body.awraad-modern-ui .bashair-urdu-block p {
+    text-align: right !important;
+    text-align-last: right !important;
+    text-justify: auto !important;
+    word-spacing: normal !important;
+  }
+}
+/* === AW_BASHAIR_NATIVE_INLINE_PERF_V1_END === */
