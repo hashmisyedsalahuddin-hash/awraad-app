@@ -3853,3 +3853,14 @@ html body.aw-pg-privacy .rule-desc:last-child {
   }
 }
 /* === AW_MENUBAR_AND_DRAWER_CLICK_FIX_V2_END === */
+
+/* === AW_BASHAIR_DARK_MODERN_GOLD_V1_START === */
+@media screen {
+  /* Dark Modern UI Themes ONLY: Match Bashair ul Khairaat 31 Jumla segments to .section-heading gold (var(--aw-accent-gold))
+     without altering Tajweed colors, Sacred Names, Light Modern UI Themes, Old Themes, or Custom Colors */
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) #bashair-salaat .dua-entry.bashair-text,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) #bashair-salaat .dua-entry.bashair-text > .ruled-text {
+    color: var(--aw-accent-gold) !important;
+  }
+}
+/* === AW_BASHAIR_DARK_MODERN_GOLD_V1_END === */
