@@ -3854,22 +3854,76 @@ html body.aw-pg-privacy .rule-desc:last-child {
 }
 /* === AW_MENUBAR_AND_DRAWER_CLICK_FIX_V2_END === */
 
-/* === AW_BASHAIR_DARK_MODERN_BOX_V2_START === */
+/* === AW_APP_ALL_SEGMENTS_DARK_MODERN_V3_START === */
 @media screen {
-  /* Dark Modern UI Themes ONLY: Match Bashair ul Khairaat 31 Jumla segment boxes & gold font
-     identically to .section-heading (صَلَاةُ بَشَآئِرِ الْخَيْرَاتِ), keeping Tajweed colors,
-     Sacred Names, Light Modern UI Themes, Old Themes, Custom Colors & smooth scroll intact */
-  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) #bashair-salaat .dua-entry.bashair-text {
+  /* Dark Modern UI Themes ONLY: Match ALL content segment boxes & text across the entire app
+     identically to .section-heading (صَلَاةُ بَشَآئِرِ الْخَيْرَاتِ).
+     Preserves Tajweed colors, Sacred Names (.allah-name/.prophet-name), Light Modern UI Themes,
+     Old/Classic Themes, Custom Colors, Print Mode, and 60fps smooth scroll. */
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .dua-entry,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .durood-repeat-box,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .fourteen-times-box,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .name-card,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .sher-box,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .abyat-grid,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .malfooz-card,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .intro-box,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .rule-card,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .bashair-urdu-block,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .shijra-table,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .shijra-card {
     background: var(--aw-surface-card) !important;
     border: 1px solid var(--aw-border-gold) !important;
     border-radius: 16px !important;
     box-shadow: var(--aw-shadow-card) !important;
-    color: var(--aw-accent-gold) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
-  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) #bashair-salaat .dua-entry.bashair-text > .ruled-text {
+
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .dua-entry,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .dua-entry .ruled-text,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .durood-repeat-box,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .durood-repeat-box .ruled-text,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .fourteen-times-box,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .fourteen-times-box .ruled-text,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .name-card,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .name-card .name-ar,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .name-card .arabic-name,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .name-card .arabic-text,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .name-card .name-title,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .sher-box,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .sher-box .ruled-text,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .abyat-grid,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .abyat-grid .misra,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .malfooz-card,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .malfooz-card .malfooz-text,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .malfooz-card .malfooz-topic,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .intro-box,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .intro-box p,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .rule-card,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .rule-card .rule-header,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .rule-card .rule-desc,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .rule-card .rule-body,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .bashair-urdu-block,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .bashair-urdu-block p,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .shijra-table,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .shijra-table td,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .shijra-card {
     color: var(--aw-accent-gold) !important;
   }
+
+  /* Prevent double-bordered boxes when a segment is nested inside another segment box */
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .fourteen-times-box .dua-entry,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .durood-repeat-box .dua-entry,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .intro-box .dua-entry,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .rule-card .dua-entry,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .malfooz-card .dua-entry,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .sher-box .dua-entry,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .sher-box .abyat-grid,
+  html:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui.dark-mode:not(.custom-bg-active):not(.custom-text-active) .shijra-card .dua-entry {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
 }
-/* === AW_BASHAIR_DARK_MODERN_BOX_V2_END === */
+/* === AW_APP_ALL_SEGMENTS_DARK_MODERN_V3_END === */
