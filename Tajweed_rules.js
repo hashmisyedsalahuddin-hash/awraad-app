@@ -1354,6 +1354,18 @@
 // =========================================================
 (function() {
     window.tasbeehSessionActive = false;
+    window.isTasbeehSessionLive = function() {
+        if (!window.tasbeehSessionActive) return false;
+        const m = document.getElementById('tasbeehModal');
+        const minBar = document.getElementById('tasbeehMinimized');
+        const modalOpen = Boolean(m && m.classList.contains('show'));
+        const miniOpen = Boolean(minBar && minBar.style.display !== 'none');
+        if (!modalOpen && !miniOpen) {
+            window.tasbeehSessionActive = false;
+            return false;
+        }
+        return true;
+    };
     const TRAP_DEPTH = 7;
     let pendingNavAction = null;
     let pendingNavUrl = null;
@@ -1404,7 +1416,8 @@
                 window.tasbeehSessionActive = false;
 
                 if (pendingNavUrl) {
-                    history.go(-TRAP_DEPTH);
+                    const _tLvl = (history.state && typeof history.state.tasbeehTrap === 'number') ? history.state.tasbeehTrap : 0;
+                    if (_tLvl > 0) { window.__awSuppressTasbeehPopUntil = Date.now() + 400; history.go(-_tLvl); }
 
                     setTimeout(() => {
                         let currentPath = window.location.pathname.split('/').pop().toLowerCase();
@@ -1929,15 +1942,27 @@
             localStorage.setItem('tasbeeh_overlay_scale_pct', '45');
             localStorage.setItem('tasbeeh_overlay_default_45_v2', '1');
         }
+        let autoHandedOffToOverlay = false;
+        function getActiveIntervalSec() {
+            let sec = 1;
+            if (intervalSelect && intervalSelect.value !== 'custom') {
+                sec = Math.round((parseInt(intervalSelect.value, 10) || 1000) / 1000);
+            } else {
+                sec = parseInt(customIntervalInput && customIntervalInput.value, 10);
+            }
+            return (!sec || sec < 1) ? 1 : sec;
+        }
         function buildOverlayPayload() {
-            let sec = parseInt(customIntervalInput && customIntervalInput.value, 10);
-            if (!sec || sec < 1) sec = 1;
+            /* AW_OVERLAY_AUTO_PAYLOAD_V1 */
+            const sec = getActiveIntervalSec();
+            const autoOn = Boolean(autoTimer || autoHandedOffToOverlay);
             const th = (typeof window.awGetTasbeehOverlayTheme === "function") ? window.awGetTasbeehOverlayTheme() : {};
             const tSt = (window.__awZikrTimer && typeof window.__awZikrTimer.getState === "function")
                 ? window.__awZikrTimer.getState()
                 : { activeTab: "counter", timerRunning: false, timerEndTimeMs: 0, timerRemainingSec: 0, timerLastPresetSec: 300 };
             return Object.assign({
-                count: count, target: target, mode: modeSelect ? modeSelect.value : "manual",
+                count: count, target: target, mode: autoOn ? "auto" : (modeSelect ? modeSelect.value : "manual"),
+                autoRunning: autoOn,
                 intervalSec: sec, scalePct: Math.min(115, Math.max(45, parseInt(localStorage.getItem('tasbeeh_overlay_scale_pct') || '45', 10) || 45)),
                 soundEnabled: soundEnabled, vibrateEnabled: vibrateEnabled,
                 activeTab: tSt.activeTab, timerRunning: tSt.timerRunning,
@@ -1955,7 +1980,8 @@
         function pullStateFromNativeOverlay() {
             const plg = getNativeOverlayPlugin();
             if (!plg || typeof plg.getState !== 'function') return;
-            plg.getState().then((st) => {
+            const _prevOverlayTs = window.__awraadLastOverlaySyncTs || 0;
+            return plg.getState().then((st) => {
                 if (!st || typeof st.count !== 'number') return;
                 if (st.updatedAt && st.updatedAt > (window.__awraadLastOverlaySyncTs || 0)) {
                     window.__awraadLastOverlaySyncTs = st.updatedAt;
@@ -1970,7 +1996,30 @@
                     }
                     updateProgress();
                 }
-            }).catch(() => {});
+            }).catch(() => {                /* AW_OVERLAY_AUTO_RESUME_V1 */
+                const _hadOverlaySession = Boolean(autoHandedOffToOverlay || st.overlayRunning || (st.updatedAt && st.updatedAt > _prevOverlayTs));
+                if (_hadOverlaySession) {
+                    if (typeof st.autoRunning === 'boolean') {
+                        if (st.autoRunning && count < target) {
+                            autoHandedOffToOverlay = false;
+                            if (modeSelect && modeSelect.value !== 'auto') {
+                                modeSelect.value = 'auto';
+                                if (intervalSelect) intervalSelect.style.display = 'inline-block';
+                                if (customIntervalInput) customIntervalInput.style.display = (intervalSelect && intervalSelect.value === 'custom') ? 'inline-block' : 'none';
+                                if (mainTapBtn) mainTapBtn.style.display = 'none';
+                            }
+                            if (!autoTimer) startAuto();
+                        } else {
+                            autoHandedOffToOverlay = false;
+                            if (count >= target) beepPlayed = true;
+                            if (autoTimer || (modeSelect && modeSelect.value === 'auto')) pauseAuto();
+                        }
+                    } else if (autoHandedOffToOverlay) {
+                        autoHandedOffToOverlay = false;
+                        if (count < target && !autoTimer) startAuto();
+                    }
+                }
+            });
         }
         window.awraadSyncTasbeehAot = function() {
             updateBackdropMode();
@@ -1984,6 +2033,7 @@
             }
         };
         document.addEventListener('visibilitychange', () => {
+            /* AW_OVERLAY_VISIBILITY_HANDOFF_V1 */
             const plg = getNativeOverlayPlugin();
             if (!plg) return;
             const aotOn = localStorage.getItem('app_tasbeeh_always_on_top') === 'true';
@@ -1991,14 +2041,39 @@
                                      (tasbeehMinimized && tasbeehMinimized.style.display !== 'none');
             if (document.visibilityState === 'hidden') {
                 if (aotOn && tasbeehActiveVis && typeof plg.showOverlay === 'function') {
-                    plg.checkPermission().then((res) => {
-                        if (res && res.granted) plg.showOverlay(buildOverlayPayload()).catch(() => {});
-                    }).catch(() => {});
+                    const wasAuto = Boolean(autoTimer || autoHandedOffToOverlay);
+                    const payload = buildOverlayPayload();
+                    payload.autoRunning = wasAuto;
+                    if (wasAuto) {
+                        payload.mode = 'auto';
+                        if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+                        autoHandedOffToOverlay = true;
+                    }
+                    try {
+                        plg.showOverlay(payload).then((res) => {
+                            if (res && res.shown === false && wasAuto) {
+                                autoHandedOffToOverlay = false;
+                                if (document.visibilityState === 'visible' && count < target && !autoTimer) startAuto();
+                            }
+                        }).catch(() => {
+                            if (wasAuto && document.visibilityState === 'visible' && count < target && !autoTimer) {
+                                autoHandedOffToOverlay = false;
+                                startAuto();
+                            }
+                        });
+                    } catch (e) {}
                 }
             } else if (document.visibilityState === 'visible') {
-                pullStateFromNativeOverlay();
-                if (typeof plg.hideOverlay === 'function') {
-                    try { plg.hideOverlay().catch(() => {}); } catch (e) {}
+                const hideNow = () => {
+                    if (typeof plg.hideOverlay === 'function') {
+                        try { plg.hideOverlay().catch(() => {}); } catch (e) {}
+                    }
+                };
+                const p = pullStateFromNativeOverlay();
+                if (p && typeof p.then === 'function') {
+                    p.then(hideNow, hideNow);
+                } else {
+                    hideNow();
                 }
             }
         });
@@ -2176,6 +2251,23 @@
                         history.pushState({tasbeehTrap: i}, null, '#t-' + i);
                     } catch(e) {}
                 }
+        function deactivateTasbeehGuard() {
+            window.tasbeehSessionActive = false;
+            try {
+                if (history.state && typeof history.state.tasbeehTrap === 'number' && history.state.tasbeehTrap > 0) {
+                    const steps = history.state.tasbeehTrap;
+                    const keepY = window.scrollY || window.pageYOffset || 0;
+                    window.__awSuppressTasbeehPopUntil = Date.now() + 450;
+                    history.go(-steps);
+                    setTimeout(() => {
+                        if (Math.abs((window.scrollY || window.pageYOffset || 0) - keepY) > 10) {
+                            window.scrollTo(0, keepY);
+                        }
+                    }, 90);
+                }
+            } catch (e) {}
+        }
+        window.awraadDeactivateTasbeehGuard = deactivateTasbeehGuard;
             }
         }
 
@@ -2207,10 +2299,15 @@
         }
 
         closeTasbeehBtn.addEventListener('click', (e) => {
+            /* AW_CLOSE_DEACTIVATE_GUARD_V1 */
             e.stopPropagation();
-            tasbeehModal.classList.remove('show', 'aw-tasbeeh-dock-full'); if (typeof window.awraadSyncTasbeehDockState === 'function') window.awraadSyncTasbeehDockState();
+            tasbeehModal.classList.remove('show', 'aw-tasbeeh-dock-full');
+            if (tasbeehMinimized) tasbeehMinimized.style.display = 'none';
+            if (typeof window.awraadSyncTasbeehDockState === 'function') window.awraadSyncTasbeehDockState();
+            autoHandedOffToOverlay = false;
             pauseAuto();
             stopTasbeehAllah();
+            deactivateTasbeehGuard();
             const plg = getNativeOverlayPlugin();
             if (plg && typeof plg.hideOverlay === 'function') {
                 try { plg.hideOverlay().catch(() => {}); } catch (err) {}
@@ -2220,8 +2317,13 @@
         tasbeehModal.addEventListener('click', (e) => {
             if (e.target === tasbeehModal && (tasbeehModal.classList.contains('aw-tasbeeh-dock-full') || !tasbeehModal.classList.contains('tasbeeh-compact'))) {
                 tasbeehModal.classList.remove('show', 'aw-tasbeeh-dock-full'); if (typeof window.awraadSyncTasbeehDockState === 'function') window.awraadSyncTasbeehDockState();
+                /* AW_BACKDROP_DEACTIVATE_GUARD_V1 */
                 if (tasbeehMinimized && count > 0) {
                     tasbeehMinimized.style.display = 'flex';
+                } else {
+                    autoHandedOffToOverlay = false;
+                    pauseAuto();
+                    deactivateTasbeehGuard();
                 }
             }
         });
@@ -2464,6 +2566,8 @@
         });
 
         function startAuto() {
+            /* AW_AUTO_FLAG_SYNC_V1 */
+            autoHandedOffToOverlay = false;
             unlockTasbeehAllahOnGesture();
             if (count >= target) return;
             if (autoTimer) clearInterval(autoTimer);
@@ -2480,6 +2584,7 @@
         }
 
         function pauseAuto() {
+            autoHandedOffToOverlay = false;
             if (autoTimer) {
                 clearInterval(autoTimer);
                 autoTimer = null;
@@ -2765,7 +2870,7 @@
             if (!href || href === '#' || href.startsWith('javascript:')) return;
             if (ignoredLinkIds.has(link.id)) return;
 
-            if (window.tasbeehSessionActive) {
+            if (window.isTasbeehSessionLive ? window.isTasbeehSessionLive() : window.tasbeehSessionActive) {
                 e.preventDefault();
                 e.stopPropagation();
                 pendingNavUrl = href;
@@ -2822,7 +2927,7 @@
 
         // Popstate trap for active Tasbeeh session
         window.addEventListener('popstate', function(e) {
-            if (window.tasbeehSessionActive) {
+            if (window.isTasbeehSessionLive ? window.isTasbeehSessionLive() : window.tasbeehSessionActive) {
                 let currentLevel = 0;
                 if (e.state && e.state.tasbeehTrap) {
                     currentLevel = e.state.tasbeehTrap;
@@ -2840,7 +2945,7 @@
         });
 
         window.addEventListener('beforeunload', function(e) {
-            if (window.tasbeehSessionActive) {
+            if (window.isTasbeehSessionLive ? window.isTasbeehSessionLive() : window.tasbeehSessionActive) {
                 e.preventDefault();
                 e.returnValue = 'Tasbeeh is active. Are you sure you want to exit?';
                 return e.returnValue;
@@ -3911,7 +4016,8 @@
                 }
             }
         } catch (err) {}
-        if (!hasPendingResume) {
+        /* AW_KEEP_SCROLL_ON_UNWIND_V1 */
+        if (!hasPendingResume && !(window.__awSuppressTasbeehPopUntil && Date.now() < window.__awSuppressTasbeehPopUntil)) {
             window.scrollTo(0, 0);
         }
 
@@ -3940,7 +4046,7 @@
 
         if (anchor.id === 'openTasbeehBtn' || anchor.id === 'openPrayerTimesBtn' || anchor.id === 'openSettingsBtn' || anchor.id === 'openLiveSessionBtn' || anchor.id === 'openEventsCalendarBtn' || anchor.id === 'openBookmarksBtn' || anchor.id === 'openQuickSearchDrawerBtn' || anchor.id === 'openAutoScrollBtn' || anchor.id === 'langToggleBtn') return;
 
-        if (window.tasbeehSessionActive) {
+        if (window.isTasbeehSessionLive ? window.isTasbeehSessionLive() : window.tasbeehSessionActive) {
             e.preventDefault();
             return;
         }
@@ -6224,7 +6330,7 @@
             const isRootPage = path === '' || path === '/' || path.endsWith('/index.html') || path === 'index.html';
             const hash = (window.location.hash || '').toLowerCase();
 
-            if (window.tasbeehSessionActive && !isMainMenuRoot()) {
+            if ((window.isTasbeehSessionLive ? window.isTasbeehSessionLive() : window.tasbeehSessionActive) && !isMainMenuRoot()) {
                 window.history.back();
                 return 'HANDLED';
             }
@@ -6257,7 +6363,7 @@
     };
 
     function armExitGuard() {
-        if (window.tasbeehSessionActive) return;
+        if (window.isTasbeehSessionLive ? window.isTasbeehSessionLive() : window.tasbeehSessionActive) return;
         if (!isMainMenuRoot()) return;
 
         try {
@@ -6278,7 +6384,7 @@
             if (capApp && typeof capApp.addListener === 'function') {
                 usingCapacitorPlugin = true;
                 capApp.addListener('backButton', function(data) {
-                    if (window.tasbeehSessionActive) {
+                    if (window.isTasbeehSessionLive ? window.isTasbeehSessionLive() : window.tasbeehSessionActive) {
                         window.history.back();
                         return;
                     }
@@ -6333,8 +6439,10 @@
         });
 
         window.addEventListener('popstate', (e) => {
+            /* AW_SUPPRESS_TRAP_POP_V1 */
+            if (window.__awSuppressTasbeehPopUntil && Date.now() < window.__awSuppressTasbeehPopUntil) return;
             // Tasbeeh active hone par Part 4 ka Tasbeeh Guard priority lega
-            if (window.tasbeehSessionActive) return;
+            if (window.isTasbeehSessionLive ? window.isTasbeehSessionLive() : window.tasbeehSessionActive) return;
 
             // Agar koi popup/modal/menu khula ho to pehle usay band karein aur guard wapas lagayein
             if (closeTopOpenModal()) {
@@ -6359,7 +6467,7 @@
                 exitResetTimer = setTimeout(() => {
                     exitResetTimer = null;
                     hideExitToast();
-                    if (!window.tasbeehSessionActive && isMainMenuRoot()) {
+                    if (!(window.isTasbeehSessionLive ? window.isTasbeehSessionLive() : window.tasbeehSessionActive) && isMainMenuRoot()) {
                         armExitGuard();
                     }
                 }, EXIT_WINDOW_MS);
