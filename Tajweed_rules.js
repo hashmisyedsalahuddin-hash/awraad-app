@@ -3122,16 +3122,24 @@
             }
 
             // Process first 5 visible entries immediately, then chunk remaining on animation frames so UI never freezes
+            /* AW_BUDGET_TAJWEED_V1 */
             var idx = 0;
-            var firstBatch = Math.min(5, pending.length);
+            var bootStart = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+            var firstBatch = Math.min(3, pending.length);
             for (; idx < firstBatch; idx++) {
                 processSingleEntry(pending[idx]);
+                var nowBoot = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+                if (nowBoot - bootStart >= 10) { idx++; break; }
             }
-
             function processNextChunk() {
-                var end = Math.min(idx + 5, pending.length);
-                for (; idx < end; idx++) {
-                    processSingleEntry(pending[idx]);
+                var t0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+                var doneInFrame = 0;
+                while (idx < pending.length) {
+                    processSingleEntry(pending[idx++]);
+                    doneInFrame++;
+                    if (doneInFrame >= 3) break;
+                    var tNow = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+                    if (tNow - t0 >= 7) break;
                 }
                 if (idx < pending.length) {
                     requestAnimationFrame(processNextChunk);
@@ -3139,7 +3147,11 @@
                     try { window.dispatchEvent(new CustomEvent('awraad:tajweeddone')); } catch (err) {}
                 }
             }
-            requestAnimationFrame(processNextChunk);
+            if (idx < pending.length) {
+                requestAnimationFrame(processNextChunk);
+            } else {
+                try { window.dispatchEvent(new CustomEvent('awraad:tajweeddone')); } catch (err) {}
+            }
         }
 
         window.applyTajweedToContainer = applyTajweedToContainer;
@@ -9758,8 +9770,16 @@
 
     // Idle debounce (450ms after scroll stops) so ZERO heavy work happens while finger is scrolling!
     function scheduleSyncReadingProgress() {
+        /* AW_IDLE_PROGRESS_SYNC_V1 */
         if (progressTimer) clearTimeout(progressTimer);
-        progressTimer = setTimeout(() => syncSubSectionReadingProgress(false), 650);
+        progressTimer = setTimeout(() => {
+            progressTimer = null;
+            if (typeof window.requestIdleCallback === 'function') {
+                window.requestIdleCallback(() => syncSubSectionReadingProgress(false), { timeout: 1200 });
+            } else {
+                syncSubSectionReadingProgress(false);
+            }
+        }, 900);
     }
 
     // Centralized flush API called by ALL navigation methods (Navbar Back/Forward, Phone Back, Hash Switch, Sidebar)
@@ -11572,45 +11592,18 @@
         return false;
     }
 
-    function applyLock() {
-        if (isLocked) return;
-        lockedScrollY = Math.max(0, Math.round(window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0));
-        isLocked = true;
-        document.documentElement.classList.add('awraad-menu-scroll-lock');
-        document.body.classList.add('awraad-menu-scroll-lock');
-        document.body.style.top = (-lockedScrollY) + 'px';
-    }
-
-    function releaseLock() {
-        if (!isLocked) return;
-        isLocked = false;
-        document.documentElement.classList.remove('awraad-menu-scroll-lock');
-        document.body.classList.remove('awraad-menu-scroll-lock');
-        document.body.style.top = '';
-        window.scrollTo(0, lockedScrollY);
-    }
-
-    function syncScrollLock() {
-        if (shouldLockMainScreen()) applyLock();
-        else releaseLock();
-    }
-
-    window.awraadSyncScrollLock = syncScrollLock;
-
-    // Prevent touch/swipe gestures inside Menu Bar, Calendar, Events, Prayer Times, Settings from leaking to Main Screen
-    document.addEventListener('touchstart', (e) => {
+    /* AW_DYNAMIC_TOUCHLOCK_V1 */
+    let lockTouchAttached = false;
+    function onLockedTouchStart(e) {
         if (e.touches && e.touches.length === 1) {
             touchStartY = e.touches[0].clientY;
         }
-    }, { passive: true, capture: true });
-
-    document.addEventListener('touchmove', (e) => {
+    }
+    function onLockedTouchMove(e) {
         if (!isLocked) return;
         if (!e.touches || e.touches.length !== 1) return;
         const tgt = e.target;
-        // Tasbeeh interactions are always exempt
         if (tgt && tgt.closest && tgt.closest('#tasbeehModal, #tasbeehMinimized')) return;
-
         const scrollBox = tgt && tgt.closest ? tgt.closest(SCROLLABLE_INNER_SELECTOR) : null;
         if (!scrollBox) {
             if (e.cancelable) e.preventDefault();
@@ -11627,16 +11620,67 @@
         if ((atTop && dy > 0) || (atBottom && dy < 0)) {
             if (e.cancelable) e.preventDefault();
         }
-    }, { passive: false, capture: true });
-
-    // Apply persisted Always-on-Top body class immediately on boot
+    }
+    function attachLockedTouchListeners() {
+        if (lockTouchAttached) return;
+        lockTouchAttached = true;
+        document.addEventListener('touchstart', onLockedTouchStart, { passive: true, capture: true });
+        document.addEventListener('touchmove', onLockedTouchMove, { passive: false, capture: true });
+    }
+    function detachLockedTouchListeners() {
+        if (!lockTouchAttached) return;
+        lockTouchAttached = false;
+        document.removeEventListener('touchstart', onLockedTouchStart, { capture: true });
+        document.removeEventListener('touchmove', onLockedTouchMove, { capture: true });
+    }
+    function applyLock() {
+        if (isLocked) return;
+        lockedScrollY = Math.max(0, Math.round(window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0));
+        isLocked = true;
+        document.documentElement.classList.add('awraad-menu-scroll-lock');
+        document.body.classList.add('awraad-menu-scroll-lock');
+        document.body.style.top = (-lockedScrollY) + 'px';
+        attachLockedTouchListeners();
+    }
+    function releaseLock() {
+        if (!isLocked) return;
+        isLocked = false;
+        detachLockedTouchListeners();
+        document.documentElement.classList.remove('awraad-menu-scroll-lock');
+        document.body.classList.remove('awraad-menu-scroll-lock');
+        document.body.style.top = '';
+        window.scrollTo(0, lockedScrollY);
+    }
+    function syncScrollLock() {
+        if (shouldLockMainScreen()) applyLock();
+        else releaseLock();
+    }
+    window.awraadSyncScrollLock = syncScrollLock;
+    let lockSyncRaf = 0;
+    const LOCK_WATCH_ID_RE = /^(awraadSideDrawer|awraadShortcutRail|eventsModal|prayerTimesModal|settingsModal|resetAllConfirmModal|bookmarksModal|quickSearchModal|navWarningModal)$/;
+    const LOCK_WATCH_CLS_RE = /\b(pt-submodal|palette-modal|hijri-stepper-modal)\b/;
+    function scheduleSyncScrollLock() {
+        if (lockSyncRaf) return;
+        lockSyncRaf = requestAnimationFrame(() => {
+            lockSyncRaf = 0;
+            syncScrollLock();
+        });
+    }
     function bootUnifiedMobileState() {
         const aotOn = localStorage.getItem('app_tasbeeh_always_on_top') === 'true';
         document.body.classList.toggle('awraad-aot-enabled', aotOn);
         syncScrollLock();
-
         if (typeof MutationObserver !== 'undefined') {
-            const mo = new MutationObserver(() => syncScrollLock());
+            const mo = new MutationObserver((mutations) => {
+                for (let i = 0; i < mutations.length; i++) {
+                    const t = mutations[i].target;
+                    if (!t || t.nodeType !== 1) continue;
+                    if ((t.id && LOCK_WATCH_ID_RE.test(t.id)) || (typeof t.className === 'string' && LOCK_WATCH_CLS_RE.test(t.className))) {
+                        scheduleSyncScrollLock();
+                        return;
+                    }
+                }
+            });
             mo.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
         }
     }
@@ -11776,10 +11820,20 @@
     var EN_RE = /\b(Purple|Blue|Red|Green|Gray|Grey|Pink|Orange|Brown|Teal|Gold|Cyan|Black|White)\b/i;
     var UR_RE = /(جامنی|نیل[اے]|سرخ|لال|سبز|ہر[اے]|سرمئی|گلابی|نارنجی|بھور[اے]|فیروزی|سنہری)/;
 
+    var lastLegendThemeKey = "";
+    function getLegendThemeKey() {
+      var r = document.documentElement, b = document.body;
+      var has = function(c){ return (r && r.classList.contains(c)) || (b && b.classList.contains(c)); };
+      return (has("dark-mode")?1:0) + "|" + (has("custom-bg-active")?1:0) + "|" + (has("custom-text-active")?1:0) + "|" + (has("hide-tajweed")?1:0) + "|" + (has("tajweed-colors-off")?1:0) + "|" + (has("tajweed-off")?1:0) + "|" + ((r && r.getAttribute("data-aw-palette")) || "");
+    }
     function syncDynamicLegend() {
+      /* AW_LEGEND_KEY_GUARD_V1 */
       var cards = document.querySelectorAll('.rule-card');
       var isBashair = /bashair/i.test(location.pathname || '') || document.title.indexOf('بشائر') !== -1;
       if (!cards.length && !isBashair) return;
+      var curKey = getLegendThemeKey();
+      if (curKey === lastLegendThemeKey) return;
+      lastLegendThemeKey = curKey;
 
       var live = probeLiveTajweedColors();
 

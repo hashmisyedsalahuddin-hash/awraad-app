@@ -1852,6 +1852,17 @@ function getSequencePaletteIndex(now) {
 
     function boot() {
         injectAmbientAndChrome();
+        requestAnimationFrame(function () {
+            if (!document.querySelector('.awraad-bg-layer') && document.body) {
+                var bgL = document.createElement('div');
+                bgL.className = 'awraad-bg-layer';
+                bgL.setAttribute('aria-hidden', 'true');
+                document.body.insertBefore(bgL, document.body.firstChild);
+            }
+            if (document.querySelector('.awraad-bg-layer')) {
+                document.documentElement.classList.add('aw-bg-layer-ready');
+            }
+        });
         applyModernPalette();
         watchSettingsAndNavbarToggle();
 
@@ -4149,12 +4160,21 @@ function getSequencePaletteIndex(now) {
           }
         }
       });
-      mo.observe(document.body, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ['class']
-      });
+      /* AW_LAZY_TV_OBSERVER_V1 */
+      var tvSubtreeActive = false;
+      function syncTvSubtreeObserver() {
+        var isTv = document.body && document.body.classList.contains('aw-tv-dpad-active');
+        if (isTv && !tvSubtreeActive) {
+          tvSubtreeActive = true;
+          mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+        } else if (!isTv && tvSubtreeActive) {
+          tvSubtreeActive = false;
+          mo.disconnect();
+        }
+      }
+      syncTvSubtreeObserver();
+      var tvGate = new MutationObserver(syncTvSubtreeObserver);
+      tvGate.observe(document.body, { attributes: true, attributeFilter: ['class'] });
     }
   }
 

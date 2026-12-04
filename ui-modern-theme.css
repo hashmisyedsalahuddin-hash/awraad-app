@@ -2121,37 +2121,7 @@ body.awraad-modern-ui .bashair-text .no-tajweed:not(.ayat-sym):not(.rub-el-hizb)
 /* === AW_BASHAIR_AND_SCROLL_FIX_V1_END === */
 
 /* === AW_BASHAIR_NORMAL_FONT_LOCK_V1_START === */
-/* Lock Normal Arabic Font Size & Family on Words/Letters inside Bashair Duroods (preserving .wasl-wrapper & .noon-qutni) */
-html body .dua-entry.bashair-text,
-html body.awraad-modern-ui .dua-entry.bashair-text {
-  -webkit-text-size-adjust: 100% !important;
-  text-size-adjust: 100% !important;
-}
-html body .dua-entry.bashair-text .ruled-text,
-html body.awraad-modern-ui .dua-entry.bashair-text .ruled-text,
-html body .dua-entry.bashair-text .ruled-text span:not(.ayat-sym):not(.rub-el-hizb):not(.rub-hizb-stack):not(.rub-waqf-top):not(.bashair-ref):not(.wasl-wrapper):not(.noon-qutni):not(.waqf-mark),
-html body.awraad-modern-ui .dua-entry.bashair-text .ruled-text span:not(.ayat-sym):not(.rub-el-hizb):not(.rub-hizb-stack):not(.rub-waqf-top):not(.bashair-ref):not(.wasl-wrapper):not(.noon-qutni):not(.waqf-mark),
-html.custom-urdu-size-active body .dua-entry.bashair-text .ruled-text .no-tajweed:not(.ayat-sym):not(.rub-el-hizb):not(.rub-hizb-stack):not(.rub-waqf-top):not(.bashair-ref):not(.wasl-wrapper):not(.noon-qutni),
-html.custom-urdu-font-active body .dua-entry.bashair-text .ruled-text .no-tajweed:not(.ayat-sym):not(.rub-el-hizb):not(.rub-hizb-stack):not(.rub-waqf-top):not(.bashair-ref):not(.wasl-wrapper):not(.noon-qutni) {
-  font-size: inherit !important;
-  font-family: inherit !important;
-  line-height: inherit !important;
-}
-html body .dua-entry.bashair-text .wasl-wrapper,
-html body.awraad-modern-ui .dua-entry.bashair-text .wasl-wrapper {
-  display: inline-grid !important;
-  justify-items: center !important;
-  vertical-align: baseline !important;
-  line-height: 1 !important;
-}
-html body .dua-entry.bashair-text .noon-qutni,
-html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
-  grid-row: 2 !important;
-  font-size: 0.55em !important;
-  line-height: 0.5 !important;
-  margin-top: -3px !important;
-  font-weight: bold !important;
-}
+/* Consolidated into Tajweed_Style.css for fast selector matching */
 /* === AW_BASHAIR_NORMAL_FONT_LOCK_V1_END === */
 
 /* === AW_1HTML_BOXES_AND_BG_V1_START === */
@@ -3324,71 +3294,6 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
 }
 /* === AW_RESPONSIVE_NAV_AND_TV_DPAD_V1_END === */
 
-/* === AW_BASHAIR_60FPS_SCROLL_PERF_V1_START === */
-@media screen {
-  /* 1. Pause off-screen Drawer Marquee animation when drawer is closed (saves GPU frames while reading) */
-  html body #awraadSideDrawer:not(.open) .drawer-pt-marquee-track,
-  html body.awraad-modern-ui #awraadSideDrawer:not(.open) .drawer-pt-marquee-track {
-    animation-play-state: paused !important;
-    will-change: auto !important;
-  }
-
-  /* 2. Eliminate redundant fixed-layer overdraw on high-DPI screens */
-  html.awraad-modern-ui,
-  body.awraad-modern-ui:not(.custom-bg-active) {
-    background-attachment: scroll !important;
-  }
-  .awraad-shine-sweep {
-    display: none !important;
-  }
-  .awraad-gloss-layer {
-    will-change: auto !important;
-  }
-
-  /* 3. Keep reading progress bar isolated on GPU compositor */
-  #readingProgressTrack,
-  #readingProgressFill {
-    contain: strict;
-    will-change: transform;
-  }
-
-  /* 4. Fast touch scroll handoff & layout/style containment on dense Arabic reading cards (never clip diacritics) */
-  .continuous-frame,
-  .continuous-inner,
-  .dua-entry,
-  .bashair-urdu-block,
-  .malfooz-card {
-    touch-action: pan-y;
-  }
-
-  body.awraad-modern-ui .dua-entry,
-  body.awraad-modern-ui .bashair-urdu-block,
-  body.awraad-modern-ui .malfooz-card {
-    contain: layout style;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14) !important;
-    transition: none !important;
-  }
-
-  /* 5. Remove expensive per-glyph text-shadow on long Arabic passages (massive Skia speedup on Bashair) */
-  body.awraad-modern-ui.dark-mode .dua-entry,
-  body.awraad-modern-ui.dark-mode .dua-entry span,
-  body.awraad-modern-ui.dark-mode .bashair-urdu-block,
-  body.awraad-modern-ui.dark-mode .bashair-urdu-block p,
-  body.awraad-modern-ui.dark-mode .malfooz-card {
-    text-shadow: none !important;
-  }
-
-  /* 6. Replace per-line linear-gradient shader on Bashair .ruled-text with fast native border hairline */
-  body.awraad-modern-ui:not(.dark-mode) .dua-entry.bashair-text .ruled-text {
-    background-image: none !important;
-    border-bottom: 1px solid rgba(15, 35, 30, 0.14) !important;
-  }
-  body.awraad-modern-ui.dark-mode .dua-entry.bashair-text .ruled-text {
-    background-image: none !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-  }
-}
-/* === AW_BASHAIR_60FPS_SCROLL_PERF_V1_END === */
 
 /* === AW_TASBEEH_DOCK_SCROLL_CONTROLS_V1_START === */
 @media screen {
@@ -3777,3 +3682,115 @@ html body.aw-pg-privacy .rule-desc:last-child {
   margin-bottom: 0 !important;
 }
 /* === AW_PRIVACY_LTR_V1_END === */
+
+/* === AW_BASHAIR_60FPS_SCROLL_PERF_V2_START === */
+@media screen {
+  /* 1. Kill live per-frame GPU backdrop-filter blur on scrolling cards & persistent fixed chrome */
+  html body.awraad-modern-ui .dua-entry,
+  html body.awraad-modern-ui .section-heading,
+  html body.awraad-modern-ui .title-box,
+  html body.awraad-modern-ui .screen-header,
+  html body.awraad-modern-ui .daily-malfooz-container,
+  html body.awraad-modern-ui .malfooz-card,
+  html body.awraad-modern-ui .timer-card,
+  html body.awraad-modern-ui .intro-box,
+  html body.awraad-modern-ui .rule-card,
+  html body.awraad-modern-ui .continue-reading-card,
+  html body.awraad-modern-ui .bashair-urdu-block,
+  html body.awraad-modern-ui .nav-card,
+  html body.awraad-modern-ui .sub-nav-card,
+  html body.awraad-modern-ui .bashair-nav-card,
+  html body.awraad-modern-ui:not(.custom-bg-active) .awraad-theme-banner,
+  html body.awraad-modern-ui:not(.custom-bg-active) .awraad-bottom-dock,
+  html body.awraad-modern-ui .awraad-theme-banner,
+  html body.awraad-modern-ui .awraad-bottom-dock,
+  html body.awraad-modern-ui #injected-app-navbar,
+  html body.awraad-modern-ui .autoscroll-bar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* 2. Single fixed GPU background layer — zero 15,000px scrolling gradient rasterization */
+  html.awraad-modern-ui,
+  body.awraad-modern-ui:not(.custom-bg-active) {
+    background-attachment: scroll !important;
+  }
+  html.awraad-modern-ui.aw-bg-layer-ready:not(.custom-bg-active) {
+    background-image: none !important;
+    background-color: #f4f7f1 !important;
+  }
+  html.awraad-modern-ui.aw-bg-layer-ready.dark-mode:not(.custom-bg-active) {
+    background-image: none !important;
+    background-color: #071612 !important;
+  }
+  html.awraad-modern-ui.aw-bg-layer-ready:not(.custom-bg-active) body.awraad-modern-ui:not(.custom-bg-active) {
+    background: transparent !important;
+    background-image: none !important;
+  }
+  .awraad-bg-layer {
+    contain: strict;
+    transform: translateZ(0);
+    will-change: transform;
+  }
+  .awraad-shine-sweep {
+    display: none !important;
+  }
+  .awraad-gloss-layer {
+    contain: strict;
+    will-change: auto !important;
+    transform: none !important;
+  }
+
+  /* 3. Pause off-screen animations & free unused GPU layer memory */
+  html body #awraadSideDrawer:not(.open) .drawer-pt-marquee-track,
+  html body.awraad-modern-ui #awraadSideDrawer:not(.open) .drawer-pt-marquee-track {
+    animation-play-state: paused !important;
+    will-change: auto !important;
+  }
+  body.awraad-modern-ui .autoscroll-bar:not(.show) {
+    will-change: auto !important;
+  }
+  #readingProgressTrack,
+  #readingProgressFill {
+    contain: strict;
+    will-change: transform;
+  }
+
+  /* 4. Fast touch scroll handoff, layout containment & zero text-shadow on reading passages */
+  .continuous-frame,
+  .continuous-inner,
+  .dua-entry,
+  .bashair-urdu-block,
+  .malfooz-card {
+    touch-action: pan-y;
+  }
+  body.awraad-modern-ui .dua-entry,
+  body.awraad-modern-ui .bashair-urdu-block,
+  body.awraad-modern-ui .malfooz-card {
+    contain: layout style;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10) !important;
+    transition: none !important;
+  }
+  body.awraad-modern-ui .dua-entry,
+  body.awraad-modern-ui .dua-entry span,
+  body.awraad-modern-ui .bashair-urdu-block,
+  body.awraad-modern-ui .bashair-urdu-block p,
+  body.awraad-modern-ui .malfooz-card {
+    text-shadow: none !important;
+  }
+
+  /* 5. Lightweight Bashair .ruled-text hairline without box-decoration-break: clone overhead */
+  body.awraad-modern-ui:not(.dark-mode) .dua-entry.bashair-text .ruled-text {
+    background-image: none !important;
+    -webkit-box-decoration-break: slice !important;
+    box-decoration-break: slice !important;
+    border-bottom: 1px solid rgba(15, 35, 30, 0.14) !important;
+  }
+  body.awraad-modern-ui.dark-mode .dua-entry.bashair-text .ruled-text {
+    background-image: none !important;
+    -webkit-box-decoration-break: slice !important;
+    box-decoration-break: slice !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+}
+/* === AW_BASHAIR_60FPS_SCROLL_PERF_V2_END === */
