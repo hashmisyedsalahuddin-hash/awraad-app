@@ -11746,6 +11746,7 @@
         '.pt-submodal .pt-checklist, ' +
         '.palette-modal .palette-shades, ' +
         '.palette-modal .palette-primaries, ' +
+        '#awDockAwraadModal .aw-dock-popup-body, ' +
         '.ux-modal .ux-modal-body';
 
     function shouldLockMainScreen() {
@@ -11820,7 +11821,7 @@
     }
     window.awraadSyncScrollLock = syncScrollLock;
     let lockSyncRaf = 0;
-    const LOCK_WATCH_ID_RE = /^(awraadSideDrawer|awraadShortcutRail|eventsModal|prayerTimesModal|settingsModal|resetAllConfirmModal|bookmarksModal|quickSearchModal|navWarningModal)$/;
+    const LOCK_WATCH_ID_RE = /^(awraadSideDrawer|awraadShortcutRail|eventsModal|prayerTimesModal|settingsModal|resetAllConfirmModal|bookmarksModal|quickSearchModal|navWarningModal|awDockAwraadModal)$/;
     const LOCK_WATCH_CLS_RE = /\b(pt-submodal|palette-modal|hijri-stepper-modal)\b/;
     function scheduleSyncScrollLock() {
         if (lockSyncRaf) return;

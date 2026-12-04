@@ -244,3 +244,23 @@
   // Hard failsafe: page can NEVER stay hidden even on slow/older WebViews
   setTimeout(revealNow, 260);
 })();
+
+/* === AW_PREPAINT_FAILSAFE_V1_START === */
+(function () {
+  function awReleasePrepaintFailsafe() {
+    try {
+      var root = document.documentElement;
+      if (!root) return;
+      if (root.classList.contains("aw-prepaint")) root.classList.remove("aw-prepaint");
+      if (root.classList.contains("aw-booting")) root.classList.remove("aw-booting");
+    } catch (e) {}
+  }
+  setTimeout(awReleasePrepaintFailsafe, 1400);
+  window.addEventListener("load", function () {
+    setTimeout(awReleasePrepaintFailsafe, 300);
+  }, { once: true });
+  window.addEventListener("pageshow", function (ev) {
+    if (ev && ev.persisted) awReleasePrepaintFailsafe();
+  });
+})();
+/* === AW_PREPAINT_FAILSAFE_V1_END === */
