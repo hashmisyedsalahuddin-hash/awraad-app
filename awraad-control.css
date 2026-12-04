@@ -1,0 +1,494 @@
+/* ==========================================================================
+   AWRAAD ADMIN CONTROL PANEL — ZERO-TOUCH NON-DESTRUCTIVE VISIBILITY LAYER
+   Strict Admin-Only Control (Zero User-End Toggles / Zero Visible Hints)
+   ========================================================================== */
+
+/* --- 1. CONTENT VISIBILITY RULES (APPLIED TO USER VIEW ONLY) --- */
+html.aw-hide-c-muqaddima a[href="#menu-intro"],
+html.aw-hide-c-muqaddima #menu-intro,
+html.aw-hide-c-muqaddima a[href="#dalail-intro"],
+html.aw-hide-c-muqaddima #dalail-intro,
+html.aw-hide-c-muqaddima a[href="Shajara_e_Alaviyya.html#main-intro"],
+html.aw-hide-c-muqaddima a[href="#main-intro"],
+html.aw-hide-c-muqaddima #main-intro {
+  display: none !important;
+}
+
+html.aw-hide-c-shajara a[href="Shajara_e_Alaviyya.html#main-intro"],
+html.aw-hide-c-shajara a[href="Shajara_e_Alaviyya.html#fazeelat-tareeqa"],
+html.aw-hide-c-shajara a[href="Shajara_e_Alaviyya.html#qadriya"],
+html.aw-hide-c-shajara a[href="Shajara_e_Alaviyya.html#chishtiyya"],
+html.aw-hide-c-shajara a[href="Shajara_e_Alaviyya.html#akbariya"],
+html.aw-hide-c-shajara a[href="Shajara_e_Alaviyya.html#asnaad"],
+html.aw-hide-c-shajara a[href="Shajara_e_Alaviyya.html#irshadaat"],
+html.aw-hide-c-shajara a[href="Shajara_e_Alaviyya.html#khidmat"],
+html.aw-hide-c-shajara a[href="Shajara_e_Alaviyya.html#salaam"],
+html.aw-hide-c-shajara a[href="#main-intro"],
+html.aw-hide-c-shajara a[href="#fazeelat-tareeqa"],
+html.aw-hide-c-shajara a[href="#qadriya"],
+html.aw-hide-c-shajara a[href="#chishtiyya"],
+html.aw-hide-c-shajara a[href="#akbariya"],
+html.aw-hide-c-shajara a[href="#asnaad"],
+html.aw-hide-c-shajara a[href="#irshadaat"],
+html.aw-hide-c-shajara a[href="#khidmat"],
+html.aw-hide-c-shajara a[href="#salaam"],
+html.aw-hide-c-shajara #main-intro,
+html.aw-hide-c-shajara #fazeelat-tareeqa,
+html.aw-hide-c-shajara #qadriya,
+html.aw-hide-c-shajara #chishtiyya,
+html.aw-hide-c-shajara #akbariya,
+html.aw-hide-c-shajara #asnaad,
+html.aw-hide-c-shajara #irshadaat,
+html.aw-hide-c-shajara #khidmat,
+html.aw-hide-c-shajara #salaam,
+html.aw-hide-c-shajara .drawer-submenu-toggle[data-target="submenu-shajara"],
+html.aw-hide-c-shajara #submenu-shajara {
+  display: none !important;
+}
+
+html.aw-hide-c-awraad a[href="Shajara_e_Alaviyya.html#har-namaz"],
+html.aw-hide-c-awraad a[href="Shajara_e_Alaviyya.html#fajr-maghrib"],
+html.aw-hide-c-awraad a[href="Shajara_e_Alaviyya.html#rozana"],
+html.aw-hide-c-awraad a[href="Shajara_e_Alaviyya.html#haftawari"],
+html.aw-hide-c-awraad a[href="#har-namaz"],
+html.aw-hide-c-awraad a[href="#fajr-maghrib"],
+html.aw-hide-c-awraad a[href="#rozana"],
+html.aw-hide-c-awraad a[href="#haftawari"],
+html.aw-hide-c-awraad #har-namaz,
+html.aw-hide-c-awraad #fajr-maghrib,
+html.aw-hide-c-awraad #rozana,
+html.aw-hide-c-awraad #haftawari,
+html.aw-hide-c-awraad .drawer-submenu-toggle[data-target="submenu-awraad"],
+html.aw-hide-c-awraad #submenu-awraad,
+html.aw-hide-c-awraad #awDockAwraadBtn,
+html.aw-hide-c-awraad #awDockAwraadModal {
+  display: none !important;
+}
+
+html.aw-hide-c-shajara.aw-hide-c-awraad a[href="#menu-shijara"],
+html.aw-hide-c-shajara.aw-hide-c-awraad #menu-shijara,
+html.aw-hide-c-shajara.aw-hide-c-awraad .aw-cp-shajara-group-label {
+  display: none !important;
+}
+
+html.aw-hide-c-dailyAwraad a[href="Daily.html"],
+html.aw-hide-c-dailyAwraad a[href="./Daily.html"] {
+  display: none !important;
+}
+
+html.aw-hide-c-dalail a[href="#menu-dalail"],
+html.aw-hide-c-dalail #menu-dalail,
+html.aw-hide-c-dalail a[href*="Hizb"],
+html.aw-hide-c-dalail a[href*="Dalail"] {
+  display: none !important;
+}
+
+html.aw-hide-c-bashair a[href="#menu-bashair"],
+html.aw-hide-c-bashair #menu-bashair,
+html.aw-hide-c-bashair a[href*="Bashair_ul_Khairaat.html"] {
+  display: none !important;
+}
+
+html.aw-hide-c-usboo a[href="Usboo_e_Shareef.html"],
+html.aw-hide-c-usboo a[href="./Usboo_e_Shareef.html"] {
+  display: none !important;
+}
+
+html.aw-hide-c-tajweedGuide a[href="Tajweed_Explanation.html"],
+html.aw-hide-c-tajweedGuide a[href="./Tajweed_Explanation.html"] {
+  display: none !important;
+}
+
+/* --- 2. APP FEATURES VISIBILITY RULES (APPLIED TO USER VIEW ONLY) --- */
+html.aw-hide-f-yaadReminder #yaadReminderCatCard {
+  display: none !important;
+}
+
+html.aw-hide-f-homeWidget #awHomeWidgetCatCard {
+  display: none !important;
+}
+
+html.aw-hide-f-localLanguage #awLangCatCard,
+html.aw-hide-f-localLanguage #langToggleBtn {
+  display: none !important;
+}
+
+html.aw-hide-f-liveEvents #openLiveSessionBtn,
+html.aw-hide-f-liveEvents #openEventsCalendarBtn,
+html.aw-hide-f-liveEvents [data-rail-trigger="openEventsCalendarBtn"],
+html.aw-hide-f-liveEvents [data-rail-trigger="openLiveSessionBtn"],
+html.aw-hide-f-liveEvents #todayUrsBannerSlot,
+html.aw-hide-f-liveEvents #ursNotifBarSlot {
+  display: none !important;
+}
+
+html.aw-hide-f-tasbeeh #openTasbeehBtn,
+html.aw-hide-f-tasbeeh [data-rail-trigger="openTasbeehBtn"],
+html.aw-hide-f-tasbeeh #tasbeehMinimized {
+  display: none !important;
+}
+
+html.aw-hide-f-dailyMalfooz #injected-daily-malfooz,
+html.aw-hide-f-dailyMalfooz .daily-malfooz-container {
+  display: none !important;
+}
+
+html.aw-hide-f-prayerTimes #openPrayerTimesBtn,
+html.aw-hide-f-prayerTimes [data-rail-trigger="openPrayerTimesBtn"],
+html.aw-hide-f-prayerTimes #drawerPrayerDetailsLine {
+  display: none !important;
+}
+
+html.aw-hide-f-bookmarks #openBookmarksBtn,
+html.aw-hide-f-bookmarks #navBookmarkBtn,
+html.aw-hide-f-bookmarks [data-rail-trigger="openBookmarksBtn"],
+html.aw-hide-f-bookmarks #mainIndexContinueSection,
+html.aw-hide-f-bookmarks #continueReadingCard {
+  display: none !important;
+}
+
+html.aw-hide-f-autoScroll #openAutoScrollBtn,
+html.aw-hide-f-autoScroll #fabAutoScrollBtn,
+html.aw-hide-f-autoScroll #autoScrollBar,
+html.aw-hide-f-autoScroll [data-rail-trigger="openAutoScrollBtn"] {
+  display: none !important;
+}
+
+html.aw-hide-f-quickSearch #openQuickSearchDrawerBtn,
+html.aw-hide-f-quickSearch #navSearchBtn,
+html.aw-hide-f-quickSearch [data-rail-trigger="openQuickSearchDrawerBtn"] {
+  display: none !important;
+}
+
+html.aw-hide-f-shortcutRail #awraadShortcutRail {
+  display: none !important;
+}
+
+/* --- 3. STEALTH ADMIN LOGIN & CONTROL PANEL UI (INJECTED ONLY AFTER 7-TAP LOGO) --- */
+.aw-cp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: rgba(5, 16, 13, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  direction: ltr;
+  text-align: left;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.aw-cp-login-box {
+  width: 100%;
+  max-width: 340px;
+  background: #0e241d;
+  color: #f4f1e8;
+  border: 1.5px solid #c59b27;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.aw-cp-login-box h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: #F2D384;
+}
+
+.aw-cp-input,
+.aw-cp-select,
+.aw-cp-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(242, 211, 132, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 13.5px;
+  margin-bottom: 8px;
+}
+
+.aw-cp-select option {
+  background: #0e241d;
+  color: #ffffff;
+}
+
+.aw-cp-textarea {
+  min-height: 64px;
+  resize: vertical;
+}
+
+.aw-cp-panel {
+  width: 100%;
+  max-width: 680px;
+  max-height: 92vh;
+  background: #0b1f19;
+  color: #f4f1e8;
+  border: 1.5px solid #c59b27;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+}
+
+.aw-cp-panel-head {
+  padding: 13px 16px;
+  background: linear-gradient(135deg, #0c3b2e, #1a365d);
+  border-bottom: 1px solid rgba(242, 211, 132, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.aw-cp-panel-head h2 {
+  margin: 0;
+  font-size: 16px;
+  color: #F2D384;
+}
+
+.aw-cp-panel-sub {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.aw-cp-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 10px;
+  background: #081713;
+  border-bottom: 1px solid rgba(242, 211, 132, 0.2);
+  overflow-x: auto;
+}
+
+.aw-cp-tab {
+  flex: 1;
+  min-width: max-content;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(242, 211, 132, 0.2);
+  background: transparent;
+  color: #d7dfd9;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aw-cp-tab.active {
+  background: #0c3b2e;
+  color: #F2D384;
+  border-color: #F2D384;
+}
+
+.aw-cp-panel-body {
+  padding: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+}
+
+.aw-cp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(242, 211, 132, 0.18);
+  color: #f4f1e8;
+}
+
+.aw-cp-row-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.aw-cp-row-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.aw-cp-row-ur {
+  font-size: 12.5px;
+  opacity: 0.8;
+  margin-top: 2px;
+  direction: rtl;
+  text-align: left;
+}
+
+.aw-cp-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.aw-cp-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.aw-cp-slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: #7f8c89;
+  border-radius: 24px;
+  transition: background 0.2s ease;
+}
+
+.aw-cp-slider::before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  top: 3px;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.aw-cp-switch input:checked + .aw-cp-slider {
+  background: #0c3b2e;
+}
+
+.aw-cp-switch input:checked + .aw-cp-slider::before {
+  transform: translateX(20px);
+  background: #F2D384;
+}
+
+.aw-cp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 9px;
+  border: 1px solid rgba(242, 211, 132, 0.4);
+  background: #0c3b2e;
+  color: #F2D384;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aw-cp-btn.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f1e8;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.aw-cp-btn.danger {
+  background: #5c1919;
+  color: #ffd7d7;
+  border-color: #d9534f;
+}
+
+.aw-cp-btn.small {
+  padding: 5px 9px;
+  font-size: 11.5px;
+}
+
+.aw-cp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.aw-cp-ev-card {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(242, 211, 132, 0.22);
+  margin-bottom: 8px;
+}
+
+.aw-cp-ev-card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #F2D384;
+}
+
+.aw-cp-ev-card-meta {
+  font-size: 11.5px;
+  opacity: 0.82;
+  margin-top: 3px;
+}
+
+.aw-cp-form-box {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(26, 54, 93, 0.25);
+  border: 1px solid rgba(242, 211, 132, 0.3);
+  margin-bottom: 12px;
+}
+
+.aw-cp-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.aw-cp-label {
+  display: block;
+  font-size: 11.5px;
+  color: #F2D384;
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+
+.aw-cp-status {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  background: rgba(242, 211, 132, 0.12);
+  border: 1px solid rgba(242, 211, 132, 0.3);
+  color: #F2D384;
+  display: none;
+}
+
+.aw-cp-status.show {
+  display: block;
+}
+
+/* Visible ONLY while Admin is actively logged in */
+#awCpAdminBar {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  z-index: 2147482500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(12, 59, 46, 0.94);
+  color: #F2D384;
+  border: 1.5px solid #c59b27;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-family: system-ui, -apple-system, sans-serif;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+#awCpAdminBar button {
+  background: rgba(242, 211, 132, 0.16);
+  color: #F2D384;
+  border: 1px solid rgba(242, 211, 132, 0.4);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
