@@ -3678,9 +3678,12 @@ function getSequencePaletteIndex(now) {
   var syncTimer = null;
 
   function setContainerInert(el, isInert) {
+    /* AW_TOUCH_SAFE_INERT_V1 */
     if (!el) return;
-    try { el.inert = isInert; } catch (e) {}
-    if (isInert) {
+    var tvMode = Boolean(document.body && document.body.classList.contains('aw-tv-dpad-active'));
+    var applyInert = Boolean(isInert && tvMode);
+    try { el.inert = applyInert; } catch (e) {}
+    if (applyInert) {
       el.setAttribute('aria-hidden', 'true');
       el.setAttribute('data-aw-inert', '1');
     } else {

@@ -3827,3 +3827,29 @@ html body.aw-pg-privacy .rule-desc:last-child {
   }
 }
 /* === AW_BASHAIR_NATIVE_INLINE_PERF_V1_END === */
+
+/* === AW_MENUBAR_AND_DRAWER_CLICK_FIX_V2_START === */
+@media screen {
+  html:not(.aw-prepaint) body #injected-app-navbar.app-navbar {
+    z-index: 99992 !important;
+    pointer-events: auto !important;
+  }
+  html:not(.aw-prepaint) body #injected-app-navbar.app-navbar .nav-btn {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+  html body #awraadSideDrawer.open,
+  html body #awraadSideDrawer.open .drawer-body,
+  html body #awraadSideDrawer.open .drawer-item,
+  html body #awraadSideDrawer.open .drawer-submenu-toggle,
+  html body #awraadSideDrawer.open .drawer-submenu.open,
+  html body #awraadSideDrawer.open .drawer-submenu.open a {
+    pointer-events: auto !important;
+  }
+  html body #navWarningModal.show {
+    z-index: 100060 !important;
+  }
+}
+/* === AW_MENUBAR_AND_DRAWER_CLICK_FIX_V2_END === */
