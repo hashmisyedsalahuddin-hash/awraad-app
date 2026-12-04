@@ -3438,8 +3438,8 @@ function getSequencePaletteIndex(now) {
   var FALLBACK_AWRAAD = [
     { label: 'Rozana', href: './Shajara_e_Alaviyya.html#rozana' },
     { label: 'Fajr / Maghrib', href: './Shajara_e_Alaviyya.html#fajr-maghrib' },
-    { label: 'Har Namaaz', href: './Shajara_e_Alaviyya.html#har-namaaz' },
-    { label: 'Haftwaar', href: './Shajara_e_Alaviyya.html#haftwaar' }
+    { label: 'Har Namaaz', href: './Shajara_e_Alaviyya.html#har-namaz' },
+    { label: 'Haftwaar', href: './Shajara_e_Alaviyya.html#haftawari' }
   ];
 
   function collectDrawerAwraadItems() {

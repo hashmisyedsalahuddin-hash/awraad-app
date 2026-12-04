@@ -2609,7 +2609,7 @@
 
         const pathLower = window.location.pathname.toLowerCase();
         const isIndex = pathLower.endsWith('index.html') || pathLower.endsWith('/') || pathLower === '';
-        const isShajara = pathLower.endsWith('Shajara_e_Alaviyya.html');
+        const isShajara = pathLower.endsWith('shajara_e_alaviyya.html');
         const indexPath = isIndex ? '#main-menu' : './index.html#main-menu';
         const shajaraBase = isShajara ? '' : './Shajara_e_Alaviyya.html';
         const I = window.AWRAAD_SVG;
@@ -2852,8 +2852,39 @@
             });
         });
 
+                /* AW_DRAWER_NAV_BULLETPROOF_V1 */
         document.querySelectorAll('#awraadSideDrawer .drawer-close-on-click').forEach(function(item) {
-            item.addEventListener('click', closeDrawer);
+            item.addEventListener('click', function(e) {
+                if (window.isTasbeehSessionLive ? window.isTasbeehSessionLive() : window.tasbeehSessionActive) return;
+                const href = (item.getAttribute('href') || '').trim();
+                if (!href || href === '#' || href.startsWith('javascript:')) {
+                    closeDrawer();
+                    return;
+                }
+                e.preventDefault();
+                closeDrawer();
+                try {
+                    if (typeof window.awraadFlushReadingProgress === 'function') {
+                        window.awraadFlushReadingProgress();
+                    }
+                } catch (err) {}
+                const curFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+                const [rawPath, rawHash] = href.split('#');
+                const targetFile = (rawPath.split('/').pop() || '').toLowerCase();
+                const isSamePage = (targetFile === '' || targetFile === curFile);
+                if (isSamePage && rawHash) {
+                    const targetHash = '#' + rawHash;
+                    if (window.location.hash !== targetHash) {
+                        try { history.pushState(null, null, targetHash); } catch (err) { window.location.hash = targetHash; }
+                    }
+                    if (typeof window.showActiveSection === 'function') {
+                        window.showActiveSection();
+                    }
+                    setTimeout(() => window.scrollTo(0, 0), 30);
+                } else {
+                    window.location.href = href;
+                }
+            });
         });
 
         // UNIVERSAL GLOBAL LINK INTERCEPTOR
