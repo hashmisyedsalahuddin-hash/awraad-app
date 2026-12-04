@@ -1,13 +1,16 @@
 /* ==========================================================================
-   AWRAAD ADMIN CONTROL PANEL — ZERO-TOUCH PLUG-IN ENGINE
+   AWRAAD ADMIN CONTROL PANEL V3 — ZERO-TOUCH PLUG-IN ENGINE
    - Strictly Admin-Controlled: Users have ZERO ON/OFF toggles & ZERO hints.
-   - Logged-in Admin sees ALL complete features automatically (with User-View preview).
+   - Logged-in Admin sees ALL complete features (with Test User View toggle).
    - Stealth Trigger: 7 rapid taps strictly on App Logo only.
+   - Separate Events & Urs ON/OFF + CRUD, Old Classic Theme ON/OFF,
+     Bashair Fazail/Ihtiyaat ON/OFF, Tajweed Colors & Explanation ON/OFF.
    ========================================================================== */
 (function () {
   'use strict';
 
-  var STORAGE_CONFIG_KEY = 'awraad_cp_config_v2';
+  var STORAGE_CONFIG_KEY = 'awraad_cp_config_v3';
+  var STORAGE_PREV_CONFIG_KEY = 'awraad_cp_config_v2';
   var STORAGE_ADMIN_SESSION_KEY = 'awraad_cp_admin_auth_v2';
   var STORAGE_TEST_USER_VIEW_KEY = 'awraad_cp_test_user_view_v2';
   var STORAGE_GH_TOKEN_KEY = 'awraad_cp_gh_pat_local_only';
@@ -15,8 +18,8 @@
   try { localStorage.removeItem('awraad_cp_user_prefs_v1'); } catch (_) {}
 
   var DEFAULT_CONFIG = {
-  "schemaVersion": 2,
-  "updatedAt": "2026-12-05T03:35:00+05:30",
+  "schemaVersion": 3,
+  "updatedAt": "2026-12-05T04:25:00+05:30",
   "remoteSyncUrl": "https://hashmisyedsalahuddin-hash.github.io/awraad-app/app-control.json",
   "githubRepo": "hashmisyedsalahuddin-hash/awraad-app",
   "githubBranch": "gh-pages",
@@ -27,7 +30,7 @@
   "content": {
     "muqaddima": {
       "enabled": true,
-      "label": "Muqaddima Sections",
+      "label": "Muqaddima Sections (All Pages)",
       "labelUr": "مقدمہ (تعارف و ابتدائی کلمات)"
     },
     "shajara": {
@@ -47,13 +50,23 @@
     },
     "dalail": {
       "enabled": true,
-      "label": "Dalail-ul-Khairat",
+      "label": "Dalail-ul-Khairat (All Hizbs)",
       "labelUr": "دلائل الخیرات (احزاب)"
     },
     "bashair": {
       "enabled": true,
-      "label": "Bashair-ul-Khairat",
-      "labelUr": "صلاۃ بشائر الخیرات"
+      "label": "Bashair-ul-Khairat (Full Section)",
+      "labelUr": "صلاۃ بشائر الخیرات (مکمل)"
+    },
+    "bashairFazail": {
+      "enabled": true,
+      "label": "Bashair-ul-Khairat — Fazail",
+      "labelUr": "فضائل بشائر الخیرات"
+    },
+    "bashairEhtiyat": {
+      "enabled": true,
+      "label": "Bashair-ul-Khairat — Ihtiyaat",
+      "labelUr": "بشائر الخیرات کی احتیاطیں"
     },
     "usboo": {
       "enabled": true,
@@ -62,11 +75,36 @@
     },
     "tajweedGuide": {
       "enabled": true,
-      "label": "Tajweed Colors Guide",
+      "label": "Tajweed Coding Explanation",
       "labelUr": "تفصیل الوان التجوید"
     }
   },
   "features": {
+    "oldTheme": {
+      "enabled": false,
+      "label": "Old Classic Theme (ON = Old / OFF = Modern)",
+      "labelUr": "پرانا کلاسک تھیم"
+    },
+    "tajweedColors": {
+      "enabled": true,
+      "label": "Tajweed Color Coding",
+      "labelUr": "تجوید رنگین کوڈنگ"
+    },
+    "liveSessions": {
+      "enabled": true,
+      "label": "Live Sessions (Google Meet)",
+      "labelUr": "لائیو سیشنز"
+    },
+    "eventsCalendar": {
+      "enabled": true,
+      "label": "Events & Hijri Calendar",
+      "labelUr": "ایونٹس اور ہجری کیلنڈر"
+    },
+    "ursAlerts": {
+      "enabled": true,
+      "label": "Urs & Urs Notifications",
+      "labelUr": "عرس اور عرس نوٹیفکیشنز"
+    },
     "yaadReminder": {
       "enabled": true,
       "label": "Yaad-e-Haq Reminder",
@@ -82,15 +120,15 @@
       "label": "Local Language Selector",
       "labelUr": "ایپ کی زبان"
     },
-    "liveEvents": {
-      "enabled": true,
-      "label": "Live Sessions, Calendar & Urs",
-      "labelUr": "لائیو سیشن، کیلنڈر اور عرس"
-    },
     "tasbeeh": {
       "enabled": true,
-      "label": "Tasbeeh Counter & Zikr Timer",
-      "labelUr": "تسبیح کاؤنٹر اور ٹائمر"
+      "label": "Tasbeeh Counter",
+      "labelUr": "تسبیح کاؤنٹر"
+    },
+    "zikrTimer": {
+      "enabled": true,
+      "label": "Zikr / Muraqaba Timer",
+      "labelUr": "ذکر و مراقبہ ٹائمر"
     },
     "dailyMalfooz": {
       "enabled": true,
@@ -121,6 +159,31 @@
       "enabled": true,
       "label": "Floating Side Shortcut Rail",
       "labelUr": "سائیڈ شارٹ کٹ بار"
+    },
+    "bottomDock": {
+      "enabled": true,
+      "label": "Bottom Navigation Dock",
+      "labelUr": "نچلا نیویگیشن بار"
+    },
+    "darkModeToggle": {
+      "enabled": true,
+      "label": "Day / Night Theme Switch",
+      "labelUr": "دن / رات تھیم سوئچ"
+    },
+    "hijriDate": {
+      "enabled": true,
+      "label": "Hijri Date & Correction",
+      "labelUr": "ہجری تاریخ"
+    },
+    "readingProgress": {
+      "enabled": true,
+      "label": "Reading Progress & Scroll-Top",
+      "labelUr": "ریڈنگ پروگریس بار"
+    },
+    "displaySettings": {
+      "enabled": true,
+      "label": "Display & Font Settings",
+      "labelUr": "ڈسپلے اور فونٹ سیٹنگز"
     }
   },
   "eventsConfig": {
@@ -420,6 +483,11 @@
           out.features[k].enabled = incoming.features[k].enabled;
         }
       });
+      if (incoming.features.liveEvents && typeof incoming.features.liveEvents.enabled === 'boolean') {
+        if (!incoming.features.liveSessions) out.features.liveSessions.enabled = incoming.features.liveEvents.enabled;
+        if (!incoming.features.eventsCalendar) out.features.eventsCalendar.enabled = incoming.features.liveEvents.enabled;
+        if (!incoming.features.ursAlerts) out.features.ursAlerts.enabled = incoming.features.liveEvents.enabled;
+      }
     }
     if (incoming.eventsConfig && typeof incoming.eventsConfig === 'object') {
       var ec = incoming.eventsConfig;
@@ -435,7 +503,7 @@
 
   function loadStoredConfig() {
     try {
-      var raw = localStorage.getItem(STORAGE_CONFIG_KEY);
+      var raw = localStorage.getItem(STORAGE_CONFIG_KEY) || localStorage.getItem(STORAGE_PREV_CONFIG_KEY);
       if (raw) return mergeConfig(DEFAULT_CONFIG, JSON.parse(raw));
     } catch (_) {}
     return clone(DEFAULT_CONFIG);
@@ -480,24 +548,100 @@
     testUserView: isTestUserViewOn()
   };
 
+  function isAdminFullBypass() {
+    return state.isAdmin && !state.testUserView;
+  }
+
   function isVisibleNow(group, key) {
-    if (state.isAdmin && !state.testUserView) return true;
+    if (isAdminFullBypass()) return true;
     var item = state.config[group] && state.config[group][key];
     return !item ? true : !!item.enabled;
   }
 
+  function isOldThemeActiveNow() {
+    if (isAdminFullBypass()) return false;
+    return !!(state.config.features && state.config.features.oldTheme && state.config.features.oldTheme.enabled);
+  }
+
   function applyEventsConfig() {
     var ec = state.config.eventsConfig || {};
+    var ursOn = isVisibleNow('features', 'ursAlerts');
     var ls = Array.isArray(ec.liveSessions) ? clone(ec.liveSessions) : [];
-    window.AWRAAD_EVENTS_CONFIG = {
-      autoLoadShajaraUrs: ec.autoLoadShajaraUrs !== false,
+    var compiled = {
+      autoLoadShajaraUrs: ursOn && (ec.autoLoadShajaraUrs !== false),
       liveSession: ls.length ? clone(ls[0]) : null,
       liveSessions: ls,
       googleCalendarEmbedUrl: ec.googleCalendarEmbedUrl || '',
       events: Array.isArray(ec.events) ? clone(ec.events) : [],
       monthlyHijriEvents: Array.isArray(ec.monthlyHijriEvents) ? clone(ec.monthlyHijriEvents) : [],
-      hijriEvents: Array.isArray(ec.hijriEvents) ? clone(ec.hijriEvents) : []
+      hijriEvents: ursOn && Array.isArray(ec.hijriEvents) ? clone(ec.hijriEvents) : []
     };
+    if (window.AWRAAD_EVENTS_CONFIG && typeof window.AWRAAD_EVENTS_CONFIG === 'object') {
+      Object.keys(compiled).forEach(function (k) {
+        window.AWRAAD_EVENTS_CONFIG[k] = compiled[k];
+      });
+    } else {
+      window.AWRAAD_EVENTS_CONFIG = compiled;
+    }
+  }
+
+  function applyOldThemeState() {
+    var oldOn = isOldThemeActiveNow();
+    var root = document.documentElement;
+    if (root) {
+      root.classList.toggle('aw-cp-old-theme', oldOn);
+      if (oldOn) root.classList.remove('awraad-modern-ui');
+      else root.classList.add('awraad-modern-ui');
+    }
+    if (document.body) {
+      if (oldOn) document.body.classList.remove('awraad-modern-ui');
+      else document.body.classList.add('awraad-modern-ui');
+    }
+    var links = document.querySelectorAll('link[rel="stylesheet"]');
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute('href') || '';
+      if (/ui-modern-theme\.css/i.test(href)) {
+        links[i].disabled = oldOn;
+      }
+    }
+  }
+
+  function applyTajweedControlState() {
+    var tajOn = isVisibleNow('features', 'tajweedColors');
+    var root = document.documentElement;
+    var body = document.body;
+    if (!tajOn) {
+      if (root) root.classList.add('tajweed-colors-off');
+      if (body) body.classList.add('tajweed-colors-off');
+    } else {
+      var userPrefOn = true;
+      try { userPrefOn = localStorage.getItem('app_tajweed_colors') !== 'false'; } catch (_) {}
+      if (root) root.classList.toggle('tajweed-colors-off', !userPrefOn);
+      if (body) body.classList.toggle('tajweed-colors-off', !userPrefOn);
+    }
+    var tjChk = document.getElementById('tajweedToggleCheckbox');
+    if (tjChk) {
+      var row = tjChk.closest('.setting-row, .settings-row, .aw-set-row, .toggle-row') || tjChk.parentElement;
+      if (row) row.classList.add('aw-cp-tajweed-row');
+    }
+  }
+
+  function syncBashairActiveSection() {
+    if (!document.body) return;
+    var faz = document.getElementById('bashair-fazael');
+    var eht = document.getElementById('bashair-ehtiyat');
+    var sal = document.getElementById('bashair-salaat');
+    if (!faz || !sal) return;
+    var fazHidden = !isVisibleNow('content', 'bashairFazail');
+    var ehtHidden = !isVisibleNow('content', 'bashairEhtiyat');
+    if (fazHidden && faz.classList.contains('active')) {
+      faz.classList.remove('active');
+      if (!ehtHidden && eht) eht.classList.add('active');
+      else sal.classList.add('active');
+    } else if (ehtHidden && eht && eht.classList.contains('active')) {
+      eht.classList.remove('active');
+      sal.classList.add('active');
+    }
   }
 
   var origShajaraCardHtml = null;
@@ -536,6 +680,20 @@
     }
   }
 
+  function syncEventsModalTabs() {
+    var modal = document.getElementById('eventsModal');
+    if (!modal) return;
+    var evOn = isVisibleNow('features', 'eventsCalendar');
+    var ursOn = isVisibleNow('features', 'ursAlerts');
+    var ursBtn = document.getElementById('calSubUrsBtn');
+    var listBtn = document.getElementById('calSubListBtn');
+    if (!evOn && ursOn && ursBtn && !ursBtn.classList.contains('active')) {
+      ursBtn.click();
+    } else if (evOn && !ursOn && ursBtn && ursBtn.classList.contains('active') && listBtn) {
+      listBtn.click();
+    }
+  }
+
   function syncAdminBar() {
     if (!document.body) return;
     var bar = document.getElementById('awCpAdminBar');
@@ -557,6 +715,12 @@
     }
   }
 
+  function setModalOpenFlag(open) {
+    if (document.documentElement) {
+      document.documentElement.classList.toggle('aw-cp-modal-open', !!open);
+    }
+  }
+
   function logoutAdmin() {
     state.isAdmin = false;
     state.testUserView = false;
@@ -564,24 +728,31 @@
     setTestUserViewOn(false);
     var p = document.getElementById('awCpAdminBackdrop');
     if (p) p.remove();
-    applyVisibilityClasses();
+    setModalOpenFlag(false);
+    applyAllControls();
   }
 
-  function applyVisibilityClasses() {
+  function applyAllControls() {
     var root = document.documentElement;
-    if (!root) return;
-    Object.keys(state.config.content).forEach(function (k) {
-      root.classList.toggle('aw-hide-c-' + k, !isVisibleNow('content', k));
-    });
-    Object.keys(state.config.features).forEach(function (k) {
-      root.classList.toggle('aw-hide-f-' + k, !isVisibleNow('features', k));
-    });
+    if (root) {
+      Object.keys(state.config.content).forEach(function (k) {
+        root.classList.toggle('aw-hide-c-' + k, !isVisibleNow('content', k));
+      });
+      Object.keys(state.config.features).forEach(function (k) {
+        if (k === 'oldTheme') return;
+        root.classList.toggle('aw-hide-f-' + k, !isVisibleNow('features', k));
+      });
+    }
+    applyEventsConfig();
+    applyOldThemeState();
+    applyTajweedControlState();
     syncShajaraAwraadPresentation();
+    syncBashairActiveSection();
+    syncEventsModalTabs();
     syncAdminBar();
   }
 
-  applyEventsConfig();
-  applyVisibilityClasses();
+  applyAllControls();
 
   function syncRemoteConfig(forceToastCb) {
     var localUrl = './app-control.json';
@@ -598,8 +769,7 @@
             state.config = mergeConfig(DEFAULT_CONFIG, data);
             state.isAdmin = checkAdminLoggedIn(state.config);
             saveStoredConfig(state.config);
-            applyEventsConfig();
-            applyVisibilityClasses();
+            applyAllControls();
           }
         })
         .catch(function () {});
@@ -631,8 +801,7 @@
             state.config = mergeConfig(DEFAULT_CONFIG, remoteData);
             state.isAdmin = checkAdminLoggedIn(state.config);
             saveStoredConfig(state.config);
-            applyEventsConfig();
-            applyVisibilityClasses();
+            applyAllControls();
             if (forceToastCb) forceToastCb('Synced latest remote config (' + (state.config.updatedAt || 'OK') + ').');
           }
         })
@@ -643,7 +812,7 @@
     });
   }
 
-  // --- STRICT 7-TAP LOGO TRIGGER ONLY (Zero Hints, Zero Other Triggers) ---
+  // --- STRICT 7-TAP LOGO TRIGGER ONLY ---
   var tapCount = 0;
   var lastTapMs = 0;
 
@@ -699,12 +868,13 @@
         '</div>' +
       '</div>';
     document.body.appendChild(bd);
+    setModalOpenFlag(true);
 
     var idInp = document.getElementById('awCpAdminIdInput');
     var pinInp = document.getElementById('awCpAdminPinInput');
     setTimeout(function () { if (idInp) idInp.focus(); }, 40);
 
-    function closeLogin() { bd.remove(); }
+    function closeLogin() { bd.remove(); setModalOpenFlag(false); }
     function verifyCreds() {
       var uid = (idInp ? idInp.value : '').trim().toLowerCase();
       var upin = (pinInp ? pinInp.value : '').trim();
@@ -715,8 +885,8 @@
         state.testUserView = false;
         setAdminSession(hash);
         setTestUserViewOn(false);
-        closeLogin();
-        applyVisibilityClasses();
+        bd.remove();
+        applyAllControls();
         openAdminPanel();
       } else {
         closeLogin();
@@ -733,6 +903,7 @@
   var activeAdminTab = 'content';
   var activeEventBucket = 'liveSessions';
   var editingEventIdx = -1;
+  var showEventForm = false;
 
   function openAdminPanel() {
     if (!state.isAdmin) { openAdminLogin(); return; }
@@ -746,17 +917,17 @@
       '<div class="aw-cp-panel">' +
         '<div class="aw-cp-panel-head">' +
           '<div>' +
-            '<h2>Awraad Admin Control Panel</h2>' +
-            '<div class="aw-cp-panel-sub">Admin Full Access Active • Control What Users See</div>' +
+            '<h2>Awraad Admin Panel</h2>' +
+            '<div class="aw-cp-panel-sub">Admin Full Access • Control User Visibility &amp; Events</div>' +
           '</div>' +
-          '<div style="display:flex;gap:6px;">' +
+          '<div style="display:flex;gap:6px;flex-shrink:0;">' +
             '<button type="button" class="aw-cp-btn danger small" id="awCpLogoutTopBtn">Logout</button>' +
             '<button type="button" class="aw-cp-btn secondary small" id="awCpCloseAdminBtn">Close</button>' +
           '</div>' +
         '</div>' +
         '<div class="aw-cp-tabs">' +
-          '<button type="button" class="aw-cp-tab" data-tab="content">User Sections</button>' +
-          '<button type="button" class="aw-cp-tab" data-tab="features">User Features</button>' +
+          '<button type="button" class="aw-cp-tab" data-tab="content">Sections</button>' +
+          '<button type="button" class="aw-cp-tab" data-tab="features">App Features</button>' +
           '<button type="button" class="aw-cp-tab" data-tab="events">Events &amp; Urs</button>' +
           '<button type="button" class="aw-cp-tab" data-tab="publish">Sync &amp; Security</button>' +
         '</div>' +
@@ -764,10 +935,12 @@
       '</div>';
 
     document.body.appendChild(bd);
+    setModalOpenFlag(true);
 
-    document.getElementById('awCpCloseAdminBtn').onclick = function () { bd.remove(); };
+    function closePanel() { bd.remove(); setModalOpenFlag(false); }
+    document.getElementById('awCpCloseAdminBtn').onclick = closePanel;
     document.getElementById('awCpLogoutTopBtn').onclick = function () { logoutAdmin(); };
-    bd.addEventListener('click', function (ev) { if (ev.target === bd) bd.remove(); });
+    bd.addEventListener('click', function (ev) { if (ev.target === bd) closePanel(); });
 
     var tabs = bd.querySelectorAll('.aw-cp-tab');
     for (var i = 0; i < tabs.length; i++) {
@@ -775,6 +948,7 @@
         btn.onclick = function () {
           activeAdminTab = btn.getAttribute('data-tab');
           editingEventIdx = -1;
+          showEventForm = false;
           renderAdminTab();
         };
       })(tabs[i]);
@@ -786,8 +960,7 @@
   function markConfigChanged() {
     state.config.updatedAt = new Date().toISOString();
     saveStoredConfig(state.config);
-    applyEventsConfig();
-    applyVisibilityClasses();
+    applyAllControls();
   }
 
   function renderAdminTab() {
@@ -807,15 +980,15 @@
   }
 
   function renderMasterToggleTab(body, group, heading) {
-    var html = '<div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
-      '<strong style="color:#F2D384;font-size:14px;">' + escapeHtml(heading) + '</strong>' +
+    var html = '<div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+      '<strong style="color:#F2D384;font-size:13.5px;">' + escapeHtml(heading) + '</strong>' +
       '<div style="display:flex;gap:6px;">' +
         '<button type="button" class="aw-cp-btn small" id="awCpAllOnBtn">All ON</button>' +
         '<button type="button" class="aw-cp-btn secondary small" id="awCpAllOffBtn">All OFF</button>' +
       '</div>' +
     '</div>' +
-    '<div style="font-size:12px;opacity:.84;margin-bottom:10px;">' +
-      'Admin decides what Users see. Users have NO toggle option. While logged in as Admin, you always see all complete features unless you enable "Preview User View" in Sync &amp; Security.' +
+    '<div class="aw-cp-row-sub-ltr" style="margin-bottom:10px;">' +
+      'Admin controls what Users see (Users have NO toggles). Admin sees all complete features automatically unless "Preview User View" is enabled in Sync &amp; Security.' +
     '</div>';
 
     Object.keys(state.config[group]).forEach(function (k) {
@@ -847,12 +1020,18 @@
     }
 
     document.getElementById('awCpAllOnBtn').onclick = function () {
-      Object.keys(state.config[group]).forEach(function (k) { state.config[group][k].enabled = true; });
+      Object.keys(state.config[group]).forEach(function (k) {
+        if (k === 'oldTheme') return;
+        state.config[group][k].enabled = true;
+      });
       markConfigChanged();
       renderAdminTab();
     };
     document.getElementById('awCpAllOffBtn').onclick = function () {
-      Object.keys(state.config[group]).forEach(function (k) { state.config[group][k].enabled = false; });
+      Object.keys(state.config[group]).forEach(function (k) {
+        if (k === 'oldTheme') return;
+        state.config[group][k].enabled = false;
+      });
       markConfigChanged();
       renderAdminTab();
     };
@@ -868,19 +1047,51 @@
   function renderEventsTab(body) {
     var ec = state.config.eventsConfig;
     var list = ec[activeEventBucket] || [];
+    var f = state.config.features;
 
     var html = '' +
+      '<div class="aw-cp-row">' +
+        '<div class="aw-cp-row-info">' +
+          '<div class="aw-cp-row-title">Live Sessions (User Visibility)</div>' +
+          '<div class="aw-cp-row-sub-ltr">Show / Hide Live Session button &amp; tab</div>' +
+        '</div>' +
+        '<label class="aw-cp-switch">' +
+          '<input type="checkbox" id="awCpEvLiveChk"' + (f.liveSessions.enabled ? ' checked' : '') + '/>' +
+          '<span class="aw-cp-slider"></span>' +
+        '</label>' +
+      '</div>' +
+      '<div class="aw-cp-row">' +
+        '<div class="aw-cp-row-info">' +
+          '<div class="aw-cp-row-title">Events &amp; Hijri Calendar (User Visibility)</div>' +
+          '<div class="aw-cp-row-sub-ltr">Show / Hide Upcoming Events &amp; Hijri Grid</div>' +
+        '</div>' +
+        '<label class="aw-cp-switch">' +
+          '<input type="checkbox" id="awCpEvCalChk"' + (f.eventsCalendar.enabled ? ' checked' : '') + '/>' +
+          '<span class="aw-cp-slider"></span>' +
+        '</label>' +
+      '</div>' +
+      '<div class="aw-cp-row">' +
+        '<div class="aw-cp-row-info">' +
+          '<div class="aw-cp-row-title">Urs &amp; Urs Alerts (User Visibility)</div>' +
+          '<div class="aw-cp-row-sub-ltr">Show / Hide Urs tab, Today Urs Banner &amp; Alerts</div>' +
+        '</div>' +
+        '<label class="aw-cp-switch">' +
+          '<input type="checkbox" id="awCpEvUrsChk"' + (f.ursAlerts.enabled ? ' checked' : '') + '/>' +
+          '<span class="aw-cp-slider"></span>' +
+        '</label>' +
+      '</div>' +
       '<div class="aw-cp-row" style="margin-bottom:10px;">' +
         '<div class="aw-cp-row-info">' +
           '<div class="aw-cp-row-title">Auto-Load Mashaykheen Urs from Shajara</div>' +
-          '<div class="aw-cp-row-ur" style="direction:ltr;">autoLoadShajaraUrs</div>' +
+          '<div class="aw-cp-row-sub-ltr">autoLoadShajaraUrs</div>' +
         '</div>' +
         '<label class="aw-cp-switch">' +
           '<input type="checkbox" id="awCpAutoUrsChk"' + (ec.autoLoadShajaraUrs !== false ? ' checked' : '') + '/>' +
           '<span class="aw-cp-slider"></span>' +
         '</label>' +
       '</div>' +
-      '<div class="aw-cp-actions" style="margin-bottom:10px;">' +
+
+      '<div class="aw-cp-bucket-grid">' +
         '<button type="button" class="aw-cp-btn small' + (activeEventBucket === 'liveSessions' ? '' : ' secondary') + '" data-eb="liveSessions">Live Sessions (' + (ec.liveSessions || []).length + ')</button>' +
         '<button type="button" class="aw-cp-btn small' + (activeEventBucket === 'events' ? '' : ' secondary') + '" data-eb="events">Regular Events (' + (ec.events || []).length + ')</button>' +
         '<button type="button" class="aw-cp-btn small' + (activeEventBucket === 'monthlyHijriEvents' ? '' : ' secondary') + '" data-eb="monthlyHijriEvents">Monthly Hijri (' + (ec.monthlyHijriEvents || []).length + ')</button>' +
@@ -888,88 +1099,98 @@
       '</div>';
 
     var cur = editingEventIdx >= 0 && list[editingEventIdx] ? list[editingEventIdx] : null;
-    html += '<div class="aw-cp-form-box">';
-    html += '<strong style="color:#F2D384;font-size:13px;display:block;margin-bottom:8px;">' +
-      (cur ? 'Edit Item' : 'Add New Item') + ' (' + activeEventBucket + ')</strong>';
-
-    html += '<label class="aw-cp-label">Title (English)</label>' +
-      '<input id="evTitle" class="aw-cp-input" value="' + escapeHtml(cur ? cur.title : '') + '" placeholder="Event / Session Title"/>';
-    html += '<label class="aw-cp-label">Title (Urdu — Optional)</label>' +
-      '<input id="evTitleUr" class="aw-cp-input" value="' + escapeHtml(cur ? cur.titleUr : '') + '" placeholder="اردو عنوان"/>';
-
-    if (activeEventBucket === 'liveSessions' || activeEventBucket === 'events') {
-      html += '<div class="aw-cp-grid2">' +
-        '<div><label class="aw-cp-label">Day of Week</label><select id="evDay" class="aw-cp-select">' +
-          DAYS.map(function (d, i) {
-            return '<option value="' + i + '"' + ((cur ? Number(cur.dayOfWeek) : 0) === i ? ' selected' : '') + '>' + d + '</option>';
-          }).join('') +
-        '</select></div>' +
-        '<div><label class="aw-cp-label">Repeat Every (Weeks)</label>' +
-          '<input id="evIntWeeks" type="number" min="1" max="8" class="aw-cp-input" value="' + escapeHtml(cur && cur.intervalWeeks ? cur.intervalWeeks : 1) + '"/>' +
-        '</div>' +
+    if (!showEventForm && !cur) {
+      html += '<div style="margin-bottom:10px;">' +
+        '<button type="button" class="aw-cp-btn" id="awCpOpenAddEvBtn" style="width:100%;">+ Create New Record (' + activeEventBucket + ')</button>' +
       '</div>';
+    } else {
+      html += '<div class="aw-cp-form-box">';
+      html += '<strong style="color:#F2D384;font-size:13px;display:block;margin-bottom:8px;">' +
+        (cur ? 'Update Record' : 'Create New Record') + ' (' + activeEventBucket + ')</strong>';
 
-      html += '<div class="aw-cp-grid2">' +
-        '<div><label class="aw-cp-label">Start Hour (0-23)</label>' +
-          '<input id="evHour" type="number" min="0" max="23" class="aw-cp-input" value="' + escapeHtml(cur && cur.startHour != null ? cur.startHour : 11) + '"/></div>' +
-        '<div><label class="aw-cp-label">Start Minute (0-59)</label>' +
-          '<input id="evMin" type="number" min="0" max="59" class="aw-cp-input" value="' + escapeHtml(cur && cur.startMinute != null ? cur.startMinute : 0) + '"/></div>' +
-      '</div>';
+      html += '<label class="aw-cp-label">Title (English)</label>' +
+        '<input id="evTitle" class="aw-cp-input" value="' + escapeHtml(cur ? cur.title : '') + '" placeholder="Event / Session / Urs Title"/>';
+      html += '<label class="aw-cp-label">Title (Urdu — Optional)</label>' +
+        '<input id="evTitleUr" class="aw-cp-input" value="' + escapeHtml(cur ? cur.titleUr : '') + '" placeholder="اردو عنوان"/>';
 
-      html += '<div class="aw-cp-grid2">' +
-        '<div><label class="aw-cp-label">Duration (mins)</label>' +
-          '<input id="evDur" type="number" min="15" max="360" class="aw-cp-input" value="' + escapeHtml(cur && cur.durationMinutes ? cur.durationMinutes : 60) + '"/></div>' +
-        '<div><label class="aw-cp-label">Custom Time Label (Optional)</label>' +
-          '<input id="evTimeLbl" class="aw-cp-input" value="' + escapeHtml(cur ? cur.customTimeLabel : '') + '" placeholder="e.g. After Maghrib"/></div>' +
-      '</div>';
-
-      if (activeEventBucket === 'liveSessions') {
+      if (activeEventBucket === 'liveSessions' || activeEventBucket === 'events') {
         html += '<div class="aw-cp-grid2">' +
-          '<div><label class="aw-cp-label">Host (Optional)</label>' +
-            '<input id="evHost" class="aw-cp-input" value="' + escapeHtml(cur ? cur.host : '') + '" placeholder="Conducted by..."/></div>' +
-          '<div><label class="aw-cp-label">Session Mode (Optional)</label>' +
-            '<input id="evMode" class="aw-cp-input" value="' + escapeHtml(cur ? cur.sessionMode : '') + '" placeholder="Online [Google Meet]"/></div>' +
+          '<div><label class="aw-cp-label">Day of Week</label><select id="evDay" class="aw-cp-select">' +
+            DAYS.map(function (d, i) {
+              return '<option value="' + i + '"' + ((cur ? Number(cur.dayOfWeek) : 0) === i ? ' selected' : '') + '>' + d + '</option>';
+            }).join('') +
+          '</select></div>' +
+          '<div><label class="aw-cp-label">Repeat Every (Weeks)</label>' +
+            '<input id="evIntWeeks" type="number" min="1" max="8" class="aw-cp-input" value="' + escapeHtml(cur && cur.intervalWeeks ? cur.intervalWeeks : 1) + '"/>' +
+          '</div>' +
+        '</div>';
+
+        html += '<div class="aw-cp-grid2">' +
+          '<div><label class="aw-cp-label">Start Hour (0-23)</label>' +
+            '<input id="evHour" type="number" min="0" max="23" class="aw-cp-input" value="' + escapeHtml(cur && cur.startHour != null ? cur.startHour : 11) + '"/></div>' +
+          '<div><label class="aw-cp-label">Start Minute (0-59)</label>' +
+            '<input id="evMin" type="number" min="0" max="59" class="aw-cp-input" value="' + escapeHtml(cur && cur.startMinute != null ? cur.startMinute : 0) + '"/></div>' +
+        '</div>';
+
+        html += '<div class="aw-cp-grid2">' +
+          '<div><label class="aw-cp-label">Duration (mins)</label>' +
+            '<input id="evDur" type="number" min="15" max="360" class="aw-cp-input" value="' + escapeHtml(cur && cur.durationMinutes ? cur.durationMinutes : 60) + '"/></div>' +
+          '<div><label class="aw-cp-label">Custom Time Label</label>' +
+            '<input id="evTimeLbl" class="aw-cp-input" value="' + escapeHtml(cur ? cur.customTimeLabel : '') + '" placeholder="e.g. After Maghrib"/></div>' +
+        '</div>';
+
+        if (activeEventBucket === 'liveSessions') {
+          html += '<div class="aw-cp-grid2">' +
+            '<div><label class="aw-cp-label">Host (Optional)</label>' +
+              '<input id="evHost" class="aw-cp-input" value="' + escapeHtml(cur ? cur.host : '') + '" placeholder="Conducted by..."/></div>' +
+            '<div><label class="aw-cp-label">Session Mode</label>' +
+              '<input id="evMode" class="aw-cp-input" value="' + escapeHtml(cur ? cur.sessionMode : '') + '" placeholder="Online [Google Meet]"/></div>' +
+          '</div>';
+        }
+
+        html += '<div class="aw-cp-grid2">' +
+          '<div><label class="aw-cp-label">Location</label>' +
+            '<input id="evLoc" class="aw-cp-input" value="' + escapeHtml(cur ? cur.location : '') + '" placeholder="Online / Khankha"/></div>' +
+          '<div><label class="aw-cp-label">Anchor Date</label>' +
+            '<input id="evAnchor" class="aw-cp-input" value="' + escapeHtml(cur ? cur.anchorDate : '') + '" placeholder="YYYY-MM-DD"/></div>' +
+        '</div>';
+
+        html += '<label class="aw-cp-label">Google Meet / Join URL (Optional)</label>' +
+          '<input id="evMeet" class="aw-cp-input" value="' + escapeHtml(cur ? cur.meetUrl : '') + '" placeholder="https://meet.google.com/..."/>';
+      } else if (activeEventBucket === 'monthlyHijriEvents') {
+        html += '<label class="aw-cp-label">Hijri Day of Month (1-30)</label>' +
+          '<input id="evHDay" type="number" min="1" max="30" class="aw-cp-input" value="' + escapeHtml(cur && cur.hijriDay ? cur.hijriDay : 11) + '"/>';
+      } else {
+        html += '<div class="aw-cp-grid2">' +
+          '<div><label class="aw-cp-label">Hijri Day (1-30)</label>' +
+            '<input id="evHDay" type="number" min="1" max="30" class="aw-cp-input" value="' + escapeHtml(cur && cur.hijriDay ? cur.hijriDay : 11) + '"/></div>' +
+          '<div><label class="aw-cp-label">Hijri Month</label><select id="evHMonth" class="aw-cp-select">' +
+            HIJRI_MONTHS.map(function (m, idx) {
+              var mv = idx + 1;
+              return '<option value="' + mv + '"' + ((cur ? Number(cur.hijriMonth) : 4) === mv ? ' selected' : '') + '>' + m + '</option>';
+            }).join('') +
+          '</select></div>' +
+        '</div>' +
+        '<div class="aw-cp-grid2">' +
+          '<div><label class="aw-cp-label">Silsila</label>' +
+            '<input id="evSilsila" class="aw-cp-input" value="' + escapeHtml(cur ? cur.silsila : '') + '" placeholder="Silsila e Qadriya"/></div>' +
+          '<div><label class="aw-cp-label">Location</label>' +
+            '<input id="evLoc" class="aw-cp-input" value="' + escapeHtml(cur ? cur.location : '') + '" placeholder="City / Dargah"/></div>' +
         '</div>';
       }
 
-      html += '<div class="aw-cp-grid2">' +
-        '<div><label class="aw-cp-label">Location</label>' +
-          '<input id="evLoc" class="aw-cp-input" value="' + escapeHtml(cur ? cur.location : '') + '" placeholder="Online / Khankha"/></div>' +
-        '<div><label class="aw-cp-label">Anchor Date (Alternate Weeks)</label>' +
-          '<input id="evAnchor" class="aw-cp-input" value="' + escapeHtml(cur ? cur.anchorDate : '') + '" placeholder="YYYY-MM-DD"/></div>' +
-      '</div>';
+      html += '<label class="aw-cp-label">Description</label>' +
+        '<textarea id="evDesc" class="aw-cp-textarea" placeholder="Details...">' + escapeHtml(cur ? cur.description : '') + '</textarea>';
 
-      html += '<label class="aw-cp-label">Google Meet / Join URL (Optional)</label>' +
-        '<input id="evMeet" class="aw-cp-input" value="' + escapeHtml(cur ? cur.meetUrl : '') + '" placeholder="https://meet.google.com/..."/>';
-    } else if (activeEventBucket === 'monthlyHijriEvents') {
-      html += '<label class="aw-cp-label">Hijri Day of Month (1-30)</label>' +
-        '<input id="evHDay" type="number" min="1" max="30" class="aw-cp-input" value="' + escapeHtml(cur && cur.hijriDay ? cur.hijriDay : 11) + '"/>';
-    } else {
-      html += '<div class="aw-cp-grid2">' +
-        '<div><label class="aw-cp-label">Hijri Day (1-30)</label>' +
-          '<input id="evHDay" type="number" min="1" max="30" class="aw-cp-input" value="' + escapeHtml(cur && cur.hijriDay ? cur.hijriDay : 11) + '"/></div>' +
-        '<div><label class="aw-cp-label">Hijri Month</label><select id="evHMonth" class="aw-cp-select">' +
-          HIJRI_MONTHS.map(function (m, idx) {
-            var mv = idx + 1;
-            return '<option value="' + mv + '"' + ((cur ? Number(cur.hijriMonth) : 4) === mv ? ' selected' : '') + '>' + m + '</option>';
-          }).join('') +
-        '</select></div>' +
-      '</div>' +
-      '<div class="aw-cp-grid2">' +
-        '<div><label class="aw-cp-label">Silsila</label>' +
-          '<input id="evSilsila" class="aw-cp-input" value="' + escapeHtml(cur ? cur.silsila : '') + '" placeholder="Silsila e Qadriya"/></div>' +
-        '<div><label class="aw-cp-label">Location</label>' +
-          '<input id="evLoc" class="aw-cp-input" value="' + escapeHtml(cur ? cur.location : '') + '" placeholder="City / Dargah"/></div>' +
-      '</div>';
+      html += '<div class="aw-cp-actions">' +
+        '<button type="button" class="aw-cp-btn" id="awCpSaveEvBtn">' + (cur ? 'Save Changes' : '+ Save Record') + '</button>' +
+        '<button type="button" class="aw-cp-btn secondary" id="awCpCancelEditBtn">Cancel</button>' +
+      '</div></div>';
     }
 
-    html += '<label class="aw-cp-label">Description</label>' +
-      '<textarea id="evDesc" class="aw-cp-textarea" placeholder="Details...">' + escapeHtml(cur ? cur.description : '') + '</textarea>';
-
-    html += '<div class="aw-cp-actions">' +
-      '<button type="button" class="aw-cp-btn" id="awCpSaveEvBtn">' + (cur ? 'Update Item' : '+ Add Item') + '</button>' +
-      (cur ? '<button type="button" class="aw-cp-btn secondary" id="awCpCancelEditBtn">Cancel Edit</button>' : '') +
-    '</div></div>';
+    if (list.length === 0) {
+      html += '<div class="aw-cp-row-sub-ltr" style="text-align:center;padding:12px;">No records in this category yet.</div>';
+    }
 
     list.forEach(function (ev, idx) {
       var meta = '';
@@ -998,6 +1219,18 @@
 
     body.innerHTML = html;
 
+    document.getElementById('awCpEvLiveChk').onchange = function (e) {
+      state.config.features.liveSessions.enabled = !!e.target.checked;
+      markConfigChanged();
+    };
+    document.getElementById('awCpEvCalChk').onchange = function (e) {
+      state.config.features.eventsCalendar.enabled = !!e.target.checked;
+      markConfigChanged();
+    };
+    document.getElementById('awCpEvUrsChk').onchange = function (e) {
+      state.config.features.ursAlerts.enabled = !!e.target.checked;
+      markConfigChanged();
+    };
     document.getElementById('awCpAutoUrsChk').onchange = function (e) {
       state.config.eventsConfig.autoLoadShajaraUrs = !!e.target.checked;
       markConfigChanged();
@@ -1009,73 +1242,95 @@
         b.onclick = function () {
           activeEventBucket = b.getAttribute('data-eb');
           editingEventIdx = -1;
+          showEventForm = false;
           renderAdminTab();
         };
       })(ebBtns[i]);
     }
 
-    var cancelBtn = document.getElementById('awCpCancelEditBtn');
-    if (cancelBtn) cancelBtn.onclick = function () { editingEventIdx = -1; renderAdminTab(); };
-
-    document.getElementById('awCpSaveEvBtn').onclick = function () {
-      var title = (document.getElementById('evTitle').value || '').trim();
-      if (!title) return;
-      var id = (cur && cur.id) ? cur.id : (activeEventBucket + '-' + Date.now());
-      var obj = {
-        id: id,
-        title: title,
-        titleUr: (document.getElementById('evTitleUr').value || '').trim(),
-        description: (document.getElementById('evDesc').value || '').trim()
+    var openAddBtn = document.getElementById('awCpOpenAddEvBtn');
+    if (openAddBtn) {
+      openAddBtn.onclick = function () {
+        editingEventIdx = -1;
+        showEventForm = true;
+        renderAdminTab();
       };
-      if (activeEventBucket === 'liveSessions' || activeEventBucket === 'events') {
-        obj.isRecurringWeekly = true;
-        obj.intervalWeeks = Math.max(1, parseInt(document.getElementById('evIntWeeks').value, 10) || 1);
-        obj.dayOfWeek = parseInt(document.getElementById('evDay').value, 10) || 0;
-        obj.startHour = Math.min(23, Math.max(0, parseInt(document.getElementById('evHour').value, 10) || 0));
-        obj.startMinute = Math.min(59, Math.max(0, parseInt(document.getElementById('evMin').value, 10) || 0));
-        obj.durationMinutes = Math.max(15, parseInt(document.getElementById('evDur').value, 10) || 60);
-        obj.location = (document.getElementById('evLoc').value || '').trim();
-        obj.meetUrl = (document.getElementById('evMeet').value || '').trim();
-        obj.timezoneLabel = 'IST';
-        obj.customStartISO = '';
-        var tl = (document.getElementById('evTimeLbl').value || '').trim();
-        if (tl) obj.customTimeLabel = tl;
-        var anc = (document.getElementById('evAnchor').value || '').trim();
-        if (anc) obj.anchorDate = anc;
-        if (activeEventBucket === 'liveSessions') {
-          obj.host = (document.getElementById('evHost').value || '').trim();
-          obj.sessionMode = (document.getElementById('evMode').value || '').trim();
-          obj.showEndTime = !tl;
-        }
-      } else if (activeEventBucket === 'monthlyHijriEvents') {
-        obj.hijriDay = Math.min(30, Math.max(1, parseInt(document.getElementById('evHDay').value, 10) || 11));
-      } else {
-        obj.type = 'urs';
-        obj.hijriDay = Math.min(30, Math.max(1, parseInt(document.getElementById('evHDay').value, 10) || 1));
-        obj.hijriMonth = Math.min(12, Math.max(1, parseInt(document.getElementById('evHMonth').value, 10) || 1));
-        obj.silsila = (document.getElementById('evSilsila').value || '').trim();
-        obj.location = (document.getElementById('evLoc').value || '').trim();
-      }
+    }
 
-      if (!Array.isArray(state.config.eventsConfig[activeEventBucket])) {
-        state.config.eventsConfig[activeEventBucket] = [];
-      }
-      if (editingEventIdx >= 0) {
-        state.config.eventsConfig[activeEventBucket][editingEventIdx] = obj;
-      } else {
-        state.config.eventsConfig[activeEventBucket].push(obj);
-      }
-      editingEventIdx = -1;
-      markConfigChanged();
-      renderAdminTab();
-    };
+    var cancelBtn = document.getElementById('awCpCancelEditBtn');
+    if (cancelBtn) {
+      cancelBtn.onclick = function () {
+        editingEventIdx = -1;
+        showEventForm = false;
+        renderAdminTab();
+      };
+    }
+
+    var saveBtn = document.getElementById('awCpSaveEvBtn');
+    if (saveBtn) {
+      saveBtn.onclick = function () {
+        var title = (document.getElementById('evTitle').value || '').trim();
+        if (!title) return;
+        var id = (cur && cur.id) ? cur.id : (activeEventBucket + '-' + Date.now());
+        var obj = {
+          id: id,
+          title: title,
+          titleUr: (document.getElementById('evTitleUr').value || '').trim(),
+          description: (document.getElementById('evDesc').value || '').trim()
+        };
+        if (activeEventBucket === 'liveSessions' || activeEventBucket === 'events') {
+          obj.isRecurringWeekly = true;
+          obj.intervalWeeks = Math.max(1, parseInt(document.getElementById('evIntWeeks').value, 10) || 1);
+          obj.dayOfWeek = parseInt(document.getElementById('evDay').value, 10) || 0;
+          obj.startHour = Math.min(23, Math.max(0, parseInt(document.getElementById('evHour').value, 10) || 0));
+          obj.startMinute = Math.min(59, Math.max(0, parseInt(document.getElementById('evMin').value, 10) || 0));
+          obj.durationMinutes = Math.max(15, parseInt(document.getElementById('evDur').value, 10) || 60);
+          obj.location = (document.getElementById('evLoc').value || '').trim();
+          obj.meetUrl = (document.getElementById('evMeet').value || '').trim();
+          obj.timezoneLabel = 'IST';
+          obj.customStartISO = '';
+          var tl = (document.getElementById('evTimeLbl').value || '').trim();
+          if (tl) obj.customTimeLabel = tl;
+          var anc = (document.getElementById('evAnchor').value || '').trim();
+          if (anc) obj.anchorDate = anc;
+          if (activeEventBucket === 'liveSessions') {
+            obj.host = (document.getElementById('evHost').value || '').trim();
+            obj.sessionMode = (document.getElementById('evMode').value || '').trim();
+            obj.showEndTime = !tl;
+          }
+        } else if (activeEventBucket === 'monthlyHijriEvents') {
+          obj.hijriDay = Math.min(30, Math.max(1, parseInt(document.getElementById('evHDay').value, 10) || 11));
+        } else {
+          obj.type = 'urs';
+          obj.hijriDay = Math.min(30, Math.max(1, parseInt(document.getElementById('evHDay').value, 10) || 1));
+          obj.hijriMonth = Math.min(12, Math.max(1, parseInt(document.getElementById('evHMonth').value, 10) || 1));
+          obj.silsila = (document.getElementById('evSilsila').value || '').trim();
+          obj.location = (document.getElementById('evLoc').value || '').trim();
+        }
+
+        if (!Array.isArray(state.config.eventsConfig[activeEventBucket])) {
+          state.config.eventsConfig[activeEventBucket] = [];
+        }
+        if (editingEventIdx >= 0) {
+          state.config.eventsConfig[activeEventBucket][editingEventIdx] = obj;
+        } else {
+          state.config.eventsConfig[activeEventBucket].push(obj);
+        }
+        editingEventIdx = -1;
+        showEventForm = false;
+        markConfigChanged();
+        renderAdminTab();
+      };
+    }
 
     var editBtns = body.querySelectorAll('button[data-edit-idx]');
     for (var m = 0; m < editBtns.length; m++) {
       (function (b) {
         b.onclick = function () {
           editingEventIdx = parseInt(b.getAttribute('data-edit-idx'), 10);
+          showEventForm = true;
           renderAdminTab();
+          body.scrollTop = 0;
         };
       })(editBtns[m]);
     }
@@ -1087,6 +1342,7 @@
           var idx = parseInt(b.getAttribute('data-del-idx'), 10);
           state.config.eventsConfig[activeEventBucket].splice(idx, 1);
           editingEventIdx = -1;
+          showEventForm = false;
           markConfigChanged();
           renderAdminTab();
         };
@@ -1102,7 +1358,7 @@
       '<div class="aw-cp-row">' +
         '<div class="aw-cp-row-info">' +
           '<div class="aw-cp-row-title">Preview User View (Test Mode)</div>' +
-          '<div class="aw-cp-row-ur" style="direction:ltr;">OFF = Admin sees ALL features • ON = Preview exactly what normal Users see</div>' +
+          '<div class="aw-cp-row-sub-ltr">OFF = Admin sees ALL features • ON = Preview exact User View</div>' +
         '</div>' +
         '<label class="aw-cp-switch">' +
           '<input type="checkbox" id="awCpTestUserViewChk"' + (state.testUserView ? ' checked' : '') + '/>' +
@@ -1111,7 +1367,7 @@
       '</div>' +
 
       '<div class="aw-cp-form-box">' +
-        '<strong style="color:#F2D384;font-size:13px;display:block;margin-bottom:8px;">1-Tap Live Publish (Updates All Users Without Rebuilding .AAB)</strong>' +
+        '<strong style="color:#F2D384;font-size:13px;display:block;margin-bottom:8px;">1-Tap Live Publish (No .AAB Rebuild Needed)</strong>' +
         '<label class="aw-cp-label">Live Remote Sync URL (GitHub Pages)</label>' +
         '<input id="cpSyncUrl" class="aw-cp-input" value="' + escapeHtml(state.config.remoteSyncUrl || '') + '"/>' +
         '<div class="aw-cp-grid2">' +
@@ -1120,11 +1376,11 @@
           '<div><label class="aw-cp-label">Target Branch</label>' +
             '<input id="cpGhBranch" class="aw-cp-input" value="' + escapeHtml(state.config.githubBranch || 'gh-pages') + '"/></div>' +
         '</div>' +
-        '<label class="aw-cp-label">GitHub Token (Stored ONLY on Your Phone — Never Exported)</label>' +
+        '<label class="aw-cp-label">GitHub Token (Saved ONLY on Your Phone)</label>' +
         '<input id="cpGhToken" type="password" class="aw-cp-input" value="' + escapeHtml(savedPat) + '" placeholder="ghp_... (optional, for 1-tap live publish)"/>' +
         '<div class="aw-cp-actions">' +
-          '<button type="button" class="aw-cp-btn" id="cpPublishLiveBtn">Publish Live to All Users</button>' +
-          '<button type="button" class="aw-cp-btn secondary" id="cpPullNowBtn">Fetch Live Config Now</button>' +
+          '<button type="button" class="aw-cp-btn" id="cpPublishLiveBtn">Publish Live to Users</button>' +
+          '<button type="button" class="aw-cp-btn secondary" id="cpPullNowBtn">Fetch Live Config</button>' +
         '</div>' +
         '<div id="cpPublishStatus" class="aw-cp-status"></div>' +
       '</div>' +
@@ -1132,7 +1388,7 @@
       '<div class="aw-cp-form-box">' +
         '<strong style="color:#F2D384;font-size:13px;display:block;margin-bottom:8px;">Backup / Export / Import JSON</strong>' +
         '<div class="aw-cp-actions">' +
-          '<button type="button" class="aw-cp-btn secondary" id="cpExportJsonBtn">Download app-control.json</button>' +
+          '<button type="button" class="aw-cp-btn secondary" id="cpExportJsonBtn">Download JSON</button>' +
           '<button type="button" class="aw-cp-btn secondary" id="cpCopyJsonBtn">Copy JSON</button>' +
           '<label class="aw-cp-btn secondary" style="cursor:pointer;">Import JSON<input id="cpImportFile" type="file" accept=".json,application/json" style="display:none;"/></label>' +
         '</div>' +
@@ -1143,7 +1399,7 @@
         '<label class="aw-cp-label">New Admin ID</label>' +
         '<input id="cpNewAdminId" type="text" autocapitalize="none" class="aw-cp-input" placeholder="e.g. admin"/>' +
         '<div class="aw-cp-grid2">' +
-          '<input id="cpNewPin1" type="password" class="aw-cp-input" placeholder="New PIN / Password (min 4)"/>' +
+          '<input id="cpNewPin1" type="password" class="aw-cp-input" placeholder="New PIN / Password"/>' +
           '<input id="cpNewPin2" type="password" class="aw-cp-input" placeholder="Confirm PIN / Password"/>' +
         '</div>' +
         '<div class="aw-cp-actions">' +
@@ -1162,7 +1418,7 @@
     document.getElementById('awCpTestUserViewChk').onchange = function (e) {
       state.testUserView = !!e.target.checked;
       setTestUserViewOn(state.testUserView);
-      applyVisibilityClasses();
+      applyAllControls();
     };
 
     document.getElementById('cpPullNowBtn').onclick = function () {
@@ -1180,7 +1436,7 @@
       try { localStorage.setItem(STORAGE_GH_TOKEN_KEY, token); } catch (_) {}
 
       if (!token || !state.config.githubRepo) {
-        showStatus('Enter GitHub Repo & Token first (or use Download app-control.json).');
+        showStatus('Enter GitHub Repo & Token first (or use Download JSON).');
         return;
       }
 
@@ -1232,7 +1488,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(function () { showStatus('Copied JSON to clipboard.'); });
       } else {
-        showStatus('Clipboard unavailable — use Download app-control.json.');
+        showStatus('Clipboard unavailable — use Download JSON.');
       }
     };
 
@@ -1277,17 +1533,25 @@
       setTestUserViewOn(false);
       setAdminSession(getActiveCredHash(state.config));
       saveStoredConfig(state.config);
-      applyEventsConfig();
-      applyVisibilityClasses();
+      applyAllControls();
       showStatus('Reset all switches & events to defaults.');
     };
   }
 
   var obsTimer = null;
   function onDomReady() {
-    applyEventsConfig();
-    applyVisibilityClasses();
+    applyAllControls();
     bindLogoTriggers();
+
+    setTimeout(applyAllControls, 250);
+    setTimeout(applyAllControls, 900);
+
+    document.addEventListener('click', function (ev) {
+      var evBtn = ev.target && ev.target.closest ? ev.target.closest('#openEventsCalendarBtn, [data-rail-trigger="openEventsCalendarBtn"]') : null;
+      if (evBtn) setTimeout(syncEventsModalTabs, 120);
+      var setBtn = ev.target && ev.target.closest ? ev.target.closest('#openSettingsBtn, [data-rail-trigger="openSettingsBtn"]') : null;
+      if (setBtn) setTimeout(applyTajweedControlState, 120);
+    }, true);
 
     if (typeof MutationObserver !== 'undefined' && document.body) {
       var obs = new MutationObserver(function () {
@@ -1295,13 +1559,16 @@
         obsTimer = setTimeout(function () {
           obsTimer = null;
           bindLogoTriggers();
+          applyOldThemeState();
+          applyTajweedControlState();
           syncShajaraAwraadPresentation();
-        }, 200);
+          syncEventsModalTabs();
+        }, 220);
       });
       obs.observe(document.body, { childList: true, subtree: false });
     }
 
-    setTimeout(function () { syncRemoteConfig(); }, 900);
+    setTimeout(function () { syncRemoteConfig(); }, 950);
   }
 
   if (document.readyState === 'loading') {
@@ -1310,3 +1577,4 @@
     onDomReady();
   }
 })();
+

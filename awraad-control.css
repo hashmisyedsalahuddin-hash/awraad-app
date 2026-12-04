@@ -1,9 +1,9 @@
 /* ==========================================================================
-   AWRAAD ADMIN CONTROL PANEL — ZERO-TOUCH NON-DESTRUCTIVE VISIBILITY LAYER
-   Strict Admin-Only Control (Zero User-End Toggles / Zero Visible Hints)
+   AWRAAD ADMIN CONTROL PANEL V3 — ZERO-TOUCH NON-DESTRUCTIVE VISIBILITY LAYER
+   Strict Admin-Only Control + Refined 2x2 Tabs + Centered Buttons/Labels
    ========================================================================== */
 
-/* --- 1. CONTENT VISIBILITY RULES (APPLIED TO USER VIEW ONLY) --- */
+/* --- 1. CONTENT SECTIONS VISIBILITY RULES --- */
 html.aw-hide-c-muqaddima a[href="#menu-intro"],
 html.aw-hide-c-muqaddima #menu-intro,
 html.aw-hide-c-muqaddima a[href="#dalail-intro"],
@@ -89,6 +89,18 @@ html.aw-hide-c-bashair a[href*="Bashair_ul_Khairaat.html"] {
   display: none !important;
 }
 
+html.aw-hide-c-bashairFazail a[href="Bashair_ul_Khairaat.html#bashair-fazael"],
+html.aw-hide-c-bashairFazail a[href="#bashair-fazael"],
+html.aw-hide-c-bashairFazail #bashair-fazael {
+  display: none !important;
+}
+
+html.aw-hide-c-bashairEhtiyat a[href="Bashair_ul_Khairaat.html#bashair-ehtiyat"],
+html.aw-hide-c-bashairEhtiyat a[href="#bashair-ehtiyat"],
+html.aw-hide-c-bashairEhtiyat #bashair-ehtiyat {
+  display: none !important;
+}
+
 html.aw-hide-c-usboo a[href="Usboo_e_Shareef.html"],
 html.aw-hide-c-usboo a[href="./Usboo_e_Shareef.html"] {
   display: none !important;
@@ -99,7 +111,45 @@ html.aw-hide-c-tajweedGuide a[href="./Tajweed_Explanation.html"] {
   display: none !important;
 }
 
-/* --- 2. APP FEATURES VISIBILITY RULES (APPLIED TO USER VIEW ONLY) --- */
+/* --- 2. APP FEATURES VISIBILITY RULES --- */
+html.aw-cp-old-theme #awraadBottomDock,
+html.aw-cp-old-theme #awraadThemeBanner,
+html.aw-cp-old-theme #awPalettePickerRow,
+html.aw-cp-old-theme #awSacredColorToggle,
+html.aw-cp-old-theme .aw-cp-modern-only-row {
+  display: none !important;
+}
+
+html.aw-hide-f-tajweedColors .aw-cp-tajweed-row {
+  display: none !important;
+}
+
+html.aw-hide-f-liveSessions #openLiveSessionBtn,
+html.aw-hide-f-liveSessions [data-rail-trigger="openLiveSessionBtn"],
+html.aw-hide-f-liveSessions #eventsTabLiveBtn,
+html.aw-hide-f-liveSessions #eventsPaneLive {
+  display: none !important;
+}
+
+html.aw-hide-f-eventsCalendar #calSubListBtn,
+html.aw-hide-f-eventsCalendar #calSubGridBtn {
+  display: none !important;
+}
+
+html.aw-hide-f-ursAlerts #calSubUrsBtn,
+html.aw-hide-f-ursAlerts #todayUrsBannerSlot,
+html.aw-hide-f-ursAlerts #ursNotifBarSlot,
+html.aw-hide-f-ursAlerts #jumpToAllUrsBtn {
+  display: none !important;
+}
+
+html.aw-hide-f-eventsCalendar.aw-hide-f-ursAlerts #openEventsCalendarBtn,
+html.aw-hide-f-eventsCalendar.aw-hide-f-ursAlerts [data-rail-trigger="openEventsCalendarBtn"],
+html.aw-hide-f-eventsCalendar.aw-hide-f-ursAlerts #eventsTabCalBtn,
+html.aw-hide-f-eventsCalendar.aw-hide-f-ursAlerts #eventsPaneCal {
+  display: none !important;
+}
+
 html.aw-hide-f-yaadReminder #yaadReminderCatCard {
   display: none !important;
 }
@@ -113,18 +163,16 @@ html.aw-hide-f-localLanguage #langToggleBtn {
   display: none !important;
 }
 
-html.aw-hide-f-liveEvents #openLiveSessionBtn,
-html.aw-hide-f-liveEvents #openEventsCalendarBtn,
-html.aw-hide-f-liveEvents [data-rail-trigger="openEventsCalendarBtn"],
-html.aw-hide-f-liveEvents [data-rail-trigger="openLiveSessionBtn"],
-html.aw-hide-f-liveEvents #todayUrsBannerSlot,
-html.aw-hide-f-liveEvents #ursNotifBarSlot {
+html.aw-hide-f-tasbeeh #openTasbeehBtn,
+html.aw-hide-f-tasbeeh [data-rail-trigger="openTasbeehBtn"],
+html.aw-hide-f-tasbeeh #tasbeehMinimized,
+html.aw-hide-f-tasbeeh #tbTabCounter {
   display: none !important;
 }
 
-html.aw-hide-f-tasbeeh #openTasbeehBtn,
-html.aw-hide-f-tasbeeh [data-rail-trigger="openTasbeehBtn"],
-html.aw-hide-f-tasbeeh #tasbeehMinimized {
+html.aw-hide-f-zikrTimer #tbTabTimer,
+html.aw-hide-f-zikrTimer #tasbeehPanelTimer,
+html.aw-hide-f-zikrTimer #minimizedTimerBadge {
   display: none !important;
 }
 
@@ -164,331 +212,438 @@ html.aw-hide-f-shortcutRail #awraadShortcutRail {
   display: none !important;
 }
 
-/* --- 3. STEALTH ADMIN LOGIN & CONTROL PANEL UI (INJECTED ONLY AFTER 7-TAP LOGO) --- */
+html.aw-hide-f-bottomDock #awraadBottomDock {
+  display: none !important;
+}
+
+html.aw-hide-f-darkModeToggle #darkModeToggleNav,
+html.aw-hide-f-darkModeToggle #awSegAuto,
+html.aw-hide-f-darkModeToggle #awSegDark,
+html.aw-hide-f-darkModeToggle #awSegLight {
+  display: none !important;
+}
+
+html.aw-hide-f-hijriDate #navHijriDate,
+html.aw-hide-f-hijriDate #drawerHijriDate,
+html.aw-hide-f-hijriDate #openHijriCorrectionRow {
+  display: none !important;
+}
+
+html.aw-hide-f-readingProgress #readingProgressTrack,
+html.aw-hide-f-readingProgress #scrollToTopBtn {
+  display: none !important;
+}
+
+html.aw-hide-f-displaySettings #openSettingsBtn,
+html.aw-hide-f-displaySettings [data-rail-trigger="openSettingsBtn"] {
+  display: none !important;
+}
+
+/* --- 3. STRICT CSS ISOLATION FOR ADMIN MODAL (FIXES DROPPING TEXT & TABS) --- */
+#awCpAdminBackdrop,
+#awCpAdminBackdrop *,
+#awCpLoginBackdrop,
+#awCpLoginBackdrop *,
+#awCpAdminBar,
+#awCpAdminBar * {
+  box-sizing: border-box !important;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
 .aw-cp-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483000;
-  background: rgba(5, 16, 13, 0.8);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  direction: ltr;
-  text-align: left;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483000 !important;
+  background: rgba(5, 16, 13, 0.84) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 10px !important;
+  direction: ltr !important;
+  text-align: left !important;
 }
 
 .aw-cp-login-box {
-  width: 100%;
-  max-width: 340px;
-  background: #0e241d;
-  color: #f4f1e8;
-  border: 1.5px solid #c59b27;
-  border-radius: 16px;
-  padding: 18px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  width: 100% !important;
+  max-width: 340px !important;
+  background: #0e241d !important;
+  color: #f4f1e8 !important;
+  border: 1.5px solid #c59b27 !important;
+  border-radius: 16px !important;
+  padding: 18px !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55) !important;
 }
 
 .aw-cp-login-box h3 {
-  margin: 0 0 12px;
-  font-size: 16px;
-  color: #F2D384;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  font-size: 16px !important;
+  line-height: 1.3 !important;
+  color: #F2D384 !important;
 }
 
 .aw-cp-input,
 .aw-cp-select,
 .aw-cp-textarea {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 9px 11px;
-  border-radius: 9px;
-  border: 1px solid rgba(242, 211, 132, 0.35);
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  font-size: 13.5px;
-  margin-bottom: 8px;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 38px !important;
+  padding: 8px 11px !important;
+  margin: 0 0 8px 0 !important;
+  line-height: 1.3 !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(242, 211, 132, 0.35) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  font-size: 13.5px !important;
 }
 
 .aw-cp-select option {
-  background: #0e241d;
-  color: #ffffff;
+  background: #0e241d !important;
+  color: #ffffff !important;
 }
 
 .aw-cp-textarea {
-  min-height: 64px;
-  resize: vertical;
+  min-height: 64px !important;
+  resize: vertical !important;
 }
 
 .aw-cp-panel {
-  width: 100%;
-  max-width: 680px;
-  max-height: 92vh;
-  background: #0b1f19;
-  color: #f4f1e8;
-  border: 1.5px solid #c59b27;
-  border-radius: 18px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+  width: 100% !important;
+  max-width: 680px !important;
+  max-height: 92vh !important;
+  background: #0b1f19 !important;
+  color: #f4f1e8 !important;
+  border: 1.5px solid #c59b27 !important;
+  border-radius: 18px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65) !important;
 }
 
 .aw-cp-panel-head {
-  padding: 13px 16px;
-  background: linear-gradient(135deg, #0c3b2e, #1a365d);
-  border-bottom: 1px solid rgba(242, 211, 132, 0.3);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  padding: 12px 14px !important;
+  background: linear-gradient(135deg, #0c3b2e, #1a365d) !important;
+  border-bottom: 1px solid rgba(242, 211, 132, 0.3) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
 }
 
 .aw-cp-panel-head h2 {
-  margin: 0;
-  font-size: 16px;
-  color: #F2D384;
+  margin: 0 0 2px 0 !important;
+  padding: 0 !important;
+  font-size: 15.5px !important;
+  line-height: 1.25 !important;
+  color: #F2D384 !important;
 }
 
 .aw-cp-panel-sub {
-  font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.82);
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+  color: rgba(255, 255, 255, 0.84) !important;
 }
 
+/* 2x2 GRID TABS — ALL 4 TABS 100% VISIBLE & CENTERED ON MOBILE */
 .aw-cp-tabs {
-  display: flex;
-  gap: 4px;
-  padding: 8px 10px;
-  background: #081713;
-  border-bottom: 1px solid rgba(242, 211, 132, 0.2);
-  overflow-x: auto;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  padding: 8px 10px !important;
+  background: #081713 !important;
+  border-bottom: 1px solid rgba(242, 211, 132, 0.22) !important;
+  flex-shrink: 0 !important;
 }
 
 .aw-cp-tab {
-  flex: 1;
-  min-width: max-content;
-  padding: 8px 10px;
-  border-radius: 9px;
-  border: 1px solid rgba(242, 211, 132, 0.2);
-  background: transparent;
-  color: #d7dfd9;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 7px 6px !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(242, 211, 132, 0.25) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #d7dfd9 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
 }
 
 .aw-cp-tab.active {
-  background: #0c3b2e;
-  color: #F2D384;
-  border-color: #F2D384;
+  background: #0c3b2e !important;
+  color: #F2D384 !important;
+  border-color: #F2D384 !important;
+  box-shadow: inset 0 0 0 1px rgba(242, 211, 132, 0.35) !important;
 }
 
 .aw-cp-panel-body {
-  padding: 14px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  flex: 1;
+  padding: 12px !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  flex: 1 !important;
 }
 
 .aw-cp-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 9px 11px;
-  margin-bottom: 6px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(242, 211, 132, 0.18);
-  color: #f4f1e8;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 9px 11px !important;
+  margin: 0 0 7px 0 !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(242, 211, 132, 0.18) !important;
+  color: #f4f1e8 !important;
 }
 
 .aw-cp-row-info {
-  flex: 1;
-  min-width: 0;
+  flex: 1 !important;
+  min-width: 0 !important;
 }
 
 .aw-cp-row-title {
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.25;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  color: #f4f1e8 !important;
 }
 
 .aw-cp-row-ur {
-  font-size: 12.5px;
-  opacity: 0.8;
-  margin-top: 2px;
-  direction: rtl;
-  text-align: left;
+  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif !important;
+  font-size: 12px !important;
+  line-height: 1.85 !important;
+  opacity: 0.82 !important;
+  margin-top: 2px !important;
+  direction: rtl !important;
+  text-align: left !important;
+  color: #d9e2de !important;
+}
+
+.aw-cp-row-sub-ltr {
+  font-size: 11.5px !important;
+  line-height: 1.35 !important;
+  opacity: 0.78 !important;
+  margin-top: 2px !important;
+  direction: ltr !important;
+  text-align: left !important;
+  color: #cfe0da !important;
 }
 
 .aw-cp-switch {
-  position: relative;
-  display: inline-block;
-  width: 44px;
-  height: 24px;
-  flex-shrink: 0;
+  position: relative !important;
+  display: inline-block !important;
+  width: 44px !important;
+  height: 24px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
 }
 
 .aw-cp-switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  position: absolute !important;
 }
 
 .aw-cp-slider {
-  position: absolute;
-  inset: 0;
-  cursor: pointer;
-  background: #7f8c89;
-  border-radius: 24px;
-  transition: background 0.2s ease;
+  position: absolute !important;
+  inset: 0 !important;
+  cursor: pointer !important;
+  background: #7f8c89 !important;
+  border-radius: 24px !important;
+  transition: background 0.2s ease !important;
 }
 
 .aw-cp-slider::before {
-  content: "";
-  position: absolute;
-  height: 18px;
-  width: 18px;
-  left: 3px;
-  top: 3px;
-  background: #ffffff;
-  border-radius: 50%;
-  transition: transform 0.2s ease;
+  content: "" !important;
+  position: absolute !important;
+  height: 18px !important;
+  width: 18px !important;
+  left: 3px !important;
+  top: 3px !important;
+  background: #ffffff !important;
+  border-radius: 50% !important;
+  transition: transform 0.2s ease !important;
 }
 
 .aw-cp-switch input:checked + .aw-cp-slider {
-  background: #0c3b2e;
+  background: #0c3b2e !important;
 }
 
 .aw-cp-switch input:checked + .aw-cp-slider::before {
-  transform: translateX(20px);
-  background: #F2D384;
+  transform: translateX(20px) !important;
+  background: #F2D384 !important;
 }
 
 .aw-cp-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 13px;
-  border-radius: 9px;
-  border: 1px solid rgba(242, 211, 132, 0.4);
-  background: #0c3b2e;
-  color: #F2D384;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  height: auto !important;
+  min-height: 34px !important;
+  margin: 0 !important;
+  padding: 7px 12px !important;
+  line-height: 1.2 !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(242, 211, 132, 0.45) !important;
+  background: #0c3b2e !important;
+  color: #F2D384 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
 }
 
 .aw-cp-btn.secondary {
-  background: rgba(255, 255, 255, 0.08);
-  color: #f4f1e8;
-  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f4f1e8 !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
 }
 
 .aw-cp-btn.danger {
-  background: #5c1919;
-  color: #ffd7d7;
-  border-color: #d9534f;
+  background: #5c1919 !important;
+  color: #ffd7d7 !important;
+  border-color: #d9534f !important;
 }
 
 .aw-cp-btn.small {
-  padding: 5px 9px;
-  font-size: 11.5px;
+  min-height: 30px !important;
+  padding: 5px 10px !important;
+  font-size: 11.5px !important;
 }
 
 .aw-cp-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-top: 8px !important;
+}
+
+.aw-cp-bucket-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  margin-bottom: 10px !important;
+}
+
+.aw-cp-bucket-grid .aw-cp-btn {
+  width: 100% !important;
 }
 
 .aw-cp-ev-card {
-  padding: 10px 12px;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(242, 211, 132, 0.22);
-  margin-bottom: 8px;
+  padding: 10px 12px !important;
+  border-radius: 11px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(242, 211, 132, 0.22) !important;
+  margin-bottom: 8px !important;
 }
 
 .aw-cp-ev-card-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #F2D384;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: #F2D384 !important;
 }
 
 .aw-cp-ev-card-meta {
-  font-size: 11.5px;
-  opacity: 0.82;
-  margin-top: 3px;
+  font-size: 11.5px !important;
+  line-height: 1.35 !important;
+  opacity: 0.84 !important;
+  margin-top: 3px !important;
 }
 
 .aw-cp-form-box {
-  padding: 12px;
-  border-radius: 12px;
-  background: rgba(26, 54, 93, 0.25);
-  border: 1px solid rgba(242, 211, 132, 0.3);
-  margin-bottom: 12px;
+  padding: 12px !important;
+  border-radius: 12px !important;
+  background: rgba(26, 54, 93, 0.26) !important;
+  border: 1px solid rgba(242, 211, 132, 0.3) !important;
+  margin-bottom: 12px !important;
 }
 
 .aw-cp-grid2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
 }
 
 .aw-cp-label {
-  display: block;
-  font-size: 11.5px;
-  color: #F2D384;
-  margin-bottom: 3px;
-  font-weight: 600;
+  display: block !important;
+  font-size: 11.5px !important;
+  line-height: 1.25 !important;
+  color: #F2D384 !important;
+  margin: 0 0 4px 0 !important;
+  font-weight: 600 !important;
 }
 
 .aw-cp-status {
-  margin-top: 8px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  font-size: 12px;
-  background: rgba(242, 211, 132, 0.12);
-  border: 1px solid rgba(242, 211, 132, 0.3);
-  color: #F2D384;
-  display: none;
+  margin-top: 8px !important;
+  padding: 8px 10px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+  background: rgba(242, 211, 132, 0.14) !important;
+  border: 1px solid rgba(242, 211, 132, 0.32) !important;
+  color: #F2D384 !important;
+  display: none !important;
 }
 
 .aw-cp-status.show {
-  display: block;
+  display: block !important;
 }
 
-/* Visible ONLY while Admin is actively logged in */
 #awCpAdminBar {
-  position: fixed;
-  bottom: 10px;
-  left: 10px;
-  z-index: 2147482500;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(12, 59, 46, 0.94);
-  color: #F2D384;
-  border: 1.5px solid #c59b27;
-  border-radius: 999px;
-  padding: 5px 10px;
-  font-size: 11.5px;
-  font-weight: 700;
-  font-family: system-ui, -apple-system, sans-serif;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  position: fixed !important;
+  bottom: 10px !important;
+  left: 10px !important;
+  z-index: 2147482500 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: rgba(12, 59, 46, 0.96) !important;
+  color: #F2D384 !important;
+  border: 1.5px solid #c59b27 !important;
+  border-radius: 999px !important;
+  padding: 5px 10px !important;
+  font-size: 11.5px !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
 }
 
 #awCpAdminBar button {
-  background: rgba(242, 211, 132, 0.16);
-  color: #F2D384;
-  border: 1px solid rgba(242, 211, 132, 0.4);
-  border-radius: 999px;
-  padding: 2px 8px;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: auto !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+  padding: 3px 9px !important;
+  line-height: 1.2 !important;
+  background: rgba(242, 211, 132, 0.16) !important;
+  color: #F2D384 !important;
+  border: 1px solid rgba(242, 211, 132, 0.4) !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
 }
+
+html.aw-cp-modal-open #awCpAdminBar {
+  display: none !important;
+}
+

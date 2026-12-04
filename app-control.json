@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "updatedAt": "2026-12-05T03:35:00+05:30",
+  "schemaVersion": 3,
+  "updatedAt": "2026-12-05T04:25:00+05:30",
   "remoteSyncUrl": "https://hashmisyedsalahuddin-hash.github.io/awraad-app/app-control.json",
   "githubRepo": "hashmisyedsalahuddin-hash/awraad-app",
   "githubBranch": "gh-pages",
@@ -11,7 +11,7 @@
   "content": {
     "muqaddima": {
       "enabled": true,
-      "label": "Muqaddima Sections",
+      "label": "Muqaddima Sections (All Pages)",
       "labelUr": "مقدمہ (تعارف و ابتدائی کلمات)"
     },
     "shajara": {
@@ -31,13 +31,23 @@
     },
     "dalail": {
       "enabled": true,
-      "label": "Dalail-ul-Khairat",
+      "label": "Dalail-ul-Khairat (All Hizbs)",
       "labelUr": "دلائل الخیرات (احزاب)"
     },
     "bashair": {
       "enabled": true,
-      "label": "Bashair-ul-Khairat",
-      "labelUr": "صلاۃ بشائر الخیرات"
+      "label": "Bashair-ul-Khairat (Full Section)",
+      "labelUr": "صلاۃ بشائر الخیرات (مکمل)"
+    },
+    "bashairFazail": {
+      "enabled": true,
+      "label": "Bashair-ul-Khairat — Fazail",
+      "labelUr": "فضائل بشائر الخیرات"
+    },
+    "bashairEhtiyat": {
+      "enabled": true,
+      "label": "Bashair-ul-Khairat — Ihtiyaat",
+      "labelUr": "بشائر الخیرات کی احتیاطیں"
     },
     "usboo": {
       "enabled": true,
@@ -46,11 +56,36 @@
     },
     "tajweedGuide": {
       "enabled": true,
-      "label": "Tajweed Colors Guide",
+      "label": "Tajweed Coding Explanation",
       "labelUr": "تفصیل الوان التجوید"
     }
   },
   "features": {
+    "oldTheme": {
+      "enabled": false,
+      "label": "Old Classic Theme (ON = Old / OFF = Modern)",
+      "labelUr": "پرانا کلاسک تھیم"
+    },
+    "tajweedColors": {
+      "enabled": true,
+      "label": "Tajweed Color Coding",
+      "labelUr": "تجوید رنگین کوڈنگ"
+    },
+    "liveSessions": {
+      "enabled": true,
+      "label": "Live Sessions (Google Meet)",
+      "labelUr": "لائیو سیشنز"
+    },
+    "eventsCalendar": {
+      "enabled": true,
+      "label": "Events & Hijri Calendar",
+      "labelUr": "ایونٹس اور ہجری کیلنڈر"
+    },
+    "ursAlerts": {
+      "enabled": true,
+      "label": "Urs & Urs Notifications",
+      "labelUr": "عرس اور عرس نوٹیفکیشنز"
+    },
     "yaadReminder": {
       "enabled": true,
       "label": "Yaad-e-Haq Reminder",
@@ -66,15 +101,15 @@
       "label": "Local Language Selector",
       "labelUr": "ایپ کی زبان"
     },
-    "liveEvents": {
-      "enabled": true,
-      "label": "Live Sessions, Calendar & Urs",
-      "labelUr": "لائیو سیشن، کیلنڈر اور عرس"
-    },
     "tasbeeh": {
       "enabled": true,
-      "label": "Tasbeeh Counter & Zikr Timer",
-      "labelUr": "تسبیح کاؤنٹر اور ٹائمر"
+      "label": "Tasbeeh Counter",
+      "labelUr": "تسبیح کاؤنٹر"
+    },
+    "zikrTimer": {
+      "enabled": true,
+      "label": "Zikr / Muraqaba Timer",
+      "labelUr": "ذکر و مراقبہ ٹائمر"
     },
     "dailyMalfooz": {
       "enabled": true,
@@ -105,6 +140,31 @@
       "enabled": true,
       "label": "Floating Side Shortcut Rail",
       "labelUr": "سائیڈ شارٹ کٹ بار"
+    },
+    "bottomDock": {
+      "enabled": true,
+      "label": "Bottom Navigation Dock",
+      "labelUr": "نچلا نیویگیشن بار"
+    },
+    "darkModeToggle": {
+      "enabled": true,
+      "label": "Day / Night Theme Switch",
+      "labelUr": "دن / رات تھیم سوئچ"
+    },
+    "hijriDate": {
+      "enabled": true,
+      "label": "Hijri Date & Correction",
+      "labelUr": "ہجری تاریخ"
+    },
+    "readingProgress": {
+      "enabled": true,
+      "label": "Reading Progress & Scroll-Top",
+      "labelUr": "ریڈنگ پروگریس بار"
+    },
+    "displaySettings": {
+      "enabled": true,
+      "label": "Display & Font Settings",
+      "labelUr": "ڈسپلے اور فونٹ سیٹنگز"
     }
   },
   "eventsConfig": {
