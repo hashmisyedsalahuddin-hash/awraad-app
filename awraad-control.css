@@ -670,3 +670,32 @@ html.aw-cp-modal-open body {
 #awCpAdminBody * {
   touch-action: pan-y !important;
 }
+
+/* AWRAAD_MODAL_ZINDEX_CLOSE_FIX_V32 */
+html body #prayerTimesModal.show,
+html body #settingsModal.show,
+html body #eventsModal.show,
+html body #bookmarksModal.show,
+html body #quickSearchModal.show {
+  z-index: 100050 !important;
+}
+html body .pt-submodal.show,
+html body .palette-modal.show,
+html body .hijri-stepper-modal.show,
+html body #resetAllConfirmModal.show {
+  z-index: 100060 !important;
+}
+#closePrayerTimesBtn,
+#closeSettingsBtn,
+#closeEventsModalBtn,
+#closeBookmarksBtn,
+#closeQuickSearchBtn {
+  min-width: 40px !important;
+  min-height: 40px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  z-index: 10 !important;
+  touch-action: manipulation !important;
+}

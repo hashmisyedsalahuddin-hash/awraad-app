@@ -1597,5 +1597,28 @@
       }
     };
   })();
+  /* AWRAAD_MODAL_ZINDEX_CLOSE_FIX_V32 */
+  (function () {
+    var DRAWER_CLOSE_TRIGGERS = '#openPrayerTimesBtn, #drawerPrayerDetailsLine, #openSettingsBtn, #openEventsCalendarBtn, #openLiveSessionBtn, #openBookmarksBtn, #openQuickSearchDrawerBtn, #openTasbeehBtn';
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (t.closest(DRAWER_CLOSE_TRIGGERS)) {
+        if (typeof window.awraadCloseDrawer === 'function') {
+          try { window.awraadCloseDrawer(); } catch (_) {}
+        }
+      }
+      var closeBtn = t.closest('#closePrayerTimesBtn, #closeSettingsBtn, #closeEventsModalBtn');
+      if (closeBtn) {
+        var modal = closeBtn.closest('#prayerTimesModal, #settingsModal, #eventsModal');
+        if (modal) {
+          modal.classList.remove('show');
+          if (typeof window.awraadSyncScrollLock === 'function') {
+            try { window.awraadSyncScrollLock(); } catch (_) {}
+          }
+        }
+      }
+    }, true);
+  })();
 })();
 
