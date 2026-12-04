@@ -1576,5 +1576,26 @@
   } else {
     onDomReady();
   }
+  /* AWRAAD_CP_SCROLL_FIX_V31 */
+  (function () {
+    function allowPanelScroll(ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('#awCpAdminBody')) {
+        ev.stopImmediatePropagation();
+      }
+    }
+    window.addEventListener('touchmove', allowPanelScroll, { capture: true, passive: true });
+    window.addEventListener('wheel', allowPanelScroll, { capture: true, passive: true });
+    var origSetFlag = setModalOpenFlag;
+    setModalOpenFlag = function (open) {
+      origSetFlag(open);
+      if (open) {
+        var dr = document.getElementById('awraadSideDrawer');
+        if (dr && (dr.classList.contains('open') || dr.classList.contains('show') || dr.classList.contains('active'))) {
+          var cb = document.getElementById('closeDrawerBtn');
+          if (cb) { try { cb.click(); } catch (_) {} }
+        }
+      }
+    };
+  })();
 })();
 

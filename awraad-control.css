@@ -647,3 +647,26 @@ html.aw-cp-modal-open #awCpAdminBar {
   display: none !important;
 }
 
+
+/* AWRAAD_CP_SCROLL_FIX_V31 */
+html.aw-cp-modal-open,
+html.aw-cp-modal-open body {
+  touch-action: auto !important;
+}
+.aw-cp-panel {
+  height: 90vh !important;
+  max-height: 90vh !important;
+}
+.aw-cp-panel-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: scroll !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y !important;
+  overscroll-behavior: contain !important;
+  padding-bottom: 32px !important;
+}
+#awCpAdminBody * {
+  touch-action: pan-y !important;
+}
