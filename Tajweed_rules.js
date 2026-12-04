@@ -3023,26 +3023,26 @@
         // Pre-compile all regular expressions ONCE (huge speedup on mobile)
         var sepPlus = "((?:###PROTECT_\\d+###|<[^>]+>|\\s|\\*|۝|\\u200C|\\u200D)+)";
         var sepStar = "((?:###PROTECT_\\d+###|<[^>]+>|\\s|\\*|۝|\\u200C|\\u200D)*)";
-        var tanweenNoonRegex = "([\\u0621-\\u064A](?:[\\u064B-\\u065F\\u0670]*[\\u0627\\u0649])?[\\u064B-\\u065F\\u0670]*(?:[\\u064B\\u064C\\u064D]|\\u0646\\u0652?)[\\u0627\\u0649]?)";
+        /* AW_TJ_INDOPAK_V1 */ var tanweenNoonRegex = "([\\u0621-\\u064A\\u06CC\\u06A9](?:[\\u064B-\\u065F\\u0670]*[\\u0627\\u0649\\u06CC])?[\\u064B-\\u065F\\u0670]*(?:[\\u064B\\u064C\\u064D]|\\u0646\\u0652?)[\\u0627\\u0649\\u06CC]?)";
 
         var unwrapAllahRegex = /<span[^>]*class="allah-name"[^>]*>([\s\S]*?)<\/span>/g;
         var unwrapProphetRegex = /<span[^>]*class="prophet-name"[^>]*>([\s\S]*?)<\/span>/g;
         var allahRegex = /(اَللّٰهُمَّ|اللّٰهُمَّ|اَللَّهُمَّ|اللَّهُمَّ|لِلّٰهِ|لِلَّهِ|اَللّٰه[َُِ]?|اللّٰه[َُِ]?|اَللَّه[َُِ]?|اللَّه[َُِ]?)/g;
-        var prophetRegex = /(مُحَمَّد[ًٌٍَُِ]?ا?)/g;
+        /* AW_TJ_PROPHET_SHADDA_V1 */ var prophetRegex = /(مُحَم(?:َّ|َّ)د[ًٌٍَُِ]?ا?)/g;
 
-        var idghamGhunnahRegex = new RegExp(tanweenNoonRegex + sepPlus + "([ينمو])([\\u064B-\\u065F\\u0670]*)", "g");
+        /* AW_TJ_IDGHAM_YAA_V1 */ var idghamGhunnahRegex = new RegExp(tanweenNoonRegex + sepPlus + "([ي\\u06CCنمو])([\\u064B-\\u065F\\u0670]*)", "g");
         var idghamNoGhunnahRegex = new RegExp(tanweenNoonRegex + sepPlus + "([لر])([\\u064B-\\u065F\\u0670]*)", "g");
         var meemRegex = new RegExp("(\\u0645\\u0652?)" + sepPlus + "(\\u0645)([\\u064B-\\u065F\\u0670]*)", "g");
         var ikhfaShafawiRegex = new RegExp("(\\u0645\\u0652?)" + sepStar + "(ب)([\\u064B-\\u065F\\u0670]*)", "g");
         var ikhfaRegex = new RegExp(tanweenNoonRegex + sepStar + "([تثجدذزسشصضطظفقكک])([\\u064B-\\u065F\\u0670]*)", "g");
         var iqlaabRegex = new RegExp(tanweenNoonRegex + sepStar + "(ب)([\\u064B-\\u065F\\u0670]*)", "g");
 
-        var maddCandidateRegex = /([\u0621-\u064A][\u064B-\u0652]*)((?:###PROTECT_\d+###|<[^>]+>|[\u200C\u200D])*)((?:[\u0627\u0648\u064A\u0649\u0622]\u0652?|\u0670[اى]?))([اى]?)((?:[\u0653\u06E4]?))((?:###PROTECT_\d+###|<[^>]+>|\s|\*|۝|[\u200C\u200D])*)((?:[ءأإئؤآ\u0674][\u064B-\u065F\u0670]*)|(?:ا[\u064B-\u065F\u0670]+))/g;
-        var maddLazimRegex = /([\u0621-\u064A][\u064B-\u0652]*)((?:###PROTECT_\d+###|<[^>]+>|[\u200C\u200D])*)((?:[\u0627\u0648\u064A\u0649\u0622]\u0652?|\u0670[اى]?))([اى]?)((?:[\u0653\u06E4]?))((?:###PROTECT_\d+###|<[^>]+>|[\u200C\u200D])*)([\u0621-\u064A][\u064B-\u065F\u0670]*\u0651[\u064B-\u065F\u0670]*)/g;
+        /* AW_TJ_MADD_CAND_V1 */ var maddCandidateRegex = /([\u0621-\u064A\u06CC\u06A9][\u064B-\u0652]*)((?:###PROTECT_\d+###|<[^>]+>|[\u200C\u200D])*)((?:[\u0627\u0648\u064A\u0649\u06CC\u0622]\u0652?|\u0670[\u0653\u06E4]?[اى\u06CC]?))([اى\u06CC]?)((?:[\u0653\u06E4]?))((?:###PROTECT_\d+###|<[^>]+>|\s|\*|۝|[\u200C\u200D])*)((?:[ءأإئؤآ\u0674][\u064B-\u065F\u0670]*)|(?:ا[\u064B-\u065F\u0670]+))/g;
+        /* AW_TJ_MADD_LAZIM_V1 */ var maddLazimRegex = /([\u0621-\u064A\u06CC\u06A9][\u064B-\u0652]*)((?:###PROTECT_\d+###|<[^>]+>|[\u200C\u200D])*)((?:[\u0627\u0648\u064A\u0649\u06CC\u0622]\u0652?|\u0670[\u0653\u06E4]?[اى\u06CC]?))([اى\u06CC]?)((?:[\u0653\u06E4]?))((?:###PROTECT_\d+###|<[^>]+>|[\u200C\u200D])*)([\u0621-\u064A\u06CC\u06A9][\u064B-\u065F\u0670]*\u0651[\u064B-\u065F\u0670]*)/g;
         var silaTawilahRegex = /([\u0621-\u064A][\u064B-\u0652]*)((?:###PROTECT_\d+###|<[^>]+>|[\u200C\u200D])*)(\u0647[\u0656\u0657\u06E5\u06E6]+[\u0653\u06E4]?)((?:###PROTECT_\d+###|<[^>]+>|\s|\*|۝|[\u200C\u200D])+)((?:[ءأإئؤآ\u0674][\u064B-\u065F\u0670]*)|(?:ا[\u064B-\u065F\u0670]+))/g;
 
         var maddAlifRegex = /(\u0622[\u064B-\u065F\u0670]*)/g;
-        var maddMarkRegex = /([\u0621-\u064A][\u064B-\u065F\u0670]*[\u0653\u06E4]+)/g;
+        /* AW_TJ_MADD_MARK_V1 */ var maddMarkRegex = /([\u0621-\u064A\u06CC\u06A9][\u064B-\u065F\u0670]*[\u0653\u06E4]+)/g;
         var maddSilaRegex = /(\u0647[\u0656\u0657\u06E5\u06E6]+[\u0653\u06E4]?)/g;
         var ghunnahMeemRegex = /(\u0645[\u064B-\u065F\u0670]*\u0651[\u064B-\u065F\u0670]*)/g;
         var ghunnahNoonRegex = /(\u0646[\u064B-\u065F\u0670]*\u0651[\u064B-\u065F\u0670]*)/g;
@@ -3069,7 +3069,7 @@
                 return !(hasDamma || hasKasra);
             } else if (maddLetterStr.indexOf('\u0648') !== -1) {
                 return !(hasFatha || hasKasra);
-            } else if (maddLetterStr.indexOf('\u064A') !== -1 || maddLetterStr.indexOf('\u0649') !== -1) {
+            } else if (maddLetterStr.indexOf('\u064A') !== -1 || maddLetterStr.indexOf('\u0649') !== -1 || maddLetterStr.indexOf('\u06CC') !== -1) { /* AW_TJ_VALID_MADD_YAA_V1 */
                 return !(hasFatha || hasDamma);
             }
             return false;
@@ -3156,7 +3156,7 @@
                         if (p1.indexOf('\u0653') !== -1 || p1.indexOf('\u06E4') !== -1) { isHamzatulWasl = true; }
                     }
                     if (checkValidMadd(p1, maddChar) && !isHamzatulWasl) {
-                        var finalMaddMark = existingMadd ? existingMadd : (maddChar.indexOf('\u0622') === -1 ? '\u0653' : '');
+                        /* AW_TJ_NO_DBL_MADD_V1 */ var finalMaddMark = (existingMadd || maddChar.indexOf('\u0653') !== -1 || maddChar.indexOf('\u06E4') !== -1) ? existingMadd : (maddChar.indexOf('\u0622') === -1 ? '\u0653' : '');
                         if (tags1.indexOf('<') === -1) {
                             return '<span class="tajweed-madd">' + p1 + tags1 + maddChar + finalMaddMark + '</span>' + zaaedChar + sep + '<span class="tajweed-madd">' + nextWord + '</span>';
                         } else {
@@ -3176,7 +3176,7 @@
                         if (p1.indexOf('\u0653') !== -1 || p1.indexOf('\u06E4') !== -1) { isHamzatulWasl = true; }
                     }
                     if (checkValidMadd(p1, maddChar) && !isHamzatulWasl) {
-                        var finalMaddMark = existingMadd ? existingMadd : (maddChar.indexOf('\u0622') === -1 ? '\u0653' : '');
+                        /* AW_TJ_NO_DBL_MADD_LAZIM_V1 */ var finalMaddMark = (existingMadd || maddChar.indexOf('\u0653') !== -1 || maddChar.indexOf('\u06E4') !== -1) ? existingMadd : (maddChar.indexOf('\u0622') === -1 ? '\u0653' : '');
                         if (tags1.indexOf('<') === -1) {
                             return '<span class="tajweed-madd">' + p1 + tags1 + maddChar + finalMaddMark + '</span>' + zaaedChar + sep + nextWord;
                         } else {
@@ -3192,8 +3192,13 @@
                     else { return p1 + tags1 + '<span class="tajweed-madd">' + finalP2 + '</span>' + p3 + '<span class="tajweed-madd">' + p4 + '</span>'; }
                 });
 
-                htmlContent = htmlContent.replace(maddAlifRegex, '<span class="tajweed-madd">$1</span>');
-                htmlContent = htmlContent.replace(maddMarkRegex, '<span class="tajweed-madd">$1</span>');
+                /* AW_TJ_NO_NESTED_MADD_V1 */
+                htmlContent = htmlContent.replace(/(<span class="tajweed-madd">[\s\S]*?<\/span>)|(\u0622[\u064B-\u065F\u0670]*)/g, function(m, existingSpan, alifMadd) {
+                    return existingSpan ? existingSpan : '<span class="tajweed-madd">' + alifMadd + '</span>';
+                });
+                htmlContent = htmlContent.replace(/(<span class="tajweed-madd">[\s\S]*?<\/span>)|([\u0621-\u064A\u06CC\u06A9][\u064B-\u065F\u0670]*[\u0653\u06E4]+)/g, function(m, existingSpan, maddSeq) {
+                    return existingSpan ? existingSpan : '<span class="tajweed-madd">' + maddSeq + '</span>';
+                });
                 htmlContent = htmlContent.replace(maddSilaRegex, '<span class="tajweed-madd">$1</span>');
                 htmlContent = htmlContent.replace(ghunnahMeemRegex, '<span class="tajweed-ghunnah">$1</span>');
                 htmlContent = htmlContent.replace(ghunnahNoonRegex, '<span class="tajweed-ghunnah">$1</span>');
@@ -3201,12 +3206,13 @@
                 htmlContent = htmlContent.replace(raRegex, function(match, p1, t1, h1, sep, ra, t2, h2) {
                     p1 = p1 || ''; t1 = t1 || ''; h1 = h1 || ''; sep = sep || ''; t2 = t2 || ''; h2 = h2 || '';
                     var isPur = false; var isBaareek = false;
-                    var hasFathaDamma = /[\u064E\u064F\u064B\u064C]/.test(h2);
-                    var hasKasra = /[\u0650\u064D]/.test(h2);
+                    /* AW_TJ_RA_KHADA_V1 */
+                    var hasFathaDamma = /[\u064E\u064F\u064B\u064C\u0670\u0657]/.test(h2);
+                    var hasKasra = /[\u0650\u064D\u0656]/.test(h2);
                     var isSakin = /[\u0652\u06DF]/.test(h2) || (!hasFathaDamma && !hasKasra && h2 !== "");
 
                     if (hasFathaDamma) { isPur = true; } else if (hasKasra) { isBaareek = true; } else if (isSakin || h2 === "") {
-                        if (/[\u064E\u064F\u064B\u064C]/.test(h1)) { isPur = true; } else if (/[\u0650\u064D]/.test(h1)) { isBaareek = true; } else { isPur = true; }
+                        if (/[\u064E\u064F\u064B\u064C\u0670\u0657]/.test(h1)) { isPur = true; } else if (/[\u0650\u064D\u0656]/.test(h1)) { isBaareek = true; } else { isPur = true; }
                     }
                     if (isPur) { return p1 + t1 + h1 + sep + '<span class="tajweed-ra-pur" style="font-weight: bold;">' + ra + t2 + h2 + '</span>'; }
                     else if (isBaareek) { return p1 + t1 + h1 + sep + '<span class="tajweed-ra-baareek" style="font-weight: bold;">' + ra + t2 + h2 + '</span>'; }
