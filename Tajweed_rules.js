@@ -96,7 +96,7 @@
                     cardSubtext: isNeutral ? '#555555' : 'hsl(' + h + ',' + Math.min(s, 38) + '%,34%)',
                     cardHoverBg: isNeutral ? '#1a365d' : 'hsl(' + h + ',' + Math.min(s + 10, 68) + '%,30%)',
                     cardHoverText: '#ffffff',
-                    border: isNeutral ? '#9a7b2c' : 'hsl(' + h + ',' + Math.min(s + 10, 65) + '%,' + borderL + '%)',
+                    border: isNeutral ? '#F2D384' : 'hsl(' + h + ',' + Math.min(s + 10, 65) + '%,' + borderL + '%)',
                     ruledBorder: isNeutral ? 'rgba(120,130,145,0.45)' : 'hsla(' + h + ',' + Math.min(s, 45) + '%,' + borderL + '%,0.45)',
                     navBg: isNeutral ? 'hsl(0,0%,' + navL + '%)' : 'hsl(' + h + ',' + Math.min(s, 35) + '%,' + navL + '%)',
                     tableHeadBg: isNeutral ? '#1a365d' : 'hsl(' + h + ',' + Math.min(s + 5, 60) + '%,26%)',
@@ -111,9 +111,9 @@
                     cardBg: isNeutral ? 'hsl(0,0%,' + cardL2 + '%)' : 'hsl(' + h + ',' + Math.min(s, 38) + '%,' + cardL2 + '%)',
                     cardText: isNeutral ? '#ffffff' : 'hsl(' + h + ',' + Math.min(s, 32) + '%,96%)',
                     cardSubtext: isNeutral ? '#c8ccd4' : 'hsl(' + h + ',' + Math.min(s, 30) + '%,78%)',
-                    cardHoverBg: isNeutral ? '#c59b27' : 'hsl(' + h + ',' + Math.min(s + 12, 70) + '%,' + Math.min(l + 26, 68) + '%)',
+                    cardHoverBg: isNeutral ? '#F2D384' : 'hsl(' + h + ',' + Math.min(s + 12, 70) + '%,' + Math.min(l + 26, 68) + '%)',
                     cardHoverText: '#111111',
-                    border: isNeutral ? '#c59b27' : 'hsl(' + h + ',' + Math.min(s + 15, 70) + '%,' + borderL2 + '%)',
+                    border: isNeutral ? '#F2D384' : 'hsl(' + h + ',' + Math.min(s + 15, 70) + '%,' + borderL2 + '%)',
                     ruledBorder: isNeutral ? 'rgba(220,225,235,0.30)' : 'hsla(' + h + ',' + Math.min(s, 45) + '%,' + borderL2 + '%,0.38)',
                     navBg: isNeutral ? 'hsl(0,0%,' + navL2 + '%)' : 'hsl(' + h + ',' + Math.min(s, 35) + '%,' + navL2 + '%)',
                     tableHeadBg: isNeutral ? '#2d3748' : 'hsl(' + h + ',' + Math.min(s + 8, 55) + '%,' + Math.min(l + 16, 40) + '%)',
@@ -1274,7 +1274,7 @@
             styleEl.innerHTML = `
                 .daily-malfooz-container {
                     background-color: var(--auto-card-bg, #fdf5e6);
-                    border: 2px solid var(--auto-border, #c59b27);
+                    border: 2px solid var(--auto-border, #F2D384);
                     border-radius: 8px;
                     padding: 15px 20px;
                     margin: 20px auto;
@@ -1286,7 +1286,7 @@
                     font-family: 'Amiri', serif;
                     font-size: 24px;
                     font-weight: bold;
-                    color: var(--auto-card-text, #8c6d23);
+                    color: var(--auto-card-text, #F2D384);
                     margin-bottom: 8px;
                 }
                 .daily-malfooz-text {
@@ -1509,7 +1509,7 @@
                     <div class="tasbeeh-controls">
                         <button id="tasbeehStartBtn" style="display:none; background-color:#1e7e34;">Start</button>
                         <button id="tasbeehPauseBtn" style="display:none; background-color:#c0392b;">Pause</button>
-                        <button id="tasbeehResumeBtn" style="display:none; background-color:#f39c12;">Resume</button>
+                        <button id="tasbeehResumeBtn" style="display:none; background-color:#F2D384;">Resume</button>
                         <button id="tasbeehResetBtn">Reset</button>
                         <button id="tasbeehSoundBtn">Sound: ON</button>
                         <button id="tasbeehVibrateBtn">Vibrate: ON</button>
@@ -4580,7 +4580,7 @@
                 cardSubtext: isNeutral ? '#555555' : `hsl(${h}, ${Math.min(s, 38)}%, 34%)`,
                 cardHoverBg: isNeutral ? '#1a365d' : `hsl(${h}, ${Math.min(s + 10, 68)}%, 30%)`,
                 cardHoverText: '#ffffff',
-                border: isNeutral ? '#9a7b2c' : `hsl(${h}, ${Math.min(s + 10, 65)}%, ${borderL}%)`,
+                border: isNeutral ? '#F2D384' : `hsl(${h}, ${Math.min(s + 10, 65)}%, ${borderL}%)`,
                 ruledBorder: isNeutral ? 'rgba(120, 130, 145, 0.45)' : `hsla(${h}, ${Math.min(s, 45)}%, ${borderL}%, 0.45)`,
                 navBg: isNeutral ? `hsl(0, 0%, ${navL}%)` : `hsl(${h}, ${Math.min(s, 35)}%, ${navL}%)`,
                 tableHeadBg: isNeutral ? '#1a365d' : `hsl(${h}, ${Math.min(s + 5, 60)}%, 26%)`,
@@ -4596,9 +4596,9 @@
                 cardBg: isNeutral ? `hsl(0, 0%, ${cardL}%)` : `hsl(${h}, ${Math.min(s, 38)}%, ${cardL}%)`,
                 cardText: isNeutral ? '#ffffff' : `hsl(${h}, ${Math.min(s, 32)}%, 96%)`,
                 cardSubtext: isNeutral ? '#c8ccd4' : `hsl(${h}, ${Math.min(s, 30)}%, 78%)`,
-                cardHoverBg: isNeutral ? '#c59b27' : `hsl(${h}, ${Math.min(s + 12, 70)}%, ${Math.min(l + 26, 68)}%)`,
+                cardHoverBg: isNeutral ? '#F2D384' : `hsl(${h}, ${Math.min(s + 12, 70)}%, ${Math.min(l + 26, 68)}%)`,
                 cardHoverText: '#111111',
-                border: isNeutral ? '#c59b27' : `hsl(${h}, ${Math.min(s + 15, 70)}%, ${borderL}%)`,
+                border: isNeutral ? '#F2D384' : `hsl(${h}, ${Math.min(s + 15, 70)}%, ${borderL}%)`,
                 ruledBorder: isNeutral ? 'rgba(220, 225, 235, 0.30)' : `hsla(${h}, ${Math.min(s, 45)}%, ${borderL}%, 0.38)`,
                 navBg: isNeutral ? `hsl(0, 0%, ${navL}%)` : `hsl(${h}, ${Math.min(s, 35)}%, ${navL}%)`,
                 tableHeadBg: isNeutral ? '#2d3748' : `hsl(${h}, ${Math.min(s + 8, 55)}%, ${Math.min(l + 16, 40)}%)`,
@@ -5196,7 +5196,7 @@
             const bg = savedBg || (isDark ? '#1e1e1e' : '#faf4e5');
             const adaptive = savedBg ? computeAdaptiveTheme(savedBg) : null;
             const text = savedText || (adaptive ? adaptive.text : (isDark ? '#f5f6fa' : '#050505'));
-            const border = adaptive ? adaptive.border : 'rgba(197, 155, 39, 0.55)';
+            const border = adaptive ? adaptive.border : 'rgba(242, 211, 132, 0.55)';
             const arabicSize = localStorage.getItem('app_arabic_font_size') || localStorage.getItem('app_font_size') || '26';
             const urduSize = localStorage.getItem('app_urdu_font_size') || '22';
             const arabicFont = normalizeArabicFontValue(localStorage.getItem('app_arabic_font') || localStorage.getItem('app_content_font')) || "'Amiri', serif";
@@ -10438,7 +10438,7 @@
         if (!list.length) {
             body.innerHTML = `
                 <div class="bookmark-empty-state">
-                    <div style="margin-bottom:8px; color:#c59b27;">${I.star}</div>
+                    <div style="margin-bottom:8px; color:#F2D384;">${I.star}</div>
                     Abhi koi Bookmark save nahi hai.<br>
                     Kisi bhi Dua, Hizb ya Shajara page par upar <strong>★ Star</strong> icon tap karke save kar sakte hain.
                 </div>
@@ -11294,7 +11294,7 @@
                 gap: 4px;
                 padding: 8px 5px;
                 background: var(--auto-card-bg, #fdf5e6);
-                border: 2px solid var(--auto-border, #c59b27);
+                border: 2px solid var(--auto-border, #F2D384);
                 border-left: none;
                 border-radius: 0 16px 16px 0;
                 box-shadow: 4px 8px 24px rgba(0, 0, 0, 0.22);
@@ -11357,12 +11357,12 @@
             .shortcut-rail-btn.active {
                 background: #1a365d;
                 color: #fdf5e6;
-                border-color: #c59b27;
+                border-color: #F2D384;
             }
             .shortcut-rail-sep {
                 width: 34px;
                 height: 1px;
-                background: rgba(197, 155, 39, 0.45);
+                background: rgba(242, 211, 132, 0.45);
                 margin: 2px 0;
                 flex-shrink: 0;
             }
@@ -11372,11 +11372,11 @@
                 top: 5px;
                 font-size: 8px;
                 line-height: 1;
-                color: #c59b27;
+                color: #F2D384;
                 font-weight: 900;
             }
             .shortcut-rail-btn.active .shortcut-rail-sub-dot {
-                color: #ffd86b;
+                color: #F2D384;
             }
             .shortcut-rail-badge {
                 position: absolute;
@@ -11386,7 +11386,7 @@
                 height: 15px;
                 padding: 0 3px;
                 border-radius: 999px;
-                background: #c59b27;
+                background: #F2D384;
                 color: #111111;
                 font-family: system-ui, -apple-system, sans-serif;
                 font-size: 9px;
@@ -11407,7 +11407,7 @@
                 min-width: 185px;
                 max-width: calc(100vw - 84px);
                 background: var(--auto-card-bg, #fdf5e6);
-                border: 2px solid var(--auto-border, #c59b27);
+                border: 2px solid var(--auto-border, #F2D384);
                 border-radius: 12px;
                 box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
                 padding: 8px;
@@ -11429,9 +11429,9 @@
                 font-weight: 800;
                 text-transform: uppercase;
                 letter-spacing: 0.45px;
-                color: #8c6d23;
+                color: #F2D384;
                 padding: 4px 8px 6px;
-                border-bottom: 1px solid rgba(197, 155, 39, 0.4);
+                border-bottom: 1px solid rgba(242, 211, 132, 0.4);
                 margin-bottom: 2px;
                 display: flex;
                 align-items: center;
@@ -11450,7 +11450,7 @@
                 font-size: 13px;
                 font-weight: 600;
                 color: var(--auto-card-text, #1a365d);
-                background: rgba(197, 155, 39, 0.08);
+                background: rgba(242, 211, 132, 0.08);
                 border: 1px solid transparent;
                 transition: background-color 0.14s ease, color 0.14s ease;
             }
@@ -11458,7 +11458,7 @@
             .shortcut-flyout-link:hover {
                 background: #1a365d;
                 color: #ffffff;
-                border-color: #c59b27;
+                border-color: #F2D384;
             }
 
             /* Dark mode & Custom Dark Background overrides */
@@ -11467,7 +11467,7 @@
             body.dark-mode .shortcut-flyout-card,
             body.custom-bg-dark .shortcut-flyout-card {
                 background: var(--auto-card-bg, #1f242d);
-                border-color: var(--auto-border, #c59b27);
+                border-color: var(--auto-border, #F2D384);
                 box-shadow: 4px 10px 28px rgba(0, 0, 0, 0.52);
             }
             body.dark-mode .shortcut-rail-btn,
@@ -11478,13 +11478,13 @@
             body.dark-mode .shortcut-rail-btn.active,
             body.custom-bg-dark .shortcut-rail-btn:active,
             body.custom-bg-dark .shortcut-rail-btn.active {
-                background: #c59b27;
+                background: #F2D384;
                 color: #111111;
-                border-color: #f3d273;
+                border-color: #F2D384;
             }
             body.dark-mode .shortcut-flyout-title,
             body.custom-bg-dark .shortcut-flyout-title {
-                color: #e6c667;
+                color: #F2D384;
             }
             body.dark-mode .shortcut-flyout-link,
             body.custom-bg-dark .shortcut-flyout-link {
@@ -11495,7 +11495,7 @@
             body.dark-mode .shortcut-flyout-link:hover,
             body.custom-bg-dark .shortcut-flyout-link:active,
             body.custom-bg-dark .shortcut-flyout-link:hover {
-                background: #c59b27;
+                background: #F2D384;
                 color: #111111;
             }
             @media print {
