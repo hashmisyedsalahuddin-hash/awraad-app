@@ -5635,7 +5635,7 @@ body.custom-line-height-active .urdu-auto-text {
     }
 }
 /* =========================================
-   47. DEFAULT SCREEN PAGE PALETTE (NAVBAR INVERTED: BG = #F2D384, TEXT = #0c3b2e)
+   47. DEFAULT SCREEN PAGE PALETTE (NAVBAR INVERTED: BG = #f6e099, TEXT = #0c3b2e)
    ========================================= */
 @media screen {
     body:not(.dark-mode):not(.custom-bg-active) {

@@ -264,26 +264,3 @@
   });
 })();
 /* === AW_PREPAINT_FAILSAFE_V1_END === */
-
-/* === AW_GLOBAL_GOLD_BOOT_V3_START === */
-(function () {
-  try {
-    var root = document.documentElement;
-    if (!root) return;
-    var hasCustom = root.classList.contains("custom-bg-active") || root.classList.contains("custom-text-active");
-    if (!hasCustom) {
-      root.style.setProperty("--aw-accent-gold", "#F2D384");
-      root.style.setProperty("--aw-dark-arabic", "#F2D384");
-      var isDark = root.classList.contains("dark-mode");
-      var uiMode = "";
-      try { uiMode = String(localStorage.getItem("awraad_ui_mode") || localStorage.getItem("app_ui_mode") || ""); } catch (e) {}
-      var isClassic = (uiMode === "classic" || uiMode === "old" || root.classList.contains("awraad-classic-ui"));
-      if (isDark && !isClassic) {
-        root.style.setProperty("--aw-text-primary", "#F2D384");
-        root.style.setProperty("--aw-text-secondary", "#F2D384");
-        root.style.setProperty("--aw-text-arabic", "#F2D384");
-      }
-    }
-  } catch (e) {}
-})();
-/* === AW_GLOBAL_GOLD_BOOT_V3_END === */
