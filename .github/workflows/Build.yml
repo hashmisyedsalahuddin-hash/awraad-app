@@ -869,6 +869,15 @@ jobs:
                           soundEnabled = intent.getBooleanExtra("soundEnabled", soundEnabled);
                           vibrateEnabled = intent.getBooleanExtra("vibrateEnabled", vibrateEnabled);
                           if (count < target) completionPlayed = false;
+                          if (intent.hasExtra("autoRunning")) {
+                              boolean wantAuto = intent.getBooleanExtra("autoRunning", false);
+                              if (wantAuto && count < target) {
+                                  mode = "auto";
+                                  startAuto();
+                              } else {
+                                  stopAuto();
+                              }
+                          }
                           if (intent.hasExtra("activeTab")) activeTab = "timer".equals(intent.getStringExtra("activeTab")) ? "timer" : "counter";
                           if (intent.hasExtra("timerLastPresetSec")) { int lp = intent.getIntExtra("timerLastPresetSec", timerLastPresetSec); if (lp > 0) timerLastPresetSec = lp; }
                           if (intent.hasExtra("timerRunning") || intent.hasExtra("timerRemainingSec")) {
@@ -1348,6 +1357,7 @@ jobs:
                       }
                       applyThemeStyling();
                       refreshLabels();
+                      persistState();
                   });
                   resetBtn.setOnClickListener(v -> {
                       stopAuto();
@@ -1633,7 +1643,7 @@ jobs:
                       .putInt("count", count)
                       .putInt("target", target)
                       .putInt("scalePct", scalePct)
-                      .putString("mode", mode).putString("activeTab", activeTab).putBoolean("timerRunning", timerRunning).putLong("timerEndTimeMs", timerEndTimeMs).putInt("timerRemainingSec", timerRemainingSec).putInt("timerLastPresetSec", timerLastPresetSec).putLong("timerCompletedAt", timerCompletedAt)
+                      .putString("mode", mode).putBoolean("autoRunning", autoRunning).putString("activeTab", activeTab).putBoolean("timerRunning", timerRunning).putLong("timerEndTimeMs", timerEndTimeMs).putInt("timerRemainingSec", timerRemainingSec).putInt("timerLastPresetSec", timerLastPresetSec).putLong("timerCompletedAt", timerCompletedAt)
                       .putString("thBgStart", thBgStart)
                       .putString("thBgEnd", thBgEnd)
                       .putString("thHeaderStart", thHeaderStart)
@@ -1745,10 +1755,11 @@ jobs:
               @Override
               public void onDestroy() {
                   running = false;
-                  stopAuto();
+                  handler.removeCallbacks(autoTick);
                   stopTimerTick();
                   stopAllahAudio();
                   persistState();
+                  autoRunning = false;
                   if (windowManager != null && rootView != null) {
                       try { windowManager.removeView(rootView); } catch (Exception ignored) {}
                       rootView = null;
@@ -1877,6 +1888,7 @@ jobs:
                   svc.putExtra("scalePct", call.getInt("scalePct", 45));
                   svc.putExtra("soundEnabled", call.getBoolean("soundEnabled", true));
                   svc.putExtra("vibrateEnabled", call.getBoolean("vibrateEnabled", true));
+                  if (call.getData().has("autoRunning")) svc.putExtra("autoRunning", call.getBoolean("autoRunning", false));
                   putTimerExtras(svc, call);
                   putThemeExtras(svc, call);
                   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -1900,6 +1912,7 @@ jobs:
                       if (call.getData().has("target")) ed.putInt("target", call.getInt("target", 100));
                       if (call.getData().has("scalePct")) ed.putInt("scalePct", call.getInt("scalePct", 45));
                       if (call.getData().has("mode")) ed.putString("mode", call.getString("mode", "manual"));
+                      if (call.getData().has("autoRunning")) ed.putBoolean("autoRunning", call.getBoolean("autoRunning", false));
                       saveTimerToPrefs(ed, call);
                   }
                   saveThemeToPrefs(ed, call);
@@ -1917,6 +1930,7 @@ jobs:
                           if (call.getData().has("scalePct")) svc.putExtra("scalePct", call.getInt("scalePct", 45));
                           if (call.getData().has("soundEnabled")) svc.putExtra("soundEnabled", call.getBoolean("soundEnabled", true));
                           if (call.getData().has("vibrateEnabled")) svc.putExtra("vibrateEnabled", call.getBoolean("vibrateEnabled", true));
+                          if (call.getData().has("autoRunning")) svc.putExtra("autoRunning", call.getBoolean("autoRunning", false));
                           putTimerExtras(svc, call);
                       }
                       putThemeExtras(svc, call);
@@ -1946,6 +1960,8 @@ jobs:
                   res.put("count", sp.getInt("count", 0));
                   res.put("target", sp.getInt("target", 100));
                   res.put("scalePct", sp.getInt("scalePct", 45));
+                  res.put("mode", sp.getString("mode", "manual"));
+                  res.put("autoRunning", sp.getBoolean("autoRunning", false));
                   res.put("activeTab", sp.getString("activeTab", "counter"));
                   res.put("timerRunning", sp.getBoolean("timerRunning", false));
                   res.put("timerEndTimeMs", sp.getLong("timerEndTimeMs", 0L));
