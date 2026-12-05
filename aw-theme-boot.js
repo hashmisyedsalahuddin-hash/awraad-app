@@ -43,7 +43,27 @@
   var hasCustomBg = !!(ls && ls.getItem('app_custom_bg'));
   var isDarkPref = !!(ls && ls.getItem('theme') === 'dark');
 
-  if (s && s.tokens) {
+  /* AWRAAD_BOOT_AUTO66_GUARD_V1 */
+  var _bootAutoOn = true;
+  if (ls) {
+    var _dynFlag = ls.getItem('awraad_dynamic_bg_enabled');
+    var _ovUntilBoot = parseInt(ls.getItem('awraad_nav_override_until_v1') || '0', 10);
+    if (_ovUntilBoot > 0 && Date.now() >= _ovUntilBoot) {
+      _bootAutoOn = true;
+    } else if (_dynFlag === 'false' || _dynFlag === '0' || _dynFlag === 'off') {
+      _bootAutoOn = false;
+    }
+  }
+  var _hrBoot = new Date().getHours();
+  var _autoDarkNow = !(_hrBoot >= 6 && _hrBoot < 18);
+  var _staleBootSnap = !!(s && s.tokens && !hasCustomBg && _bootAutoOn && (!!s.dark !== _autoDarkNow));
+  if (_staleBootSnap) {
+    d.classList.toggle('dark-mode', _autoDarkNow);
+    if (document.body) {
+      document.body.classList.add('awraad-modern-ui');
+      document.body.classList.toggle('dark-mode', _autoDarkNow);
+    }
+  } else if (s && s.tokens) {
     var dk = !!s.dark;
     d.classList.toggle('dark-mode', dk);
     if (s.id) d.setAttribute('data-aw-palette', s.id);

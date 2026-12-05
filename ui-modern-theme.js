@@ -34,6 +34,21 @@ window.awApplySmartContrast=function(pal,mode){
     var STORAGE_MANUAL_MODE = 'awraad_manual_mode';
     var STORAGE_MANUAL_PALETTE = 'awraad_manual_palette_idx';
     var STORAGE_DAILY_MAP = 'awraad_daily_palette_map_v1';
+    /* AWRAAD_NAV_OVERRIDE_HELPER_V1 */
+    var STORAGE_NAV_OVERRIDE_UNTIL = 'awraad_nav_override_until_v1';
+    function awGetNext6SwitchMs(now) {
+        var d = new Date((now || new Date()).getTime());
+        var h = d.getHours();
+        if (h < 6) {
+            d.setHours(6, 0, 0, 0);
+        } else if (h < 18) {
+            d.setHours(18, 0, 0, 0);
+        } else {
+            d.setDate(d.getDate() + 1);
+            d.setHours(6, 0, 0, 0);
+        }
+        return d.getTime();
+    }
 
     var PALETTES = [
         {
@@ -1385,6 +1400,16 @@ function getSequencePaletteIndex(now) {
 
         var hasCustomBg = !!localStorage.getItem('app_custom_bg');
         var now = new Date();
+        /* AWRAAD_AUTO66_BOUNDARY_RESUME_V1 */
+        var _navOvUntil = parseInt(localStorage.getItem(STORAGE_NAV_OVERRIDE_UNTIL) || '0', 10);
+        if (_navOvUntil > 0 && now.getTime() >= _navOvUntil) {
+            localStorage.removeItem(STORAGE_NAV_OVERRIDE_UNTIL);
+            localStorage.setItem(STORAGE_DYNAMIC, 'true');
+            if (typeof syncSequenceToManual === 'function') {
+                syncSequenceToManual(localStorage.getItem(STORAGE_MANUAL_PALETTE));
+            }
+            _navOvUntil = 0;
+        }
         var dynamicOn = isDynamicEnabled() && !hasCustomBg;
 
         var paletteIdx;
@@ -1423,6 +1448,23 @@ function getSequencePaletteIndex(now) {
 
         updateThemeBannerUI(palette, mode, dynamicOn);
         syncDynamicSettingsControls(palette, mode, dynamicOn, paletteIdx);
+        /* AWRAAD_NAV_BTN_TITLE_SYNC_V1 */
+        var _navToggleEl = document.getElementById('darkModeToggleNav');
+        if (_navToggleEl) {
+            var _isN = (mode === 'night');
+            if (typeof window.awraadSetDarkModeIcon === 'function') {
+                window.awraadSetDarkModeIcon(_isN);
+            }
+            _navToggleEl.setAttribute('data-aw-auto-sync', dynamicOn ? 'auto' : (_navOvUntil > 0 ? 'temp' : 'manual'));
+            _navToggleEl.title = dynamicOn
+                ? ('Auto 6 AM/6 PM Active (' + (_isN ? 'Night' : 'Day') + ') — Tap to switch')
+                : (_navOvUntil > 0
+                    ? ((_isN ? 'Night' : 'Day') + ' Mode — Auto resumes at ' + (new Date(_navOvUntil).getHours() === 18 ? '6:00 PM' : '6:00 AM'))
+                    : ('Toggle Dark/Light Mode (Syncs with Auto 6/6)'));
+        }
+        if (typeof window.awSyncTasbeehThemeColors === 'function') {
+            try { window.awSyncTasbeehThemeColors(); } catch (e) {}
+        }
     }
 
     function updateThemeBannerUI(palette, mode, dynamicOn) {
@@ -1437,7 +1479,14 @@ function getSequencePaletteIndex(now) {
         if (subEl) {
             subEl.textContent = dynamicOn
                 ? ('Auto Dynamic • ' + (isNight ? 'Glossy Night (6 PM – 6 AM)' : 'Light Day (6 AM – 6 PM)'))
-                : ('Manual Theme • ' + (isNight ? 'Glossy Dark' : 'Light'));
+                : ('Manual Theme • ' + (isNight ? 'Glossy Dark' : 'Light')); /* AWRAAD_BANNER_AUTO66_SUB_V1 */
+            if (!dynamicOn) {
+                var _ov = parseInt(localStorage.getItem(STORAGE_NAV_OVERRIDE_UNTIL) || '0', 10);
+                if (_ov > Date.now()) {
+                    var _resLbl = (new Date(_ov).getHours() === 18) ? '6:00 PM' : '6:00 AM';
+                    subEl.textContent = (isNight ? 'Night' : 'Light Day') + ' • Auto (6/6) resumes at ' + _resLbl;
+                }
+            }
         }
     }
 
@@ -1789,6 +1838,8 @@ function getSequencePaletteIndex(now) {
 
         function setPref(pref) {
             localStorage.removeItem('app_custom_bg');
+            /* AWRAAD_SETPREF_CLEAR_NAV_OV_V1 */
+            localStorage.removeItem(STORAGE_NAV_OVERRIDE_UNTIL);
             if (pref === 'auto') {
                 (function(v){ localStorage.setItem(STORAGE_DYNAMIC, v); if (v === '1' || v === 'true' || v === 'on' || v === true) { syncSequenceToManual(localStorage.getItem(STORAGE_MANUAL_PALETTE)); } })('true');
                 showToast('Auto 6 AM / 6 PM Mode Active');
@@ -1814,19 +1865,51 @@ function getSequencePaletteIndex(now) {
     }
 
     function watchSettingsAndNavbarToggle() {
+        /* === AWRAAD_NAV_AUTO66_SYNC_V1_START === */
+        // Capture-phase sync for Top-Right Day/Night button <-> Auto (6 AM / 6 PM)
+        // Runs before Tajweed_rules.js swaps btn.innerHTML so SVG clicks are never missed
+        document.addEventListener('click', function (e) {
+            var toggleBtn = e.target && e.target.closest ? e.target.closest('#darkModeToggleNav') : null;
+            if (!toggleBtn) return;
+            setTimeout(function () {
+                var isDarkNow = document.body.classList.contains('dark-mode') || document.documentElement.classList.contains('dark-mode');
+                document.documentElement.classList.toggle('dark-mode', isDarkNow);
+                document.body.classList.toggle('dark-mode', isDarkNow);
+                localStorage.removeItem('app_custom_bg');
+                localStorage.setItem('theme', isDarkNow ? 'dark' : 'light');
+
+                var now = new Date();
+                var autoModeNow = isDaytime(now) ? 'day' : 'night';
+                var tappedMode = isDarkNow ? 'night' : 'day';
+                localStorage.setItem(STORAGE_MANUAL_MODE, tappedMode);
+
+                if (tappedMode === autoModeNow) {
+                    // Matches current 6 AM / 6 PM window -> immediately re-sync Auto (6/6)
+                    localStorage.removeItem(STORAGE_NAV_OVERRIDE_UNTIL);
+                    localStorage.setItem(STORAGE_DYNAMIC, 'true');
+                    if (typeof syncSequenceToManual === 'function') {
+                        syncSequenceToManual(localStorage.getItem(STORAGE_MANUAL_PALETTE));
+                    }
+                    showToast('Auto (6 AM / 6 PM) Synced • ' + (isDarkNow ? 'Night Mode' : 'Day Mode'));
+                } else {
+                    // Opposite of current window -> switch now, auto-resume at next 6:00 AM / 6:00 PM
+                    var nextMs = awGetNext6SwitchMs(now);
+                    var nextLbl = (new Date(nextMs).getHours() === 18) ? '6:00 PM' : '6:00 AM';
+                    localStorage.setItem(STORAGE_NAV_OVERRIDE_UNTIL, String(nextMs));
+                    localStorage.setItem(STORAGE_DYNAMIC, 'false');
+                    showToast((isDarkNow ? 'Night' : 'Day') + ' Mode • Auto resumes at ' + nextLbl);
+                }
+                applyModernPalette();
+            }, 20);
+        }, true);
+        /* === AWRAAD_NAV_AUTO66_SYNC_V1_END === */
         // Sync when user taps Navbar Moon/Sun button
         document.addEventListener('click', function (e) {
-            if (e.target.closest('#darkModeToggleNav')) {
-                setTimeout(function () {
-                    var isDarkNow = document.body.classList.contains('dark-mode');
-                    (function(v){ localStorage.setItem(STORAGE_DYNAMIC, v); if (v === '1' || v === 'true' || v === 'on' || v === true) { syncSequenceToManual(localStorage.getItem(STORAGE_MANUAL_PALETTE)); } })('false');
-                    localStorage.setItem(STORAGE_MANUAL_MODE, isDarkNow ? 'night' : 'day');
-                    applyModernPalette();
-                }, 40);
-            }
+            /* #darkModeToggleNav handled by capture-phase Auto 6/6 sync below */
             if (e.target.closest('#resetConfirmProceedBtn')) {
                 setTimeout(function () {
                     (function(){ localStorage.removeItem(STORAGE_DYNAMIC); syncSequenceToManual(localStorage.getItem(STORAGE_MANUAL_PALETTE)); })();
+                    localStorage.removeItem(STORAGE_NAV_OVERRIDE_UNTIL);
                     localStorage.removeItem(STORAGE_MANUAL_MODE);
                     localStorage.removeItem(STORAGE_MANUAL_PALETTE);
                     applyModernPalette();
@@ -1869,6 +1952,11 @@ function getSequencePaletteIndex(now) {
         // Check every 30s for automatic 6:00 AM / 6:00 PM switch
         setInterval(applyModernPalette, 30000);
         window.addEventListener('pageshow', applyModernPalette);
+        /* AWRAAD_AUTO66_WAKE_SYNC_V1 */
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) applyModernPalette();
+        });
+        window.addEventListener('focus', applyModernPalette);
     }
 
     if (document.readyState === 'loading') {
