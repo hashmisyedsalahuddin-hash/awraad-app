@@ -4030,3 +4030,90 @@ html body.aw-pg-privacy .rule-desc:last-child {
   }
 }
 /* === AWRAAD_LIGHT_DOCK_AND_BRONZE_V1_END === */
+
+/* === AWRAAD_LIGHT_READABILITY_FIX_V1_START === */
+/* Automatic + Explicit Light-Background Readability Fix:
+   - Replaces invisible pale gold (#F2D384 / light amber) text on light surfaces
+     with high-contrast Deep Metallic Bronze (#7A4B1E, 7.36:1 AAA contrast).
+   - Preserves Dark Mode, Nav Bar, Menu Bar/Options, Bottom Dock, Tajweed Colors,
+     and all dark-background boxes/headers/buttons untouched. */
+@media screen {
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .bismillah-header,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .section-heading,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .ayat-sym,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .daily-malfooz-title,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .malfooz-topic,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .poetry-lines,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .timer-heading,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .prayer-time-val,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .pt-section-label,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .pt-option-chevron,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .hijri-step-value,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .live-title-ur,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .live-setup-note,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .event-item-ur,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .cal-weekdays span,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .event-hijri-pill,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .cal-hijri-month-sub,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .cal-hijri-num,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .cal-selected-hijri,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .malfooz-bm-btn,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .malfooz-bm-btn.saved,
+html:not(.dark-mode):not(.custom-bg-active) body .hijri-step-value,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .mobile-timer-unit,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .bashair-h3,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .bashair-ref,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .rule-header,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .back-to-main-index a,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .muqaddima-subhead,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .awraad-tb-btn,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .aw-settings-cat-title,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #awraadThemeBanner .awraad-tb-btn,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .yaad-field > label,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .yaad-preview-btn,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .yaad-more-apps-btn,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .aw-dock-awraad-chev,
+html:not(.dark-mode):not(.custom-bg-active) body #tasbeehModal .aw-tb-timer-display.is-running,
+html:not(.dark-mode):not(.custom-bg-active) body.aw-pg-privacy .title-sub,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .shijra-table td:nth-child(1),
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .shijra-table td:nth-child(3),
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .ayah-bracket,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #tasbeehModal .aw-tb-timer-status,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #tasbeehModal .aw-tb-timer-hint {
+  color: #7A4B1E !important;
+}
+
+/* Make Shijra / Mamoolaat table number & count columns crisp and easy to scan */
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .shijra-table td:nth-child(1),
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .shijra-table td:nth-child(3) {
+  color: #7A4B1E !important;
+  font-weight: 700 !important;
+}
+
+/* Crisp bronze outline & readable text for Hijri pill & Theme button on light bg */
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .event-hijri-pill,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #awraadThemeBanner .awraad-tb-btn {
+  color: #7A4B1E !important;
+  border-color: rgba(154, 99, 44, 0.55) !important;
+}
+
+/* Protection Guard: Keep text bright on dark-background elements nested inside light mode */
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .cal-day-cell.selected-day,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .cal-day-cell.selected-day .cal-hijri-num,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .live-cd-box .live-cd-num,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .live-cd-box .live-cd-lbl,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .shijra-table th {
+  color: #F2D384 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .live-cd-box .live-cd-num {
+  color: #FFFFFF !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .prayer-header button,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .settings-header button,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .events-header button,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .ux-modal-header button,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .aw-dock-popup-head button {
+  color: #FFFFFF !important;
+}
+}
+/* === AWRAAD_LIGHT_READABILITY_FIX_V1_END === */
