@@ -4116,4 +4116,17 @@ html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-
   color: #FFFFFF !important;
 }
 }
+
+/* AWRAAD_INLINE_LIGHT_TEXT_FIX_V1 */
+@media screen {
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .continuous-frame [style*="color: #F2D384"],
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .continuous-frame [style*="color:#F2D384"],
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .continuous-frame [style*="color: #f2d384"],
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .continuous-frame [style*="color:#f2d384"],
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .ux-modal-body [style*="color: #F2D384"],
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .ux-modal-body [style*="color:#F2D384"] {
+    color: #7A4B1E !important;
+  }
+}
+
 /* === AWRAAD_LIGHT_READABILITY_FIX_V1_END === */
