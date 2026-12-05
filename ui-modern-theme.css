@@ -3927,3 +3927,106 @@ html body.aw-pg-privacy .rule-desc:last-child {
   }
 }
 /* === AW_APP_ALL_SEGMENTS_DARK_MODERN_V3_END === */
+
+/* === AWRAAD_LIGHT_DOCK_AND_BRONZE_V1_START === */
+/* Light Modern UI ONLY:
+   - Nav Bar, Menu Bar & Menu Options : 100% UNTOUCHED (no rules here)
+   - 1. Bottom Dock Bar               : Menu Bar Dark Emerald + Gold (#F2D384) Style
+   - 2. Titles & Malfoozat Bookmark   : Metallic Bronze (#7A4B1E / #9A632C) */
+@media screen {
+  /* -----------------------------------------------------------------------
+     1. BOTTOM DOCK BAR -> MENU BAR STYLE (LIGHT MODERN UI)
+     ----------------------------------------------------------------------- */
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui #awraadBottomDock.awraad-bottom-dock {
+    background: linear-gradient(135deg, #0B3B2E 0%, #0F4939 58%, #133A42 100%) !important;
+    border-top: 1.5px solid rgba(242, 211, 132, 0.56) !important;
+    box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.24) !important;
+  }
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn {
+    color: #E8F3EE !important;
+  }
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn svg,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn .svg-ic {
+    color: #F2D384 !important;
+    stroke: #F2D384 !important;
+  }
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn span {
+    color: #E8F3EE !important;
+  }
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn:active,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn.active {
+    background: rgba(242, 211, 132, 0.16) !important;
+  }
+
+  /* -----------------------------------------------------------------------
+     2. METALLIC BRONZE SHADE FOR TITLES & MALFOOZAT BOOKMARK (LIGHT MODERN UI)
+     ----------------------------------------------------------------------- */
+
+  /* 2A. Malfoozat Card Title (Home Daily Malfooz + Malfoozaat Page Topic Titles) */
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .daily-malfooz-title,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .daily-malfooz-title span,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .malfooz-topic,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui.aw-pg-malfoozaat .malfooz-topic {
+    color: #7A4B1E !important;
+  }
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .malfooz-topic,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui.aw-pg-malfoozaat .malfooz-topic {
+    border-color: #9A632C !important;
+    background-color: rgba(154, 99, 44, 0.12) !important;
+  }
+
+  /* 2B. Malfoozat Bookmark Button & Star/Bookmark SVG Icon */
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .malfooz-bm-btn {
+    color: #7A4B1E !important;
+    border-color: rgba(154, 99, 44, 0.62) !important;
+    background: rgba(154, 99, 44, 0.08) !important;
+  }
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .malfooz-bm-btn svg,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .malfooz-bm-btn .svg-ic {
+    color: #7A4B1E !important;
+    stroke: #7A4B1E !important;
+  }
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .malfooz-bm-btn.saved {
+    color: #7A4B1E !important;
+    border-color: #9A632C !important;
+    background: rgba(154, 99, 44, 0.20) !important;
+  }
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .malfooz-bm-btn.saved svg,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .malfooz-bm-btn.saved .svg-ic {
+    color: #7A4B1E !important;
+    fill: #9A632C !important;
+    stroke: #7A4B1E !important;
+  }
+
+  /* 2C. Top-Right Corner "Awraad e Alaviya" Header Title */
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .screen-header .screen-header-title,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .screen-header .screen-header-title span {
+    color: #7A4B1E !important;
+  }
+
+  /* 2D. Main Page "Alfehrist Awraad Alaviya" Title, Page Titles & Section Titles */
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .title-main,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .title-main span,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .title-main .no-tajweed,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .section-heading,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .section-heading span,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .section-heading .no-tajweed,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .urdu-heading,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .abyat-title,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .fourteen-times-title,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .bashair-h3,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .muqaddima-subhead,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui.aw-pg-tajweed-exp .rule-header {
+    color: #7A4B1E !important;
+  }
+
+  /* Subtle matching Metallic Bronze divider underlines for Page & Section Titles */
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .screen-header,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .title-box,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .section-heading,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .bashair-h3,
+  html.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui .muqaddima-subhead {
+    border-bottom-color: #9A632C !important;
+  }
+}
+/* === AWRAAD_LIGHT_DOCK_AND_BRONZE_V1_END === */
