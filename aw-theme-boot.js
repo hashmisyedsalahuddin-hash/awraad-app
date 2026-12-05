@@ -51,7 +51,7 @@
     for (var k in s.tokens) {
       if (Object.prototype.hasOwnProperty.call(s.tokens, k)) {
         if (k === '--aw-surface-card' && String(s.tokens[k]).indexOf('0.16') !== -1) continue;
-        /* AWRAAD_LIGHT_ROSE_GOLD_BOOT_V1 */ var _tv = s.tokens[k]; if (!dk) { if (k === '--aw-accent-gold' && /#f2d384/i.test(String(_tv))) _tv = '#8E4B55'; else if (k === '--aw-border-gold' && /242,\s*211,\s*132/i.test(String(_tv))) _tv = String(_tv).replace(/242,\s*211,\s*132/g, '142, 75, 85'); } d.style.setProperty(k, _tv);
+        d.style.setProperty(k, s.tokens[k]);
       }
     }
     if (s.sc) {

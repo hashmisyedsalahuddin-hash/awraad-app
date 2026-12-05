@@ -1,4 +1,4 @@
-const CACHE_NAME = "awraad-live-v259";
+const CACHE_NAME = "awraad-live-v260";
 const CORE_ASSETS = [
   "./",
   "./Asma_Un_Nabi.html",
@@ -24,10 +24,7 @@ const CORE_ASSETS = [
   "./Usboo_e_Shareef.html",
   "./Wednesday_Hizb_Locked.html",
   "./allah.mp3",
-  "./app-control.json",
   "./aw-theme-boot.js",
-  "./awraad-control.css",
-  "./awraad-control.js",
   "./events-config.js",
   "./fonts/amiri-0bf41955.woff2",
   "./fonts/amiri-204a75e4.woff2",
