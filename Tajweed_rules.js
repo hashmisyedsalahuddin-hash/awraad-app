@@ -12216,28 +12216,7 @@
 
       var live = probeLiveTajweedColors();
 
-      // 1. Update Tajweed_Explanation.html rule cards
-      for (var i = 0; i < cards.length; i++) {
-        var card = cards[i];
-        var header = card.querySelector('.rule-header') || card;
-        var spans = card.querySelectorAll('span[style*="color"], span[data-tj-cls]');
-        for (var s = 0; s < spans.length; s++) {
-          var sp = spans[s];
-          var txt = (sp.textContent || '').trim();
-          var cls = sp.getAttribute('data-tj-cls');
-          if (!cls) {
-            if (!EN_RE.test(txt) && !UR_RE.test(txt) && txt.length > 3) continue;
-            cls = guessRuleClass(header.textContent, sp.getAttribute('style'));
-            sp.setAttribute('data-tj-cls', cls);
-          }
-          var info = live[cls] || live['tajweed-madd'];
-          if (!info) continue;
-          sp.style.setProperty('color', info.rgb, 'important');
-          if (EN_RE.test(txt)) sp.textContent = info.names.en;
-          else if (UR_RE.test(txt)) sp.textContent = info.names.ur;
-        }
-      }
-
+      // 1. Tajweed_Explanation.html rule cards are handled exclusively by Single-Source Master Engine (awSyncThemeTajweedEngine)
       // 2. Update Bashair_ul_Khairaat.html Ihtiyaat color references
       if (isBashair) {
         var bSpans = document.querySelectorAll('.urdu-text span[style*="color"], .urdu-text span[data-tj-cls]');
@@ -12586,20 +12565,70 @@
       return Math.min(d, 360 - d);
     }
 
+    var EXACT_HEX_NAMES = {
+      '#7B1FA2': { en: 'Purple', ur: 'جامنی' },
+      '#8E24AA': { en: 'Purple', ur: 'جامنی' },
+      '#4A148C': { en: 'Purple', ur: 'جامنی' },
+      '#6A1B9A': { en: 'Purple', ur: 'جامنی' },
+      '#E066FF': { en: 'Purple', ur: 'جامنی' },
+      '#0D47A1': { en: 'Blue', ur: 'نیلا' },
+      '#1A237E': { en: 'Blue', ur: 'نیلا' },
+      '#64B5F6': { en: 'Blue', ur: 'نیلا' },
+      '#82B1FF': { en: 'Blue', ur: 'نیلا' },
+      '#455A64': { en: 'Gray', ur: 'سرمئی' },
+      '#37474F': { en: 'Gray', ur: 'سرمئی' },
+      '#424242': { en: 'Gray', ur: 'سرمئی' },
+      '#263238': { en: 'Gray', ur: 'سرمئی' },
+      '#1F2937': { en: 'Gray', ur: 'سرمئی' },
+      '#B0BEC5': { en: 'Gray', ur: 'سرمئی' },
+      '#CFD8DC': { en: 'Gray', ur: 'سرمئی' },
+      '#E0E0E0': { en: 'Light Gray', ur: 'ہلکا سرمئی' },
+      '#ECEFF1': { en: 'Light Gray', ur: 'ہلکا سرمئی' },
+      '#F5F5F5': { en: 'White', ur: 'سفید' },
+      '#FFFFFF': { en: 'White', ur: 'سفید' },
+      '#BF360C': { en: 'Orange', ur: 'نارنجی' },
+      '#FF8A65': { en: 'Orange', ur: 'نارنجی' },
+      '#FFB74D': { en: 'Orange', ur: 'نارنجی' },
+      '#C2185B': { en: 'Pink', ur: 'گلابی' },
+      '#AD1457': { en: 'Pink', ur: 'گلابی' },
+      '#880E4F': { en: 'Maroon', ur: 'گہرا گلابی' },
+      '#FF66B2': { en: 'Pink', ur: 'گلابی' },
+      '#FF80AB': { en: 'Pink', ur: 'گلابی' },
+      '#FF6B81': { en: 'Pink', ur: 'گلابی' },
+      '#FF7B89': { en: 'Pink', ur: 'گلابی' },
+      '#FF8A80': { en: 'Coral Red', ur: 'ہلکا سرخ' },
+      '#B71C1C': { en: 'Red', ur: 'سرخ' },
+      '#8D5B00': { en: 'Brown', ur: 'بھورا' },
+      '#5D4037': { en: 'Brown', ur: 'بھورا' },
+      '#6D4C41': { en: 'Brown', ur: 'بھورا' },
+      '#4E342E': { en: 'Brown', ur: 'بھورا' },
+      '#FFD54F': { en: 'Gold', ur: 'سنہری' },
+      '#00695C': { en: 'Teal', ur: 'فیروزی' },
+      '#26E6D6': { en: 'Teal', ur: 'فیروزی' },
+      '#64FFDA': { en: 'Teal', ur: 'فیروزی' },
+      '#80DEEA': { en: 'Teal', ur: 'فیروزی' },
+      '#146C2E': { en: 'Green', ur: 'سبز' },
+      '#1B5E20': { en: 'Green', ur: 'سبز' },
+      '#72F2A1': { en: 'Green', ur: 'سبز' },
+      '#A5D6A7': { en: 'Green', ur: 'سبز' }
+    };
+
     function hexToColorNames(hex) {
-      var rgb = hexToRgb(hex);
+      var up = String(hex || '').trim().toUpperCase();
+      if (EXACT_HEX_NAMES[up]) return EXACT_HEX_NAMES[up];
+      var rgb = hexToRgb(up);
       if (!rgb) return { en: 'Theme Color', ur: 'موجودہ رنگ' };
       var hsl = rgbToHsl(rgb);
       var h = hsl[0], s = hsl[1], l = hsl[2];
       var chroma = Math.max(rgb[0], rgb[1], rgb[2]) - Math.min(rgb[0], rgb[1], rgb[2]);
-      if (s < 0.14 || chroma < 24) {
-        if (l < 0.25) return { en: 'Black', ur: 'سیاہ' };
-        if (l > 0.85) return { en: 'White', ur: 'سفید' };
+      if (s < 0.22 || chroma < 32) {
+        if (l < 0.16) return { en: 'Black', ur: 'سیاہ' };
+        if (l > 0.90) return { en: 'White', ur: 'سفید' };
         return { en: 'Gray', ur: 'سرمئی' };
       }
-      if (h < 14 || h >= 346) return l > 0.60 ? { en: 'Pink', ur: 'گلابی' } : { en: 'Red', ur: 'سرخ' };
-      if (h < 34) return l < 0.36 ? { en: 'Brown', ur: 'بھورا' } : { en: 'Orange', ur: 'نارنجی' };
-      if (h < 56) return l < 0.38 ? { en: 'Gold/Brown', ur: 'سنہری بھورا' } : { en: 'Gold', ur: 'سنہری' };
+      if (h < 14 || h >= 346) return l > 0.58 ? { en: 'Pink', ur: 'گلابی' } : { en: 'Red', ur: 'سرخ' };
+      if (h < 38) return l < 0.34 ? { en: 'Brown', ur: 'بھورا' } : { en: 'Orange', ur: 'نارنجی' };
+      if (h < 56) return l < 0.38 ? { en: 'Brown', ur: 'بھورا' } : { en: 'Gold', ur: 'سنہری' };
       if (h < 158) return { en: 'Green', ur: 'سبز' };
       if (h < 198) return { en: 'Teal', ur: 'فیروزی' };
       if (h < 258) return { en: 'Blue', ur: 'نیلا' };
@@ -12719,63 +12748,40 @@
     var EN_COLOR_RE = /\b(Purple|Blue|Red|Green|Gray|Grey|Pink|Orange|Brown|Teal|Gold\/Brown|Gold|Cyan|Black|White)\b/i;
     var UR_COLOR_RE = /(جامنی|نیل[اے]|سرخ|لال|سبز|ہر[اے]|سرمئی|گلابی|نارنجی|سنہری\s*بھورا|بھور[اے]|فیروزی|سنہری)/;
 
+    var lastActiveTajweedPal = null;
+    window.awGetActiveTajweedPalette = function () { return lastActiveTajweedPal; };
+
     function syncAllExplanationCards(pal) {
-      var cards = document.querySelectorAll('.rule-card');
-      if (!cards.length) return;
-      for (var i = 0; i < cards.length; i++) {
-        var card = cards[i];
-        var hdr = card.querySelector('.rule-header');
-        if (!hdr) continue;
-        var roleKey = mapExplanationCardRole(hdr.textContent);
-        if (!roleKey) continue;
-
-        var isEn = !!card.closest('.lang-en') || /^\s*\d+\./.test((hdr.textContent || '').trim());
-        var primaryRole = (roleKey === 'iqlab') ? 'ghunnah' : roleKey;
-        var info = pal[primaryRole];
+      if (!pal) return;
+      // 1. Dynamic Color Name fields (Heading + Explanation) — strictly [data-tj-field="name"]
+      var nameNodes = document.querySelectorAll('[data-tj-field="name"][data-tj-role]');
+      for (var i = 0; i < nameNodes.length; i++) {
+        var el = nameNodes[i];
+        var role = el.getAttribute('data-tj-role');
+        var info = pal[role];
         if (!info) continue;
-
-        var hdrBadge = hdr.querySelector('[data-tj-color], .aw-tj-exp-badge');
-        if (hdrBadge) {
-          hdrBadge.style.setProperty('color', info.hex, 'important');
-          var fmt = hdrBadge.getAttribute('data-tj-fmt') || (isEn ? 'en' : 'ur');
-          if (fmt === 'ur-en') hdrBadge.textContent = info.names.ur + ' (' + info.names.en + ')';
-          else if (isEn) hdrBadge.textContent = info.names.en;
-          else hdrBadge.textContent = info.names.ur + ' (' + info.names.en + ')';
-        } else if (roleKey !== 'allah') {
-          var sep = document.createTextNode(' - ');
-          var b = document.createElement('span');
-          b.className = 'aw-tj-exp-badge';
-          b.style.setProperty('color', info.hex, 'important');
-          b.textContent = isEn ? info.names.en : (info.names.ur + ' (' + info.names.en + ')');
-          hdr.appendChild(sep);
-          hdr.appendChild(b);
+        el.style.setProperty('color', info.hex, 'important');
+        var fmt = el.getAttribute('data-tj-fmt') || 'en';
+        if (fmt === 'ur-rang') {
+          el.textContent = info.names.ur + ' رنگ (' + info.names.en + ')';
+        } else if (fmt === 'ur-en') {
+          el.textContent = info.names.ur + ' (' + info.names.en + ')';
+        } else if (fmt === 'ur') {
+          el.textContent = info.names.ur;
+        } else {
+          el.textContent = info.names.en;
         }
+      }
 
-        var spans = card.querySelectorAll('.rule-desc span, .rule-examples span');
-        for (var s = 0; s < spans.length; s++) {
-          var sp = spans[s];
-          if (sp.classList.contains('example-note')) continue;
-          var st = (sp.textContent || '').trim();
-          var targetInfo = info;
-
-          if (roleKey === 'iqlab' && (sp.classList.contains('iqlaab-meem') || sp.classList.contains('badge-red') || sp.getAttribute('data-tj-color') === 'red' || st === '\u06E2')) {
-            targetInfo = pal.iqlabMeem;
-          }
-          if (roleKey === 'qutni' && sp.classList.contains('noon-qutni')) {
-            targetInfo = pal.qutni;
-          }
-
-          if (sp.matches('.badge-purple,.badge-blue,.badge-gray,.badge-pink,.badge-red,.badge-green,.badge-bold,.iqlaab-meem,.noon-qutni,[data-tj-color]')) {
-            sp.style.setProperty('color', targetInfo.hex, 'important');
-            if (sp.hasAttribute('data-tj-color') || EN_COLOR_RE.test(st) || UR_COLOR_RE.test(st)) {
-              var sfmt = sp.getAttribute('data-tj-fmt') || '';
-              if (sfmt === 'ur-en') sp.textContent = targetInfo.names.ur + ' رنگ (' + targetInfo.names.en + ')';
-              else if (UR_COLOR_RE.test(st) && EN_COLOR_RE.test(st)) sp.textContent = targetInfo.names.ur + ' (' + targetInfo.names.en + ')';
-              else if (UR_COLOR_RE.test(st)) sp.textContent = st.replace(UR_COLOR_RE, targetInfo.names.ur);
-              else if (EN_COLOR_RE.test(st)) sp.textContent = st.replace(EN_COLOR_RE, targetInfo.names.en);
-            }
-          }
-        }
+      // 2. Dynamic Example fields — strictly [data-tj-field="example"]
+      //    ONLY sets font color; NEVER touches Arabic example textContent (Noon-e-Qutni نِ 100% safe!)
+      var exNodes = document.querySelectorAll('[data-tj-field="example"][data-tj-role]');
+      for (var j = 0; j < exNodes.length; j++) {
+        var ex = exNodes[j];
+        var erole = ex.getAttribute('data-tj-role');
+        var einfo = pal[erole];
+        if (!einfo) continue;
+        ex.style.setProperty('color', einfo.hex, 'important');
       }
     }
 
@@ -12787,10 +12793,15 @@
       if (!force && st.key === lastAppliedKey) return;
       lastAppliedKey = st.key;
       var pal = computeThemeTajweedPalette(st.rgb);
+      lastActiveTajweedPal = pal;
       var r = document.documentElement;
       Object.keys(ROLE_TO_VAR).forEach(function (role) {
         if (pal[role]) r.style.setProperty(ROLE_TO_VAR[role], pal[role].hex);
       });
+      // Sync legacy --aw-sc-* vars to the exact same palette
+      if (pal.allah) r.style.setProperty('--aw-sc-red', pal.allah.hex);
+      if (pal.prophet) r.style.setProperty('--aw-sc-green', pal.prophet.hex);
+      if (pal.madd) r.style.setProperty('--aw-sc-purple', pal.madd.hex);
       if (pal.ghunnah) r.style.setProperty('--aw-sc-blue', pal.ghunnah.hex);
       if (pal.noGhunnah) r.style.setProperty('--aw-sc-gray', pal.noGhunnah.hex);
       if (pal.qutni) r.style.setProperty('--aw-sc-pink', pal.qutni.hex);
@@ -12799,10 +12810,20 @@
 
     function scheduleTajweedEngine(force) {
       clearTimeout(tjTimer);
-      tjTimer = setTimeout(function () { applyThemeTajweedEngine(!!force); }, 40);
+      tjTimer = setTimeout(function () { applyThemeTajweedEngine(!!force); }, 35);
     }
 
     window.awSyncThemeTajweedEngine = function () { applyThemeTajweedEngine(true); };
+
+    // Instant re-sync on palette/mode/custom-bg/old-theme actions
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#darkModeToggleNav, .aw-palette-chip, #awSegAuto, #awSegLight, #awSegDark, #paletteOkBtn, #resetDefaultColorsBtn, #resetConfirmProceedBtn')) {
+        scheduleTajweedEngine(true);
+        setTimeout(function () { applyThemeTajweedEngine(true); }, 180);
+      }
+    }, true);
 
     function bootAll() {
       applyThemeTajweedEngine(true);

@@ -6929,3 +6929,99 @@ html body .tajweed-iqlab-meem.aw-iqlab-meem-end {
   }
 }
 /* === AW_UNIVERSAL_UNBREAKABLE_WORDS_QUTNI_IQLAB_V1_END === */
+
+/* === AWRAAD_UNIFIED_TAJWEED_3WAY_V1_START === */
+/* 3-Way Single-Source Tajweed Color Parity (Light Modern, Dark Modern, Old & Custom BG):
+   Specificity (0,11,2) strictly beats legacy hardcoded L792-827 (0,10,1) and L1397-1446 (0,4,1). */
+@media screen {
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-madd.tajweed-madd:not(.no-tajweed),
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-madd-muttasil.tajweed-madd-muttasil:not(.no-tajweed),
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-madd-munfasil.tajweed-madd-munfasil:not(.no-tajweed),
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-madd-lazim.tajweed-madd-lazim:not(.no-tajweed),
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-madd-sila-tawilah.tajweed-madd-sila-tawilah:not(.no-tajweed),
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-madd-sila-qasirah.tajweed-madd-sila-qasirah:not(.no-tajweed),
+  html body.aw-pg-tajweed-exp [data-tj-role="madd"],
+  html body.aw-pg-tajweed-exp .rule-header [data-tj-role="madd"] {
+    color: var(--aw-tj-madd) !important;
+  }
+
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-ikhfa.tajweed-ikhfa:not(.no-tajweed),
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-ghunnah.tajweed-ghunnah:not(.no-tajweed),
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-iqlab.tajweed-iqlab:not(.no-tajweed),
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-idgham.tajweed-idgham:not(.no-tajweed),
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-idgham-ghunnah.tajweed-idgham-ghunnah:not(.no-tajweed),
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-ikhfa-shafawi.tajweed-ikhfa-shafawi:not(.no-tajweed),
+  html body.aw-pg-tajweed-exp [data-tj-role="ghunnah"],
+  html body.aw-pg-tajweed-exp .rule-header [data-tj-role="ghunnah"] {
+    color: var(--aw-tj-ghunnah) !important;
+  }
+
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-idgham-no-ghunnah.tajweed-idgham-no-ghunnah:not(.no-tajweed),
+  html body.aw-pg-tajweed-exp [data-tj-role="noGhunnah"],
+  html body.aw-pg-tajweed-exp .rule-header [data-tj-role="noGhunnah"] {
+    color: var(--aw-tj-no-ghunnah) !important;
+  }
+
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-iqlab-meem.tajweed-iqlab-meem:not(.no-tajweed),
+  html body.aw-pg-tajweed-exp [data-tj-role="iqlabMeem"],
+  html body.aw-pg-tajweed-exp .rule-header [data-tj-role="iqlabMeem"] {
+    color: var(--aw-tj-iqlab-meem) !important;
+  }
+
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .noon-qutni.noon-qutni:not(.no-tajweed),
+  html body.aw-pg-tajweed-exp [data-tj-role="qutni"],
+  html body.aw-pg-tajweed-exp .rule-header [data-tj-role="qutni"],
+  html body.aw-pg-tajweed-exp .noon-qutni[data-tj-role="qutni"] {
+    color: var(--aw-tj-qutni) !important;
+  }
+
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-qalqalah.tajweed-qalqalah:not(.no-tajweed),
+  html body.aw-pg-tajweed-exp [data-tj-role="qalqalah"],
+  html body.aw-pg-tajweed-exp .rule-header [data-tj-role="qalqalah"] {
+    color: var(--aw-tj-qalqalah) !important;
+  }
+
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-mustaliyah.tajweed-mustaliyah:not(.no-tajweed),
+  html body.aw-pg-tajweed-exp [data-tj-role="mustaliyah"],
+  html body.aw-pg-tajweed-exp .rule-header [data-tj-role="mustaliyah"] {
+    color: var(--aw-tj-mustaliyah) !important;
+  }
+
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-ra-pur.tajweed-ra-pur:not(.no-tajweed),
+  html body.aw-pg-tajweed-exp [data-tj-role="raPur"],
+  html body.aw-pg-tajweed-exp .rule-header [data-tj-role="raPur"] {
+    color: var(--aw-tj-ra-pur) !important;
+  }
+
+  html:not(.tajweed-colors-off):not(.tajweed-off) body:not(.tajweed-colors-off):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-off):not(.custom-text-active):not(.aw-tj-none) .tajweed-ra-baareek.tajweed-ra-baareek:not(.no-tajweed),
+  html body.aw-pg-tajweed-exp [data-tj-role="raBaareek"],
+  html body.aw-pg-tajweed-exp .rule-header [data-tj-role="raBaareek"] {
+    color: var(--aw-tj-ra-baareek) !important;
+  }
+
+  html body.aw-pg-tajweed-exp [data-tj-role="allah"],
+  html body.aw-pg-tajweed-exp .rule-header [data-tj-role="allah"] {
+    color: var(--aw-tj-allah) !important;
+  }
+
+  html body.aw-pg-tajweed-exp [data-tj-role="prophet"],
+  html body.aw-pg-tajweed-exp .rule-header [data-tj-role="prophet"] {
+    color: var(--aw-tj-prophet) !important;
+  }
+
+  /* Crisp weight for Dynamic Guide Fields (preserves Noon-e-Qutni & Iqlaab Meem layout) */
+  html body.aw-pg-tajweed-exp .aw-tj-name,
+  html body.aw-pg-tajweed-exp .aw-tj-ex {
+    font-weight: 700 !important;
+  }
+
+  /* Preserve Tajweed OFF Toggle on Reading Pages (Guide Page always stays colored) */
+  html.tajweed-colors-off body:not(.aw-pg-tajweed-exp) [class*="tajweed-"]:not(.tajweed-force-fix),
+  body.tajweed-colors-off:not(.aw-pg-tajweed-exp) [class*="tajweed-"]:not(.tajweed-force-fix),
+  html.tajweed-colors-off body:not(.aw-pg-tajweed-exp) .noon-qutni,
+  body.tajweed-colors-off:not(.aw-pg-tajweed-exp) .noon-qutni {
+    color: inherit !important;
+    text-shadow: none !important;
+  }
+}
+/* === AWRAAD_UNIFIED_TAJWEED_3WAY_V1_END === */
