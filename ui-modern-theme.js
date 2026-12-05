@@ -1431,6 +1431,10 @@ function getSequencePaletteIndex(now) {
 
         updateThemeBannerUI(palette, mode, dynamicOn);
         syncDynamicSettingsControls(palette, mode, dynamicOn, paletteIdx);
+        /* AWRAAD_SYNC_TB_HEADER_ON_APPLY_V7 */
+        if (typeof window.awSyncTasbeehThemeColors === "function") {
+            try { window.awSyncTasbeehThemeColors(); } catch (e) {}
+        }
     }
 
     function updateThemeBannerUI(palette, mode, dynamicOn) {
