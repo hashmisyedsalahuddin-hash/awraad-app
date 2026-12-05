@@ -4141,3 +4141,37 @@ html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-
 }
 }
 /* === AWRAAD_SHIJRA_MUDFAN_LIGHT_FIX_V1_END === */
+
+/* === AWRAAD_SETTINGS_LIGHT_BTN_FIX_V1_START === */
+/* Light-Mode Readability Fix for 'Restore Default Colors' & Light-BG Modal Buttons */
+@media screen {
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #resetDefaultColorsBtn,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .awraad-tb-btn,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .settings-default-btn,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .tasbeeh-icon-btn,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .yaad-preview-btn,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .yaad-app-chip,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .yaad-more-apps-btn,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .aw-lang-pill {
+  color: #7A4B1E !important;
+  border-color: rgba(154, 99, 44, 0.52) !important;
+  opacity: 1 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #resetDefaultColorsBtn svg, html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #resetDefaultColorsBtn span,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .awraad-tb-btn svg, html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .awraad-tb-btn span,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .settings-default-btn svg, html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .settings-default-btn span,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .tasbeeh-icon-btn svg, html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .tasbeeh-icon-btn span,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .yaad-preview-btn svg, html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .yaad-preview-btn span,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .yaad-app-chip svg, html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .yaad-app-chip span,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .yaad-more-apps-btn svg, html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .yaad-more-apps-btn span,
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .aw-lang-pill svg, html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .aw-lang-pill span {
+  color: #7A4B1E !important;
+  stroke: #7A4B1E !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #resetDefaultColorsBtn {
+  color: #7A4B1E !important;
+  font-weight: 700 !important;
+  border: 1.25px solid rgba(154, 99, 44, 0.55) !important;
+}
+}
+/* === AWRAAD_SETTINGS_LIGHT_BTN_FIX_V1_END === */
