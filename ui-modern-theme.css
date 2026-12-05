@@ -3930,17 +3930,17 @@ html body.aw-pg-privacy .rule-desc:last-child {
 
 
 /* === AWRAAD_LIGHT_ROSE_GOLD_V1_START === */
-/* Light Modern UI V3:
-   - Light / Ivory surfaces : Dark Rose Gold (#723942 / #8E4B55 / #B76E79)
+/* Light Modern UI V4:
+   - Light / Ivory surfaces : Clean Glassmorphic Dark Rose Gold (#723942 / #8E4B55 / #B76E79)
    - Emerald surfaces       : Dark Modern UI Gold (#F2D384)
    - Nav Bar & Menus        : Dark Modern UI Style + Gold (#F2D384)
-   - Dark Modern UI, Tajweed & Old Classic Theme remain 100% untouched. */
+   - Bottom Spacing         : Compact clearance above Bottom Dock (no extra void below last nav-card) */
 html.awraad-modern-ui:not(.dark-mode),
 html.awraad-modern-ui:not(.dark-mode) body.awraad-modern-ui {
   --aw-accent-gold: #8E4B55 !important;
   --aw-accent-gold-deep: #723942 !important;
   --aw-accent-gold-soft: #B76E79 !important;
-  --aw-border-gold: rgba(142, 75, 85, 0.48) !important;
+  --aw-border-gold: rgba(142, 75, 85, 0.50) !important;
   --aw-tb-accent: #8E4B55 !important;
   --aw-tb-border: rgba(142, 75, 85, 0.45) !important;
   --aw-tb-ring-accent: #8E4B55 !important;
@@ -3953,6 +3953,31 @@ html.awraad-modern-ui:not(.dark-mode) #awGoldArcGrad stop:nth-child(2) {
 }
 html.awraad-modern-ui:not(.dark-mode) #awGoldArcGrad stop:last-child {
   stop-color: #B76E79 !important;
+}
+
+/* Remove extra empty space below last nav card (both Light & Dark Modern UI) */
+@media screen {
+  body.awraad-modern-ui {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.awraad-modern-ui .continuous-frame {
+    border: none !important;
+    padding-bottom: 6px !important;
+  }
+  body.awraad-modern-ui .continuous-inner {
+    border: none !important;
+    padding-bottom: 6px !important;
+  }
+  body.awraad-modern-ui .index-nav-grid,
+  body.awraad-modern-ui .shijra-grid,
+  body.awraad-modern-ui .bashair-default-grid {
+    margin-bottom: 6px !important;
+  }
+  body.awraad-modern-ui .index-nav-grid > *:last-child,
+  body.awraad-modern-ui .shijra-grid > *:last-child,
+  body.awraad-modern-ui .bashair-default-grid > *:last-child {
+    margin-bottom: 0 !important;
+  }
 }
 
 /* Keep Top Nav Bar & Side/Shortcut Menus in Dark Modern UI Palette + Gold (#F2D384) */
@@ -3979,9 +4004,6 @@ html.awraad-modern-ui:not(.dark-mode) .dropdown-content {
   --aw-shadow-card: var(--aw-night-shadow-card, 0 14px 32px -10px rgba(0, 0, 0, 0.55)) !important;
 }
 
-html.awraad-modern-ui:not(.dark-mode) body.awraad-modern-ui .continuous-frame {
-  border: 3.5px solid var(--auto-border, #8E4B55) !important;
-}
 html.awraad-modern-ui:not(.dark-mode) body.awraad-modern-ui .screen-header {
   border-bottom: 2px solid #8E4B55 !important;
 }
@@ -3995,9 +4017,6 @@ html.awraad-modern-ui:not(.dark-mode) body.awraad-modern-ui .section-heading {
   color: #723942 !important;
   border-bottom: 2px solid #8E4B55 !important;
 }
-html.awraad-modern-ui:not(.dark-mode) body.awraad-modern-ui .name-card {
-  border: 1.5px solid #8E4B55 !important;
-}
 html.awraad-modern-ui:not(.dark-mode) body.awraad-modern-ui .shijra-table td {
   border: 2px solid #8E4B55 !important;
 }
@@ -4008,13 +4027,6 @@ html.awraad-modern-ui:not(.dark-mode) body.awraad-modern-ui .shijra-table td:nth
 html.awraad-modern-ui:not(.dark-mode) body.awraad-modern-ui .shijra-table td:nth-child(3),
 html.awraad-modern-ui:not(.dark-mode) body.awraad-modern-ui .shijra-table td:nth-child(4) {
   color: #723942 !important;
-}
-html.awraad-modern-ui:not(.dark-mode) body.awraad-modern-ui .nav-card {
-  border: 2px solid var(--auto-border, #8E4B55) !important;
-}
-html.awraad-modern-ui:not(.dark-mode) body.awraad-modern-ui .sub-nav-card {
-  background-color: rgba(183, 110, 121, 0.1) !important;
-  border: 1.5px solid #8E4B55 !important;
 }
 html.awraad-modern-ui:not(.dark-mode) body.awraad-modern-ui .daily-malfooz-container {
   border: 2px dashed var(--auto-border, #8E4B55) !important;
@@ -4266,39 +4278,6 @@ html.awraad-modern-ui:not(.dark-mode) body .pt-subcard {
 @media screen {
 html.awraad-modern-ui:not(.dark-mode) body .hijri-step-value {
   color: #723942 !important;
-}
-}
-@media screen {
-html.awraad-modern-ui:not(.dark-mode) body.awraad-modern-ui .nav-card {
-  background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.08) 42%, rgba(183, 110, 121, 0.14) 100%) !important;
-  border: 1.5px solid var(--auto-border, #8E4B55) !important;
-  border-bottom: 5px solid #8E4B55 !important;
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.78),
-            0 6px 0 rgba(142, 75, 85, 0.55),
-            0 12px 20px rgba(26, 54, 93, 0.16) !important;
-}
-}
-@media screen {
-html.awraad-modern-ui:not(.dark-mode) body.awraad-modern-ui .nav-card:active {
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.22),
-            0 2px 0 rgba(142, 75, 85, 0.55),
-            0 4px 8px rgba(26, 54, 93, 0.14) !important;
-}
-}
-@media screen {
-html.awraad-modern-ui:not(.dark-mode) body.awraad-modern-ui .sub-nav-card {
-  background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(183, 110, 121, 0.12) 100%) !important;
-  border: 1.5px solid #8E4B55 !important;
-  border-bottom: 4px solid #8E4B55 !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65),
-            0 4px 0 rgba(142, 75, 85, 0.45),
-            0 8px 14px rgba(26, 54, 93, 0.12) !important;
-}
-}
-@media screen {
-html.awraad-modern-ui:not(.dark-mode) body.awraad-modern-ui .sub-nav-card:active {
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2),
-            0 1px 0 rgba(142, 75, 85, 0.45) !important;
 }
 }
 html.awraad-modern-ui:not(.dark-mode) body .mobile-timer-stepper input {

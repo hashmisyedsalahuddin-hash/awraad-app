@@ -1822,6 +1822,24 @@ function getSequencePaletteIndex(now) {
     }
 
     function watchSettingsAndNavbarToggle() {
+        /* AWRAAD_DARK_TOGGLE_CAPTURE_FIX_V4 */
+        document.addEventListener('click', function (e) {
+            var toggleBtn = e.target && e.target.closest ? e.target.closest('#darkModeToggleNav') : null;
+            if (!toggleBtn) return;
+            setTimeout(function () {
+                var isDarkNow = document.body.classList.contains('dark-mode') || document.documentElement.classList.contains('dark-mode');
+                document.documentElement.classList.toggle('dark-mode', isDarkNow);
+                document.body.classList.toggle('dark-mode', isDarkNow);
+                localStorage.setItem(STORAGE_DYNAMIC, 'false');
+                localStorage.setItem(STORAGE_MANUAL_MODE, isDarkNow ? 'night' : 'day');
+                localStorage.setItem('theme', isDarkNow ? 'dark' : 'light');
+                applyModernPalette();
+                if (typeof window.awSyncTasbeehThemeColors === 'function') {
+                    window.awSyncTasbeehThemeColors();
+                }
+            }, 15);
+        }, true);
+
         // Sync when user taps Navbar Moon/Sun button
         document.addEventListener('click', function (e) {
             if (e.target.closest('#darkModeToggleNav')) {
