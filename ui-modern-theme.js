@@ -1408,6 +1408,14 @@ function getSequencePaletteIndex(now) {
         Object.keys(tokens).forEach(function (k) {
             root.style.setProperty(k, tokens[k]);
         });
+        /* AWRAAD_NIGHT_CHROME_VARS_V2 */
+        if (palette && palette.night) {
+            Object.keys(palette.night).forEach(function (nk) {
+                if (nk.indexOf("--aw-") === 0) {
+                    root.style.setProperty("--aw-night-" + nk.slice(5), palette.night[nk]);
+                }
+            });
+        }
         if (typeof window.awApplySmartContrast === 'function') window.awApplySmartContrast(palette, mode);
 
         // Sync dark-mode class so Tajweed night colors stay bright & readable
