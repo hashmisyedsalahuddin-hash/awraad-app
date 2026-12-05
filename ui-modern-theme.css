@@ -4130,3 +4130,14 @@ html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-
 }
 
 /* === AWRAAD_LIGHT_READABILITY_FIX_V1_END === */
+
+/* === AWRAAD_SHIJRA_MUDFAN_LIGHT_FIX_V1_START === */
+/* Shajara Shareef Mudfan Column Light-Mode Readability Fix (Dark Mode untouched) */
+@media screen {
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .shijra-table td:nth-child(4),
+html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) .shijra-table td:nth-child(4) *:not([class*="tajweed-"]):not(.allah-name):not(.prophet-name) {
+  color: #7A4B1E !important;
+  opacity: 1 !important;
+}
+}
+/* === AWRAAD_SHIJRA_MUDFAN_LIGHT_FIX_V1_END === */
