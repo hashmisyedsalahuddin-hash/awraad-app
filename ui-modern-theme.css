@@ -4425,3 +4425,20 @@ html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-
   }
 }
 /* === AWRAAD_UNIFIED_TAJWEED_3WAY_V1_END === */
+
+/* === AWRAAD_IQLAAB_MEEM_SYM_FIX_V1_START === */
+body.aw-pg-tajweed-exp .aw-inline-meem-sym {
+  font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
+  font-size: 0.82em !important;
+  font-weight: 700 !important;
+  display: inline-block !important;
+  line-height: 1 !important;
+  padding: 0 2px !important;
+  vertical-align: 0.06em !important;
+  color: var(--aw-tj-iqlab-meem) !important;
+}
+body.aw-pg-tajweed-exp .iqlaab-meem,
+.tajweed-iqlab-meem {
+  font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
+}
+/* === AWRAAD_IQLAAB_MEEM_SYM_FIX_V1_END === */
