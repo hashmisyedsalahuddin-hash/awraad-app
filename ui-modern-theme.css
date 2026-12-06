@@ -4444,27 +4444,11 @@ body.aw-pg-tajweed-exp .iqlaab-meem,
 /* === AWRAAD_IQLAAB_MEEM_SYM_FIX_V1_END === */
 
 /* === AWRAAD_MASTER_POSITION_AND_NOBREAK_V1_START === */
-/* 1. UNIVERSAL UNBREAKABLE WORDS (ALL SCREENS & BROWSERS: Android WebView, Chrome, iOS Safari, Firefox & Print) */
-.dua-entry,
-.dua-entry .ruled-text,
-.durood-repeat-box,
-.fourteen-times-box,
-.burdah-green-block,
-.salat-un-nabi-content,
-.quran-ayat,
-.azkaar-text,
-.shijra-table,
-.shijra-table td,
-.shijra-table th,
-.name-card,
-.malfooz-text,
-.daily-malfooz-text,
-.muqaddima-urdu,
-.bashair-urdu-block,
-.urdu-text,
-.intro-box,
-.rule-card,
-.bashair-ref {
+.dua-entry, .dua-entry .ruled-text, .durood-repeat-box, .fourteen-times-box,
+.burdah-green-block, .salat-un-nabi-content, .quran-ayat, .azkaar-text,
+.shijra-table, .shijra-table td, .shijra-table th, .name-card,
+.malfooz-text, .daily-malfooz-text, .muqaddima-urdu, .bashair-urdu-block,
+.urdu-text, .intro-box, .rule-card, .bashair-ref {
   word-break: keep-all !important;
   overflow-wrap: normal !important;
   word-wrap: normal !important;
@@ -4474,15 +4458,9 @@ body.aw-pg-tajweed-exp .iqlaab-meem,
   -ms-hyphens: none !important;
   line-break: strict !important;
 }
-
-/* 2. UNBREAKABLE PHRASE LOCKS (Noon-e-Qutni pairs, Iqlaab pairs & Ayah-end words NEVER split across lines) */
-html body .word-lock,
-html body .tajweed-force-fix,
-html body .aw-end-lock,
-html body .bashair-nowrap,
-html body .wasl-wrapper,
-html body .aw-iqlab-mid-host,
-html body .aw-iqlab-end-host {
+html body .word-lock, html body .tajweed-force-fix, html body .aw-end-lock,
+html body .bashair-nowrap, html body .wasl-wrapper,
+html body .aw-iqlab-mid-host, html body .aw-iqlab-end-host {
   display: inline !important;
   white-space: nowrap !important;
   word-break: keep-all !important;
@@ -4491,8 +4469,6 @@ html body .aw-iqlab-end-host {
   hyphens: none !important;
   -webkit-hyphens: none !important;
 }
-
-/* 3. EXACT NOON-E-QUTNI POSITIONING (Tightly centered directly under Hamzat-ul-Wasl ا, clear of ruled line) */
 html body .wasl-wrapper,
 html body.awraad-modern-ui .wasl-wrapper,
 html body .dua-entry.bashair-text .wasl-wrapper,
@@ -4508,19 +4484,19 @@ html body.awraad-modern-ui .wasl-wrapper .noon-qutni,
 html body .dua-entry.bashair-text .noon-qutni,
 html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   position: absolute !important;
-  bottom: -0.34em !important;
+  bottom: 0.04em !important;
+  top: auto !important;
   left: 50% !important;
-  width: 1.4em !important;
-  margin-left: -0.7em !important;
+  width: 1.3em !important;
+  margin-left: -0.65em !important;
+  margin-top: 0 !important;
   text-align: center !important;
-  font-size: 0.54em !important;
+  font-size: 0.52em !important;
   line-height: 1 !important;
   font-weight: 700 !important;
   font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
   pointer-events: none !important;
 }
-
-/* 4. EXACT IQLAAB MEEM (ۢ) POSITIONING (Directly over نْ in mid-word & centered over tanween/noon in cross-word) */
 html body .aw-iqlab-mid-host,
 html body .aw-iqlab-end-host {
   display: inline !important;
@@ -4530,7 +4506,8 @@ html body .aw-iqlab-end-host {
 html body .tajweed-iqlab-meem {
   position: absolute !important;
   display: inline !important;
-  top: -0.06em !important;
+  top: 0.18em !important;
+  bottom: auto !important;
   font-size: 0.78em !important;
   line-height: 1 !important;
   font-weight: 700 !important;
@@ -4540,16 +4517,16 @@ html body .tajweed-iqlab-meem {
 html body .tajweed-iqlab-meem.aw-iqlab-meem-mid {
   right: 0 !important;
   left: auto !important;
-  width: 1em !important;
-  margin-right: -0.10em !important;
+  width: 0.9em !important;
+  margin-right: -0.06em !important;
   margin-left: 0 !important;
   text-align: center !important;
 }
 html body .tajweed-iqlab-meem.aw-iqlab-meem-end {
   left: 50% !important;
   right: auto !important;
-  width: 1.1em !important;
-  margin-left: -0.55em !important;
+  width: 1em !important;
+  margin-left: -0.5em !important;
   margin-right: 0 !important;
   text-align: center !important;
 }
