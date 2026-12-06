@@ -4506,7 +4506,7 @@ html body .aw-iqlab-end-host {
 html body .tajweed-iqlab-meem {
   position: absolute !important;
   display: inline !important;
-  top: 0.18em !important;
+  top: 0.20em !important;
   bottom: auto !important;
   font-size: 0.78em !important;
   line-height: 1 !important;
@@ -4514,19 +4514,21 @@ html body .tajweed-iqlab-meem {
   font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
   pointer-events: none !important;
 }
+/* Mid-word: right: 0.40em offsets Amiri U+06E2 rightward bearing -> dead center over نْ */
 html body .tajweed-iqlab-meem.aw-iqlab-meem-mid {
-  right: 0 !important;
+  right: 0.40em !important;
   left: auto !important;
   width: 0.9em !important;
-  margin-right: -0.06em !important;
+  margin-right: 0 !important;
   margin-left: 0 !important;
   text-align: center !important;
 }
+/* Cross-word: margin-left: -1.12em offsets Amiri U+06E2 rightward bearing -> dead center over ةً/قٌ/نْ */
 html body .tajweed-iqlab-meem.aw-iqlab-meem-end {
   left: 50% !important;
   right: auto !important;
   width: 1em !important;
-  margin-left: -0.5em !important;
+  margin-left: -1.12em !important;
   margin-right: 0 !important;
   text-align: center !important;
 }
