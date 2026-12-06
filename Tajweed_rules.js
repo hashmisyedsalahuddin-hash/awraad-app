@@ -3021,9 +3021,13 @@
 (function() {
     try {
         // Pre-compile all regular expressions ONCE (huge speedup on mobile)
-        var sepPlus = "((?:###PROTECT_\\d+###|<[^>]+>|\\s|\\*|۝|\\u200C|\\u200D)+)";
-        var sepStar = "((?:###PROTECT_\\d+###|<[^>]+>|\\s|\\*|۝|\\u200C|\\u200D)*)";
-        /* AW_TJ_INDOPAK_V1 */ var tanweenNoonRegex = "([\\u0621-\\u064A\\u06CC\\u06A9](?:[\\u064B-\\u065F\\u0670]*[\\u0627\\u0649\\u06CC])?[\\u064B-\\u065F\\u0670]*(?:[\\u064B\\u064C\\u064D]|\\u0646\\u0652?)[\\u0627\\u0649\\u06CC]?)";
+        /* AW_TJ_ENGINE_MASTER_V2 */
+        // Strictly NEVER cross ###PROTECT_N### (.no-tajweed / .wasl-wrapper / badges) or Ayah/Waqf stops
+        var sepPlus = "((?:<[^>]+>|\\s|\\u200C|\\u200D)+)";
+        var sepStar = "((?:<[^>]+>|\\s|\\u200C|\\u200D)*)";
+        // Match EITHER Noon Saakin (نْ / نۢ — strictly ONLY Noon itself, never grabbing preceding letter or unvoweled Urdu نبی)
+        // OR Letter + Tanween (including optional silent Alif/Yaa and optional literal Iqlaab Meem ۢ)
+        var tanweenNoonRegex = "((?:\\u0646[\\u0652\\u06E1\\u06E2]+)|(?:[\\u0621-\\u064A\\u06CC\\u06A9](?:[\\u064B-\\u065F\\u0670]*[\\u0627\\u0649\\u06CC])?[\\u064B-\\u065F\\u0670]*[\\u064B\\u064C\\u064D]\\u06E2?[\\u0627\\u0649\\u06CC]?\\u06E2?))";
 
         var unwrapAllahRegex = /<span[^>]*class="allah-name"[^>]*>([\s\S]*?)<\/span>/g;
         var unwrapProphetRegex = /<span[^>]*class="prophet-name"[^>]*>([\s\S]*?)<\/span>/g;
@@ -3032,14 +3036,15 @@
 
         /* AW_TJ_IDGHAM_YAA_V1 */ var idghamGhunnahRegex = new RegExp(tanweenNoonRegex + sepPlus + "([ي\\u06CCنمو])([\\u064B-\\u065F\\u0670]*)", "g");
         var idghamNoGhunnahRegex = new RegExp(tanweenNoonRegex + sepPlus + "([لر])([\\u064B-\\u065F\\u0670]*)", "g");
-        var meemRegex = new RegExp("(\\u0645\\u0652?)" + sepPlus + "(\\u0645)([\\u064B-\\u065F\\u0670]*)", "g");
-        var ikhfaShafawiRegex = new RegExp("(\\u0645\\u0652?)" + sepStar + "(ب)([\\u064B-\\u065F\\u0670]*)", "g");
+        var meemRegex = new RegExp("(\\u0645[\\u0652\\u06E1])" + sepPlus + "(\\u0645)([\\u064B-\\u065F\\u0670]*)", "g");
+        var ikhfaShafawiRegex = new RegExp("(\\u0645[\\u0652\\u06E1])" + sepStar + "(ب)([\\u064B-\\u065F\\u0670]*)", "g");
         var ikhfaRegex = new RegExp(tanweenNoonRegex + sepStar + "([تثجدذزسشصضطظفقكک])([\\u064B-\\u065F\\u0670]*)", "g");
         var iqlaabRegex = new RegExp(tanweenNoonRegex + sepStar + "(ب)([\\u064B-\\u065F\\u0670]*)", "g");
 
-        /* AW_TJ_MADD_CAND_V1 */ var maddCandidateRegex = /([\u0621-\u064A\u06CC\u06A9][\u064B-\u0652]*)((?:###PROTECT_\d+###|<[^>]+>|[\u200C\u200D])*)((?:[\u0627\u0648\u064A\u0649\u06CC\u0622]\u0652?|\u0670[\u0653\u06E4]?[اى\u06CC]?))([اى\u06CC]?)((?:[\u0653\u06E4]?))((?:###PROTECT_\d+###|<[^>]+>|\s|\*|۝|[\u200C\u200D])*)((?:[ءأإئؤآ\u0674][\u064B-\u065F\u0670]*)|(?:ا[\u064B-\u065F\u0670]+))/g;
-        /* AW_TJ_MADD_LAZIM_V1 */ var maddLazimRegex = /([\u0621-\u064A\u06CC\u06A9][\u064B-\u0652]*)((?:###PROTECT_\d+###|<[^>]+>|[\u200C\u200D])*)((?:[\u0627\u0648\u064A\u0649\u06CC\u0622]\u0652?|\u0670[\u0653\u06E4]?[اى\u06CC]?))([اى\u06CC]?)((?:[\u0653\u06E4]?))((?:###PROTECT_\d+###|<[^>]+>|[\u200C\u200D])*)([\u0621-\u064A\u06CC\u06A9][\u064B-\u065F\u0670]*\u0651[\u064B-\u065F\u0670]*)/g;
-        var silaTawilahRegex = /([\u0621-\u064A][\u064B-\u0652]*)((?:###PROTECT_\d+###|<[^>]+>|[\u200C\u200D])*)(\u0647[\u0656\u0657\u06E5\u06E6]+[\u0653\u06E4]?)((?:###PROTECT_\d+###|<[^>]+>|\s|\*|۝|[\u200C\u200D])+)((?:[ءأإئؤآ\u0674][\u064B-\u065F\u0670]*)|(?:ا[\u064B-\u065F\u0670]+))/g;
+        /* AW_TJ_MADD_CAND_V2: Strictly NO ###PROTECT_N### and NO star/ayah stop crossing */
+        var maddCandidateRegex = /([\u0621-\u064A\u06CC\u06A9][\u064B-\u0652]*)((?:<[^>]+>|[\u200C\u200D])*)((?:[\u0627\u0648\u064A\u0649\u06CC\u0622]\u0652?|\u0670[\u0653\u06E4]?[اى\u06CC]?))([اى\u06CC]?)((?:[\u0653\u06E4]?))((?:<[^>]+>|\s|[\u200C\u200D])*)((?:[ءأإئؤآ\u0674][\u064B-\u065F\u0670]*)|(?:ا[\u064B-\u065F\u0670]+))/g;
+        var maddLazimRegex = /([\u0621-\u064A\u06CC\u06A9][\u064B-\u0652]*)((?:<[^>]+>|[\u200C\u200D])*)((?:[\u0627\u0648\u064A\u0649\u06CC\u0622]\u0652?|\u0670[\u0653\u06E4]?[اى\u06CC]?))([اى\u06CC]?)((?:[\u0653\u06E4]?))((?:<[^>]+>|[\u200C\u200D])*)([\u0621-\u064A\u06CC\u06A9][\u064B-\u065F\u0670]*\u0651[\u064B-\u065F\u0670]*)/g;
+        var silaTawilahRegex = /([\u0621-\u064A][\u064B-\u0652]*)((?:<[^>]+>|[\u200C\u200D])*)(\u0647[\u0656\u0657\u06E5\u06E6]+[\u0653\u06E4]?)((?:<[^>]+>|\s|[\u200C\u200D])+)((?:[ءأإئؤآ\u0674][\u064B-\u065F\u0670]*)|(?:ا[\u064B-\u065F\u0670]+))/g;
 
         var maddAlifRegex = /(\u0622[\u064B-\u065F\u0670]*)/g;
         /* AW_TJ_MADD_MARK_V1 */ var maddMarkRegex = /([\u0621-\u064A\u06CC\u06A9][\u064B-\u065F\u0670]*[\u0653\u06E4]+)/g;
@@ -3054,6 +3059,23 @@
 
         var arabicCheckRegex = /[\u0621-\u064A]/;
         var stripTagsProtectRegex = /###PROTECT_\d+###|<[^>]+>/g;
+
+        // Helper: detect if bare Alif + harakaat at start of nextWord is Hamzat-ul-Wasl (e.g. اَللّٰه, اَلْ..., اَلَّذِی)
+        function isBareAlifWasl(nextWord, offset, fullStr, matchLen) {
+            if (!nextWord || nextWord.charAt(0) !== '\u0627') return false;
+            var tail = fullStr.slice(offset + matchLen, offset + matchLen + 14).replace(/<[^>]+>/g, '');
+            if (/^ل[\u0652\u06E1\u0651]/.test(tail) || /^للّ?ٰ?ه/.test(tail) || /^[تثدذرزسشصضطظن]\u0651/.test(tail)) return true;
+            return false;
+        }
+
+        // Helper: detect silent Alif of "أَنَا" / "وَأَنَا" (Rule 7 — no Madd-e-Munfasil in Wasl)
+        function isSilentAnaa(p1, maddChar, offset, fullStr) {
+            if (maddChar !== '\u0627') return false;
+            var p1Clean = p1.replace(/[\u064B-\u065F\u0670]/g, '');
+            if (p1Clean !== 'ن') return false;
+            var before = fullStr.slice(Math.max(0, offset - 10), offset).replace(/<[^>]+>/g, '').replace(/[\u064B-\u065F\u0670]/g, '');
+            return /(?:^|[\s\*۝])(?:و)?[أا]$/.test(before);
+        }
 
         function checkValidMadd(p1, maddLetterStr) {
             var hasFatha = p1.indexOf('\u064E') !== -1;
@@ -3310,7 +3332,7 @@
             // Protect excluded nodes
             var protectedItems = [];
             var protectNodes = [];
-            var nodeList = entry.querySelectorAll('.no-tajweed, .repeat-badge, .dua-note, .wasl-wrapper');
+            var nodeList = entry.querySelectorAll('.no-tajweed, .repeat-badge, .dua-note, .wasl-wrapper, .bashair-ref, .rub-el-hizb, .rub-hizb-stack');
 
             for (var n = 0; n < nodeList.length; n++) { protectNodes.push(nodeList[n]); }
             if (protectNodes.length > 1) {
@@ -3353,26 +3375,42 @@
                     return (sep === "") ? '<span class="tajweed-ikhfa tajweed-ghunnah">' + p1 + p2 + p3 + '</span>' : '<span class="tajweed-ikhfa tajweed-ghunnah">' + p1 + '</span>' + sep + '<span class="tajweed-ikhfa tajweed-ghunnah">' + p2 + p3 + '</span>';
                 });
 
-                /* AW_IQLAB_PURE_INLINE_V1 */
+                /* AW_IQLAB_PURE_INLINE_V2 */
                 htmlContent = htmlContent.replace(iqlaabRegex, function(match, p1, sep, p2, p3, offset, fullStr) {
-                    var cleanP1 = p1.replace('\u06E2', '');
+                    var cleanP1 = p1.replace(/\u06E2/g, '');
                     if (sep === "") {
-                        // Mid-word Iqlaab (e.g. أَنْبِيَاء, يَنْبَغِيْ): keep cleanP1+p2+p3 as ONE unbroken string
-                        // so ن and ب stay 100% cursively joined in Chrome, Android WebView, Safari & Firefox!
+                        // Mid-word Iqlaab (e.g. أَنْبِيَآئِكَ, يَنْبَغِيْ): cleanP1 is strictly نْ, p2+p3 is بِ.
+                        // Preserve cursive join BEFORE نْ (if preceded by dual-joining letter) AND AFTER بِ!
+                        var prevChunk = fullStr.slice(Math.max(0, offset - 8), offset).replace(/<[^>]+>/g, '').replace(/[\u064B-\u065F\u0670\u200C\u200D]/g, '');
+                        var prevBase = prevChunk.length ? prevChunk.charAt(prevChunk.length - 1) : '';
+                        var joinBefore = /[\u0626\u0628\u062A-\u062E\u0633-\u063A\u0641-\u0647\u064A\u06CC\u06A9]/.test(prevBase);
+                        var zwjPre = joinBefore ? '\u200D' : '';
+
                         var afterChar = fullStr.charAt(offset + match.length);
                         var joinAfter = /[\u0622-\u064A\u06CC\u06A9]/.test(afterChar);
-                        var zwjIn = joinAfter ? '\u200D' : '';
-                        var zwjOut = joinAfter ? '\u200D' : '';
+                        var zwjPost = joinAfter ? '\u200D' : '';
+
                         var meemMid = '<span class="tajweed-iqlab-meem aw-iqlab-meem-mid" aria-hidden="true">\u200C\u06E2</span>';
-                        return '<span class="tajweed-iqlab tajweed-ghunnah aw-iqlab-mid-host">' + cleanP1 + p2 + p3 + zwjIn + meemMid + '</span>' + zwjOut;
+                        return zwjPre + '<span class="tajweed-iqlab tajweed-ghunnah aw-iqlab-mid-host">' + zwjPre + cleanP1 + p2 + p3 + zwjPost + meemMid + '</span>' + zwjPost;
                     } else {
-                        // Two-word Iqlaab (e.g. نُوْرًا بَيْنَ, مِنْ بَيْنِ): out-of-flow Meem at end of Word 1
+                        // Cross-word Iqlaab (e.g. مُتَعَاقِبَةً بِتَعَاقُبِ, سَابِقٌ بِالْخَیْرٰتِ, مِنْ بَيْنِ):
+                        var prevChunkE = fullStr.slice(Math.max(0, offset - 8), offset).replace(/<[^>]+>/g, '').replace(/[\u064B-\u065F\u0670\u200C\u200D]/g, '');
+                        var prevBaseE = prevChunkE.length ? prevChunkE.charAt(prevChunkE.length - 1) : '';
+                        var joinBeforeE = /[\u0626\u0628\u062A-\u062E\u0633-\u063A\u0641-\u0647\u064A\u06CC\u06A9]/.test(prevBaseE);
+                        var zwjPreE = joinBeforeE ? '\u200D' : '';
+
+                        var afterCharE = fullStr.charAt(offset + match.length);
+                        var joinAfterE = /[\u0622-\u064A\u06CC\u06A9]/.test(afterCharE);
+                        var zwjPostE = joinAfterE ? '\u200D' : '';
+
                         var meemEnd = '<span class="tajweed-iqlab-meem aw-iqlab-meem-end" aria-hidden="true">\u200C\u06E2</span>';
-                        return '<span class="tajweed-iqlab tajweed-ghunnah aw-iqlab-end-host">' + cleanP1 + meemEnd + '</span>' + sep + '<span class="tajweed-iqlab tajweed-ghunnah">' + p2 + p3 + '</span>';
+                        return zwjPreE + '<span class="tajweed-iqlab tajweed-ghunnah aw-iqlab-end-host">' + zwjPreE + cleanP1 + meemEnd + '</span>' + sep + '<span class="tajweed-iqlab tajweed-ghunnah">' + p2 + p3 + zwjPostE + '</span>' + zwjPostE;
                     }
                 });
 
-                htmlContent = htmlContent.replace(maddCandidateRegex, function(match, p1, tags1, maddChar, zaaedChar, existingMadd, sep, nextWord) {
+                htmlContent = htmlContent.replace(maddCandidateRegex, function(match, p1, tags1, maddChar, zaaedChar, existingMadd, sep, nextWord, offset, fullStr) {
+                    if (isBareAlifWasl(nextWord, offset, fullStr, match.length)) return match;
+                    if (sep && /\s/.test(sep) && isSilentAnaa(p1, maddChar, offset, fullStr)) return match;
                     var isHamzatulWasl = false;
                     if (maddChar.indexOf('\u0627') !== -1) {
                         var p1Clean = p1.replace(/[\u064B-\u065F\u0670\u0652\u06DF\u0653\u06E4]/g, '');
@@ -3412,7 +3450,8 @@
                     return match;
                 });
 
-                htmlContent = htmlContent.replace(silaTawilahRegex, function(match, p1, tags1, p2, p3, p4) {
+                htmlContent = htmlContent.replace(silaTawilahRegex, function(match, p1, tags1, p2, p3, p4, offset, fullStr) {
+                    if (isBareAlifWasl(p4, offset, fullStr, match.length)) return match;
                     var finalP2 = (p2.indexOf('\u0653') !== -1 || p2.indexOf('\u06E4') !== -1) ? p2 : p2 + '\u0653';
                     if (tags1.indexOf('<') === -1) { return '<span class="tajweed-madd">' + p1 + tags1 + finalP2 + '</span>' + p3 + '<span class="tajweed-madd">' + p4 + '</span>'; }
                     else { return p1 + tags1 + '<span class="tajweed-madd">' + finalP2 + '</span>' + p3 + '<span class="tajweed-madd">' + p4 + '</span>'; }
@@ -3425,7 +3464,7 @@
                 htmlContent = htmlContent.replace(/(<span class="tajweed-madd">[\s\S]*?<\/span>)|([\u0621-\u064A\u06CC\u06A9][\u064B-\u065F\u0670]*[\u0653\u06E4]+)/g, function(m, existingSpan, maddSeq) {
                     return existingSpan ? existingSpan : '<span class="tajweed-madd">' + maddSeq + '</span>';
                 });
-                htmlContent = htmlContent.replace(maddSilaRegex, '<span class="tajweed-madd">$1</span>');
+                                htmlContent = htmlContent.replace(maddSilaRegex, '<span class="tajweed-madd">$1</span>');
                 htmlContent = htmlContent.replace(ghunnahMeemRegex, '<span class="tajweed-ghunnah">$1</span>');
                 htmlContent = htmlContent.replace(ghunnahNoonRegex, '<span class="tajweed-ghunnah">$1</span>');
 
