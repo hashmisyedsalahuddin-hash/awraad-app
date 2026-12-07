@@ -3409,7 +3409,8 @@
                 });
 
                 htmlContent = htmlContent.replace(maddCandidateRegex, function(match, p1, tags1, maddChar, zaaedChar, existingMadd, sep, nextWord, offset, fullStr) {
-                    if (isBareAlifWasl(nextWord, offset, fullStr, match.length)) return match;
+                    var isYaaNidaAllah = (/^[\u064A\u06CC][\u064E\u0670]?$/.test(p1) && (maddChar === '\u0627' || maddChar === '\u0622' || maddChar.indexOf('\u0670') !== -1) && /^للّ?ٰ?ه/.test(fullStr.slice(offset + match.length, offset + match.length + 12).replace(/<[^>]+>/g, '')));
+                    if (!isYaaNidaAllah && isBareAlifWasl(nextWord, offset, fullStr, match.length)) return match;
                     if (sep && /\s/.test(sep) && isSilentAnaa(p1, maddChar, offset, fullStr)) return match;
                     var isHamzatulWasl = false;
                     if (maddChar.indexOf('\u0627') !== -1) {
@@ -3422,9 +3423,9 @@
                     if (checkValidMadd(p1, maddChar) && !isHamzatulWasl) {
                         /* AW_TJ_NO_DBL_MADD_V1 */ var finalMaddMark = (existingMadd || maddChar.indexOf('\u0653') !== -1 || maddChar.indexOf('\u06E4') !== -1) ? existingMadd : (maddChar.indexOf('\u0622') === -1 ? '\u0653' : '');
                         if (tags1.indexOf('<') === -1) {
-                            return '<span class="tajweed-madd">' + p1 + tags1 + maddChar + finalMaddMark + '</span>' + zaaedChar + sep + '<span class="tajweed-madd">' + nextWord + '</span>';
+                            return '<span class="tajweed-madd">' + p1 + tags1 + maddChar + finalMaddMark + '</span>' + zaaedChar + sep + (isYaaNidaAllah ? nextWord : '<span class="tajweed-madd">' + nextWord + '</span>');
                         } else {
-                            return p1 + tags1 + '<span class="tajweed-madd">' + maddChar + finalMaddMark + '</span>' + zaaedChar + sep + '<span class="tajweed-madd">' + nextWord + '</span>';
+                            return p1 + tags1 + '<span class="tajweed-madd">' + maddChar + finalMaddMark + '</span>' + zaaedChar + sep + (isYaaNidaAllah ? nextWord : '<span class="tajweed-madd">' + nextWord + '</span>');
                         }
                     }
                     return match;
