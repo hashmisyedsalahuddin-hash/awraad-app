@@ -1530,7 +1530,7 @@
                         <input type="number" id="tbTimerSec" class="zikr-seconds" placeholder="00" min="0" max="59">
                     </div>
                     <div id="tbTimerDisplay" class="zikr-display aw-tb-timer-display">00:00</div>
-                    <div class="aw-tb-timer-status" id="tbTimerStatus">3x Allah audio alert on finish</div>
+                    <div class="aw-tb-timer-status" id="tbTimerStatus">3x Allah audio on start &amp; finish</div>
                     <div class="timer-buttons aw-tb-timer-actions">
                         <button type="button" id="tbTimerStartBtn" class="btn-start zikr-startBtn aw-tb-timer-primary">Start</button>
                         <button type="button" id="tbTimerResetBtn" class="btn-reset zikr-resetBtn aw-tb-timer-secondary">Reset</button>
@@ -3682,11 +3682,8 @@
     let decodedBuffer = null;
     let decodePromise = null;
     let activeSources = [];
-    let htmlAudio = null;
-    let htmlPlaysLeft = 0;
-
-    let tickInterval = null;
-    let activeTab = 'counter';
+    let htmlAudio = null, htmlPlaysLeft = 0, playToken = 0, webAudioDoneTimer = null, htmlGapTimer = null, htmlAudioDoneCb = null;
+    let tickInterval = null, activeTab = 'counter', introPlaying = false, wasPaused = false;
     let state = { running: false, endTimeMs: 0, remainingSec: 0, lastPresetSec: 0 };
 
     function loadState() {
@@ -3779,11 +3776,24 @@
             htmlAudio = new Audio(AUDIO_CANDIDATES[0]);
             htmlAudio.preload = 'auto';
             htmlAudio.addEventListener('ended', function() {
+                const tok = htmlAudio._awPlayToken;
+                if (tok !== playToken) return;
                 if (htmlPlaysLeft > 0) {
                     htmlPlaysLeft--;
-                    htmlAudio.currentTime = 0;
-                    const p = htmlAudio.play();
-                    if (p && typeof p.catch === 'function') p.catch(function() {});
+                    htmlGapTimer = setTimeout(function() {
+                        htmlGapTimer = null;
+                        if (tok !== playToken) return;
+                        htmlAudio.currentTime = 0;
+                        const p = htmlAudio.play();
+                        if (p && typeof p.catch === 'function') p.catch(function() {
+                            if (tok !== playToken) return;
+                            htmlPlaysLeft = 0; const cb = htmlAudioDoneCb; htmlAudioDoneCb = null;
+                            if (typeof cb === 'function') cb();
+                        });
+                    }, 220);
+                } else {
+                    const cb = htmlAudioDoneCb; htmlAudioDoneCb = null;
+                    if (typeof cb === 'function') cb();
                 }
             });
         }
@@ -3814,68 +3824,49 @@
     }
 
     function stopDuroodAudio() {
-        activeSources.forEach(function(src) {
-            try { src.stop(0); } catch (e) {}
-            try { src.disconnect(); } catch (e) {}
-        });
-        activeSources = [];
-        htmlPlaysLeft = 0;
-        if (htmlAudio) {
-            try {
-                htmlAudio.pause();
-                htmlAudio.currentTime = 0;
-            } catch (e) {}
-        }
+        playToken++;
+        if (webAudioDoneTimer) { clearTimeout(webAudioDoneTimer); webAudioDoneTimer = null; }
+        if (htmlGapTimer) { clearTimeout(htmlGapTimer); htmlGapTimer = null; }
+        htmlAudioDoneCb = null;
+        activeSources.forEach(function(src) { try { src.onended = null; src.stop(0); } catch (e) {} try { src.disconnect(); } catch (e) {} });
+        activeSources = []; htmlPlaysLeft = 0;
+        if (htmlAudio) { try { htmlAudio.pause(); htmlAudio.currentTime = 0; } catch (e) {} }
     }
-
-    function playHtmlFallbackThreeTimes() {
+    function playHtmlFallbackThreeTimes(tok, onComplete) {
+        let done = false;
+        const fin = function() { if (done || tok !== playToken) return; done = true; htmlAudioDoneCb = null; if (typeof onComplete === 'function') onComplete(); };
         try {
             const a = ensureHtmlAudio();
-            a.muted = false;
-            a.currentTime = 0;
-            htmlPlaysLeft = REPEAT_TIMES - 1;
+            a._awraadUnlocked = true; a._awPlayToken = tok; htmlAudioDoneCb = fin;
+            a.muted = false; a.currentTime = 0; htmlPlaysLeft = REPEAT_TIMES - 1;
             const p = a.play();
-            if (p && typeof p.catch === 'function') {
-                p.catch(function() { htmlPlaysLeft = 0; });
-            }
-        } catch (e) {}
+            if (p && typeof p.catch === 'function') p.catch(function() { htmlPlaysLeft = 0; fin(); });
+        } catch (e) { fin(); }
     }
-
-    function playDuroodThreeTimes() {
+    function playDuroodThreeTimes(onComplete, skipVibrate) {
         stopDuroodAudio();
-        try {
-            if (localStorage.getItem('tasbeeh_vibrate') !== 'false' && navigator && typeof navigator.vibrate === 'function') {
-                navigator.vibrate([180, 100, 180, 100, 220]);
-            }
-        } catch (e) {}
+        const tok = playToken; let done = false;
+        const fin = function() { if (done || tok !== playToken) return; done = true; if (webAudioDoneTimer) { clearTimeout(webAudioDoneTimer); webAudioDoneTimer = null; } if (typeof onComplete === 'function') onComplete(); };
+        if (!skipVibrate) { try { if (localStorage.getItem('tasbeeh_vibrate') !== 'false' && navigator && typeof navigator.vibrate === 'function') navigator.vibrate([180, 100, 180, 100, 220]); } catch (e) {} }
         const ctx = ensureAudioContext();
         if (ctx) {
             preloadDecodedAudio().then(function(buf) {
-                if (!buf) {
-                    playHtmlFallbackThreeTimes();
-                    return;
-                }
+                if (tok !== playToken) return;
+                if (!buf) { playHtmlFallbackThreeTimes(tok, fin); return; }
                 const startPlay = function() {
-                    const now = ctx.currentTime + 0.05;
-                    const gap = 0.25;
-                    const dur = buf.duration || 0;
+                    if (tok !== playToken) return;
+                    const now = ctx.currentTime + 0.05, gap = 0.25, dur = buf.duration || 0;
                     for (let i = 0; i < REPEAT_TIMES; i++) {
-                        const src = ctx.createBufferSource();
-                        src.buffer = buf;
-                        src.connect(ctx.destination);
-                        src.start(now + i * (dur + gap));
-                        activeSources.push(src);
+                        const src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
+                        if (i === REPEAT_TIMES - 1) src.onended = fin;
+                        src.start(now + i * (dur + gap)); activeSources.push(src);
                     }
+                    webAudioDoneTimer = setTimeout(fin, Math.max(800, Math.ceil(((REPEAT_TIMES * dur) + ((REPEAT_TIMES - 1) * gap) + 0.65) * 1000)));
                 };
-                if (ctx.state === 'suspended') {
-                    ctx.resume().then(startPlay).catch(playHtmlFallbackThreeTimes);
-                } else {
-                    startPlay();
-                }
-            }).catch(playHtmlFallbackThreeTimes);
-        } else {
-            playHtmlFallbackThreeTimes();
-        }
+                if (ctx.state === 'suspended') ctx.resume().then(startPlay).catch(function() { playHtmlFallbackThreeTimes(tok, fin); });
+                else startPlay();
+            }).catch(function() { playHtmlFallbackThreeTimes(tok, fin); });
+        } else { playHtmlFallbackThreeTimes(tok, fin); }
     }
 
     function getInputSeconds() {
@@ -3911,21 +3902,16 @@
 
         const startBtn = document.getElementById('tbTimerStartBtn');
         if (startBtn) {
-            startBtn.textContent = state.running ? 'Pause' : (state.remainingSec > 0 ? 'Resume' : 'Start');
-            startBtn.classList.toggle('is-paused-mode', state.running);
+            startBtn.textContent = introPlaying ? 'Stop' : (state.running ? 'Pause' : (wasPaused && state.remainingSec > 0 ? 'Resume' : 'Start'));
+            startBtn.classList.toggle('is-paused-mode', state.running || introPlaying);
         }
-
         const statusEl = document.getElementById('tbTimerStatus');
         if (statusEl) {
-            if (justCompleted) {
-                statusEl.textContent = 'Completed • Playing 3x Allah audio';
-            } else if (state.running) {
-                statusEl.textContent = 'Running in background • Safe to minimize';
-            } else if (state.remainingSec > 0) {
-                statusEl.textContent = 'Paused • Tap Resume to continue';
-            } else {
-                statusEl.textContent = '3x Allah audio alert on finish';
-            }
+            if (justCompleted) statusEl.textContent = 'Completed • Playing 3x Allah audio';
+            else if (introPlaying) statusEl.textContent = 'Starting • Playing 3x Allah audio...';
+            else if (state.running) statusEl.textContent = 'Running in background • Safe to minimize';
+            else if (wasPaused && state.remainingSec > 0) statusEl.textContent = 'Paused • Tap Resume to continue';
+            else statusEl.textContent = '3x Allah audio on start & finish';
         }
 
         const tabBadge = document.getElementById('tbTimerTabBadge');
@@ -3975,6 +3961,7 @@
         }
         if (rem <= 0) {
             state.running = false;
+            wasPaused = false;
             state.endTimeMs = 0;
             state.remainingSec = 0;
             saveState();
@@ -3998,41 +3985,36 @@
     }
 
     function startOrPause() {
-        unlockAudioOnTap();
+        if (introPlaying) { introPlaying = false; stopDuroodAudio(); syncUI(false); return; }
         if (state.running) {
+            unlockAudioOnTap();
             state.remainingSec = Math.max(0, Math.ceil((state.endTimeMs - Date.now()) / 1000));
-            state.running = false;
-            state.endTimeMs = 0;
-            stopTick();
-            saveState();
-            syncUI(false);
-            return;
+            state.running = false; wasPaused = state.remainingSec > 0; state.endTimeMs = 0;
+            stopTick(); saveState(); syncUI(false); return;
         }
-
         stopDuroodAudio();
-        let sec = state.remainingSec > 0 ? state.remainingSec : getInputSeconds();
-        if (sec <= 0) {
-            sec = state.lastPresetSec > 0 ? state.lastPresetSec : 60;
-            setInputSeconds(sec);
+        const inp = getInputSeconds();
+        let sec = (wasPaused && state.remainingSec > 0) ? state.remainingSec : (inp > 0 ? inp : (state.remainingSec > 0 ? state.remainingSec : (state.lastPresetSec > 0 ? state.lastPresetSec : 60)));
+        if (sec <= 0) sec = 60;
+        setInputSeconds(sec);
+        if (wasPaused) {
+            unlockAudioOnTap(); wasPaused = false; state.lastPresetSec = sec; state.remainingSec = sec;
+            state.endTimeMs = Date.now() + (sec * 1000); state.running = true; saveState(); startTick(); syncUI(false); return;
         }
-        state.lastPresetSec = sec;
-        state.remainingSec = sec;
-        state.endTimeMs = Date.now() + (sec * 1000);
-        state.running = true;
-        saveState();
-        startTick();
-        syncUI(false);
+        ensureAudioContext(); preloadDecodedAudio();
+        state.lastPresetSec = sec; state.remainingSec = sec; state.endTimeMs = 0; state.running = false; introPlaying = true;
+        saveState(); syncUI(false);
+        const startSec = sec;
+        playDuroodThreeTimes(function() {
+            if (!introPlaying) return;
+            introPlaying = false; wasPaused = false; state.remainingSec = startSec;
+            state.endTimeMs = Date.now() + (startSec * 1000); state.running = true; saveState(); startTick(); syncUI(false);
+        }, true);
     }
-
     function resetTimer() {
-        stopTick();
-        stopDuroodAudio();
-        state.running = false;
-        state.endTimeMs = 0;
-        state.remainingSec = 0;
-        saveState();
-        setInputSeconds(0);
-        syncUI(false);
+        introPlaying = false; wasPaused = false; stopTick(); stopDuroodAudio();
+        state.running = false; state.endTimeMs = 0; state.remainingSec = 0;
+        saveState(); setInputSeconds(0); syncUI(false);
     }
 
     function switchTab(tabName) {
@@ -4176,6 +4158,7 @@
                 state.running = false;
                 state.endTimeMs = 0;
                 stopTick();
+                introPlaying = false; wasPaused = false; stopDuroodAudio();
                 state.remainingSec = sec;
                 state.lastPresetSec = sec;
                 setInputSeconds(sec);
@@ -4249,8 +4232,9 @@
         if (typeof st.activeTab === 'string') activeTab = st.activeTab === 'timer' ? 'timer' : 'counter';
         if (typeof st.timerLastPresetSec === 'number' && st.timerLastPresetSec > 0) state.lastPresetSec = Math.floor(st.timerLastPresetSec);
         const inRun = Boolean(st.timerRunning), inEnd = Number(st.timerEndTimeMs) || 0, inRem = Math.max(0, Math.floor(Number(st.timerRemainingSec) || 0));
-        if (inRun && inEnd > Date.now()) { state.running = true; state.endTimeMs = inEnd; state.remainingSec = Math.max(1, Math.ceil((inEnd - Date.now()) / 1000)); startTick(); }
-        else { state.running = false; state.endTimeMs = 0; state.remainingSec = inRun ? 0 : inRem; stopTick(); }
+        introPlaying = false;
+        if (inRun && inEnd > Date.now()) { wasPaused = false; state.running = true; state.endTimeMs = inEnd; state.remainingSec = Math.max(1, Math.ceil((inEnd - Date.now()) / 1000)); startTick(); }
+        else { state.running = false; state.endTimeMs = 0; state.remainingSec = inRun ? 0 : inRem; wasPaused = (!inRun && inRem > 0); stopTick(); }
         saveState(true); setInputSeconds(state.remainingSec); switchTab(activeTab); syncUI(false);
     }
     window.__awZikrTimer = { bindUI: bindUI, switchTab: switchTab, openTimer: openTasbeehOnTimerTab, syncUI: syncUI, getState: getTimerBridgeState, applyExternalState: applyExternalState };
