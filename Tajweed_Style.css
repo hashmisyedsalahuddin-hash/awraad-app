@@ -7044,27 +7044,11 @@ body.aw-pg-tajweed-exp .iqlaab-meem,
 /* === AWRAAD_IQLAAB_MEEM_SYM_FIX_V1_END === */
 
 /* === AWRAAD_MASTER_POSITION_AND_NOBREAK_V1_START === */
-/* 1. UNIVERSAL UNBREAKABLE WORDS (ALL SCREENS & BROWSERS: Android WebView, Chrome, iOS Safari, Firefox & Print) */
-.dua-entry,
-.dua-entry .ruled-text,
-.durood-repeat-box,
-.fourteen-times-box,
-.burdah-green-block,
-.salat-un-nabi-content,
-.quran-ayat,
-.azkaar-text,
-.shijra-table,
-.shijra-table td,
-.shijra-table th,
-.name-card,
-.malfooz-text,
-.daily-malfooz-text,
-.muqaddima-urdu,
-.bashair-urdu-block,
-.urdu-text,
-.intro-box,
-.rule-card,
-.bashair-ref {
+.dua-entry, .dua-entry .ruled-text, .durood-repeat-box, .fourteen-times-box,
+.burdah-green-block, .salat-un-nabi-content, .quran-ayat, .azkaar-text,
+.shijra-table, .shijra-table td, .shijra-table th, .name-card,
+.malfooz-text, .daily-malfooz-text, .muqaddima-urdu, .bashair-urdu-block,
+.urdu-text, .intro-box, .rule-card, .bashair-ref {
   word-break: keep-all !important;
   overflow-wrap: normal !important;
   word-wrap: normal !important;
@@ -7074,15 +7058,9 @@ body.aw-pg-tajweed-exp .iqlaab-meem,
   -ms-hyphens: none !important;
   line-break: strict !important;
 }
-
-/* 2. UNBREAKABLE PHRASE LOCKS (Noon-e-Qutni pairs, Iqlaab pairs & Ayah-end words NEVER split across lines) */
-html body .word-lock,
-html body .tajweed-force-fix,
-html body .aw-end-lock,
-html body .bashair-nowrap,
-html body .wasl-wrapper,
-html body .aw-iqlab-mid-host,
-html body .aw-iqlab-end-host {
+html body .word-lock, html body .tajweed-force-fix, html body .aw-end-lock,
+html body .bashair-nowrap, html body .wasl-wrapper,
+html body .aw-iqlab-mid-host, html body .aw-iqlab-end-host {
   display: inline !important;
   white-space: nowrap !important;
   word-break: keep-all !important;
@@ -7091,8 +7069,6 @@ html body .aw-iqlab-end-host {
   hyphens: none !important;
   -webkit-hyphens: none !important;
 }
-
-/* 3. EXACT NOON-E-QUTNI POSITIONING (Snugly centered right under Hamzat-ul-Wasl ا, clear of ruled line) */
 html body .wasl-wrapper,
 html body.awraad-modern-ui .wasl-wrapper,
 html body .dua-entry.bashair-text .wasl-wrapper,
@@ -7121,9 +7097,6 @@ html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
   pointer-events: none !important;
 }
-
-/* 4. EXACT IQLAAB MEEM (ۢ) POSITIONING (Right above نْ in mid-word & centered over tanween/noon in cross-word)
-      Positive top (+0.18em) offsets Amiri's high ascender + U+06E2 built-in height -> ZERO sky-floating! */
 html body .aw-iqlab-mid-host,
 html body .aw-iqlab-end-host {
   display: inline !important;
@@ -7141,7 +7114,6 @@ html body .tajweed-iqlab-meem {
   font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
   pointer-events: none !important;
 }
-/* Mid-word (.aw-iqlab-mid-host wraps نْبِ -> right side is نْ) */
 html body .tajweed-iqlab-meem.aw-iqlab-meem-mid {
   right: 0 !important;
   left: auto !important;
@@ -7150,7 +7122,6 @@ html body .tajweed-iqlab-meem.aw-iqlab-meem-mid {
   margin-left: 0 !important;
   text-align: center !important;
 }
-/* Cross-word (.aw-iqlab-end-host wraps single letter+tanween or نْ -> centered directly over it) */
 html body .tajweed-iqlab-meem.aw-iqlab-meem-end {
   left: 50% !important;
   right: auto !important;
