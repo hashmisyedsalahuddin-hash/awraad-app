@@ -3059,10 +3059,10 @@ function getSequencePaletteIndex(now) {
             '<div class="yaad-field">' +
               '<label for="awWidgetScrollSel">Long Text Scroll</label>' +
               '<select id="awWidgetScrollSel" class="settings-font-select yaad-select">' +
-                '<option value="normal">Auto-Scroll (Normal)</option>' +
-                '<option value="fast">Auto-Scroll (Fast)</option>' +
-                '<option value="slow">Auto-Scroll (Slow)</option>' +
-                '<option value="manual">Manual Scroll</option>' +
+                '<option value="normal">Slow Motion Float — Right to Left (14s)</option>' +
+                '<option value="fast">Gentle Float — Right to Left (9.5s)</option>' +
+                '<option value="slow">Ultra Slow Float — Right to Left (20s)</option>' +
+                '<option value="manual">Manual Scroll (Swipe)</option>' +
               '</select>' +
             '</div>' +
           '</div>' +
