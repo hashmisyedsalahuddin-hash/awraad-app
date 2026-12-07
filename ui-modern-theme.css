@@ -4492,7 +4492,7 @@ html body .aw-iqlab-end-host {
   -webkit-hyphens: none !important;
 }
 
-/* 3. EXACT NOON-E-QUTNI POSITIONING (Tightly centered directly under Hamzat-ul-Wasl ا, clear of ruled line) */
+/* 3. EXACT NOON-E-QUTNI POSITIONING (Snugly centered right under Hamzat-ul-Wasl ا, clear of ruled line) */
 html body .wasl-wrapper,
 html body.awraad-modern-ui .wasl-wrapper,
 html body .dua-entry.bashair-text .wasl-wrapper,
@@ -4508,19 +4508,22 @@ html body.awraad-modern-ui .wasl-wrapper .noon-qutni,
 html body .dua-entry.bashair-text .noon-qutni,
 html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   position: absolute !important;
-  bottom: -0.34em !important;
+  bottom: 0.04em !important;
+  top: auto !important;
   left: 50% !important;
-  width: 1.4em !important;
-  margin-left: -0.7em !important;
+  width: 1.3em !important;
+  margin-left: -0.65em !important;
+  margin-top: 0 !important;
   text-align: center !important;
-  font-size: 0.54em !important;
+  font-size: 0.52em !important;
   line-height: 1 !important;
   font-weight: 700 !important;
   font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
   pointer-events: none !important;
 }
 
-/* 4. EXACT IQLAAB MEEM (ۢ) POSITIONING (Directly over نْ in mid-word & centered over tanween/noon in cross-word) */
+/* 4. EXACT IQLAAB MEEM (ۢ) POSITIONING (Right above نْ in mid-word & centered over tanween/noon in cross-word)
+      Positive top (+0.18em) offsets Amiri's high ascender + U+06E2 built-in height -> ZERO sky-floating! */
 html body .aw-iqlab-mid-host,
 html body .aw-iqlab-end-host {
   display: inline !important;
@@ -4530,26 +4533,29 @@ html body .aw-iqlab-end-host {
 html body .tajweed-iqlab-meem {
   position: absolute !important;
   display: inline !important;
-  top: -0.06em !important;
+  top: 0.18em !important;
+  bottom: auto !important;
   font-size: 0.78em !important;
   line-height: 1 !important;
   font-weight: 700 !important;
   font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
   pointer-events: none !important;
 }
+/* Mid-word (.aw-iqlab-mid-host wraps نْبِ -> right side is نْ) */
 html body .tajweed-iqlab-meem.aw-iqlab-meem-mid {
   right: 0 !important;
   left: auto !important;
-  width: 1em !important;
-  margin-right: -0.10em !important;
+  width: 0.9em !important;
+  margin-right: -0.06em !important;
   margin-left: 0 !important;
   text-align: center !important;
 }
+/* Cross-word (.aw-iqlab-end-host wraps single letter+tanween or نْ -> centered directly over it) */
 html body .tajweed-iqlab-meem.aw-iqlab-meem-end {
   left: 50% !important;
   right: auto !important;
-  width: 1.1em !important;
-  margin-left: -0.55em !important;
+  width: 1em !important;
+  margin-left: -0.5em !important;
   margin-right: 0 !important;
   text-align: center !important;
 }
