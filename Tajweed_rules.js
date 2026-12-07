@@ -3285,7 +3285,7 @@
             for (var a = 0; a < anchors.length; a++) {
                 var anchor = anchors[a];
                 if (!anchor || !anchor.isConnected) continue;
-                if (anchor.closest(".word-lock, .bashair-nowrap")) continue;
+                if (anchor.closest(".word-lock, .bashair-nowrap, .name-card, .names-grid, .asma-nabi-grid")) continue;
 
                 var isWasl = anchor.classList.contains("wasl-wrapper");
                 var isEndIqlab = anchor.classList.contains("aw-iqlab-meem-end");

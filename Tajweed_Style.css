@@ -7133,3 +7133,30 @@ html body .tajweed-iqlab-meem.aw-iqlab-meem-end {
   text-align: center !important;
 }
 /* === AWRAAD_MASTER_POSITION_AND_NOBREAK_V1_END === */
+
+/* === AWRAAD_NAMECARD_WRAP_GUARD_V1_START === */
+/* Allow clean word-to-word wrapping inside narrow 2/3-column Name Cards (Asma-un-Nabi & Asma-ul-Husna)
+   while keeping every single word unbroken (keep-all) and keeping full-width reading pages 100% phrase-locked */
+html body .names-grid .name-card,
+html body .asma-nabi-grid .name-card {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  white-space: normal !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  word-wrap: normal !important;
+}
+html body .names-grid .name-card .word-lock,
+html body .names-grid .name-card .tajweed-force-fix,
+html body .names-grid .name-card .aw-end-lock,
+html body .names-grid .name-card span[style*="white-space: nowrap"],
+html body .names-grid .name-card span[style*="white-space:nowrap"],
+html body .asma-nabi-grid .name-card .word-lock,
+html body .asma-nabi-grid .name-card .tajweed-force-fix,
+html body .asma-nabi-grid .name-card .aw-end-lock,
+html body .asma-nabi-grid .name-card span[style*="white-space: nowrap"],
+html body .asma-nabi-grid .name-card span[style*="white-space:nowrap"] {
+  white-space: normal !important;
+}
+/* === AWRAAD_NAMECARD_WRAP_GUARD_V1_END === */
