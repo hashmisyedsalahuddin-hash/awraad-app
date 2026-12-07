@@ -2963,27 +2963,27 @@ jobs:
             "</shape>"
           ].join("\n") + "\n", "utf8");
 
-          // 2. Smooth Top-to-Bottom Float View Animations for ViewFlipper (Fast / Normal / Slow)
+          // 2. Smooth Right-to-Left Slow-Motion Float View Animations for ViewFlipper (Fast / Normal / Slow)
           fs.mkdirSync(path.join(resDir, "anim"), { recursive: true });
           function writeFloatAnimPair(tag, durMs) {
             fs.writeFileSync(path.join(resDir, "anim", "widget_float_in_" + tag + ".xml"), [
               "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
               "<set xmlns:android=\"http://schemas.android.com/apk/res/android\" android:interpolator=\"@android:anim/accelerate_decelerate_interpolator\">",
-              "    <translate android:fromYDelta=\"-100%p\" android:toYDelta=\"0%p\" android:duration=\"" + durMs + "\" />",
-              "    <alpha android:fromAlpha=\"0.15\" android:toAlpha=\"1.0\" android:duration=\"" + durMs + "\" />",
+              "    <translate android:fromXDelta=\"100%p\" android:toXDelta=\"0%p\" android:duration=\"" + durMs + "\" />",
+              "    <alpha android:fromAlpha=\"0.20\" android:toAlpha=\"1.0\" android:duration=\"" + durMs + "\" />",
               "</set>"
             ].join("\n") + "\n", "utf8");
             fs.writeFileSync(path.join(resDir, "anim", "widget_float_out_" + tag + ".xml"), [
               "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
               "<set xmlns:android=\"http://schemas.android.com/apk/res/android\" android:interpolator=\"@android:anim/accelerate_decelerate_interpolator\">",
-              "    <translate android:fromYDelta=\"0%p\" android:toYDelta=\"100%p\" android:duration=\"" + durMs + "\" />",
-              "    <alpha android:fromAlpha=\"1.0\" android:toAlpha=\"0.15\" android:duration=\"" + durMs + "\" />",
+              "    <translate android:fromXDelta=\"0%p\" android:toXDelta=\"-100%p\" android:duration=\"" + durMs + "\" />",
+              "    <alpha android:fromAlpha=\"1.0\" android:toAlpha=\"0.20\" android:duration=\"" + durMs + "\" />",
               "</set>"
             ].join("\n") + "\n", "utf8");
           }
-          writeFloatAnimPair("fast", 950);
-          writeFloatAnimPair("normal", 1450);
-          writeFloatAnimPair("slow", 2000);
+          writeFloatAnimPair("fast", 1700);
+          writeFloatAnimPair("normal", 2500);
+          writeFloatAnimPair("slow", 3400);
 
           // 3. Widget Provider Info XML
           fs.writeFileSync(path.join(resDir, "xml", "awraad_widget_info.xml"), [
@@ -3105,9 +3105,9 @@ jobs:
             ];
           }
 
-          fs.writeFileSync(path.join(resDir, "layout", "awraad_widget_layout.xml"), makeWidgetLayoutXml(makeFlipperBody(5200, "normal")), "utf8");
-          fs.writeFileSync(path.join(resDir, "layout", "awraad_widget_layout_fast.xml"), makeWidgetLayoutXml(makeFlipperBody(3200, "fast")), "utf8");
-          fs.writeFileSync(path.join(resDir, "layout", "awraad_widget_layout_slow.xml"), makeWidgetLayoutXml(makeFlipperBody(8000, "slow")), "utf8");
+          fs.writeFileSync(path.join(resDir, "layout", "awraad_widget_layout.xml"), makeWidgetLayoutXml(makeFlipperBody(14000, "normal")), "utf8");
+          fs.writeFileSync(path.join(resDir, "layout", "awraad_widget_layout_fast.xml"), makeWidgetLayoutXml(makeFlipperBody(9500, "fast")), "utf8");
+          fs.writeFileSync(path.join(resDir, "layout", "awraad_widget_layout_slow.xml"), makeWidgetLayoutXml(makeFlipperBody(20000, "slow")), "utf8");
           fs.writeFileSync(path.join(resDir, "layout", "awraad_widget_layout_manual.xml"), makeWidgetLayoutXml([
             "    <ListView",
             "        android:id=\"@+id/widget_list_view\"",
@@ -3167,7 +3167,7 @@ jobs:
             "        android:layout_height=\"wrap_content\"",
             "        android:paddingTop=\"4dp\"",
             "        android:textColor=\"#96B8AC\"",
-            "        android:textSize=\"10sp\"",
+            "        android:textSize=\"11sp\"",
             "        android:gravity=\"center\"",
             "        android:visibility=\"gone\" />",
             "</LinearLayout>"
@@ -3526,13 +3526,14 @@ jobs:
             "        for (int i = 0; i < origCount; i++) {",
             "            Slide s = bundle.slides.get(i);",
             "            if (origCount > 1) {",
-            "                String tag = \"↓ \" + (i + 1) + \"/\" + origCount;",
+            "                String tag = (i == 0 ? \"✦ Start • ← \" : \"← \") + (i + 1) + \"/\" + origCount;",
             "                s.hint = baseHint.isEmpty() ? tag : (tag + \" • \" + baseHint);",
             "            } else {",
-            "                s.hint = baseHint;",
+            "                String tag = \"✦ Start\";",
+            "                s.hint = baseHint.isEmpty() ? tag : (tag + \" • \" + baseHint);",
             "            }",
             "        }",
-            "        // If Durood fits on 1 slide, duplicate so ViewFlipper still floats Top-to-Bottom & repeats same Durood",
+            "        // If Durood fits on 1 slide, duplicate so ViewFlipper still floats Right-to-Left in slow motion & repeats same Durood",
             "        if (origCount == 1) {",
             "            Slide first = bundle.slides.get(0);",
             "            Slide copy = new Slide();",
@@ -3767,7 +3768,7 @@ jobs:
             "                RemoteViews slideRv = AwraadWidgetService.renderSlideRemoteView(ctx, sl, bundle.effectiveArSp, bundle.effectiveUrSp, bundle.isLight, openPi);",
             "                rv.addView(R.id.widget_flipper, slideRv);",
             "            }",
-            "            int flipMs = \"fast\".equals(scrollMode) ? 3200 : (\"slow\".equals(scrollMode) ? 8000 : 5200);",
+            "            int flipMs = \"fast\".equals(scrollMode) ? 9500 : (\"slow\".equals(scrollMode) ? 20000 : 14000);",
             "            rv.setInt(R.id.widget_flipper, \"setFlipInterval\", flipMs);",
             "        }",
             "",
