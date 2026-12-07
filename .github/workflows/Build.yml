@@ -642,7 +642,7 @@ jobs:
               private static final String[] TIMER_PRESET_LABELS = new String[] { "1m", "3m", "5m", "10m", "15m" };
               private TextView timerDisplayView, timerStatusView;
               private String activeTab = "counter";
-              private boolean timerRunning = false, timerCompletedBanner = false;
+              private boolean timerRunning = false, timerCompletedBanner = false, timerIntroPlaying = false, timerWasPaused = false;
               private long timerEndTimeMs = 0L, timerCompletedAt = 0L;
               private int timerRemainingSec = 0, timerLastPresetSec = 300;
               private LinearLayout minimizedPill;
@@ -682,7 +682,7 @@ jobs:
 
               private final Handler handler = new Handler(Looper.getMainLooper());
               private MediaPlayer mediaPlayer;
-              private int allahPlaysLeft = 0;
+              private int allahPlaysLeft = 0, allahPlayToken = 0; private Runnable allahOnComplete = null;
 
               private final Runnable autoTick = new Runnable() {
                   @Override public void run() {
@@ -698,7 +698,7 @@ jobs:
                       int rem = diff > 0L ? (int) Math.ceil(diff / 1000.0) : 0;
                       if (rem != timerRemainingSec) { timerRemainingSec = rem; refreshLabels(); }
                       if (rem <= 0) {
-                          timerRunning = false; timerEndTimeMs = 0L; timerRemainingSec = 0;
+                          timerRunning = false; timerWasPaused = false; timerEndTimeMs = 0L; timerRemainingSec = 0;
                           timerCompletedAt = System.currentTimeMillis(); timerCompletedBanner = true;
                           applyThemeStyling(); refreshLabels(); persistState();
                           vibrateShort(220); playTimerAllahThreeTimes(); return;
@@ -733,7 +733,7 @@ jobs:
                   if (timerPanel != null) timerPanel.setVisibility(isT ? View.VISIBLE : View.GONE);
               }
               private void adjustTimerStep(int dir) {
-                  stopAllahAudio();
+                  timerIntroPlaying = false; timerWasPaused = false; stopAllahAudio();
                   if (timerRunning) { stopTimerTick(); timerRunning = false; timerEndTimeMs = 0L; }
                   timerCompletedBanner = false;
                   if (dir > 0) timerRemainingSec = timerRemainingSec < 30 ? 30 : (timerRemainingSec < 60 ? 60 : Math.min(59940, timerRemainingSec + 60));
@@ -742,21 +742,33 @@ jobs:
                   applyThemeStyling(); refreshLabels(); persistState();
               }
               private void toggleTimerStartPause() {
+                  if (timerIntroPlaying) { timerIntroPlaying = false; stopAllahAudio(); applyThemeStyling(); refreshLabels(); persistState(); return; }
                   stopAllahAudio(); timerCompletedBanner = false;
                   if (timerRunning) {
                       long d = timerEndTimeMs - System.currentTimeMillis();
                       timerRemainingSec = d > 0L ? (int) Math.ceil(d / 1000.0) : 0;
-                      timerRunning = false; timerEndTimeMs = 0L; stopTimerTick();
+                      timerRunning = false; timerWasPaused = (timerRemainingSec > 0); timerEndTimeMs = 0L; stopTimerTick();
+                      applyThemeStyling(); refreshLabels(); persistState();
                   } else {
                       int sec = timerRemainingSec > 0 ? timerRemainingSec : (timerLastPresetSec > 0 ? timerLastPresetSec : 60);
                       timerLastPresetSec = sec; timerRemainingSec = sec;
-                      timerEndTimeMs = System.currentTimeMillis() + (sec * 1000L);
-                      timerRunning = true; startTimerTick();
+                      if (timerWasPaused) {
+                          timerWasPaused = false; timerEndTimeMs = System.currentTimeMillis() + (sec * 1000L);
+                          timerRunning = true; startTimerTick(); applyThemeStyling(); refreshLabels(); persistState();
+                      } else {
+                          timerIntroPlaying = true; applyThemeStyling(); refreshLabels(); persistState();
+                          final int startSec = sec;
+                          playTimerAllahThreeTimes(() -> {
+                              if (!timerIntroPlaying) return;
+                              timerIntroPlaying = false; timerWasPaused = false; timerRemainingSec = startSec;
+                              timerEndTimeMs = System.currentTimeMillis() + (startSec * 1000L); timerRunning = true;
+                              startTimerTick(); applyThemeStyling(); refreshLabels(); persistState();
+                          });
+                      }
                   }
-                  applyThemeStyling(); refreshLabels(); persistState();
               }
               private void resetOverlayTimer() {
-                  stopTimerTick(); stopAllahAudio();
+                  timerIntroPlaying = false; timerWasPaused = false; stopTimerTick(); stopAllahAudio();
                   timerRunning = false; timerEndTimeMs = 0L; timerRemainingSec = 0; timerCompletedBanner = false;
                   applyThemeStyling(); refreshLabels(); persistState();
               }
@@ -765,7 +777,8 @@ jobs:
                   applyActiveTabVisibility(); applyThemeStyling(); applyScaleLayout(); refreshLabels(); persistState();
                   if (!userDragged && rootView != null) rootView.post(this::snapToDockRightCorner);
               }
-              private void playTimerAllahThreeTimes() { stopAllahAudio(); allahPlaysLeft = 3; playNextAllahShot(); }
+              private void playTimerAllahThreeTimes() { playTimerAllahThreeTimes(null); }
+              private void playTimerAllahThreeTimes(Runnable onDone) { stopAllahAudio(); allahPlaysLeft = 3; allahOnComplete = onDone; playNextAllahShot(allahPlayToken); }
 
               @Override
               public IBinder onBind(Intent intent) {
@@ -882,8 +895,8 @@ jobs:
                           if (intent.hasExtra("timerLastPresetSec")) { int lp = intent.getIntExtra("timerLastPresetSec", timerLastPresetSec); if (lp > 0) timerLastPresetSec = lp; }
                           if (intent.hasExtra("timerRunning") || intent.hasExtra("timerRemainingSec")) {
                               boolean iR = intent.getBooleanExtra("timerRunning", false); long iE = intent.getLongExtra("timerEndTimeMs", 0L); int iRem = Math.max(0, intent.getIntExtra("timerRemainingSec", 0));
-                              timerCompletedBanner = false;
-                              if (iR && iE > System.currentTimeMillis()) { timerRunning = true; timerEndTimeMs = iE; timerRemainingSec = Math.max(1, (int) Math.ceil((iE - System.currentTimeMillis()) / 1000.0)); }
+                              timerCompletedBanner = false; timerIntroPlaying = false;
+                              if (iR && iE > System.currentTimeMillis()) { timerWasPaused = false; timerRunning = true; timerEndTimeMs = iE; timerRemainingSec = Math.max(1, (int) Math.ceil((iE - System.currentTimeMillis()) / 1000.0)); }
                               else { timerRunning = false; timerEndTimeMs = 0L; timerRemainingSec = iR ? 0 : iRem; }
                           }
                       }
@@ -1218,7 +1231,7 @@ jobs:
                   timerPresetRow = new LinearLayout(this); timerPresetRow.setOrientation(LinearLayout.HORIZONTAL); timerPresetRow.setGravity(Gravity.CENTER);
                   for (int i = 0; i < TIMER_PRESET_SECS.length; i++) {
                       final int pSec = TIMER_PRESET_SECS[i]; Button pb = makeActionBtn(TIMER_PRESET_LABELS[i]);
-                      pb.setOnClickListener(v -> { stopTimerTick(); stopAllahAudio(); timerRunning = false; timerEndTimeMs = 0L; timerRemainingSec = pSec; timerLastPresetSec = pSec; timerCompletedBanner = false; applyThemeStyling(); refreshLabels(); persistState(); });
+                      pb.setOnClickListener(v -> { timerIntroPlaying = false; timerWasPaused = false; stopTimerTick(); stopAllahAudio(); timerRunning = false; timerEndTimeMs = 0L; timerRemainingSec = pSec; timerLastPresetSec = pSec; timerCompletedBanner = false; applyThemeStyling(); refreshLabels(); persistState(); });
                       timerPresetBtns[i] = pb; timerPresetRow.addView(pb);
                   }
                   timerPanel.addView(timerPresetRow);
@@ -1632,8 +1645,8 @@ jobs:
                   if (targetSubView != null) targetSubView.setText("Target: " + target);
                   if (autoToggleBtn != null) autoToggleBtn.setText(autoRunning ? "Pause" : "Auto");
                   if (timerDisplayView != null) timerDisplayView.setText(tStr);
-                  if (timerStartBtn != null) timerStartBtn.setText(timerRunning ? "Pause" : (timerRemainingSec > 0 ? "Resume" : "Start"));
-                  if (timerStatusView != null) timerStatusView.setText(timerCompletedBanner ? "Done • 3x Allah audio" : (timerRunning ? "Running over apps" : (timerRemainingSec > 0 ? "Paused • Tap Resume" : "3x Allah audio on finish")));
+                  if (timerStartBtn != null) timerStartBtn.setText(timerIntroPlaying ? "Stop" : (timerRunning ? "Pause" : (timerWasPaused && timerRemainingSec > 0 ? "Resume" : "Start")));
+                  if (timerStatusView != null) timerStatusView.setText(timerCompletedBanner ? "Done • 3x Allah audio" : (timerIntroPlaying ? "Starting • 3x Allah audio" : (timerRunning ? "Running over apps" : (timerWasPaused && timerRemainingSec > 0 ? "Paused • Tap Resume" : "3x Allah audio start & end"))));
                   if (miniPillText != null) miniPillText.setText((timerRunning || timerRemainingSec > 0) ? (count + "/" + target + " • ⏱" + tStr) : (count + " / " + target));
                   if (ringView != null) ringView.invalidate();
               }
@@ -1690,28 +1703,19 @@ jobs:
               }
 
               private void stopAllahAudio() {
-                  allahPlaysLeft = 0;
+                  allahPlayToken++; allahPlaysLeft = 0; allahOnComplete = null;
                   if (mediaPlayer != null) {
-                      try {
-                          if (mediaPlayer.isPlaying()) mediaPlayer.stop();
-                          mediaPlayer.release();
-                      } catch (Exception ignored) {}
+                      try { if (mediaPlayer.isPlaying()) mediaPlayer.stop(); mediaPlayer.release(); } catch (Exception ignored) {}
                       mediaPlayer = null;
                   }
               }
-
               private void playAllahTimes(int times) {
                   if (!soundEnabled) return;
-                  stopAllahAudio();
-                  allahPlaysLeft = Math.max(1, times);
-                  playNextAllahShot();
+                  stopAllahAudio(); allahPlaysLeft = Math.max(1, times); playNextAllahShot(allahPlayToken);
               }
-
-              private void playNextAllahShot() {
-                  if (allahPlaysLeft <= 0) {
-                      stopAllahAudio();
-                      return;
-                  }
+              private void playNextAllahShot(final int token) {
+                  if (token != allahPlayToken) return;
+                  if (allahPlaysLeft <= 0) { Runnable cb = allahOnComplete; allahOnComplete = null; stopAllahAudio(); if (cb != null) cb.run(); return; }
                   allahPlaysLeft--;
                   try {
                       AssetFileDescriptor afd = getAssets().openFd("public/allah.mp3");
@@ -1720,16 +1724,13 @@ jobs:
                       afd.close();
                       mediaPlayer.setOnCompletionListener(mp -> {
                           try { mp.release(); } catch (Exception ignored) {}
-                          mediaPlayer = null;
-                          if (allahPlaysLeft > 0) {
-                              handler.postDelayed(this::playNextAllahShot, 220);
-                          }
+                          if (mediaPlayer == mp) mediaPlayer = null;
+                          if (token != allahPlayToken) return;
+                          if (allahPlaysLeft > 0) handler.postDelayed(() -> playNextAllahShot(token), 220);
+                          else { Runnable cb = allahOnComplete; allahOnComplete = null; if (cb != null) cb.run(); }
                       });
-                      mediaPlayer.prepare();
-                      mediaPlayer.start();
-                  } catch (Exception ignored) {
-                      stopAllahAudio();
-                  }
+                      mediaPlayer.prepare(); mediaPlayer.start();
+                  } catch (Exception ignored) { Runnable cb = allahOnComplete; stopAllahAudio(); if (cb != null) cb.run(); }
               }
 
               private void incrementCounter(boolean isManual) {
