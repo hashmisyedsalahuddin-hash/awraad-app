@@ -10594,7 +10594,7 @@
     // -----------------------------------------
     const SCROLL_BTN_KEY = 'app_scroll_btn_enabled';
     const AUTOSCROLL_SPEED_V2_KEY = 'app_autoscroll_speed_v2';
-    const SCROLL_SPEED_STEPS = [0.1, 0.25, 0.5, 0.75, 1, 2, 3, 5, 10];
+    const SCROLL_SPEED_STEPS = [0.5, 0.75, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10];
     const DEFAULT_SCROLL_SPEED = 1;
 
     function normalizeScrollSpeed(val) {

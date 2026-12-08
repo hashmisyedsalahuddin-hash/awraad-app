@@ -4,7 +4,7 @@
   if (window.__AWRAAD_UNAV_INIT__) return;
   window.__AWRAAD_UNAV_INIT__ = true;
 
-  var SPEEDS = [0.1, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 2.5, 3.0];
+  var SPEEDS = [0.5, 0.75, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10];
   var BASE_PX_PER_SEC = 55;
   var STORAGE_SPEED = "awraad_scroll_speed";
   var STORAGE_LAST = "awraad_continue_reading";
@@ -146,7 +146,7 @@
     presets.appendChild(presetsLabel);
 
     var presetButtons = [];
-    [3.0, 2.0, 1.5, 1.0, 0.5, 0.25, 0.1].forEach(function (val) {
+    [0.5, 0.75, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10].forEach(function (val) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "unav-preset-btn";
