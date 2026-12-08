@@ -12999,36 +12999,76 @@
 
 // === AWRAAD_QASEEDA_STICKY_SYNC_V1_START ===
 (function(){
+  var stickyObserver=null;
+
   function getTopNavBottom(){
     var nav=document.getElementById('injected-app-navbar')||document.querySelector('.app-navbar');
-    if(!nav) return 56;
+    if(!nav) return 54;
     var nr=nav.getBoundingClientRect();
     if(nr.height>10 && nr.bottom<220) return Math.ceil(nr.bottom);
-    return 56;
+    return 54;
+  }
+
+  function getStickyChorusHeight(){
+    var ch=document.getElementById('burdaStickyChorus');
+    if(!ch) return 0;
+    var r=ch.getBoundingClientRect();
+    return (r && r.height>10 && r.height<320) ? Math.ceil(r.height) : 0;
+  }
+
+  function getFaslScrollOffset(){
+    return getTopNavBottom() + getStickyChorusHeight() + 12;
+  }
+
+  function setupStickySentinel(navB){
+    var ch=document.getElementById('burdaStickyChorus');
+    if(!ch || !ch.parentNode) return;
+    var sentinel=document.getElementById('burdaStickySentinel');
+    if(!sentinel){
+      sentinel=document.createElement('div');
+      sentinel.id='burdaStickySentinel';
+      sentinel.setAttribute('aria-hidden','true');
+      ch.parentNode.insertBefore(sentinel, ch);
+    }
+    if(stickyObserver){ try{ stickyObserver.disconnect(); }catch(e){} stickyObserver=null; }
+    if(typeof IntersectionObserver!=='undefined'){
+      stickyObserver=new IntersectionObserver(function(entries){
+        if(!entries || !entries.length) return;
+        var entry=entries[0];
+        var stuck=!entry.isIntersecting && entry.boundingClientRect.top <= (navB + 4);
+        ch.classList.toggle('aw-chorus-stuck', stuck);
+      }, { rootMargin: '-' + navB + 'px 0px 0px 0px', threshold: [0, 1] });
+      stickyObserver.observe(sentinel);
+    }
   }
 
   function syncNavOffset(){
     var r=document.documentElement;
+    if(document.body && document.body.classList.contains('qaseeda-burda-page')){
+      r.classList.add('qaseeda-burda-html');
+    }
     r.style.removeProperty('--aw-qaseeda-uniform-fs');
     r.style.removeProperty('--aw-qaseeda-dock-h');
     var navB=getTopNavBottom();
+    var chH=getStickyChorusHeight();
     r.style.setProperty('--aw-qaseeda-nav-h', navB+'px');
-    r.style.setProperty('--aw-qaseeda-scroll-offset', (navB+14)+'px');
+    r.style.setProperty('--aw-qaseeda-scroll-offset', (navB + chH + 14)+'px');
+    setupStickySentinel(navB);
   }
 
   function scrollToQaseedaFasl(targetEl, pillEl){
     if(!targetEl) return;
     syncNavOffset();
-    var offset=getTopNavBottom()+12;
+    var offset=getFaslScrollOffset();
     var curY=window.pageYOffset||document.documentElement.scrollTop||0;
     var destY=Math.max(0, curY + targetEl.getBoundingClientRect().top - offset);
     try{ window.scrollTo({ top: destY, behavior: 'smooth' }); }
     catch(e){ window.scrollTo(0, destY); }
 
     setTimeout(function(){
-      var off2=getTopNavBottom()+12;
+      var off2=getFaslScrollOffset();
       var rect2=targetEl.getBoundingClientRect();
-      if(Math.abs(rect2.top - off2) > 22){
+      if(Math.abs(rect2.top - off2) > 20){
         var y2=Math.max(0, (window.pageYOffset||document.documentElement.scrollTop||0) + rect2.top - off2);
         window.scrollTo(0, y2);
       }
@@ -13066,13 +13106,14 @@
     if(!document.body||!document.body.classList.contains('qaseeda-page')) return;
     wireFaslPillLinks();
     syncNavOffset();
+    setTimeout(syncNavOffset, 300);
     if(window.location.hash && /^#(fasl-d+|burda-khatima)$/.test(window.location.hash)){
       var hashId=window.location.hash.slice(1);
       setTimeout(function(){
         var el=document.getElementById(hashId);
         var pill=document.querySelector('.qaseeda-fasl-nav a[href="#'+hashId+'"]');
         if(el) scrollToQaseedaFasl(el, pill);
-      }, 320);
+      }, 360);
     }
   }
 
