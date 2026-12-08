@@ -4857,6 +4857,10 @@
             body.classList.remove('custom-arabic-font-active');
             root.classList.remove('custom-arabic-font-active');
         }
+        /* AW_SYNC_ARABIC_MARKS_HOOK_V1 */
+        if (typeof window.awSyncArabicMarkOffsets === 'function') {
+            window.awSyncArabicMarkOffsets(savedArabicFont);
+        }
 
         URDU_STYLE_CLASSES.forEach((cls) => {
             body.classList.remove(cls);
@@ -13080,3 +13084,155 @@
   window.addEventListener('load',syncNavOffset);
 })();
 // === AWRAAD_QASEEDA_STICKY_SYNC_V1_END ===
+
+// === AW_FONT_LOCKED_MARKS_ENGINE_V1_START ===
+(function () {
+  'use strict';
+  if (window.__AW_FONT_LOCKED_MARKS_ENGINE_V1__) return;
+  window.__AW_FONT_LOCKED_MARKS_ENGINE_V1__ = true;
+
+  var BASE_FONT = "'Amiri', serif";
+  var BASE_IQLAB_TOP_EM = 0.20;
+  var BASE_QUTNI_BOTTOM_EM = 0.04;
+  var CACHE_KEY = 'aw_font_mark_offsets_v1';
+  var syncSeq = 0;
+
+  function readCache() {
+    try { return JSON.parse(localStorage.getItem(CACHE_KEY) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+
+  function writeCache(map) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+
+  function applyVars(iqlabTop, qutniBottom) {
+    var root = document.documentElement;
+    if (!root) return;
+    root.style.setProperty('--aw-iqlab-top', iqlabTop);
+    root.style.setProperty('--aw-qutni-bottom', qutniBottom);
+  }
+
+  function primaryFamilyName(fontStack) {
+    var raw = String(fontStack || '').split(',')[0].trim();
+    return raw.replace(/^['"]|['"]$/g, '');
+  }
+
+  function measureInlineBoxEm(fontStack) {
+    if (!document.body) return null;
+    var wrap = document.createElement('div');
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.style.cssText =
+      'position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none;' +
+      'font-size:100px;line-height:3;font-weight:700;font-style:normal;' +
+      'direction:rtl;white-space:nowrap;margin:0;padding:0;border:0;';
+
+    var host = document.createElement('span');
+    host.style.cssText = 'display:inline;position:relative;margin:0;padding:0;border:0;font-family:' + fontStack + ';';
+    host.appendChild(document.createTextNode('\u0646\u064D'));
+
+    // 0x0 overflow:hidden inline-block aligns its bottom edge to exact typographic baseline (CSS 2.1 10.8.1)
+    var base = document.createElement('span');
+    base.style.cssText =
+      'display:inline-block;width:0;height:0;font-size:0;line-height:0;' +
+      'vertical-align:baseline;overflow:hidden;margin:0;padding:0;border:0;';
+    host.appendChild(base);
+    wrap.appendChild(host);
+    document.body.appendChild(wrap);
+
+    var hRect = host.getBoundingClientRect();
+    var bRect = base.getBoundingClientRect();
+    document.body.removeChild(wrap);
+
+    if (!hRect || hRect.height <= 20) return null;
+    var baseY = bRect.bottom;
+    var ascentEm = (baseY - hRect.top) / 100;
+    var descentEm = (hRect.bottom - baseY) / 100;
+    if (!isFinite(ascentEm) || !isFinite(descentEm) || ascentEm < 0.4 || ascentEm > 4.5 || descentEm < 0.05 || descentEm > 3.5) {
+      return null;
+    }
+    return { ascent: ascentEm, descent: descentEm };
+  }
+
+  function computeAndApply(fontStack, seqId) {
+    if (seqId !== syncSeq || !document.body) return;
+    var amiriM = measureInlineBoxEm(BASE_FONT);
+    var curM = measureInlineBoxEm(fontStack);
+    if (!amiriM || !curM) return;
+
+    var deltaAsc = curM.ascent - amiriM.ascent;
+    var deltaDesc = curM.descent - amiriM.descent;
+    var iqlabTop = (BASE_IQLAB_TOP_EM + deltaAsc).toFixed(3) + 'em';
+    var qutniBottom = (BASE_QUTNI_BOTTOM_EM + deltaDesc).toFixed(3) + 'em';
+
+    applyVars(iqlabTop, qutniBottom);
+    var cache = readCache();
+    cache[fontStack] = { iqlabTop: iqlabTop, qutniBottom: qutniBottom };
+    writeCache(cache);
+  }
+
+  window.awSyncArabicMarkOffsets = function (fontStack) {
+    var seqId = ++syncSeq;
+    var active = fontStack;
+    if (!active) {
+      try {
+        active = localStorage.getItem('app_arabic_font') || localStorage.getItem('app_content_font') || '';
+      } catch (e) { active = ''; }
+    }
+    if (!active || active === 'default' || active === BASE_FONT) {
+      applyVars(BASE_IQLAB_TOP_EM.toFixed(2) + 'em', BASE_QUTNI_BOTTOM_EM.toFixed(2) + 'em');
+      return;
+    }
+
+    // 1. Instant apply from cache if available
+    var cache = readCache();
+    if (cache[active] && cache[active].iqlabTop && cache[active].qutniBottom) {
+      applyVars(cache[active].iqlabTop, cache[active].qutniBottom);
+    }
+
+    // 2. Ensure both Amiri and selected Arabic font are loaded, then lock exact baseline delta
+    var fam = primaryFamilyName(active);
+    var loadPromises = [];
+    if (document.fonts && typeof document.fonts.load === 'function') {
+      loadPromises.push(document.fonts.load('700 48px "Amiri"', '\u0646\u064D').catch(function () {}));
+      if (fam) {
+        loadPromises.push(document.fonts.load('400 48px "' + fam + '"', '\u0646\u064D').catch(function () {}));
+        loadPromises.push(document.fonts.load('700 48px "' + fam + '"', '\u0646\u064D').catch(function () {}));
+      }
+    }
+
+    var runMeasure = function () {
+      requestAnimationFrame(function () {
+        computeAndApply(active, seqId);
+      });
+    };
+
+    if (loadPromises.length) {
+      Promise.race([
+        Promise.all(loadPromises),
+        new Promise(function (res) { setTimeout(res, 700); })
+      ]).then(runMeasure);
+    } else {
+      runMeasure();
+    }
+  };
+
+  function bootMarkSync() {
+    window.awSyncArabicMarkOffsets();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        window.awSyncArabicMarkOffsets();
+      }).catch(function () {});
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootMarkSync);
+  } else {
+    bootMarkSync();
+  }
+  window.addEventListener('load', function () {
+    setTimeout(function () { window.awSyncArabicMarkOffsets(); }, 120);
+  });
+})();
+// === AW_FONT_LOCKED_MARKS_ENGINE_V1_END ===

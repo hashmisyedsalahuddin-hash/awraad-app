@@ -4484,7 +4484,7 @@ html body.awraad-modern-ui .wasl-wrapper .noon-qutni,
 html body .dua-entry.bashair-text .noon-qutni,
 html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
   position: absolute !important;
-  bottom: 0.04em !important;
+  bottom: var(--aw-qutni-bottom, 0.04em) !important;
   top: auto !important;
   left: 50% !important;
   width: 1.3em !important;
@@ -4506,7 +4506,7 @@ html body .aw-iqlab-end-host {
 html body .tajweed-iqlab-meem {
   position: absolute !important;
   display: inline !important;
-  top: 0.20em !important;
+  top: var(--aw-iqlab-top, 0.20em) !important;
   bottom: auto !important;
   font-size: 0.78em !important;
   line-height: 1 !important;
@@ -4673,3 +4673,24 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   }
 }
 /* === AW_ANDROID_TRANSPARENT_NAVBAR_V1_END === */
+
+/* === AW_FONT_LOCKED_MARKS_CSS_V1_START === */
+@media screen {
+  /* Lock Rub-el-Hizb + Waqf stack metrics across all Arabic font switches */
+  html body .rub-hizb-stack,
+  html body.awraad-modern-ui .rub-hizb-stack,
+  html.custom-arabic-font-active body .rub-hizb-stack {
+    font-family: 'Scheherazade New', 'Noto Naskh Arabic', 'Amiri', serif !important;
+  }
+  /* Guarantee baseline-compensated offsets apply in every theme & font mode */
+  html body .tajweed-iqlab-meem {
+    top: var(--aw-iqlab-top, 0.20em) !important;
+  }
+  html body .wasl-wrapper .noon-qutni,
+  html body.awraad-modern-ui .wasl-wrapper .noon-qutni,
+  html body .dua-entry.bashair-text .noon-qutni,
+  html body.awraad-modern-ui .dua-entry.bashair-text .noon-qutni {
+    bottom: var(--aw-qutni-bottom, 0.04em) !important;
+  }
+}
+/* === AW_FONT_LOCKED_MARKS_CSS_V1_END === */

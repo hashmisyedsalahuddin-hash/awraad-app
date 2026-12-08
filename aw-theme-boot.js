@@ -298,3 +298,24 @@
   } catch (e) {}
 })();
 /* === AW_ANDROID_NAV_INSET_BOOT_V1_END === */
+
+/* === AW_FONT_LOCKED_MARKS_BOOT_V1_START === */
+(function () {
+  try {
+    var ls = window.localStorage;
+    if (!ls) return;
+    var arFont = ls.getItem('app_arabic_font') || ls.getItem('app_content_font') || '';
+    if (!arFont || arFont === 'default' || arFont === "'Amiri', serif") {
+      document.documentElement.style.setProperty('--aw-iqlab-top', '0.20em');
+      document.documentElement.style.setProperty('--aw-qutni-bottom', '0.04em');
+      return;
+    }
+    var cache = JSON.parse(ls.getItem('aw_font_mark_offsets_v1') || '{}');
+    var rec = cache && cache[arFont];
+    if (rec && typeof rec.iqlabTop === 'string' && typeof rec.qutniBottom === 'string') {
+      document.documentElement.style.setProperty('--aw-iqlab-top', rec.iqlabTop);
+      document.documentElement.style.setProperty('--aw-qutni-bottom', rec.qutniBottom);
+    }
+  } catch (e) {}
+})();
+/* === AW_FONT_LOCKED_MARKS_BOOT_V1_END === */
