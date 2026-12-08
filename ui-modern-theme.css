@@ -4588,7 +4588,7 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
 /* === AW_QASEEDA_AND_SETTINGS_PERF_V1_START === */
 @media screen {
   /* -------------------------------------------------------------------------
-     A. QASEEDA UNBROKEN ARABIC WORDS (ALL SCREENS, BROWSERS, FONTS, SIZES, OS)
+     A. QASEEDA UNBROKEN ARABIC WORDS (NATIVE OS/FONT SHAPING PRESERVED)
      ------------------------------------------------------------------------- */
   html.aw-page-qaseeda .continuous-inner .dua-entry,
   html.aw-page-qaseeda .continuous-inner .section-heading,
@@ -4610,35 +4610,34 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
     hyphens: none !important;
     -webkit-hyphens: none !important;
     text-justify: inter-word !important;
+    font-feature-settings: normal !important;
+    font-variant-ligatures: normal !important;
     font-kerning: normal !important;
-    font-variant-ligatures: common-ligatures contextual !important;
-    font-feature-settings: "ccmp" 1, "locl" 1, "isol" 1, "init" 1, "medi" 1, "fina" 1, "rlig" 1, "liga" 1, "calt" 1, "kern" 1, "mark" 1, "mkmk" 1 !important;
-    text-rendering: optimizeLegibility !important;
   }
 
-  /* Every complete Arabic word stays 100% atomic — NEVER breaks mid-word on any OS/font */
+  /* Keep every Arabic word on a single line without breaking native shaping */
   html.aw-page-qaseeda .aw-q-word {
-    display: inline-block !important;
+    display: inline !important;
     white-space: nowrap !important;
-    word-break: keep-all !important;
+    word-break: normal !important;
     overflow-wrap: normal !important;
     word-wrap: normal !important;
     hyphens: none !important;
     -webkit-hyphens: none !important;
     letter-spacing: 0 !important;
-    font-kerning: normal !important;
-    font-variant-ligatures: common-ligatures contextual !important;
-    font-feature-settings: "ccmp" 1, "locl" 1, "isol" 1, "init" 1, "medi" 1, "fina" 1, "rlig" 1, "liga" 1, "calt" 1, "kern" 1, "mark" 1, "mkmk" 1 !important;
-    vertical-align: baseline !important;
+    font-feature-settings: normal !important;
+    font-variant-ligatures: normal !important;
   }
 
-  /* Keep any inner Tajweed / Sacred spans inside a word strictly inline with zero shaping break */
+  /* Keep inner Tajweed / Sacred spans strictly inline with native shaping */
   html.aw-page-qaseeda .aw-q-word span {
     display: inline !important;
     padding: 0 !important;
     margin: 0 !important;
     border: 0 !important;
     letter-spacing: 0 !important;
+    font-feature-settings: normal !important;
+    font-variant-ligatures: normal !important;
     font-family: inherit !important;
     font-size: inherit !important;
     font-weight: inherit !important;
@@ -4688,7 +4687,6 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
     contain: layout style !important;
   }
 
-  /* Freeze expensive transitions/animations on the background page while Settings is open */
   html.aw-settings-open .continuous-frame,
   html.aw-settings-open .continuous-frame *,
   html.aw-settings-open .awraad-bg-layer,
@@ -4700,7 +4698,6 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
     animation: none !important;
   }
 
-  /* Isolate reading card layout recalculation during font/size/theme changes */
   body.awraad-modern-ui .continuous-inner .dua-entry,
   body.awraad-modern-ui .continuous-inner .malfooz-card,
   body.awraad-modern-ui .continuous-inner .sher-box {
