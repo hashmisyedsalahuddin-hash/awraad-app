@@ -1,4 +1,4 @@
-const CACHE_NAME = "awraad-live-v282";
+const CACHE_NAME = "awraad-live-v283";
 const CORE_ASSETS = [
   "./",
   "./Asma_Un_Nabi.html",
@@ -12,6 +12,8 @@ const CORE_ASSETS = [
   "./Malfoozaat_e_Bahrul_Irfan.html",
   "./Monday_Hizb1.html",
   "./Monday_Hizb8.html",
+  "./Qaseeda_e_Burda.html",
+  "./Qaseeda_e_Ghousia.html",
   "./Saturday_Hizb_Locked.html",
   "./Shajara_e_Alaviyya.html",
   "./Sunday_Hizb_Locked.html",

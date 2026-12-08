@@ -2692,6 +2692,16 @@
                     <a href="${shajaraBase}#haftawari" class="drawer-close-on-click">Haftwaar</a>
                 </div>
 
+                <button type="button" class="drawer-submenu-toggle" data-target="submenu-qaseeda">
+                    <span class="drawer-item-icon">${I.book}</span>
+                    <span class="drawer-item-label">Qaseeda</span>
+                    <span class="drawer-chevron">${I.chevronDown}</span>
+                </button>
+                <div id="submenu-qaseeda" class="drawer-submenu">
+                    <a href="./Qaseeda_e_Burda.html" class="drawer-close-on-click">Qaseeda e Burda Shareef</a>
+                    <a href="./Qaseeda_e_Ghousia.html" class="drawer-close-on-click">Qaseeda e Ghousia</a>
+                </div>
+
                 <hr class="drawer-divider">
                 <div class="drawer-group-label">Majalis &amp; Tools</div>
 
