@@ -4562,12 +4562,9 @@ html body .asma-nabi-grid .name-card span[style*="white-space:nowrap"] {
 /* === AWRAAD_NAMECARD_WRAP_GUARD_V1_END === */
 
 /* === AWRAAD_QASEEDA_STYLE_V1_START === */
-html body.qaseeda-burda-page #burdaChorusDock.qaseeda-chorus-dock { position: fixed !important; top: var(--aw-qaseeda-nav-h, 52px) !important; left: 0 !important; right: 0 !important; width: 100% !important; z-index: 45 !important; box-sizing: border-box !important; margin: 0 !important; padding: 6px 12px 8px 12px !important; background-color: var(--aw-qaseeda-dock-bg, #eef4f0) !important; border-bottom: 2px solid rgba(197,155,39,0.55) !important; box-shadow: 0 4px 14px rgba(15,42,34,0.22) !important; transform: translateZ(0); }
-html body.qaseeda-burda-page.dark-mode #burdaChorusDock.qaseeda-chorus-dock { background-color: var(--aw-qaseeda-dock-bg, #071b2e) !important; border-bottom: 2px solid rgba(212,175,55,0.5) !important; box-shadow: 0 5px 16px rgba(0,0,0,0.55) !important; }
-html body.qaseeda-burda-page #burdaStickyChorus.qaseeda-sticky-chorus { position: static !important; display: block !important; width: 100% !important; max-width: 780px !important; margin: 0 auto !important; padding: 6px 14px !important; box-sizing: border-box !important; overflow: hidden !important; border: 2px solid #c59b27 !important; border-radius: 12px !important; background: linear-gradient(135deg, #f3faf6 0%, #e4f2ea 100%) !important; box-shadow: none !important; text-align: center !important; }
+/* Mawlaya Salli chorus in normal document flow (zero fixed docking) */
+html body.qaseeda-burda-page #burdaStickyChorus.qaseeda-sticky-chorus { position: static !important; display: block !important; width: 100% !important; max-width: 100% !important; margin: 0 0 12px 0 !important; padding: 10px 14px !important; box-sizing: border-box !important; overflow: hidden !important; border: 2px solid #c59b27 !important; border-radius: 16px !important; background: linear-gradient(135deg, #f3faf6 0%, #e4f2ea 100%) !important; text-align: center !important; }
 html body.qaseeda-burda-page.dark-mode #burdaStickyChorus.qaseeda-sticky-chorus { border-color: #d4af37 !important; background: linear-gradient(135deg, #0d2b24 0%, #102642 100%) !important; }
-html body.qaseeda-burda-page .continuous-frame { margin-top: var(--aw-qaseeda-dock-h, 108px) !important; }
-@media print { html body.qaseeda-burda-page #burdaChorusDock.qaseeda-chorus-dock { position: static !important; box-shadow: none !important; } html body.qaseeda-burda-page .continuous-frame { margin-top: 0 !important; } }
 
 /* Fasl Pills Navigation */
 .qaseeda-fasl-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 18px; position: relative; z-index: 2; }
@@ -4584,25 +4581,22 @@ body.dark-mode .qaseeda-fasl-pill.aw-fasl-active { background: rgba(242,211,132,
 }
 html body.qaseeda-page .section-heading.aw-fasl-target-flash { animation: awFaslHeadingFlash 0.9s ease-out 1 !important; }
 
-/* Headings & Couplets: natural word spacing (zero stretched justify gaps) + unbroken Arabic words */
-html body.qaseeda-page .section-heading { scroll-margin-top: var(--aw-qaseeda-scroll-offset, 175px) !important; box-sizing: border-box !important; max-width: 100% !important; white-space: normal !important; word-break: keep-all !important; overflow-wrap: normal !important; word-wrap: normal !important; hyphens: none !important; -webkit-hyphens: none !important; line-break: strict !important; letter-spacing: 0 !important; word-spacing: 0.08em !important; font-feature-settings: normal !important; font-variant-ligatures: normal !important; padding-left: 14px !important; padding-right: 14px !important; }
+/* Headings & Couplets: exact same Arabic font size as all other sections (26px default / Settings slider) + unbroken words */
+html body.qaseeda-page .section-heading { scroll-margin-top: var(--aw-qaseeda-scroll-offset, 72px) !important; box-sizing: border-box !important; max-width: 100% !important; white-space: normal !important; word-break: keep-all !important; overflow-wrap: normal !important; word-wrap: normal !important; hyphens: none !important; -webkit-hyphens: none !important; line-break: strict !important; letter-spacing: 0 !important; word-spacing: 0.08em !important; font-feature-settings: normal !important; font-variant-ligatures: normal !important; padding-left: 14px !important; padding-right: 14px !important; }
 
 html body.qaseeda-page .continuous-inner .dua-entry.qaseeda-bayt-card { display: block !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; padding: 10px 14px !important; margin: 0 0 12px 0 !important; overflow: hidden !important; direction: rtl !important; text-align: center !important; word-spacing: 0.08em !important; contain: layout style; }
 
 html body.qaseeda-page .continuous-inner .dua-entry.qaseeda-bayt-card .ruled-text.qaseeda-misra,
 html.custom-arabic-size-active body.qaseeda-page .continuous-inner .dua-entry.qaseeda-bayt-card .ruled-text.qaseeda-misra,
 html body.qaseeda-page #burdaStickyChorus.qaseeda-sticky-chorus .ruled-text.qaseeda-misra,
-html.custom-arabic-size-active body.qaseeda-page #burdaStickyChorus.qaseeda-sticky-chorus .ruled-text.qaseeda-misra { display: block !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; font-size: var(--aw-qaseeda-uniform-fs, clamp(15px, 4.4vw, 22px)) !important; direction: rtl !important; text-align: center !important; text-align-last: center !important; text-justify: auto !important; word-spacing: 0.08em !important; white-space: normal !important; word-break: keep-all !important; overflow-wrap: normal !important; word-wrap: normal !important; hyphens: none !important; -webkit-hyphens: none !important; -moz-hyphens: none !important; -ms-hyphens: none !important; line-break: strict !important; letter-spacing: 0 !important; font-feature-settings: normal !important; font-variant-ligatures: normal !important; font-kerning: normal !important; background: transparent !important; background-image: none !important; box-shadow: none !important; text-decoration: none !important; border: none !important; line-height: 2.0 !important; margin: 0 !important; padding: 3px 0 9px 0 !important; }
+html.custom-arabic-size-active body.qaseeda-page #burdaStickyChorus.qaseeda-sticky-chorus .ruled-text.qaseeda-misra { display: block !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; font-size: var(--user-arabic-size, 26px) !important; direction: rtl !important; text-align: center !important; text-align-last: center !important; text-justify: auto !important; word-spacing: 0.08em !important; white-space: normal !important; word-break: keep-all !important; overflow-wrap: normal !important; word-wrap: normal !important; hyphens: none !important; -webkit-hyphens: none !important; -moz-hyphens: none !important; -ms-hyphens: none !important; line-break: strict !important; letter-spacing: 0 !important; font-feature-settings: normal !important; font-variant-ligatures: normal !important; font-kerning: normal !important; background: transparent !important; background-image: none !important; box-shadow: none !important; text-decoration: none !important; border: none !important; line-height: var(--user-line-height, 2.3) !important; margin: 0 !important; padding: 3px 0 9px 0 !important; }
 
 html body.qaseeda-page .qaseeda-misra span:not(.noon-qutni):not(.tajweed-iqlab-meem):not(.ayat-sym) { display: inline !important; padding: 0 !important; margin: 0 !important; border: 0 !important; letter-spacing: 0 !important; word-spacing: inherit !important; font-feature-settings: normal !important; font-variant-ligatures: normal !important; font-family: inherit !important; font-size: inherit !important; font-weight: inherit !important; font-style: inherit !important; line-height: inherit !important; unicode-bidi: normal !important; word-break: keep-all !important; overflow-wrap: normal !important; }
 
-html body.qaseeda-page #burdaStickyChorus.qaseeda-sticky-chorus .ruled-text.qaseeda-misra { line-height: 1.85 !important; padding: 2px 0 6px 0 !important; }
 html body.qaseeda-page .qaseeda-misra::before, html body.qaseeda-page .qaseeda-misra::after { content: none !important; display: none !important; }
 html body.qaseeda-page .qaseeda-bayt-card .qaseeda-misra:first-child:not(:last-child), html body.qaseeda-page #burdaStickyChorus .qaseeda-misra:first-child:not(:last-child) { border-bottom: 1.5px solid rgba(156,177,201,0.55) !important; }
 html body.qaseeda-page.dark-mode .qaseeda-bayt-card .qaseeda-misra:first-child:not(:last-child), html body.qaseeda-page.dark-mode #burdaStickyChorus .qaseeda-misra:first-child:not(:last-child) { border-bottom: 1.5px solid rgba(212,175,55,0.38) !important; }
-html body.qaseeda-page .qaseeda-bayt-card .qaseeda-misra:last-child { border-bottom: none !important; padding: 9px 0 3px 0 !important; }
-html body.qaseeda-page #burdaStickyChorus .qaseeda-misra:last-child { border-bottom: none !important; padding: 6px 0 2px 0 !important; }
-html body.qaseeda-page.aw-qaseeda-measuring-all .continuous-inner .dua-entry.qaseeda-bayt-card .ruled-text.qaseeda-misra, html body.qaseeda-page.aw-qaseeda-measuring-all #burdaStickyChorus.qaseeda-sticky-chorus .ruled-text.qaseeda-misra { font-size: 24px !important; white-space: nowrap !important; text-align: right !important; text-align-last: right !important; word-spacing: 0.08em !important; }
+html body.qaseeda-page .qaseeda-bayt-card .qaseeda-misra:last-child, html body.qaseeda-page #burdaStickyChorus .qaseeda-misra:last-child { border-bottom: none !important; padding: 9px 0 3px 0 !important; }
 .qaseeda-ref-note { text-align: center; margin: 16px 0; font-size: 0.85em; color: #b71c1c; font-family: 'Amiri', serif; }
 body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
 /* === AWRAAD_QASEEDA_STYLE_V1_END === */
@@ -4636,3 +4630,46 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   }
 }
 /* === AW_SETTINGS_INSTANT_PERF_V2_END === */
+
+/* === AW_ANDROID_TRANSPARENT_NAVBAR_V1_START === */
+@media screen {
+  html.aw-android-nav-visible body.awraad-modern-ui {
+    padding-bottom: calc(88px + var(--aw-android-nav-inset, 0px)) !important;
+  }
+
+  /* Extend dockbar surface smoothly behind transparent Android Recents/Home/Back buttons
+     while keeping the 5 dockbar buttons cleanly above them (zero overlap) */
+  html.aw-android-nav-visible body.awraad-modern-ui #awraadBottomDock.awraad-bottom-dock,
+  html.aw-android-nav-visible .awraad-bottom-dock {
+    padding-bottom: calc(8px + var(--aw-android-nav-inset, 0px)) !important;
+  }
+
+  html.aw-android-nav-visible body.awraad-modern-ui .floating-reading-fab-group {
+    bottom: calc(82px + var(--aw-android-nav-inset, 0px)) !important;
+  }
+  html.aw-android-nav-visible body.awraad-modern-ui .autoscroll-bar {
+    bottom: calc(78px + var(--aw-android-nav-inset, 0px)) !important;
+  }
+  html.aw-android-nav-visible body.awraad-modern-ui #tasbeehMinimized.tasbeeh-minimized:not(.aw-pill-positioned) {
+    bottom: calc(82px + var(--aw-android-nav-inset, 0px)) !important;
+  }
+
+  html.aw-android-nav-visible body #settingsModal .settings-body,
+  html.aw-android-nav-visible body #prayerTimesModal .prayer-body,
+  html.aw-android-nav-visible body #eventsModal .events-body,
+  html.aw-android-nav-visible body .aw-dock-popup-body,
+  html.aw-android-nav-visible body #tasbeehModal.aw-tasbeeh-dock-full #tasbeehContentBox.tasbeeh-content {
+    padding-bottom: calc(22px + var(--aw-android-nav-inset, 0px)) !important;
+  }
+
+  /* High-visibility Roman English Double-Tap Exit Toast above Dockbar */
+  html body #awraadExitToast.exit-toast {
+    bottom: calc(88px + var(--aw-android-nav-inset, 0px)) !important;
+    z-index: 100080 !important;
+    background: rgba(9, 44, 34, 0.96) !important;
+    color: #F2D384 !important;
+    border: 1.5px solid rgba(242, 211, 132, 0.78) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+  }
+}
+/* === AW_ANDROID_TRANSPARENT_NAVBAR_V1_END === */

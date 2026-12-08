@@ -284,3 +284,17 @@
   });
 })();
 /* === AW_PREPAINT_FAILSAFE_V1_END === */
+
+/* === AW_ANDROID_NAV_INSET_BOOT_V1_START === */
+(function () {
+  try {
+    var ls = window.localStorage;
+    var navIns = ls && ls.getItem('aw_android_nav_inset');
+    if (navIns && /^\d{1,2}$/.test(navIns) && parseInt(navIns, 10) > 0) {
+      var d = document.documentElement;
+      d.style.setProperty('--aw-android-nav-inset', navIns + 'px');
+      d.classList.add('aw-android-nav-visible');
+    }
+  } catch (e) {}
+})();
+/* === AW_ANDROID_NAV_INSET_BOOT_V1_END === */

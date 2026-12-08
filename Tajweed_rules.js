@@ -6591,7 +6591,7 @@
             toast.className = 'exit-toast print-none';
             document.body.appendChild(toast);
         }
-        toast.textContent = message || 'App band karne ke liye dobara Back dabayein';
+        toast.textContent = message || 'App band karne ke liye dobara tap karein';
         // Restart animation cleanly
         toast.classList.remove('show');
         void toast.offsetWidth;
@@ -6656,28 +6656,61 @@
     // Native Android MainActivity OnBackPressedCallback bridge (100% reliable Double-Tap Back to Exit)
     window.awraadHandleNativeBack = function() {
         try {
+            // 1. Close open side drawer / shortcut rail / full dock Tasbeeh / top modal first
+            const sideDrawer = document.getElementById('awraadSideDrawer');
+            if (sideDrawer && sideDrawer.classList.contains('open')) {
+                if (typeof window.awraadCloseDrawer === 'function') window.awraadCloseDrawer();
+                else sideDrawer.classList.remove('open');
+                return 'HANDLED';
+            }
+            const shortcutRail = document.getElementById('awraadShortcutRail');
+            if (shortcutRail && shortcutRail.classList.contains('open')) {
+                if (typeof window.awraadCloseShortcutRail === 'function') window.awraadCloseShortcutRail();
+                else shortcutRail.classList.remove('open');
+                return 'HANDLED';
+            }
+            const dockTasbeeh = document.getElementById('tasbeehModal');
+            if (dockTasbeeh && dockTasbeeh.classList.contains('show') && dockTasbeeh.classList.contains('aw-tasbeeh-dock-full')) {
+                const closeTb = document.getElementById('closeTasbeehBtn');
+                if (closeTb) closeTb.click();
+                else dockTasbeeh.classList.remove('show', 'aw-tasbeeh-dock-full');
+                return 'HANDLED';
+            }
             if (closeTopOpenModal()) return 'HANDLED';
 
             const path = (window.location.pathname || '').toLowerCase();
             const isRootPage = path === '' || path === '/' || path.endsWith('/index.html') || path === 'index.html';
             const hash = (window.location.hash || '').toLowerCase();
 
+            // 2. If active Tasbeeh session inside a section, let Tasbeeh warning guard handle it
             if ((window.isTasbeehSessionLive ? window.isTasbeehSessionLive() : window.tasbeehSessionActive) && !isMainMenuRoot()) {
                 window.history.back();
                 return 'HANDLED';
             }
 
-            if (isRootPage && hash && hash !== '#' && hash !== '#main-menu') {
+            // 3. Sub-section hash on index.html (e.g. #dalail, #shajara) -> single Back returns to Main Page
+            if (isRootPage && hash && hash !== '#' && hash !== '#main-menu' && hash !== '#top') {
                 try { if (typeof window.awraadFlushReadingProgress === 'function') window.awraadFlushReadingProgress(); } catch (e) {}
-                window.location.hash = '#main-menu';
+                try {
+                    history.replaceState(null, '', window.location.pathname + '#main-menu');
+                    if (typeof window.showActiveSection === 'function') {
+                        window.showActiveSection();
+                    } else {
+                        window.location.replace(window.location.pathname + '#main-menu');
+                    }
+                } catch (e) {
+                    window.location.hash = '#main-menu';
+                }
                 return 'HANDLED';
             }
 
+            // 4. Inside any other section page -> single Back goes to previous page step-by-step until Main Page
             if (!isMainMenuRoot()) {
                 try { if (typeof window.awraadFlushReadingProgress === 'function') window.awraadFlushReadingProgress(); } catch (e) {}
                 return 'GO_BACK';
             }
 
+            // 5. On Main Page -> 1st Back tap shows Roman English toast, 2nd tap within window exits app
             const now = Date.now();
             if (now - lastCapacitorBackTime < EXIT_WINDOW_MS) {
                 hideExitToast();
@@ -6685,7 +6718,7 @@
                 return 'EXIT';
             }
             lastCapacitorBackTime = now;
-            showExitToast('App band karne ke liye dobara Back dabayein');
+            showExitToast('App band karne ke liye dobara tap karein');
             if (exitResetTimer) clearTimeout(exitResetTimer);
             exitResetTimer = setTimeout(hideExitToast, EXIT_WINDOW_MS);
             return 'HANDLED';
@@ -6722,7 +6755,13 @@
                     }
                     if (closeTopOpenModal()) return;
 
-                    if (!isMainMenuRoot() && data && data.canGoBack) {
+                    if (!isMainMenuRoot()) {
+                        try { if (typeof window.awraadFlushReadingProgress === 'function') window.awraadFlushReadingProgress(); } catch (err) {}
+                        if (data && data.canGoBack) window.history.back();
+                        else window.location.replace('./index.html');
+                        return;
+                    }
+                    if (false && data && data.canGoBack) {
                         try {
                             if (typeof window.awraadFlushReadingProgress === 'function') {
                                 window.awraadFlushReadingProgress();
@@ -6740,7 +6779,7 @@
                         }
                     } else {
                         lastCapacitorBackTime = now;
-                        showExitToast('App band karne ke liye dobara Back dabayein');
+                        showExitToast('App band karne ke liye dobara tap karein');
                         if (exitResetTimer) clearTimeout(exitResetTimer);
                         exitResetTimer = setTimeout(hideExitToast, EXIT_WINDOW_MS);
                     }
@@ -6791,7 +6830,7 @@
 
             // Agar user Main Menu ke guard state se peeche base state par aaya hai -> 1st Back tap!
             if (isMainMenuRoot() && e.state && e.state.awraadExitBase) {
-                showExitToast('App band karne ke liye dobara Back dabayein');
+                showExitToast('App band karne ke liye dobara tap karein');
 
                 if (exitResetTimer) clearTimeout(exitResetTimer);
                 // 2 second ke andar 2nd Back tap hoga to base state se seedha app close ho jayega.
@@ -12956,118 +12995,34 @@
 
 // === AWRAAD_QASEEDA_STICKY_SYNC_V1_START ===
 (function(){
-  var ft=null, isBusy=false, sampledMisras=null, refitPendingOnClose=false;
-
-  function baseTextLen(str){
-    return String(str||'').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\s]/g,'').length;
-  }
-
-  function getSampledMisras(){
-    var all=Array.prototype.slice.call(document.querySelectorAll('.qaseeda-bayt-card .qaseeda-misra, #burdaStickyChorus .qaseeda-misra'));
-    if(all.length<=28) return all;
-    var chorus=[], body=[];
-    for(var i=0;i<all.length;i++){
-      if(all[i].closest && all[i].closest('#burdaStickyChorus')) chorus.push(all[i]);
-      else body.push({ el: all[i], len: baseTextLen(all[i].textContent) });
-    }
-    body.sort(function(a,b){ return b.len - a.len; });
-    var picked=chorus.slice();
-    var limit=Math.min(24, body.length);
-    for(var j=0;j<limit;j++) picked.push(body[j].el);
-    return picked;
-  }
-
-  function getUserArabicCapPx(){
-    try{
-      var saved=parseFloat(localStorage.getItem('app_arabic_font_size')||localStorage.getItem('app_font_size')||'');
-      if(!isNaN(saved) && saved>=14 && saved<=44) return saved;
-    }catch(e){}
-    return 28;
-  }
-
-  function fitUniformWidth(){
-    if(isBusy||!document.body||!document.body.classList.contains('qaseeda-page')) return;
-    isBusy=true;
-    try{
-      if(!sampledMisras || !sampledMisras.length || !sampledMisras[0].isConnected){
-        sampledMisras=getSampledMisras();
-      }
-      var ms=sampledMisras;
-      if(!ms.length) return;
-      document.body.classList.add('aw-qaseeda-measuring-all');
-      var maxRatio=0;
-      for(var j=0;j<ms.length;j++){
-        var el=ms[j], av=Math.floor(el.clientWidth)-8, sw=Math.ceil(el.scrollWidth);
-        if(av>60 && sw>0){ var ratio=sw/av; if(ratio>maxRatio) maxRatio=ratio; }
-      }
-      document.body.classList.remove('aw-qaseeda-measuring-all');
-      if(maxRatio<=0) return;
-
-      var capPx=getUserArabicCapPx();
-      var uPx=Math.min(capPx, Math.max(9.5, Math.floor(((24/maxRatio)*0.96)*10)/10));
-      var r=document.documentElement;
-      r.style.setProperty('--aw-qaseeda-uniform-fs', uPx+'px');
-
-      for(var pass=0;pass<10;pass++){
-        var wrap=false, maxH=(uPx*2.0*1.42)+14;
-        for(var k=0;k<ms.length;k++){
-          var mel=ms[k];
-          if(mel.getBoundingClientRect().height>maxH || (mel.clientWidth>60 && Math.ceil(mel.scrollWidth)>Math.floor(mel.clientWidth)+1)){
-            wrap=true;
-            break;
-          }
-        }
-        if(!wrap || uPx<=9.5) break;
-        uPx=Math.max(9.5, Math.round((uPx-0.5)*10)/10);
-        r.style.setProperty('--aw-qaseeda-uniform-fs', uPx+'px');
-      }
-    }finally{
-      document.body.classList.remove('aw-qaseeda-measuring-all');
-      isBusy=false;
-    }
-  }
-
-  function getStickyCoverBottom(){
-    var topCover=0;
+  function getTopNavBottom(){
     var nav=document.getElementById('injected-app-navbar')||document.querySelector('.app-navbar');
-    if(nav){
-      var nr=nav.getBoundingClientRect();
-      if(nr.height>10 && nr.bottom<220) topCover=Math.max(topCover, Math.ceil(nr.bottom));
-    }
-    var dock=document.getElementById('burdaChorusDock');
-    if(dock){
-      var dr=dock.getBoundingClientRect();
-      if(dr.height>10 && dr.bottom<320) topCover=Math.max(topCover, Math.ceil(dr.bottom));
-    }
-    return topCover;
+    if(!nav) return 56;
+    var nr=nav.getBoundingClientRect();
+    if(nr.height>10 && nr.bottom<220) return Math.ceil(nr.bottom);
+    return 56;
   }
 
-  function syncChorusDock(){
-    var dock=document.getElementById('burdaChorusDock'); if(!dock) return;
+  function syncNavOffset(){
     var r=document.documentElement;
-    var nav=document.getElementById('injected-app-navbar')||document.querySelector('.app-navbar');
-    var navH=nav?Math.ceil(nav.getBoundingClientRect().height):52;
-    if(navH<36||navH>120) navH=52;
-    r.style.setProperty('--aw-qaseeda-nav-h', navH+'px');
-    var bg=window.getComputedStyle(document.body).backgroundColor;
-    if(bg && bg!=='rgba(0, 0, 0, 0)' && bg!=='transparent') r.style.setProperty('--aw-qaseeda-dock-bg', bg);
-    var dockH=Math.ceil(dock.getBoundingClientRect().height)||104;
-    r.style.setProperty('--aw-qaseeda-dock-h', (dockH+6)+'px');
-    r.style.setProperty('--aw-qaseeda-scroll-offset', (navH+dockH+16)+'px');
+    r.style.removeProperty('--aw-qaseeda-uniform-fs');
+    r.style.removeProperty('--aw-qaseeda-dock-h');
+    var navB=getTopNavBottom();
+    r.style.setProperty('--aw-qaseeda-nav-h', navB+'px');
+    r.style.setProperty('--aw-qaseeda-scroll-offset', (navB+14)+'px');
   }
 
   function scrollToQaseedaFasl(targetEl, pillEl){
     if(!targetEl) return;
-    syncChorusDock();
-    var offset=getStickyCoverBottom()+12;
+    syncNavOffset();
+    var offset=getTopNavBottom()+12;
     var curY=window.pageYOffset||document.documentElement.scrollTop||0;
     var destY=Math.max(0, curY + targetEl.getBoundingClientRect().top - offset);
     try{ window.scrollTo({ top: destY, behavior: 'smooth' }); }
     catch(e){ window.scrollTo(0, destY); }
 
-    // Precision settle correction if dock/scroll height shifted slightly
     setTimeout(function(){
-      var off2=getStickyCoverBottom()+12;
+      var off2=getTopNavBottom()+12;
       var rect2=targetEl.getBoundingClientRect();
       if(Math.abs(rect2.top - off2) > 22){
         var y2=Math.max(0, (window.pageYOffset||document.documentElement.scrollTop||0) + rect2.top - off2);
@@ -13088,7 +13043,6 @@
   function wireFaslPillLinks(){
     if(window.__AW_QASEEDA_FASL_WIRED__) return;
     window.__AW_QASEEDA_FASL_WIRED__=true;
-    // Window capture phase fires BEFORE any document anchor interceptor
     window.addEventListener('click', function(ev){
       var pill=ev.target && ev.target.closest ? ev.target.closest('.qaseeda-fasl-nav a.qaseeda-fasl-pill[href^="#"]') : null;
       if(!pill) return;
@@ -13104,65 +13058,25 @@
     }, true);
   }
 
-  function runAll(){ fitUniformWidth(); syncChorusDock(); }
-  function sched(d){ if(ft) clearTimeout(ft); ft=setTimeout(runAll, d||120); }
-  window.awRefitQaseedaNow=function(){
-    refitPendingOnClose=false;
-    if(document.fonts && document.fonts.ready){
-      document.fonts.ready.then(function(){ sched(40); }).catch(function(){ sched(40); });
-    }else{
-      sched(40);
-    }
-  };
-
   function boot(){
     if(!document.body||!document.body.classList.contains('qaseeda-page')) return;
     wireFaslPillLinks();
-    runAll();
-    setTimeout(runAll, 350);
-    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ sched(80); }).catch(function(){});
-
-    // Only defer Qaseeda refit when Arabic font/size/line-height changes inside Settings (ZERO lag while Settings is open!)
-    document.addEventListener('change', function(ev){
-      var id=ev.target && ev.target.id;
-      if(id==='arabicFontSelect' || id==='arabicFontSizeSlider' || id==='lineHeightSlider'){
-        var sm=document.getElementById('settingsModal');
-        if(sm && sm.classList.contains('show')) refitPendingOnClose=true;
-        else window.awRefitQaseedaNow();
-      }
-    }, true);
-    document.addEventListener('input', function(ev){
-      var id=ev.target && ev.target.id;
-      if(id==='arabicFontSizeSlider' || id==='lineHeightSlider'){
-        var sm=document.getElementById('settingsModal');
-        if(sm && sm.classList.contains('show')) refitPendingOnClose=true;
-      }
-    }, true);
-    document.addEventListener('click', function(ev){
-      var t=ev.target && ev.target.closest ? ev.target.closest('#darkModeToggle, #darkModeToggleNav, .theme-toggle, [data-theme-toggle]') : null;
-      if(t) sched(140);
-    }, true);
-
-    // Handle direct hash visit like Qaseeda_e_Burda.html#fasl-3
+    syncNavOffset();
     if(window.location.hash && /^#(fasl-d+|burda-khatima)$/.test(window.location.hash)){
       var hashId=window.location.hash.slice(1);
       setTimeout(function(){
         var el=document.getElementById(hashId);
         var pill=document.querySelector('.qaseeda-fasl-nav a[href="#'+hashId+'"]');
         if(el) scrollToQaseedaFasl(el, pill);
-      }, 380);
+      }, 320);
     }
   }
 
-  window.__awFlushQaseedaRefitIfNeeded=function(){
-    if(refitPendingOnClose){
-      refitPendingOnClose=false;
-      window.awRefitQaseedaNow();
-    }
-  };
+  window.awRefitQaseedaNow=syncNavOffset;
+  window.__awFlushQaseedaRefitIfNeeded=syncNavOffset;
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
-  window.addEventListener('resize',function(){ sched(150); });
-  window.addEventListener('load',function(){ sched(100); });
+  window.addEventListener('resize',syncNavOffset);
+  window.addEventListener('load',syncNavOffset);
 })();
 // === AWRAAD_QASEEDA_STICKY_SYNC_V1_END ===
