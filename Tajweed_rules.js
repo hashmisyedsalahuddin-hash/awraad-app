@@ -4524,6 +4524,8 @@
 
     function ensureFontLoaded(fontFamily) {
         if (!fontFamily || loadedFonts[fontFamily]) return;
+        /* AW_LOCAL_FONT_LINK_GUARD_V1 */
+        if (document.querySelector('link[rel="stylesheet"][href*="local-fonts.css"]')) { loadedFonts[fontFamily] = true; return; }
         const entry = FONT_STYLESHEETS[fontFamily];
         if (!entry) return;
         loadedFonts[fontFamily] = true;
@@ -4689,7 +4691,21 @@
         }
     }
 
+    var __awApplyDisplayRaf = 0;
     function applySavedDisplaySettings() {
+        /* AW_FAST_APPLY_DISPLAY_V1 */
+        var sm = document.getElementById('settingsModal');
+        if (sm && sm.classList.contains('show')) {
+            if (__awApplyDisplayRaf) cancelAnimationFrame(__awApplyDisplayRaf);
+            __awApplyDisplayRaf = requestAnimationFrame(function () {
+                __awApplyDisplayRaf = 0;
+                __awApplySavedDisplaySettingsCore();
+            });
+            return;
+        }
+        __awApplySavedDisplaySettingsCore();
+    }
+    function __awApplySavedDisplaySettingsCore() {
         const root = document.documentElement;
         const body = document.body;
         if (!body) return;

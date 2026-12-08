@@ -4584,3 +4584,127 @@ html body.qaseeda-page.aw-qaseeda-measuring-all .continuous-inner .dua-entry.qas
 .qaseeda-ref-note { text-align: center; margin: 16px 0; font-size: 0.85em; color: #b71c1c; font-family: 'Amiri', serif; }
 body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
 /* === AWRAAD_QASEEDA_STYLE_V1_END === */
+
+/* === AW_QASEEDA_AND_SETTINGS_PERF_V1_START === */
+@media screen {
+  /* -------------------------------------------------------------------------
+     A. QASEEDA UNBROKEN ARABIC WORDS (ALL SCREENS, BROWSERS, FONTS, SIZES, OS)
+     ------------------------------------------------------------------------- */
+  html.aw-page-qaseeda .continuous-inner .dua-entry,
+  html.aw-page-qaseeda .continuous-inner .section-heading,
+  html.aw-page-qaseeda .continuous-inner .misra,
+  html.aw-page-qaseeda .continuous-inner .burdah-line,
+  html.aw-page-qaseeda .continuous-inner .sher-box,
+  html.aw-page-qaseeda .continuous-inner .abyat-box,
+  html.aw-page-qaseeda .continuous-inner .burdah-green-block,
+  html.aw-page-qaseeda .continuous-inner [class*="couplet"],
+  html.aw-page-qaseeda .continuous-inner [class*="qaseed"],
+  html.aw-page-qaseeda .continuous-inner [class*="burda"],
+  html.aw-page-qaseeda [class*="chorus"],
+  html.aw-page-qaseeda [id*="chorus"],
+  html.aw-page-qaseeda [id*="burda"] {
+    letter-spacing: 0 !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    word-wrap: normal !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+    text-justify: inter-word !important;
+    font-kerning: normal !important;
+    font-variant-ligatures: common-ligatures contextual !important;
+    font-feature-settings: "ccmp" 1, "locl" 1, "isol" 1, "init" 1, "medi" 1, "fina" 1, "rlig" 1, "liga" 1, "calt" 1, "kern" 1, "mark" 1, "mkmk" 1 !important;
+    text-rendering: optimizeLegibility !important;
+  }
+
+  /* Every complete Arabic word stays 100% atomic — NEVER breaks mid-word on any OS/font */
+  html.aw-page-qaseeda .aw-q-word {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    word-break: keep-all !important;
+    overflow-wrap: normal !important;
+    word-wrap: normal !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+    letter-spacing: 0 !important;
+    font-kerning: normal !important;
+    font-variant-ligatures: common-ligatures contextual !important;
+    font-feature-settings: "ccmp" 1, "locl" 1, "isol" 1, "init" 1, "medi" 1, "fina" 1, "rlig" 1, "liga" 1, "calt" 1, "kern" 1, "mark" 1, "mkmk" 1 !important;
+    vertical-align: baseline !important;
+  }
+
+  /* Keep any inner Tajweed / Sacred spans inside a word strictly inline with zero shaping break */
+  html.aw-page-qaseeda .aw-q-word span {
+    display: inline !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    letter-spacing: 0 !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    font-style: inherit !important;
+    line-height: inherit !important;
+    unicode-bidi: normal !important;
+  }
+
+  /* -------------------------------------------------------------------------
+     B. FASL NAVIGATION PILLS & TARGET JUMP FEEDBACK
+     ------------------------------------------------------------------------- */
+  html.aw-page-qaseeda [data-aw-fasl-target] {
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
+  }
+  html.aw-page-qaseeda [data-aw-fasl-target]:active {
+    transform: scale(0.95) !important;
+  }
+  html.aw-page-qaseeda [data-aw-fasl-target].aw-fasl-pill-active {
+    box-shadow: 0 0 0 2px #F2D384, 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+    border-color: #F2D384 !important;
+  }
+  @keyframes awFaslTargetFlash {
+    0% { box-shadow: 0 0 0 0 rgba(242, 211, 132, 0.78); }
+    45% { box-shadow: 0 0 0 5px rgba(242, 211, 132, 0.55); }
+    100% { box-shadow: 0 0 0 0 rgba(242, 211, 132, 0); }
+  }
+  html.aw-page-qaseeda .aw-fasl-target-flash {
+    animation: awFaslTargetFlash 0.9s ease-out 1 !important;
+  }
+
+  /* -------------------------------------------------------------------------
+     C. SETTINGS POP-UP INSTANT RESPONSE & ZERO-LAG INTERACTIONS
+     ------------------------------------------------------------------------- */
+  html body #settingsModal.show {
+    animation: awDockBackdropFade 0.18s ease-out both !important;
+  }
+  html body #settingsModal.show .settings-card {
+    animation: awDockRailSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+    contain: layout style !important;
+  }
+  html body #settingsModal .aw-settings-cat-card,
+  html body #settingsModal #settingsPreviewBox,
+  html body #settingsModal #awPalettePickerRow {
+    contain: layout style !important;
+  }
+
+  /* Freeze expensive transitions/animations on the background page while Settings is open */
+  html.aw-settings-open .continuous-frame,
+  html.aw-settings-open .continuous-frame *,
+  html.aw-settings-open .awraad-bg-layer,
+  html.aw-settings-open .awraad-gloss-layer,
+  html.aw-settings-open .awraad-shine-sweep,
+  html.aw-settings-open #awraadBottomDock,
+  html.aw-settings-open #injected-app-navbar {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* Isolate reading card layout recalculation during font/size/theme changes */
+  body.awraad-modern-ui .continuous-inner .dua-entry,
+  body.awraad-modern-ui .continuous-inner .malfooz-card,
+  body.awraad-modern-ui .continuous-inner .sher-box {
+    contain: layout style;
+  }
+}
+/* === AW_QASEEDA_AND_SETTINGS_PERF_V1_END === */
