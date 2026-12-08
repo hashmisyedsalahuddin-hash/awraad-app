@@ -12929,64 +12929,33 @@
 // === AWRAAD_QASEEDA_STICKY_SYNC_V1_START ===
 (function(){
   var ft=null, isBusy=false;
-  function fitAllToTwoLines(){
+  function fitUniformWidth(){
     if(isBusy||!document.body||!document.body.classList.contains('qaseeda-page')) return;
     isBusy=true;
     try{
-      var cards=Array.prototype.slice.call(document.querySelectorAll('.qaseeda-bayt-card, #burdaStickyChorus'));
-      if(!cards.length) return;
-      var groups=[], sizes=[];
-      for(var i=0;i<cards.length;i++){
-        var ms=cards[i].querySelectorAll('.qaseeda-misra'); if(!ms.length) continue;
-        for(var j=0;j<ms.length;j++){ ms[j].style.removeProperty('font-size'); ms[j].classList.remove('aw-qaseeda-force-nowrap'); }
-        groups.push(ms); sizes.push(0);
-      }
+      var ms=Array.prototype.slice.call(document.querySelectorAll('.qaseeda-bayt-card .qaseeda-misra, #burdaStickyChorus .qaseeda-misra'));
+      if(!ms.length) return;
+      for(var i=0;i<ms.length;i++){ ms[i].style.removeProperty('font-size'); ms[i].classList.remove('aw-qaseeda-force-nowrap'); }
       document.body.classList.add('aw-qaseeda-measuring-all');
-      var cBase=0, cAvail=0;
-      for(var g=0;g<groups.length;g++){
-        var ms=groups[g], isCh=(ms[0].parentNode&&ms[0].parentNode.id==='burdaStickyChorus');
-        var bPx=isCh?(parseFloat(window.getComputedStyle(ms[0]).fontSize)||20):(cBase||(cBase=parseFloat(window.getComputedStyle(ms[0]).fontSize)||22));
-        var av=isCh?(Math.floor(ms[0].clientWidth)-6):(cAvail||(cAvail=Math.floor(ms[0].clientWidth)-6));
-        var maxSw=0;
-        for(var k=0;k<ms.length;k++){ var sw=Math.ceil(ms[k].scrollWidth); if(sw>maxSw) maxSw=sw; }
-        sizes[g]=(av>60&&maxSw>av)?Math.max(11,Math.floor((bPx*(av/maxSw)*0.94)*10)/10):bPx;
+      var maxRatio=0;
+      for(var j=0;j<ms.length;j++){
+        var el=ms[j], av=Math.floor(el.clientWidth)-8, sw=Math.ceil(el.scrollWidth);
+        if(av>60 && sw>0){ var ratio=sw/av; if(ratio>maxRatio) maxRatio=ratio; }
       }
       document.body.classList.remove('aw-qaseeda-measuring-all');
-      for(var w=0;w<groups.length;w++){
-        var v=sizes[w]+'px';
-        for(var u=0;u<groups[w].length;u++) groups[w][u].style.setProperty('font-size',v,'important');
-      }
-      for(var pass=0;pass<3;pass++){
-        var toShrink=[];
-        for(var c=0;c<groups.length;c++){
-          var gms=groups[c], cur=sizes[c], wrapped=false;
-          var lh=cur*(gms[0].parentNode&&gms[0].parentNode.id==='burdaStickyChorus'?1.85:2.0);
-          for(var m=0;m<gms.length;m++){
-            var h=gms[m].getBoundingClientRect().height, sw2=Math.ceil(gms[m].scrollWidth), cw2=Math.floor(gms[m].clientWidth);
-            if(h>(lh*1.42+14) || (cw2>60 && sw2>cw2+1)){ wrapped=true; break; }
-          }
-          if(wrapped && cur>11){ sizes[c]=Math.max(11,Math.floor((cur*0.91)*10)/10); toShrink.push(c); }
+      if(maxRatio<=0) return;
+      var uPx=Math.min(28, Math.max(11, Math.floor(((24/maxRatio)*0.96)*10)/10));
+      var r=document.documentElement;
+      r.style.setProperty('--aw-qaseeda-uniform-fs', uPx+'px');
+      for(var pass=0;pass<5;pass++){
+        var wrap=false, maxH=(uPx*2.0*1.42)+14;
+        for(var k=0;k<ms.length;k++){
+          var mel=ms[k];
+          if(mel.getBoundingClientRect().height>maxH || (mel.clientWidth>60 && Math.ceil(mel.scrollWidth)>Math.floor(mel.clientWidth)+1)){ wrap=true; break; }
         }
-        if(!toShrink.length) break;
-        for(var s=0;s<toShrink.length;s++){
-          var idx=toShrink[s], nv=sizes[idx]+'px';
-          for(var q=0;q<groups[idx].length;q++) groups[idx][q].style.setProperty('font-size',nv,'important');
-        }
-      }
-      var hard=[];
-      for(var f=0;f<groups.length;f++){
-        var fms=groups[f], lh2=sizes[f]*(fms[0].parentNode&&fms[0].parentNode.id==='burdaStickyChorus'?1.85:2.0);
-        for(var fm=0;fm<fms.length;fm++){ if(fms[fm].getBoundingClientRect().height>(lh2*1.42+14)){ hard.push(f); break; } }
-      }
-      for(var hi=0;hi<hard.length;hi++){
-        var hms=groups[hard[hi]];
-        for(var a=0;a<hms.length;a++) hms[a].classList.add('aw-qaseeda-force-nowrap');
-        var hav=Math.floor(hms[0].clientWidth)-4, hmax=0;
-        for(var a2=0;a2<hms.length;a2++){ var hsw=Math.ceil(hms[a2].scrollWidth); if(hsw>hmax) hmax=hsw; }
-        if(hav>60&&hmax>hav){
-          var fn=Math.max(10.5,Math.floor((sizes[hard[hi]]*(hav/hmax)*0.96)*10)/10)+'px';
-          for(var a3=0;a3<hms.length;a3++) hms[a3].style.setProperty('font-size',fn,'important');
-        }
+        if(!wrap || uPx<=10.5) break;
+        uPx=Math.max(10.5, Math.round((uPx-0.5)*10)/10);
+        r.style.setProperty('--aw-qaseeda-uniform-fs', uPx+'px');
       }
     }finally{ document.body.classList.remove('aw-qaseeda-measuring-all'); isBusy=false; }
   }
@@ -13003,14 +12972,13 @@
     r.style.setProperty('--aw-qaseeda-dock-h', (dockH+6)+'px');
     r.style.setProperty('--aw-qaseeda-scroll-offset', (navH+dockH+16)+'px');
   }
-  function runAll(){ fitAllToTwoLines(); syncChorusDock(); }
+  function runAll(){ fitUniformWidth(); syncChorusDock(); }
   function sched(d){ if(ft) clearTimeout(ft); ft=setTimeout(runAll, d||120); }
   function boot(){
     if(!document.body||!document.body.classList.contains('qaseeda-page')) return;
     runAll(); setTimeout(runAll, 350); setTimeout(runAll, 1100);
     if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ sched(80); }).catch(function(){});
     document.addEventListener('change', function(ev){ if(ev.target&&ev.target.closest&&ev.target.closest('#settingsModal')) sched(150); }, true);
-    document.addEventListener('input', function(ev){ if(ev.target&&ev.target.closest&&ev.target.closest('#settingsModal')) sched(180); }, true);
     document.addEventListener('click', function(ev){ if(ev.target&&ev.target.closest&&ev.target.closest('#darkModeToggle, .theme-toggle, [data-theme-toggle], #settingsModal')) sched(140); }, true);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
