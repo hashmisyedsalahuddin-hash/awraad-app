@@ -12928,57 +12928,91 @@
 
 // === AWRAAD_QASEEDA_STICKY_SYNC_V1_START ===
 (function(){
-  var ft=null;
-  function fitCards(){
-    if(!document.body||!document.body.classList.contains('qaseeda-page')) return;
-    var cards=document.querySelectorAll('.qaseeda-bayt-card, .qaseeda-sticky-chorus');
-    for(var i=0;i<cards.length;i++){
-      var ms=cards[i].querySelectorAll('.qaseeda-misra'); if(!ms.length) continue;
-      var minPx=Infinity, basePx=0;
-      for(var j=0;j<ms.length;j++){
-        var el=ms[j]; el.style.removeProperty('font-size'); el.classList.remove('aw-qaseeda-wrapped'); el.classList.add('aw-qaseeda-measuring');
-        var bPx=parseFloat(window.getComputedStyle(el).fontSize)||22; if(!basePx) basePx=bPx;
-        var av=Math.floor(el.clientWidth)-2, sw=Math.ceil(el.scrollWidth);
-        var need=(av>80&&sw>av)?Math.max(12,Math.floor((bPx*(av/sw))*10)/10):bPx;
-        if(need<minPx) minPx=need;
-        el.classList.remove('aw-qaseeda-measuring');
+  var ft=null, lastKey='', lastTop='', lastOff='', isBusy=false;
+  function getLayoutKey(){
+    var b=document.body, r=document.documentElement;
+    var s=window.getComputedStyle(b);
+    return window.innerWidth+'|'+(r.style.getPropertyValue('--arabic-font-size')||'')+'|'+(r.style.getPropertyValue('--arabic-font-family')||'')+'|'+s.fontSize+'|'+s.fontFamily;
+  }
+  function fitCardsBatch(force){
+    if(isBusy||!document.body||!document.body.classList.contains('qaseeda-page')) return;
+    var key=getLayoutKey();
+    if(!force && key===lastKey) return;
+    isBusy=true;
+    lastKey=key;
+    try{
+      var cards=Array.prototype.slice.call(document.querySelectorAll('.qaseeda-bayt-card, .qaseeda-sticky-chorus'));
+      if(!cards.length) return;
+      var groups=[];
+      for(var i=0;i<cards.length;i++){
+        var ms=cards[i].querySelectorAll('.qaseeda-misra');
+        if(!ms.length) continue;
+        for(var j=0;j<ms.length;j++) ms[j].style.removeProperty('font-size');
+        groups.push(ms);
       }
-      var curPx=Math.min(minPx,basePx);
-      if(curPx<basePx){ for(var k=0;k<ms.length;k++) ms[k].style.setProperty('font-size',curPx+'px','important'); }
-      for(var st=0;st<6;st++){
-        var ov=false;
-        for(var m=0;m<ms.length;m++){
-          ms[m].classList.add('aw-qaseeda-measuring');
-          if(ms[m].clientWidth>80&&Math.ceil(ms[m].scrollWidth)>Math.floor(ms[m].clientWidth)-1) ov=true;
-          ms[m].classList.remove('aw-qaseeda-measuring');
+      document.body.classList.add('aw-qaseeda-measuring-all');
+      var targets=[];
+      var cachedBaytBase=0, cachedBaytAvail=0;
+      for(var g=0;g<groups.length;g++){
+        var ms=groups[g], isChorus=ms[0].parentNode&&ms[0].parentNode.classList.contains('qaseeda-sticky-chorus');
+        var bPx=isChorus?(parseFloat(window.getComputedStyle(ms[0]).fontSize)||20):(cachedBaytBase||(cachedBaytBase=parseFloat(window.getComputedStyle(ms[0]).fontSize)||22));
+        var av=isChorus?(Math.floor(ms[0].clientWidth)-4):(cachedBaytAvail||(cachedBaytAvail=Math.floor(ms[0].clientWidth)-4));
+        var maxSw=0;
+        for(var k=0;k<ms.length;k++){
+          var sw=Math.ceil(ms[k].scrollWidth);
+          if(sw>maxSw) maxSw=sw;
         }
-        if(!ov||curPx<=12) break;
-        curPx=Math.max(12,Math.round((curPx-0.6)*10)/10);
-        for(var n=0;n<ms.length;n++) ms[n].style.setProperty('font-size',curPx+'px','important');
+        var targetPx=0;
+        if(av>80 && maxSw>av){
+          targetPx=Math.max(12.5, Math.floor((bPx*(av/maxSw)*0.965)*10)/10);
+        }
+        targets.push(targetPx);
       }
-      for(var w=0;w<ms.length;w++){
-        var lh=parseFloat(window.getComputedStyle(ms[w]).lineHeight)||(curPx*2);
-        if(ms[w].getBoundingClientRect().height>lh*1.45) ms[w].classList.add('aw-qaseeda-wrapped');
+      document.body.classList.remove('aw-qaseeda-measuring-all');
+      for(var t=0;t<groups.length;t++){
+        if(targets[t]>0){
+          var gms=groups[t], val=targets[t]+'px';
+          for(var u=0;u<gms.length;u++) gms[u].style.setProperty('font-size',val,'important');
+        }
       }
+    }finally{
+      document.body.classList.remove('aw-qaseeda-measuring-all');
+      isBusy=false;
     }
   }
-  function syncQ(){
-    fitCards();
+  function syncStickyOnly(){
     var c=document.getElementById('burdaStickyChorus'); if(!c) return;
-    var r=document.documentElement; r.classList.add('qaseeda-burda-root');
+    var r=document.documentElement;
+    if(!r.classList.contains('qaseeda-burda-root')) r.classList.add('qaseeda-burda-root');
     var nav=document.getElementById('injected-app-navbar')||document.querySelector('.app-navbar');
     var h=nav?Math.ceil(nav.getBoundingClientRect().height):54; if(h<36||h>120) h=54;
-    r.style.setProperty('--aw-qaseeda-sticky-top',(h+4)+'px');
-    r.style.setProperty('--aw-qaseeda-scroll-offset',(h+(Math.ceil(c.getBoundingClientRect().height)||105)+16)+'px');
+    var topVal=(h+4)+'px';
+    var offVal=(h+(Math.ceil(c.getBoundingClientRect().height)||105)+16)+'px';
+    if(topVal!==lastTop){ lastTop=topVal; r.style.setProperty('--aw-qaseeda-sticky-top',topVal); }
+    if(offVal!==lastOff){ lastOff=offVal; r.style.setProperty('--aw-qaseeda-scroll-offset',offVal); }
   }
-  function sched(d){ if(ft) clearTimeout(ft); ft=setTimeout(syncQ,d||80); }
+  function runAll(force){
+    fitCardsBatch(force);
+    syncStickyOnly();
+  }
+  function sched(d,force){
+    if(ft) clearTimeout(ft);
+    ft=setTimeout(function(){ runAll(force); }, d||120);
+  }
   function boot(){
     if(!document.body||!document.body.classList.contains('qaseeda-page')) return;
-    syncQ(); setTimeout(syncQ,250); setTimeout(syncQ,850);
-    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){sched(60);}).catch(function(){});
-    try{ var o=new MutationObserver(function(){sched(120);}); o.observe(document.documentElement,{attributes:true,attributeFilter:['class','style']}); o.observe(document.body,{attributes:true,attributeFilter:['class','style']}); }catch(e){}
+    runAll(true);
+    setTimeout(function(){ runAll(false); }, 450);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ sched(80,true); }).catch(function(){});
+    document.addEventListener('change', function(ev){
+      if(ev.target && ev.target.closest && ev.target.closest('#settingsModal')) sched(150,true);
+    }, true);
+    document.addEventListener('input', function(ev){
+      if(ev.target && ev.target.closest && ev.target.closest('#settingsModal')) sched(180,true);
+    }, true);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
-  window.addEventListener('resize',function(){sched(100);}); window.addEventListener('load',function(){sched(80);});
+  window.addEventListener('resize',function(){ sched(150,false); });
+  window.addEventListener('load',function(){ sched(100,true); });
 })();
 // === AWRAAD_QASEEDA_STICKY_SYNC_V1_END ===
