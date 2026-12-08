@@ -4562,39 +4562,19 @@ html body .asma-nabi-grid .name-card span[style*="white-space:nowrap"] {
 /* === AWRAAD_NAMECARD_WRAP_GUARD_V1_END === */
 
 /* === AWRAAD_QASEEDA_STYLE_V1_START === */
-.qaseeda-fasl-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin: 14px 0 20px;
-}
-.qaseeda-fasl-pill {
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1.5px solid #c59b27;
-  background: rgba(197, 155, 39, 0.12);
-  color: #1a365d;
-  text-decoration: none;
-  font-family: 'Amiri', serif;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-body.dark-mode .qaseeda-fasl-pill {
-  border-color: #d4af37;
-  background: rgba(242, 211, 132, 0.12);
-  color: #f2d384;
-}
-.qaseeda-ref-note {
-  text-align: center;
-  margin: 16px 0;
-  font-size: 0.85em;
-  color: #b71c1c;
-  font-family: 'Amiri', serif;
-}
-body.dark-mode .qaseeda-ref-note {
-  color: #ff8a80;
-}
+html.qaseeda-burda-root, body.qaseeda-burda-page { overflow-x: clip !important; overflow-y: visible !important; }
+body.qaseeda-burda-page .continuous-frame, body.qaseeda-burda-page .continuous-inner { overflow: visible !important; }
+.qaseeda-fasl-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 18px; }
+.qaseeda-fasl-pill { display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1.5px solid #c59b27; background: rgba(197,155,39,0.12); color: #1a365d; text-decoration: none; font-family: 'Amiri', serif; font-size: 16px; font-weight: 700; line-height: 1.4; }
+body.dark-mode .qaseeda-fasl-pill { border-color: #d4af37; background: rgba(242,211,132,0.12); color: #f2d384; }
+body.qaseeda-page .section-heading { scroll-margin-top: var(--aw-qaseeda-scroll-offset, 165px) !important; box-sizing: border-box !important; max-width: 100% !important; white-space: normal !important; overflow-wrap: break-word !important; padding-left: 14px !important; padding-right: 14px !important; }
+body.qaseeda-page .qaseeda-bayt-card { display: block !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; padding: 12px 14px !important; margin: 0 0 12px 0 !important; overflow: visible !important; text-align: center !important; }
+body.qaseeda-page .qaseeda-bayt-card .qaseeda-misra, body.qaseeda-page .qaseeda-sticky-chorus .qaseeda-misra { display: block !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; text-align: center !important; white-space: normal !important; overflow-wrap: break-word !important; word-break: normal !important; border-top: none !important; border-left: none !important; border-right: none !important; margin: 0 !important; padding: 4px 2px 10px 2px !important; }
+body.qaseeda-page .qaseeda-bayt-card .qaseeda-misra:last-child, body.qaseeda-page .qaseeda-sticky-chorus .qaseeda-misra:last-child { border-bottom: none !important; padding-top: 8px !important; padding-bottom: 2px !important; }
+body.qaseeda-burda-page .qaseeda-sticky-chorus { position: -webkit-sticky !important; position: sticky !important; top: var(--aw-qaseeda-sticky-top, 56px) !important; z-index: 45 !important; display: block !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; padding: 8px 12px !important; margin: 0 0 16px 0 !important; border: 2px solid #c59b27 !important; border-radius: 14px !important; background: linear-gradient(135deg, #f3faf6 0%, #e5f3eb 100%) !important; box-shadow: 0 6px 18px rgba(15,42,34,0.22) !important; backdrop-filter: blur(10px) !important; }
+body.qaseeda-burda-page.dark-mode .qaseeda-sticky-chorus { border-color: #d4af37 !important; background: linear-gradient(135deg, #0d2b24 0%, #102642 100%) !important; box-shadow: 0 8px 22px rgba(0,0,0,0.55) !important; }
+body.qaseeda-burda-page .qaseeda-sticky-chorus .qaseeda-misra { font-size: clamp(19px, 4.9vw, 25px) !important; line-height: 1.9 !important; padding: 2px 2px 6px 2px !important; }
+body.qaseeda-burda-page .qaseeda-sticky-chorus .qaseeda-misra:last-child { padding-top: 5px !important; padding-bottom: 1px !important; }
+.qaseeda-ref-note { text-align: center; margin: 16px 0; font-size: 0.85em; color: #b71c1c; font-family: 'Amiri', serif; }
+body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
 /* === AWRAAD_QASEEDA_STYLE_V1_END === */

@@ -12925,3 +12925,19 @@
   });
 })();
 /* === AW_MENUBAR_DELEGATED_RESCUE_V2_END === */
+
+// === AWRAAD_QASEEDA_STICKY_SYNC_V1_START ===
+(function(){
+  function syncQ(){
+    var c=document.getElementById('burdaStickyChorus'); if(!c) return;
+    var r=document.documentElement; r.classList.add('qaseeda-burda-root');
+    var n=document.getElementById('injected-app-navbar')||document.querySelector('.app-navbar');
+    var h=n?Math.ceil(n.getBoundingClientRect().height):54; if(h<36||h>120) h=54;
+    r.style.setProperty('--aw-qaseeda-sticky-top',(h+4)+'px');
+    r.style.setProperty('--aw-qaseeda-scroll-offset',(h+(Math.ceil(c.getBoundingClientRect().height)||105)+16)+'px');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){syncQ();setTimeout(syncQ,250);setTimeout(syncQ,900);});
+  else { syncQ(); setTimeout(syncQ,250); }
+  window.addEventListener('resize',syncQ); window.addEventListener('load',syncQ);
+})();
+// === AWRAAD_QASEEDA_STICKY_SYNC_V1_END ===
