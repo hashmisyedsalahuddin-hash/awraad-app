@@ -4687,24 +4687,28 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
 /* === AW_ANDROID_TRANSPARENT_NAVBAR_V1_START === */
 @media screen {
   html.aw-android-nav-visible body.awraad-modern-ui {
-    padding-bottom: calc(88px + var(--aw-android-nav-inset, 0px)) !important;
+    padding-bottom: calc(72px + max(0px, var(--aw-android-nav-inset, 0px) - 10px)) !important;
   }
 
-  /* Extend dockbar surface smoothly behind transparent Android Recents/Home/Back buttons
-     while keeping the 5 dockbar buttons cleanly above them (zero overlap) */
+  /* Bring Dockbar tightly down right above transparent Android Recents/Home/Back buttons (zero overlap, zero extra gap) */
   html.aw-android-nav-visible body.awraad-modern-ui #awraadBottomDock.awraad-bottom-dock,
   html.aw-android-nav-visible .awraad-bottom-dock {
-    padding-bottom: calc(8px + var(--aw-android-nav-inset, 0px)) !important;
+    padding-top: 5px !important;
+    padding-bottom: max(6px, var(--aw-android-nav-inset, 0px) - 10px) !important;
+  }
+  html.aw-android-nav-visible body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn {
+    padding-top: 3px !important;
+    padding-bottom: 2px !important;
   }
 
   html.aw-android-nav-visible body.awraad-modern-ui .floating-reading-fab-group {
-    bottom: calc(82px + var(--aw-android-nav-inset, 0px)) !important;
+    bottom: calc(68px + max(0px, var(--aw-android-nav-inset, 0px) - 10px)) !important;
   }
   html.aw-android-nav-visible body.awraad-modern-ui .autoscroll-bar {
-    bottom: calc(78px + var(--aw-android-nav-inset, 0px)) !important;
+    bottom: calc(64px + max(0px, var(--aw-android-nav-inset, 0px) - 10px)) !important;
   }
   html.aw-android-nav-visible body.awraad-modern-ui #tasbeehMinimized.tasbeeh-minimized:not(.aw-pill-positioned) {
-    bottom: calc(82px + var(--aw-android-nav-inset, 0px)) !important;
+    bottom: calc(68px + max(0px, var(--aw-android-nav-inset, 0px) - 10px)) !important;
   }
 
   html.aw-android-nav-visible body #settingsModal .settings-body,
@@ -4712,12 +4716,12 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   html.aw-android-nav-visible body #eventsModal .events-body,
   html.aw-android-nav-visible body .aw-dock-popup-body,
   html.aw-android-nav-visible body #tasbeehModal.aw-tasbeeh-dock-full #tasbeehContentBox.tasbeeh-content {
-    padding-bottom: calc(22px + var(--aw-android-nav-inset, 0px)) !important;
+    padding-bottom: calc(18px + max(0px, var(--aw-android-nav-inset, 0px) - 6px)) !important;
   }
 
   /* High-visibility Roman English Double-Tap Exit Toast above Dockbar */
   html body #awraadExitToast.exit-toast {
-    bottom: calc(88px + var(--aw-android-nav-inset, 0px)) !important;
+    bottom: calc(74px + max(0px, var(--aw-android-nav-inset, 0px) - 10px)) !important;
     z-index: 100080 !important;
     background: rgba(9, 44, 34, 0.96) !important;
     color: #F2D384 !important;
