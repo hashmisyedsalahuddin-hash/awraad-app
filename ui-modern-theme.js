@@ -1595,9 +1595,10 @@ function getSequencePaletteIndex(now) {
             el.classList.toggle('active', active);
         });
 
-        document.querySelectorAll('.aw-palette-chip').forEach(function (chip) {
-            chip.classList.toggle('active', parseInt(chip.getAttribute('data-pidx'), 10) === paletteIdx);
-        });
+        var prevChip = document.querySelector('#awPalettePickerRow .aw-palette-chip.active');
+        if (prevChip) prevChip.classList.remove('active');
+        var nextChip = document.querySelector('#awPalettePickerRow .aw-palette-chip[data-pidx="' + paletteIdx + '"]');
+        if (nextChip) nextChip.classList.add('active');
     }
 
     function upgradeSettingsModalToCategories(settingsModal) {
@@ -2336,7 +2337,9 @@ function getSequencePaletteIndex(now) {
 
     window.awGetTasbeehOverlayTheme = computeActiveTasbeehTheme;
 
-    window.awSyncTasbeehThemeColors = function () {
+    var __awTbSyncRaf = 0;
+    function __awRunTasbeehThemeSyncNow() {
+      __awTbSyncRaf = 0;
       var th = computeActiveTasbeehTheme();
       var r = document.documentElement;
       r.style.setProperty('--aw-tb-card-bg', 'linear-gradient(155deg, ' + th.bgStart + ' 0%, ' + th.bgEnd + ' 100%)');
@@ -2364,13 +2367,16 @@ function getSequencePaletteIndex(now) {
         }
       }
 
-      // Immediately push theme-only update to Native Android Overlay SharedPreferences (even if modal closed!)
       try {
         var plg = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TasbeehOverlay;
         if (plg && typeof plg.updateOverlay === 'function') {
           plg.updateOverlay(Object.assign({ themeOnly: true }, th)).catch(function () {});
         }
       } catch (e) {}
+    }
+    window.awSyncTasbeehThemeColors = function () {
+      if (__awTbSyncRaf) return;
+      __awTbSyncRaf = requestAnimationFrame(__awRunTasbeehThemeSyncNow);
     };
 
     var prevContrast = window.awApplySmartContrast;
@@ -3447,10 +3453,10 @@ function getSequencePaletteIndex(now) {
       });
       mo.observe(document.body, { childList: true, subtree: false });
       document.addEventListener('click', function (e) {
-        if (e.target && e.target.closest && e.target.closest('button, a, .awraad-dock-btn, .shortcut-rail-btn')) {
-          setTimeout(scheduleApply, 40);
-          setTimeout(scheduleApply, 220);
-        }
+        var t = e.target && e.target.closest ? e.target.closest('button, a, .awraad-dock-btn, .shortcut-rail-btn') : null;
+        if (!t) return;
+        if (t.closest('#settingsModal') && !t.classList.contains('aw-lang-pill')) return;
+        setTimeout(scheduleApply, 60);
       }, true);
     }
   }
@@ -4218,3 +4224,44 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AW_TV_DPAD_NAV_V1_END === */
+
+/* === AW_SETTINGS_OPEN_STATE_V2_START === */
+(function () {
+  'use strict';
+  if (window.__AW_SETTINGS_OPEN_STATE_V2__) return;
+  window.__AW_SETTINGS_OPEN_STATE_V2__ = true;
+
+  var wasOpen = false;
+  function syncOpenClass() {
+    var m = document.getElementById('settingsModal');
+    var openNow = Boolean(m && m.classList.contains('show'));
+    document.documentElement.classList.toggle('aw-settings-open', openNow);
+    if (wasOpen && !openNow && typeof window.__awFlushQaseedaRefitIfNeeded === 'function') {
+      requestAnimationFrame(window.__awFlushQaseedaRefitIfNeeded);
+    }
+    wasOpen = openNow;
+  }
+
+  function hookModal() {
+    var m = document.getElementById('settingsModal');
+    if (!m || m.dataset.awOpenStateHooked === '1') return;
+    m.dataset.awOpenStateHooked = '1';
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(syncOpenClass).observe(m, { attributes: true, attributeFilter: ['class'] });
+    }
+    syncOpenClass();
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('#openSettingsBtn, [data-trigger="openSettingsBtn"], #awTbSettingsBtn, #closeSettingsBtn, #settingsModal')) {
+      setTimeout(function () { hookModal(); syncOpenClass(); }, 25);
+    }
+  }, true);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hookModal);
+  } else {
+    hookModal();
+  }
+})();
+/* === AW_SETTINGS_OPEN_STATE_V2_END === */
