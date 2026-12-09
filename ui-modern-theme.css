@@ -4751,3 +4751,59 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   }
 }
 /* === AW_FONT_LOCKED_MARKS_CSS_V1_END === */
+
+/* === AW_ACTIVE_OPTION_BTN_HIGHLIGHT_V1_START === */
+@media screen {
+  /* Light Mode & Default: Crisp White text on Deep Emerald with Gold highlight ring */
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #settingsModal .aw-lang-pill.active,
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #settingsModal .yaad-app-chip.selected,
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #settingsModal .yaad-preview-btn.playing,
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #settingsModal .aw-seg-btn.active,
+  html body #settingsModal .aw-lang-pill.active,
+  html body #settingsModal .yaad-app-chip.selected,
+  html body #settingsModal .yaad-preview-btn.playing,
+  html body #settingsModal .aw-seg-btn.active {
+    background: linear-gradient(135deg, #0D4B3A 0%, #156A51 100%) !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #F2D384 !important;
+    box-shadow: 0 0 0 2px rgba(242, 211, 132, 0.45), 0 4px 12px rgba(10, 50, 38, 0.30) !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+  }
+
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #settingsModal .aw-lang-pill.active *,
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #settingsModal .yaad-app-chip.selected span,
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #settingsModal .yaad-preview-btn.playing span,
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #settingsModal .aw-seg-btn.active *,
+  html body #settingsModal .aw-lang-pill.active *,
+  html body #settingsModal .yaad-app-chip.selected span,
+  html body #settingsModal .yaad-preview-btn.playing span,
+  html body #settingsModal .aw-seg-btn.active * {
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+    opacity: 1 !important;
+  }
+
+  /* Dark Mode: High-contrast Gold highlight pill with Deep Emerald text */
+  html.dark-mode body.dark-mode #settingsModal .aw-lang-pill.active,
+  html.dark-mode body.dark-mode #settingsModal .yaad-app-chip.selected,
+  html.dark-mode body.dark-mode #settingsModal .yaad-preview-btn.playing,
+  html.dark-mode body.dark-mode #settingsModal .aw-seg-btn.active {
+    background: linear-gradient(135deg, #F2D384 0%, #E5C16A 100%) !important;
+    color: #072820 !important;
+    border: 1.5px solid #FFF3C4 !important;
+    box-shadow: 0 0 0 2px rgba(242, 211, 132, 0.32), 0 4px 14px rgba(242, 211, 132, 0.28) !important;
+    font-weight: 800 !important;
+    opacity: 1 !important;
+  }
+
+  html.dark-mode body.dark-mode #settingsModal .aw-lang-pill.active *,
+  html.dark-mode body.dark-mode #settingsModal .yaad-app-chip.selected span,
+  html.dark-mode body.dark-mode #settingsModal .yaad-preview-btn.playing span,
+  html.dark-mode body.dark-mode #settingsModal .aw-seg-btn.active * {
+    color: #072820 !important;
+    stroke: #072820 !important;
+    opacity: 1 !important;
+  }
+}
+/* === AW_ACTIVE_OPTION_BTN_HIGHLIGHT_V1_END === */
