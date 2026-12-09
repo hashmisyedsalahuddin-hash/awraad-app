@@ -3601,14 +3601,80 @@
                 });
             } catch (e) {}
         }
-        /* AW_NO_TAJWEED_PAGE_GUARD_V1 */
-        function runTajweedIfAllowed() {
-            var skipTajweed = Boolean(document.body && (document.body.classList.contains("no-tajweed") || document.body.classList.contains("qaseeda-page")));
-            if (!skipTajweed) applyTajweedOnBoot();
+        /* AW_QASEEDA_TAJWEED_MODE_V2_START */
+        function applyIqlaabOnlyOnBoot() {
+            var entries = document.querySelectorAll(".dua-entry, #burdaStickyChorus");
+            for (var i = 0; i < entries.length; i++) {
+                var entry = entries[i];
+                if (!entry || entry.dataset.awIqlaabDone === "1") continue;
+                if (entry.classList && entry.classList.contains("no-tajweed")) continue;
+                entry.dataset.awIqlaabDone = "1";
+                var targets = entry.querySelectorAll(".qaseeda-misra, .ruled-text");
+                var nodes = targets.length ? Array.prototype.slice.call(targets) : [entry];
+                var anyChanged = false;
+                for (var t = 0; t < nodes.length; t++) {
+                    var node = nodes[t];
+                    if (!node || (node.classList && node.classList.contains("no-tajweed"))) continue;
+                    if (!/[\u0621-\u064A]/.test(node.textContent || "")) continue;
+                    var protectedItems = [];
+                    var protectList = node.querySelectorAll(".no-tajweed, .repeat-badge, .dua-note, .wasl-wrapper, .bashair-ref, .rub-el-hizb, .rub-hizb-stack, .ayat-sym");
+                    var protectNodes = [];
+                    for (var pn = 0; pn < protectList.length; pn++) protectNodes.push(protectList[pn]);
+                    if (protectNodes.length > 1) {
+                        protectNodes.sort(function(a, b) { return (b.compareDocumentPosition(a) & 16) ? -1 : 1; });
+                    }
+                    for (var pi = 0; pi < protectNodes.length; pi++) {
+                        var pel = protectNodes[pi];
+                        if (!pel.parentNode) continue;
+                        var mk = "###IQ_PROT_" + protectedItems.length + "###";
+                        protectedItems.push(pel.outerHTML);
+                        pel.parentNode.replaceChild(document.createTextNode(mk), pel);
+                    }
+                    var origHtml = node.innerHTML;
+                    iqlaabRegex.lastIndex = 0;
+                    var nextHtml = origHtml.replace(iqlaabRegex, function(match, p1, sep, p2, p3, offset, fullStr) {
+                        var cleanP1 = p1.replace(/\u06E2/g, "");
+                        var prevChunk = fullStr.slice(Math.max(0, offset - 8), offset).replace(/<[^>]+>/g, "").replace(/[\u064B-\u065F\u0670\u200C\u200D]/g, "");
+                        var prevBase = prevChunk.length ? prevChunk.charAt(prevChunk.length - 1) : "";
+                        var joinBefore = /[\u0626\u0628\u062A-\u062E\u0633-\u063A\u0641-\u0647\u064A\u06CC\u06A9]/.test(prevBase);
+                        var zwjPre = joinBefore ? "\u200D" : "";
+                        var afterChar = fullStr.charAt(offset + match.length);
+                        var joinAfter = /[\u0622-\u064A\u06CC\u06A9]/.test(afterChar);
+                        var zwjPost = joinAfter ? "\u200D" : "";
+                        if (sep === "") {
+                            var meemMid = "<span class=\"tajweed-iqlab-meem aw-iqlab-meem-mid\" aria-hidden=\"true\">\u200C\u06E2</span>";
+                            return zwjPre + "<span class=\"tajweed-iqlab tajweed-ghunnah aw-iqlab-mid-host\">" + zwjPre + cleanP1 + p2 + p3 + zwjPost + meemMid + "</span>" + zwjPost;
+                        }
+                        var meemEnd = "<span class=\"tajweed-iqlab-meem aw-iqlab-meem-end\" aria-hidden=\"true\">\u200C\u06E2</span>";
+                        return zwjPre + "<span class=\"tajweed-iqlab tajweed-ghunnah aw-iqlab-end-host\">" + zwjPre + cleanP1 + meemEnd + "</span>" + sep + "<span class=\"tajweed-iqlab tajweed-ghunnah\">" + p2 + p3 + zwjPost + "</span>" + zwjPost;
+                    });
+                    for (var ri = protectedItems.length - 1; ri >= 0; ri--) {
+                        nextHtml = nextHtml.split("###IQ_PROT_" + ri + "###").join(protectedItems[ri]);
+                    }
+                    if (nextHtml !== origHtml) {
+                        node.innerHTML = nextHtml;
+                        anyChanged = true;
+                    }
+                }
+                if (anyChanged && typeof lockAwraadUnbreakablePhrases === "function") {
+                    lockAwraadUnbreakablePhrases(entry);
+                }
+            }
+        }
+        function runTajweedWithPageMode() {
+            var b = document.body;
+            var iqlabOnly = Boolean(b && (b.classList.contains("qaseeda-burda-page") || b.classList.contains("aw-iqlab-only")));
+            var skipAll = Boolean(b && (b.classList.contains("no-tajweed") || b.classList.contains("qaseeda-page")));
+            if (iqlabOnly) {
+                applyIqlaabOnlyOnBoot();
+            } else if (!skipAll) {
+                applyTajweedOnBoot();
+            }
             lockStandaloneWaslContainers();
         }
-        if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", runTajweedIfAllowed); }
-        else { runTajweedIfAllowed(); }
+        if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", runTajweedWithPageMode); }
+        else { runTajweedWithPageMode(); }
+        /* AW_QASEEDA_TAJWEED_MODE_V2_END */
     } catch (error) { console.error("Tajweed Execution Error: ", error); }
 })();
 
