@@ -3601,8 +3601,14 @@
                 });
             } catch (e) {}
         }
-        if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", function() { applyTajweedOnBoot(); lockStandaloneWaslContainers(); }); }
-        else { applyTajweedOnBoot(); lockStandaloneWaslContainers(); }
+        /* AW_NO_TAJWEED_PAGE_GUARD_V1 */
+        function runTajweedIfAllowed() {
+            var skipTajweed = Boolean(document.body && (document.body.classList.contains("no-tajweed") || document.body.classList.contains("qaseeda-page")));
+            if (!skipTajweed) applyTajweedOnBoot();
+            lockStandaloneWaslContainers();
+        }
+        if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", runTajweedIfAllowed); }
+        else { runTajweedIfAllowed(); }
     } catch (error) { console.error("Tajweed Execution Error: ", error); }
 })();
 
