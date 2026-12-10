@@ -4300,11 +4300,11 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_SETTINGS_OPEN_STATE_V2_END === */
 
-/* === AW_UNIFORM_DOCK_POPUP_ANIM_V2_START === */
+/* === AW_UNIFORM_DOCK_POPUP_ANIM_V3_START === */
 (function () {
   'use strict';
-  if (window.__AW_UNIFORM_DOCK_POPUP_ANIM_V2__) return;
-  window.__AW_UNIFORM_DOCK_POPUP_ANIM_V2__ = true;
+  if (window.__AW_UNIFORM_DOCK_POPUP_ANIM_V3__) return;
+  window.__AW_UNIFORM_DOCK_POPUP_ANIM_V3__ = true;
 
   var SPECS = {
     prayerTimesModal: { cardSel: '.prayer-card', requireClass: null },
@@ -4349,8 +4349,6 @@ function getSequencePaletteIndex(now) {
     if (st.seq !== mySeq || !isDockOpen(modal, spec)) return;
     var card = modal.querySelector(spec.cardSel);
     if (card) { void card.offsetHeight; }
-    // Wait one extra painted frame after layout settles so heavy modals (like 312-chip Settings)
-    // start smoothly from true frame 0 (y = 100%) on EVERY tap
     st.raf2 = requestAnimationFrame(function () {
       st.raf2 = 0;
       if (st.seq !== mySeq || !isDockOpen(modal, spec)) return;
@@ -4386,7 +4384,6 @@ function getSequencePaletteIndex(now) {
     modal.classList.remove('aw-dock-anim-run');
     modal.classList.add('aw-dock-anim-prep');
 
-    // Hard failsafe: modal can NEVER remain stuck off-screen
     st.timer = setTimeout(function () {
       st.timer = 0;
       if (st.seq !== mySeq || !isDockOpen(modal, spec)) return;
@@ -4466,4 +4463,4 @@ function getSequencePaletteIndex(now) {
     boot();
   }
 })();
-/* === AW_UNIFORM_DOCK_POPUP_ANIM_V2_END === */
+/* === AW_UNIFORM_DOCK_POPUP_ANIM_V3_END === */
