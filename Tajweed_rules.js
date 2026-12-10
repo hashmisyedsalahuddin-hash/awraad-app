@@ -6178,7 +6178,8 @@
         const dahwaStr = formatUtcHoursTo12Hr(dahwaUtc, tzOffsetHours, 0);
         const zuhrStr = formatUtcHoursTo12Hr(zuhrUtc, tzOffsetHours, p.dhuhr);
         const asrStr = formatUtcHoursTo12Hr(asrUtc, tzOffsetHours, p.asr);
-        const ghuroobStr = formatUtcHoursTo12Hr(sunsetUtc, tzOffsetHours, 0);
+        const preMaghribMakroohUtc = sunsetUtc !== null ? sunsetUtc - (20 / 60) : null;
+        const ghuroobStr = formatUtcHoursTo12Hr(preMaghribMakroohUtc, tzOffsetHours, 0);
         const maghribStr = formatUtcHoursTo12Hr(maghribUtc, tzOffsetHours, p.maghrib);
         const ishaStr = formatUtcHoursTo12Hr(ishaUtc, tzOffsetHours, p.isha);
 
@@ -6188,7 +6189,7 @@
         const dahwaMin = utcHoursToLocalMinutes(dahwaUtc, tzOffsetHours, 0);
         const zuhrMin = utcHoursToLocalMinutes(zuhrUtc, tzOffsetHours, p.dhuhr);
         const asrMin = utcHoursToLocalMinutes(asrUtc, tzOffsetHours, p.asr);
-        const ghuroobMin = utcHoursToLocalMinutes(sunsetUtc, tzOffsetHours, 0);
+        const ghuroobMin = utcHoursToLocalMinutes(preMaghribMakroohUtc, tzOffsetHours, 0);
         const maghribMin = utcHoursToLocalMinutes(maghribUtc, tzOffsetHours, p.maghrib);
         const ishaMin = utcHoursToLocalMinutes(ishaUtc, tzOffsetHours, p.isha);
 
@@ -6201,7 +6202,7 @@
             { id: 'dahwa', elId: 'ptZahwa', name: 'Dahwa-e-Kubra', time: dahwaStr, mins: dahwaMin, isMakrooh: true },
             { id: 'zuhr', elId: 'ptDhuhr', name: 'Zuhr', time: zuhrStr, mins: zuhrMin, isMakrooh: false },
             { id: 'asr', elId: 'ptAsr', name: 'Asr', time: asrStr, mins: asrMin, isMakrooh: false },
-            { id: 'ghuroob', elId: 'ptGhuroob', name: 'Ghuroob-e-Aftaab', time: ghuroobStr, mins: ghuroobMin, isMakrooh: true },
+            { id: 'ghuroob', elId: 'ptGhuroob', name: 'Makrooh Time', time: ghuroobStr, mins: ghuroobMin, isMakrooh: true },
             { id: 'maghrib', elId: 'ptMaghrib', name: 'Maghrib', time: maghribStr, mins: maghribMin, isMakrooh: false },
             { id: 'isha', elId: 'ptIsha', name: 'Isha', time: ishaStr, mins: ishaMin, isMakrooh: false }
         ];
@@ -6294,7 +6295,7 @@
                         <div class="prayer-row" data-pt-id="dahwa"><span class="prayer-name-wrap"><span class="prayer-name">Dahwa-e-Kubra</span><span class="aw-pt-badge"></span></span><span id="ptZahwa" class="prayer-time-val">--:--</span></div>
                         <div class="prayer-row" data-pt-id="zuhr"><span class="prayer-name-wrap"><span class="prayer-name">Zuhr</span><span class="aw-pt-badge"></span></span><span id="ptDhuhr" class="prayer-time-val">--:--</span></div>
                         <div class="prayer-row" data-pt-id="asr"><span class="prayer-name-wrap"><span class="prayer-name">Asr</span><span class="aw-pt-badge"></span></span><span id="ptAsr" class="prayer-time-val">--:--</span></div>
-                        <div class="prayer-row" data-pt-id="ghuroob"><span class="prayer-name-wrap"><span class="prayer-name">Ghuroob-e-Aftaab</span><span class="aw-pt-badge"></span></span><span id="ptGhuroob" class="prayer-time-val">--:--</span></div>
+                        <div class="prayer-row" data-pt-id="ghuroob"><span class="prayer-name-wrap"><span class="prayer-name">Makrooh Time</span><span class="aw-pt-badge"></span></span><span id="ptGhuroob" class="prayer-time-val">--:--</span></div>
                         <div class="prayer-row" data-pt-id="maghrib"><span class="prayer-name-wrap"><span class="prayer-name">Maghrib</span><span class="aw-pt-badge"></span></span><span id="ptMaghrib" class="prayer-time-val">--:--</span></div>
                         <div class="prayer-row" data-pt-id="isha"><span class="prayer-name-wrap"><span class="prayer-name">Isha</span><span class="aw-pt-badge"></span></span><span id="ptIsha" class="prayer-time-val">--:--</span></div>
                     </div>
@@ -6869,8 +6870,9 @@
         const nxt = state.next;
         const curNameDisplay = awTranslateLabel(cur.name);
         const nxtNameDisplay = awTranslateLabel(nxt.name);
-        const statusPrefix = cur.isMakrooh ? 'Makrooh Waqt' : 'Now';
-        const statusText = statusPrefix + ': ' + curNameDisplay;
+        const statusText = cur.isMakrooh
+            ? (cur.id === 'ghuroob' ? (curNameDisplay + ' (Now)') : ('Makrooh Waqt: ' + curNameDisplay))
+            : ('Now: ' + curNameDisplay);
         const nextText = 'Next: ' + nxtNameDisplay + ' (' + nxt.time + ')';
         const remText = 'Remaining: ' + state.remainingText;
 
@@ -6888,7 +6890,7 @@
                     row.classList.toggle('aw-pt-makrooh', isActive && it.isMakrooh);
                     const badge = row.querySelector('.aw-pt-badge');
                     if (badge) {
-                        badge.textContent = isActive ? (it.isMakrooh ? 'MAKROOH' : 'NOW') : '';
+                        badge.textContent = isActive ? (it.isMakrooh ? (it.id === 'ghuroob' ? 'NOW' : 'MAKROOH') : 'NOW') : '';
                     }
                 }
             }
@@ -6911,7 +6913,7 @@
                 const cls = isAct
                     ? (it.isMakrooh ? 'aw-drawer-pt-item is-makrooh' : 'aw-drawer-pt-item is-now')
                     : 'aw-drawer-pt-item';
-                const tag = isAct ? (it.isMakrooh ? ' [MAKROOH]' : ' [NOW]') : '';
+                const tag = isAct ? (it.isMakrooh ? (it.id === 'ghuroob' ? ' [NOW]' : ' [MAKROOH]') : ' [NOW]') : '';
                 return '<span class="' + cls + '">' + awEscHtml(awTranslateLabel(it.name)) + ' ' + awEscHtml(it.time) + tag + '</span>';
             }).join(' <span class="aw-drawer-pt-sep">•</span> ');
 
