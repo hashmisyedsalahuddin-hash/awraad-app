@@ -4807,3 +4807,29 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   }
 }
 /* === AW_ACTIVE_OPTION_BTN_HIGHLIGHT_V1_END === */
+
+/* === AW_EXTRA_AWQAAT_AND_SUN_THEME_V1_START === */
+@media screen {
+  /* Clean visual distinction for Solar / Nafl Awqaat rows inside Prayer Times modal */
+  html body #prayerTimesModal .prayer-times-list .prayer-row {
+    padding: 8px 12px !important;
+  }
+  html body #prayerTimesModal .prayer-times-list .prayer-row.prayer-row-extra {
+    opacity: 0.92;
+    border-style: dashed !important;
+  }
+  html body #prayerTimesModal .prayer-times-list .prayer-row.prayer-row-extra .prayer-name {
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+  }
+  html body #prayerTimesModal .prayer-times-list .prayer-row.prayer-row-extra .prayer-time-val {
+    font-size: 14px !important;
+  }
+  /* Keep Auto (Sunrise / Maghrib) segmented button neatly centered on 2 compact lines */
+  html body #settingsModal #awSegAuto.aw-seg-btn {
+    line-height: 1.22 !important;
+    padding: 6px 5px !important;
+    font-size: 10.5px !important;
+  }
+}
+/* === AW_EXTRA_AWQAAT_AND_SUN_THEME_V1_END === */

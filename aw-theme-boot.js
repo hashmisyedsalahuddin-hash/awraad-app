@@ -54,8 +54,17 @@
       _bootAutoOn = false;
     }
   }
-  var _hrBoot = new Date().getHours();
-  var _autoDarkNow = !(_hrBoot >= 6 && _hrBoot < 18);
+  var _nowBoot = new Date();
+  var _nowMinBoot = _nowBoot.getHours() * 60 + _nowBoot.getMinutes();
+  var _srMinBoot = 360, _mgMinBoot = 1080;
+  try {
+    var _sunBoot = JSON.parse((ls && ls.getItem('awraad_sun_theme_times_v1')) || 'null');
+    if (_sunBoot && typeof _sunBoot.sunriseMin === 'number' && typeof _sunBoot.maghribMin === 'number' && _sunBoot.sunriseMin < _sunBoot.maghribMin) {
+      _srMinBoot = _sunBoot.sunriseMin;
+      _mgMinBoot = _sunBoot.maghribMin;
+    }
+  } catch (e) {}
+  var _autoDarkNow = !(_nowMinBoot >= _srMinBoot && _nowMinBoot < _mgMinBoot);
   var _staleBootSnap = !!(s && s.tokens && !hasCustomBg && _bootAutoOn && (!!s.dark !== _autoDarkNow));
   if (_staleBootSnap) {
     d.classList.toggle('dark-mode', _autoDarkNow);
