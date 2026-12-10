@@ -5398,8 +5398,8 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
 
 /* === AW_GLOBAL_TEXT_SPACING_FIX_V1_START === */
 @media screen {
-  /* 1. Eliminate stretched river-like justify gaps between Arabic/Urdu words on mobile screens
-        (Strictly preserves centered headings, Bismillah, Qaseeda misras, poetry & Asma grids) */
+  /* 1. Default Clean Book-Style Justified Alignment (with neat right-aligned last line)
+        Strictly preserves centered headings, Bismillah, Qaseeda misras, poetry & Asma grids */
   html body:not(.qaseeda-page):not(.qaseeda-burda-page):not(.aw-pg-privacy) .dua-entry:not(.tasmiyyah-spacing):not(.bismillah-header):not(.sher-box):not(.abyat-box):not(.poetry-lines):not([style*="center"]),
   html body:not(.qaseeda-page):not(.qaseeda-burda-page):not(.aw-pg-privacy) .ruled-text:not(.bismillah-header):not(.qaseeda-misra):not(.poetry-lines):not([style*="center"]),
   html body:not(.aw-pg-privacy) .bashair-text:not([style*="center"]),
@@ -5408,10 +5408,22 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   html body:not(.aw-pg-privacy) .urdu-text:not([style*="center"]),
   html body:not(.aw-pg-privacy) .urdu-text p:not([style*="center"]),
   html body:not(.aw-pg-privacy) .muqaddima-urdu p:not([style*="center"]) {
-    text-align: right !important;
+    text-align: justify !important;
+    text-align-last: right !important;
     text-justify: auto !important;
     word-spacing: normal !important;
     letter-spacing: 0 !important;
+  }
+
+  /* Compact side-padding on mobile reading cards so more words fit per line & justify gaps shrink */
+  @media (max-width: 599px) {
+    html body.awraad-modern-ui:not(.qaseeda-page):not(.qaseeda-burda-page) .dua-entry,
+    html body.awraad-modern-ui .malfooz-card,
+    html body.awraad-modern-ui .bashair-urdu-block,
+    html body.awraad-modern-ui .muqaddima-urdu {
+      padding-left: 11px !important;
+      padding-right: 11px !important;
+    }
   }
 
   /* Ensure Arabic & Urdu text across Qaseeda & tables never gets inflated word/letter spacing */
