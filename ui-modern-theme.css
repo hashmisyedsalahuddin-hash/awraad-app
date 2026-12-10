@@ -5539,3 +5539,96 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   }
 }
 /* === AW_UNIFORM_DOCK_POPUP_ANIM_V3_END === */
+
+/* === AW_UNIFORM_BARS_AND_THEME_TITLEBARS_V1_START === */
+@media screen {
+  :root {
+    --aw-menu-grad-v: linear-gradient(180deg, #0B3B2E 0%, #0D4334 32%, #103A3D 68%, #153042 100%);
+    --aw-menu-grad-h: linear-gradient(135deg, #0B3B2E 0%, #0D4334 32%, #103A3D 68%, #153042 100%);
+  }
+
+  /* =========================================================================
+     1. MENU DRAWER, TOP NAV BAR & BOTTOM DOCKBAR -> UNIFORM MENU GRADIENT
+     ========================================================================= */
+  html body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer.side-drawer {
+    background: var(--aw-menu-grad-v) !important;
+    border-right: 2px solid #F2D384 !important;
+  }
+
+  html body.awraad-modern-ui #injected-app-navbar#injected-app-navbar.app-navbar {
+    background: var(--aw-menu-grad-h) !important;
+    border-bottom: 1.5px solid rgba(242, 211, 132, 0.72) !important;
+  }
+
+  html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock.awraad-bottom-dock {
+    background: var(--aw-menu-grad-h) !important;
+    border-top: 1.5px solid rgba(242, 211, 132, 0.72) !important;
+    box-shadow: 0 -6px 22px rgba(4, 24, 19, 0.30) !important;
+  }
+  html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock .awraad-dock-btn {
+    color: #FFFFFF !important;
+  }
+  html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock .awraad-dock-btn svg,
+  html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock .awraad-dock-btn .svg-ic {
+    color: #F2D384 !important;
+    stroke: #F2D384 !important;
+  }
+  html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock .awraad-dock-btn span {
+    color: #FFFFFF !important;
+    opacity: 0.96 !important;
+  }
+  html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock .awraad-dock-btn.active {
+    background: rgba(242, 211, 132, 0.16) !important;
+  }
+
+  /* =========================================================================
+     2. ALL POP-UP TITLE BARS -> ACTIVE THEME'S DARK GRADIENT
+        (Settings, Tasbeeh, Awraad, Calendar, Prayer, Search, Bookmarks & Sub-modals)
+     ========================================================================= */
+  html body #settingsModal#settingsModal .settings-header,
+  html body #prayerTimesModal#prayerTimesModal .prayer-header,
+  html body #eventsModal#eventsModal .events-header,
+  html body #awDockAwraadModal#awDockAwraadModal .aw-dock-popup-head,
+  html body .aw-dock-popup-overlay .aw-dock-popup-head,
+  html body #tasbeehModal#tasbeehModal #tasbeehDragHandle.tasbeeh-drag-handle,
+  html.dark-mode body #tasbeehModal#tasbeehModal #tasbeehDragHandle.tasbeeh-drag-handle,
+  html.custom-bg-active body #tasbeehModal#tasbeehModal #tasbeehDragHandle.tasbeeh-drag-handle,
+  html.dark-mode.custom-bg-active body #tasbeehModal#tasbeehModal #tasbeehDragHandle.tasbeeh-drag-handle,
+  html body #bookmarksModal#bookmarksModal .ux-modal-header,
+  html body #quickSearchModal#quickSearchModal .ux-modal-header,
+  html body #resetAllConfirmModal#resetAllConfirmModal .ux-modal-header,
+  html body #navWarningModal#navWarningModal .ux-modal-header,
+  html body .ux-modal .ux-modal-header,
+  html body .pt-submodal .pt-submodal-header,
+  html body .hijri-stepper-modal .hijri-stepper-header,
+  html body .palette-modal .palette-header {
+    background: var(--aw-modal-header-bg, var(--aw-tb-header-bg, var(--aw-menu-grad-h))) !important;
+    background-color: transparent !important;
+    border-bottom: 1.5px solid var(--aw-border-gold, rgba(242, 211, 132, 0.68)) !important;
+    color: #FFFFFF !important;
+  }
+
+  /* Keep Title Bar text, icons & close buttons crisp white/gold on every theme's dark gradient */
+  html body #settingsModal#settingsModal .settings-header .settings-title,
+  html body #settingsModal#settingsModal .settings-header h2,
+  html body #settingsModal#settingsModal .settings-header h3,
+  html body #prayerTimesModal#prayerTimesModal .prayer-header .prayer-title,
+  html body #prayerTimesModal#prayerTimesModal .prayer-header h2,
+  html body #prayerTimesModal#prayerTimesModal .prayer-header h3,
+  html body #eventsModal#eventsModal .events-header .events-title,
+  html body #eventsModal#eventsModal .events-header h2,
+  html body #eventsModal#eventsModal .events-header h3,
+  html body #awDockAwraadModal#awDockAwraadModal .aw-dock-popup-title,
+  html body #tasbeehModal#tasbeehModal #tasbeehDragHandle .tasbeeh-drag-title,
+  html body #tasbeehModal#tasbeehModal #tasbeehDragHandle .tasbeeh-drag-title span,
+  html body .ux-modal .ux-modal-header .ux-modal-title,
+  html body .ux-modal .ux-modal-header h2,
+  html body .ux-modal .ux-modal-header h3,
+  html body .pt-submodal .pt-submodal-header,
+  html body .hijri-stepper-modal .hijri-stepper-header,
+  html body .palette-modal .palette-header {
+    color: #FFFFFF !important;
+    text-shadow: none !important;
+  }
+}
+/* === AW_UNIFORM_BARS_AND_THEME_TITLEBARS_V1_END === */
