@@ -5094,3 +5094,147 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   }
 }
 /* === AW_EXTRA_AWQAAT_AND_SUN_THEME_V1_END === */
+
+/* === AW_DRAWER_PT_10S_STEP_FLOW_V1_START === */
+@media screen {
+  /* 10-Second Stepped Benchmark Float inside Menu Drawer Sticky Prayer Bar */
+  html body #awraadSideDrawer .drawer-pt-waqt-row.drawer-pt-step-flow,
+  html body.awraad-modern-ui #awraadSideDrawer .drawer-pt-waqt-row.drawer-pt-step-flow {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: 28px !important;
+    overflow: hidden !important;
+    margin: 5px 0 5px 0 !important;
+    padding: 0 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  html body #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide {
+    position: absolute !important;
+    inset: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 0 10px !important;
+    border-radius: 9px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(242, 211, 132, 0.42) !important;
+    box-sizing: border-box !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important;
+    font-style: normal !important;
+    transform: translate3d(105%, 0, 0) !important;
+    opacity: 0 !important;
+    transition: none !important;
+    will-change: transform, opacity;
+  }
+
+  html body #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-enter {
+    transform: translate3d(105%, 0, 0) !important;
+    opacity: 0 !important;
+    transition: none !important;
+  }
+
+  html body #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-visible {
+    transform: translate3d(0, 0, 0) !important;
+    opacity: 1 !important;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease !important;
+  }
+
+  html body #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-leaving {
+    transform: translate3d(-105%, 0, 0) !important;
+    opacity: 0 !important;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease !important;
+  }
+
+  html body #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-left {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+  }
+
+  html body #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-name {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    color: #FFFFFF !important;
+    white-space: nowrap !important;
+    line-height: 1.2 !important;
+  }
+
+  html body #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-time {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    font-variant-numeric: tabular-nums !important;
+    color: #F2D384 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    line-height: 1.2 !important;
+  }
+
+  html body #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 1.5px 6px !important;
+    border-radius: 999px !important;
+    font-size: 9.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.4px !important;
+    line-height: 1.2 !important;
+    text-transform: uppercase !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Active Namaaz / Nafl Benchmark Slide */
+  html body #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now {
+    background: linear-gradient(135deg, #F2D384 0%, #E5C16A 100%) !important;
+    border-color: #FFF3C4 !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-name,
+  html body #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-time {
+    color: #072820 !important;
+    font-weight: 800 !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-badge {
+    background: #072820 !important;
+    color: #F2D384 !important;
+  }
+
+  /* Active Makrooh Benchmark Slide */
+  html body #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-makrooh {
+    background: linear-gradient(135deg, #7F1D1D 0%, #B91C1C 100%) !important;
+    border-color: #FDE68A !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-makrooh .aw-pt-flow-name {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-makrooh .aw-pt-flow-time {
+    color: #FDE68A !important;
+    font-weight: 800 !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-makrooh .aw-pt-flow-badge {
+    background: #FDE68A !important;
+    color: #6E1418 !important;
+  }
+
+  /* Prevent Next Prayer time from truncating with ellipsis */
+  html body #awraadSideDrawer .drawer-pt-next-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 2px 8px !important;
+    font-size: 11px !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-next-txt {
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+}
+/* === AW_DRAWER_PT_10S_STEP_FLOW_V1_END === */

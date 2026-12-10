@@ -6760,6 +6760,12 @@
 
 
     /* AW_UNIFIED_PRAYER_SYNC_V2_START */
+    let awDrawerFlowIdx = -1;
+    let awDrawerFlowTimer = null;
+    let awDrawerFlowKey = '';
+    let awDrawerLastCurId = '';
+    const AW_DRAWER_FLOW_HOLD_MS = 10000;
+
     function awResolveCurrentCoords() {
         try {
             const keys = ['app_pt_coords', 'app_hijri_coords', 'awraad_gps_coords'];
@@ -6809,7 +6815,6 @@
 
         const nowMins = now.getHours() * 60 + now.getMinutes();
 
-        // Determine currently active window (later entry wins on exact tie, e.g., Ghuroob == Maghrib when precaution is 0)
         let current = items[items.length - 1];
         for (let i = items.length - 1; i >= 0; i--) {
             if (nowMins >= items[i].mins) {
@@ -6818,7 +6823,6 @@
             }
         }
 
-        // Determine strictly next window
         let next = null;
         let remMins = 0;
         for (let i = 0; i < items.length; i++) {
@@ -6851,6 +6855,77 @@
             try { return window.awT(lbl); } catch (e) {}
         }
         return lbl;
+    }
+
+    function awStopDrawerFlowTimer() {
+        if (awDrawerFlowTimer) {
+            clearInterval(awDrawerFlowTimer);
+            awDrawerFlowTimer = null;
+        }
+    }
+
+    function awAdvanceDrawerPrayerSlide() {
+        if (document.hidden) return;
+        const flow = document.querySelector('#awraadSideDrawer .drawer-pt-step-flow');
+        if (!flow) return;
+        const slides = flow.querySelectorAll('.aw-pt-flow-slide');
+        if (slides.length < 2) return;
+
+        const prevIdx = (awDrawerFlowIdx >= 0 && awDrawerFlowIdx < slides.length) ? awDrawerFlowIdx : 0;
+        const nextIdx = (prevIdx + 1) % slides.length;
+        awDrawerFlowIdx = nextIdx;
+
+        const prevSlide = slides[prevIdx];
+        const nextSlide = slides[nextIdx];
+
+        for (let i = 0; i < slides.length; i++) {
+            if (i !== prevIdx && i !== nextIdx) {
+                slides[i].classList.remove('is-visible', 'is-leaving', 'is-enter');
+            }
+        }
+
+        nextSlide.classList.remove('is-visible', 'is-leaving');
+        nextSlide.classList.add('is-enter');
+        void nextSlide.offsetWidth;
+
+        prevSlide.classList.remove('is-visible', 'is-enter');
+        prevSlide.classList.add('is-leaving');
+
+        nextSlide.classList.remove('is-enter');
+        nextSlide.classList.add('is-visible');
+
+        setTimeout(function() {
+            if (!prevSlide.classList.contains('is-visible')) {
+                prevSlide.classList.remove('is-leaving');
+            }
+        }, 720);
+    }
+
+    function awStartDrawerFlowTimer(resetNow) {
+        if (resetNow) awStopDrawerFlowTimer();
+        if (!awDrawerFlowTimer) {
+            awDrawerFlowTimer = setInterval(awAdvanceDrawerPrayerSlide, AW_DRAWER_FLOW_HOLD_MS);
+        }
+    }
+
+    function awResetDrawerFlowToActive() {
+        const flow = document.querySelector('#awraadSideDrawer .drawer-pt-step-flow');
+        if (!flow) return;
+        const slides = flow.querySelectorAll('.aw-pt-flow-slide');
+        if (!slides.length) return;
+        let targetIdx = 0;
+        for (let i = 0; i < slides.length; i++) {
+            if (slides[i].getAttribute('data-pt-active') === '1') {
+                targetIdx = i;
+                break;
+            }
+        }
+        awDrawerFlowIdx = targetIdx;
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].classList.remove('is-visible', 'is-leaving', 'is-enter');
+            if (i === targetIdx) slides[i].classList.add('is-visible');
+        }
+        awStartDrawerFlowTimer(true);
     }
 
     function awRenderUnifiedPrayerUI(passedTimes) {
@@ -6905,36 +6980,68 @@
             if (liveRem) liveRem.textContent = remText;
         }
 
-        // 2. Update Menu Drawer Sticky Prayer Bar (100% Identical Naming, Timings, Active/Makrooh Highlight & Countdown)
+        // 2. Update Menu Drawer Sticky Prayer Bar (10-Second Stepped Benchmark Float for all 9 Awqaat)
         const drawerBar = document.querySelector('#awraadSideDrawer .drawer-pt-sticky-bar');
         if (drawerBar) {
-            const segItemsHtml = timesObj.items.map(function(it) {
-                const isAct = (cur && cur.id === it.id);
-                const cls = isAct
-                    ? (it.isMakrooh ? 'aw-drawer-pt-item is-makrooh' : 'aw-drawer-pt-item is-now')
-                    : 'aw-drawer-pt-item';
-                const tag = isAct ? (it.isMakrooh ? (it.id === 'ghuroob' ? ' [NOW]' : ' [MAKROOH]') : ' [NOW]') : '';
-                return '<span class="' + cls + '">' + awEscHtml(awTranslateLabel(it.name)) + ' ' + awEscHtml(it.time) + tag + '</span>';
-            }).join(' <span class="aw-drawer-pt-sep">•</span> ');
-
-            const fullSeg = segItemsHtml + ' <span class="aw-drawer-pt-sep">•</span> &nbsp;&nbsp;&nbsp;';
             const pillCls = cur.isMakrooh ? 'drawer-pt-status-pill is-makrooh' : 'drawer-pt-status-pill is-now';
+            const nextFlowKey = timesObj.items.map(function(it) {
+                return it.id + '|' + awTranslateLabel(it.name) + '|' + it.time + '|' + (cur.id === it.id ? '1' : '0');
+            }).join(';');
 
-            drawerBar.innerHTML =
-                '<div class="drawer-pt-head-row">' +
-                    '<span class="drawer-pt-title" data-i18n-orig="Prayer Times:">' + awEscHtml(awTranslateLabel('Prayer Times:')) + '</span>' +
-                    '<span class="' + pillCls + '">' + awEscHtml(statusText) + '</span>' +
-                '</div>' +
-                '<div class="drawer-pt-waqt-row drawer-pt-marquee">' +
-                    '<div class="drawer-pt-marquee-track">' +
-                        '<span class="drawer-pt-marquee-seg">' + fullSeg + '</span>' +
-                        '<span class="drawer-pt-marquee-seg" aria-hidden="true">' + fullSeg + '</span>' +
+            let flowEl = drawerBar.querySelector('.drawer-pt-step-flow');
+            if (!flowEl) {
+                drawerBar.innerHTML =
+                    '<div class="drawer-pt-head-row">' +
+                        '<span class="drawer-pt-title" data-i18n-orig="Prayer Times:">' + awEscHtml(awTranslateLabel('Prayer Times:')) + '</span>' +
+                        '<span class="' + pillCls + '">' + awEscHtml(statusText) + '</span>' +
                     '</div>' +
-                '</div>' +
-                '<div class="drawer-pt-next-row">' +
-                    '<span class="drawer-pt-next-txt">' + awEscHtml(nextText) + '</span>' +
-                    '<span class="drawer-pt-rem-txt">' + awEscHtml(remText) + '</span>' +
-                '</div>';
+                    '<div class="drawer-pt-waqt-row drawer-pt-step-flow"></div>' +
+                    '<div class="drawer-pt-next-row">' +
+                        '<span class="drawer-pt-next-txt">' + awEscHtml(nextText) + '</span>' +
+                        '<span class="drawer-pt-rem-txt">' + awEscHtml(remText) + '</span>' +
+                    '</div>';
+                flowEl = drawerBar.querySelector('.drawer-pt-step-flow');
+                awDrawerFlowKey = '';
+            } else {
+                const titleEl = drawerBar.querySelector('.drawer-pt-title');
+                const pillEl = drawerBar.querySelector('.drawer-pt-status-pill');
+                const nextEl = drawerBar.querySelector('.drawer-pt-next-txt');
+                const remEl = drawerBar.querySelector('.drawer-pt-rem-txt');
+                if (titleEl) titleEl.textContent = awTranslateLabel('Prayer Times:');
+                if (pillEl) {
+                    pillEl.className = pillCls;
+                    pillEl.textContent = statusText;
+                }
+                if (nextEl) nextEl.textContent = nextText;
+                if (remEl) remEl.textContent = remText;
+            }
+
+            if (flowEl && nextFlowKey !== awDrawerFlowKey) {
+                const curIdx = Math.max(0, timesObj.items.findIndex(function(it) { return it.id === cur.id; }));
+                const shouldSnapToActive = (awDrawerFlowIdx < 0 || awDrawerFlowIdx >= timesObj.items.length || awDrawerLastCurId !== cur.id);
+                if (shouldSnapToActive) awDrawerFlowIdx = curIdx;
+                awDrawerLastCurId = cur.id;
+                awDrawerFlowKey = nextFlowKey;
+
+                flowEl.innerHTML = timesObj.items.map(function(it, idx) {
+                    const isAct = (cur && cur.id === it.id);
+                    const stateCls = isAct ? (it.isMakrooh ? ' is-makrooh' : ' is-now') : '';
+                    const visCls = (idx === awDrawerFlowIdx) ? ' is-visible' : '';
+                    const badgeTxt = isAct ? (it.isMakrooh ? (it.id === 'ghuroob' ? 'NOW' : 'MAKROOH') : 'NOW') : '';
+                    const badgeHtml = badgeTxt ? ('<span class="aw-pt-flow-badge">' + awEscHtml(badgeTxt) + '</span>') : '';
+                    return '<div class="aw-pt-flow-slide' + stateCls + visCls + '" data-pt-id="' + awEscHtml(it.id) + '" data-pt-active="' + (isAct ? '1' : '0') + '">' +
+                        '<span class="aw-pt-flow-left">' +
+                            '<span class="aw-pt-flow-name">' + awEscHtml(awTranslateLabel(it.name)) + '</span>' +
+                            badgeHtml +
+                        '</span>' +
+                        '<span class="aw-pt-flow-time">' + awEscHtml(it.time) + '</span>' +
+                    '</div>';
+                }).join('');
+
+                awStartDrawerFlowTimer(shouldSnapToActive);
+            } else {
+                awStartDrawerFlowTimer(false);
+            }
             return true;
         }
         return Boolean(modal);
@@ -6957,15 +7064,22 @@
         setTimeout(awRefreshSunThemeTimesNow, 40);
     }
 
-    // Auto-refresh live highlight & remaining timer every 30s + on wake/drawer/modal open
     setInterval(function() { awRenderUnifiedPrayerUI(); }, 30000);
     document.addEventListener('visibilitychange', function() {
         if (!document.hidden) awRefreshSunThemeTimesNow();
     });
     window.addEventListener('focus', awRefreshSunThemeTimesNow);
     document.addEventListener('click', function(e) {
+        const menuHit = e.target && e.target.closest ? e.target.closest('#menuToggleBtn') : null;
+        if (menuHit) {
+            setTimeout(function() {
+                awRefreshSunThemeTimesNow();
+                awResetDrawerFlowToActive();
+            }, 60);
+            return;
+        }
         const t = e.target && e.target.closest
-            ? e.target.closest('#menuToggleBtn, #openPrayerTimesBtn, [data-trigger="openPrayerTimesBtn"], .aw-lang-pill, #ptMethodOk, #ptPrecOk, #ptAsrOk, #ptHighLatOk')
+            ? e.target.closest('#openPrayerTimesBtn, [data-trigger="openPrayerTimesBtn"], .aw-lang-pill, #ptMethodOk, #ptPrecOk, #ptAsrOk, #ptHighLatOk')
             : null;
         if (t) {
             setTimeout(awRefreshSunThemeTimesNow, 60);
