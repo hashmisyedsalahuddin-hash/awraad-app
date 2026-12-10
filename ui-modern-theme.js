@@ -4299,3 +4299,171 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AW_SETTINGS_OPEN_STATE_V2_END === */
+
+/* === AW_UNIFORM_DOCK_POPUP_ANIM_V2_START === */
+(function () {
+  'use strict';
+  if (window.__AW_UNIFORM_DOCK_POPUP_ANIM_V2__) return;
+  window.__AW_UNIFORM_DOCK_POPUP_ANIM_V2__ = true;
+
+  var SPECS = {
+    prayerTimesModal: { cardSel: '.prayer-card', requireClass: null },
+    eventsModal: { cardSel: '.events-card', requireClass: null },
+    awDockAwraadModal: { cardSel: '.aw-dock-popup-sheet', requireClass: null },
+    settingsModal: { cardSel: '.settings-card', requireClass: null, waitCategorized: true },
+    tasbeehModal: { cardSel: '#tasbeehContentBox', requireClass: 'aw-tasbeeh-dock-full' }
+  };
+
+  var TRIGGER_TO_MODAL = {
+    openPrayerTimesBtn: 'prayerTimesModal',
+    openEventsCalendarBtn: 'eventsModal',
+    awDockAwraadBtn: 'awDockAwraadModal',
+    openSettingsBtn: 'settingsModal',
+    awTbSettingsBtn: 'settingsModal',
+    openTasbeehBtn: 'tasbeehModal'
+  };
+
+  var stateMap = Object.create(null);
+  var observedEls = new WeakSet();
+
+  function getState(id) {
+    if (!stateMap[id]) {
+      stateMap[id] = { wasOpen: false, seq: 0, raf1: 0, raf2: 0, timer: 0 };
+    }
+    return stateMap[id];
+  }
+
+  function clearPending(st) {
+    if (st.raf1) { cancelAnimationFrame(st.raf1); st.raf1 = 0; }
+    if (st.raf2) { cancelAnimationFrame(st.raf2); st.raf2 = 0; }
+    if (st.timer) { clearTimeout(st.timer); st.timer = 0; }
+  }
+
+  function isDockOpen(modal, spec) {
+    if (!modal || !modal.classList.contains('show')) return false;
+    if (spec.requireClass && !modal.classList.contains(spec.requireClass)) return false;
+    return true;
+  }
+
+  function launchSlide(modal, spec, st, mySeq) {
+    if (st.seq !== mySeq || !isDockOpen(modal, spec)) return;
+    var card = modal.querySelector(spec.cardSel);
+    if (card) { void card.offsetHeight; }
+    // Wait one extra painted frame after layout settles so heavy modals (like 312-chip Settings)
+    // start smoothly from true frame 0 (y = 100%) on EVERY tap
+    st.raf2 = requestAnimationFrame(function () {
+      st.raf2 = 0;
+      if (st.seq !== mySeq || !isDockOpen(modal, spec)) return;
+      if (st.timer) { clearTimeout(st.timer); st.timer = 0; }
+      modal.classList.remove('aw-dock-anim-prep');
+      modal.classList.add('aw-dock-anim-run');
+    });
+  }
+
+  function syncModal(modal) {
+    if (!modal || !modal.id || !SPECS[modal.id]) return;
+    var id = modal.id;
+    var spec = SPECS[id];
+    var st = getState(id);
+    var openNow = isDockOpen(modal, spec);
+
+    if (!openNow) {
+      if (st.wasOpen || modal.classList.contains('aw-dock-anim-prep') || modal.classList.contains('aw-dock-anim-run')) {
+        st.wasOpen = false;
+        st.seq++;
+        clearPending(st);
+        modal.classList.remove('aw-dock-anim-prep', 'aw-dock-anim-run');
+      }
+      return;
+    }
+
+    if (st.wasOpen) return;
+    st.wasOpen = true;
+    st.seq++;
+    clearPending(st);
+    var mySeq = st.seq;
+
+    modal.classList.remove('aw-dock-anim-run');
+    modal.classList.add('aw-dock-anim-prep');
+
+    // Hard failsafe: modal can NEVER remain stuck off-screen
+    st.timer = setTimeout(function () {
+      st.timer = 0;
+      if (st.seq !== mySeq || !isDockOpen(modal, spec)) return;
+      modal.classList.remove('aw-dock-anim-prep');
+      modal.classList.add('aw-dock-anim-run');
+    }, 180);
+
+    var startedAt = Date.now();
+    function waitAndStart() {
+      st.raf1 = 0;
+      if (st.seq !== mySeq || !isDockOpen(modal, spec)) return;
+      if (spec.waitCategorized && modal.dataset.modernCategorized !== '1' && (Date.now() - startedAt) < 120) {
+        st.raf1 = requestAnimationFrame(waitAndStart);
+        return;
+      }
+      launchSlide(modal, spec, st, mySeq);
+    }
+
+    st.raf1 = requestAnimationFrame(waitAndStart);
+  }
+
+  function attachModalObserver(modal) {
+    if (!modal || !modal.id || !SPECS[modal.id] || observedEls.has(modal)) return;
+    observedEls.add(modal);
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(function () {
+        syncModal(modal);
+      }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+    }
+    syncModal(modal);
+  }
+
+  function scanExistingModals() {
+    var ids = Object.keys(SPECS);
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (el) attachModalObserver(el);
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('#awraadBottomDock .awraad-dock-btn, #openSettingsBtn, #awTbSettingsBtn, #openPrayerTimesBtn, #openEventsCalendarBtn, #awDockAwraadBtn') : null;
+    if (!btn) return;
+    var trig = btn.getAttribute('data-trigger') || btn.id;
+    var modalId = TRIGGER_TO_MODAL[trig];
+    if (!modalId) return;
+    var modal = document.getElementById(modalId);
+    if (modal && !modal.classList.contains('show')) {
+      attachModalObserver(modal);
+      if (modalId !== 'tasbeehModal' || btn.closest('#awraadBottomDock')) {
+        modal.classList.remove('aw-dock-anim-run');
+        modal.classList.add('aw-dock-anim-prep');
+      }
+    }
+  }, true);
+
+  function boot() {
+    scanExistingModals();
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var added = mutations[i].addedNodes;
+          for (var j = 0; j < added.length; j++) {
+            var n = added[j];
+            if (n && n.nodeType === 1 && n.id && SPECS[n.id]) {
+              attachModalObserver(n);
+            }
+          }
+        }
+      }).observe(document.body, { childList: true, subtree: false });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+/* === AW_UNIFORM_DOCK_POPUP_ANIM_V2_END === */

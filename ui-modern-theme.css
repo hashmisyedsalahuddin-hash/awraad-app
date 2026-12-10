@@ -5445,3 +5445,118 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   }
 }
 /* === AW_UNIFORM_RUMOOZ_AUWQAAF_SIZE_V1_END === */
+
+/* === AW_UNIFORM_DOCK_POPUP_ANIM_V2_START === */
+@keyframes awDockUniformSlideUpV2 {
+  0% {
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes awDockUniformBackdropFadeV2 {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media screen {
+  :root {
+    --aw-dock-popup-dur: 1.5s;
+    --aw-dock-backdrop-dur: 0.6s;
+    --aw-dock-popup-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  /* Keep 312-chip Settings picker off the main-thread open frame so Settings never skips frames */
+  html body #settingsModal#settingsModal #awPalettePickerRow.aw-palette-picker-row {
+    content-visibility: auto !important;
+    contain-intrinsic-size: 220px !important;
+    contain: layout paint style !important;
+  }
+
+  /* GPU-composited sheets for all 5 Dockbar pop-ups */
+  html body #prayerTimesModal#prayerTimesModal .prayer-card,
+  html body #eventsModal#eventsModal .events-card,
+  html body #awDockAwraadModal#awDockAwraadModal .aw-dock-popup-sheet,
+  html body #settingsModal#settingsModal .settings-card,
+  html body #tasbeehModal#tasbeehModal.aw-tasbeeh-dock-full #tasbeehContentBox.tasbeeh-content {
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+    will-change: transform !important;
+  }
+
+  /* Reset Awraad sheet from old transition so it matches the other 4 pop-ups identically */
+  html body #awDockAwraadModal#awDockAwraadModal.aw-dock-popup-overlay {
+    transition: opacity 0.2s ease, visibility 0.2s ease !important;
+  }
+  html body #awDockAwraadModal#awDockAwraadModal.aw-dock-popup-overlay .aw-dock-popup-sheet {
+    transform: translate3d(0, 100%, 0);
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* Frame-Synced Prep State: Hold card cleanly at y=100% until layout & paint commit */
+  html body #prayerTimesModal#prayerTimesModal.show.aw-dock-anim-prep .prayer-card,
+  html body #eventsModal#eventsModal.show.aw-dock-anim-prep .events-card,
+  html body #awDockAwraadModal#awDockAwraadModal.show.aw-dock-anim-prep .aw-dock-popup-sheet,
+  html body #settingsModal#settingsModal.show.aw-dock-anim-prep .settings-card,
+  html.aw-settings-open body #settingsModal#settingsModal.show.aw-dock-anim-prep .settings-card,
+  html.aw-settings-open body.awraad-modern-ui #settingsModal#settingsModal.show.aw-dock-anim-prep .settings-card,
+  html body #tasbeehModal#tasbeehModal.aw-tasbeeh-dock-full.show.aw-dock-anim-prep #tasbeehContentBox.tasbeeh-content,
+  html body.awraad-aot-enabled #tasbeehModal#tasbeehModal.aw-tasbeeh-dock-full.show.aw-dock-anim-prep #tasbeehContentBox.tasbeeh-content {
+    transform: translate3d(0, 100%, 0) !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Identical Backdrop Fade (0.6s) across ALL 5 Dockbar Pop-ups */
+  html body #prayerTimesModal#prayerTimesModal.show.aw-dock-anim-run,
+  html body #eventsModal#eventsModal.show.aw-dock-anim-run,
+  html body #awDockAwraadModal#awDockAwraadModal.show.aw-dock-anim-run,
+  html body #settingsModal#settingsModal.show.aw-dock-anim-run,
+  html.aw-settings-open body #settingsModal#settingsModal.show.aw-dock-anim-run,
+  html.aw-settings-open body.awraad-modern-ui #settingsModal#settingsModal.show.aw-dock-anim-run,
+  html body #tasbeehModal#tasbeehModal.aw-tasbeeh-dock-full.show.aw-dock-anim-run,
+  html body.awraad-aot-enabled #tasbeehModal#tasbeehModal.aw-tasbeeh-dock-full.show.aw-dock-anim-run {
+    animation-name: awDockUniformBackdropFadeV2 !important;
+    animation-duration: var(--aw-dock-backdrop-dur) !important;
+    animation-timing-function: ease-out !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    animation-fill-mode: both !important;
+    animation-play-state: running !important;
+  }
+
+  /* Identical Smooth Bottom-to-Top Slide-Up (1.5s) across ALL 5 Dockbar Pop-ups
+     Double-ID specificity mathematically beats html.aw-settings-open & all earlier rules! */
+  html body #prayerTimesModal#prayerTimesModal.show.aw-dock-anim-run .prayer-card,
+  html body #eventsModal#eventsModal.show.aw-dock-anim-run .events-card,
+  html body #awDockAwraadModal#awDockAwraadModal.show.aw-dock-anim-run .aw-dock-popup-sheet,
+  html body #settingsModal#settingsModal.show.aw-dock-anim-run .settings-card,
+  html.aw-settings-open body #settingsModal#settingsModal.show.aw-dock-anim-run .settings-card,
+  html.aw-settings-open body.awraad-modern-ui #settingsModal#settingsModal.show.aw-dock-anim-run .settings-card,
+  html body #tasbeehModal#tasbeehModal.aw-tasbeeh-dock-full.show.aw-dock-anim-run #tasbeehContentBox.tasbeeh-content,
+  html body.awraad-aot-enabled #tasbeehModal#tasbeehModal.aw-tasbeeh-dock-full.show.aw-dock-anim-run #tasbeehContentBox.tasbeeh-content {
+    transform: none;
+    transition: none !important;
+    animation-name: awDockUniformSlideUpV2 !important;
+    animation-duration: var(--aw-dock-popup-dur) !important;
+    animation-timing-function: var(--aw-dock-popup-ease) !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    animation-fill-mode: both !important;
+    animation-play-state: running !important;
+  }
+
+  /* Keep Detached / Floating Tasbeeh Instant (Preserves Drag & Pinch-Resize) */
+  html body #tasbeehModal#tasbeehModal.show:not(.aw-tasbeeh-dock-full) #tasbeehContentBox.tasbeeh-content,
+  html body.awraad-aot-enabled #tasbeehModal#tasbeehModal.show:not(.aw-tasbeeh-dock-full) #tasbeehContentBox.tasbeeh-content {
+    animation: none !important;
+  }
+}
+/* === AW_UNIFORM_DOCK_POPUP_ANIM_V2_END === */
