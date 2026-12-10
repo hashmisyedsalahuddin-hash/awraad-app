@@ -13804,8 +13804,8 @@
 /* === AW_SMART_REPEAT_AUTOPAUSE_V2_START === */
 (function () {
   'use strict';
-  if (window.__AW_SMART_REPEAT_AUTOPAUSE_V2__) return;
-  window.__AW_SMART_REPEAT_AUTOPAUSE_V2__ = true;
+  if (window.__AW_SMART_REPEAT_AUTOPAUSE_V3__) return;
+  window.__AW_SMART_REPEAT_AUTOPAUSE_V3__ = true;
 
   var DEFAULT_BASE_PX_PER_SEC = 42;
   var measuredBasePxPerSec = DEFAULT_BASE_PX_PER_SEC;
@@ -13816,11 +13816,13 @@
 
   var activePause = null; // { el, count, totalPx, remainingPx }
   var completedMap = new WeakMap();
-  var pillEl = null;
-  var pillTextEl = null;
-  var pillSkipBtn = null;
-  var pillBarFillEl = null;
+  var stripEl = null;
+  var stripTextEl = null;
+  var stripSkipBtn = null;
+  var stripBarFillEl = null;
   var watchdogTimer = null;
+  var dimTimer = null;
+  var barObserverAttached = false;
 
   var DIGIT_MAP = {
     '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9',
@@ -13829,6 +13831,60 @@
 
   function normDigits(str) {
     return String(str || '').replace(/[٠-٩۰-۹]/g, function (d) { return DIGIT_MAP[d] || d; });
+  }
+
+  function getActiveScrollBarEl() {
+    var mainBar = document.getElementById('autoScrollBar');
+    if (mainBar) return mainBar;
+    return document.querySelector('.unav-scroll-bar') || null;
+  }
+
+  function isScrollBarOpen(bar) {
+    if (!bar) return false;
+    return bar.classList.contains('show') || bar.classList.contains('is-open');
+  }
+
+  function wakeHudBar() {
+    document.documentElement.classList.remove('aw-as-dimmed');
+    clearTimeout(dimTimer);
+    if (!activePause && document.documentElement.getAttribute('data-aw-scrolling') === '1') {
+      dimTimer = setTimeout(function () {
+        if (!activePause && document.documentElement.getAttribute('data-aw-scrolling') === '1') {
+          document.documentElement.classList.add('aw-as-dimmed');
+        }
+      }, 2500);
+    }
+  }
+
+  function syncUnifiedHudState() {
+    var bar = getActiveScrollBarEl();
+    var openNow = isScrollBarOpen(bar);
+    var root = document.documentElement;
+    root.classList.toggle('aw-as-bar-open', openNow);
+    root.classList.toggle('aw-as-repeat-paused', Boolean(activePause));
+
+    if (bar && !barObserverAttached && typeof MutationObserver !== 'undefined') {
+      barObserverAttached = true;
+      new MutationObserver(function () {
+        var nowOpen = isScrollBarOpen(bar);
+        root.classList.toggle('aw-as-bar-open', nowOpen);
+        if (!nowOpen) {
+          root.classList.remove('aw-as-dimmed');
+          clearTimeout(dimTimer);
+          if (activePause) clearActivePause(false);
+        } else {
+          wakeHudBar();
+        }
+      }).observe(bar, { attributes: true, attributeFilter: ['class'] });
+
+      bar.addEventListener('pointerdown', wakeHudBar, { passive: true });
+      bar.addEventListener('touchstart', wakeHudBar, { passive: true });
+    }
+
+    if (!openNow) {
+      root.classList.remove('aw-as-dimmed');
+      clearTimeout(dimTimer);
+    }
   }
 
   function getSelectedScrollSpeed() {
@@ -13859,21 +13915,18 @@
     var s = normDigits(rawText).replace(/\u0640/g, '').replace(/[\u064B-\u065F\u0670]/g, '').replace(/\s+/g, ' ').trim();
     if (!s) return 0;
 
-    // 1. Explicit number + repeat keyword (English / Roman Urdu / Urdu / Arabic)
     var m1 = s.match(/(\d{1,4})\s*(?:times?|×|x\b|martabaa?h?|baar\b|bar\b|dafa[h]?|مرتبہ|مرتبه|بار|دفعہ|دفعه|مرات|مرة)/i);
     if (m1) {
       var n1 = parseInt(m1[1], 10);
       if (n1 >= 2 && n1 <= 10000) return n1;
     }
 
-    // 2. Prefix keyword + number (e.g. "x3", "× 7", "Repeat 3")
     var m2 = s.match(/(?:×|\bx|repeat)\s*(\d{1,4})\b/i);
     if (m2) {
       var n2 = parseInt(m2[1], 10);
       if (n2 >= 2 && n2 <= 10000) return n2;
     }
 
-    // 3. Urdu / Arabic word counts paired with repeat words
     var wordPairs = [
       [/(?:ایک\s*سو|سو)\s*(?:بار|مرتبہ|مرتبه|دفعہ|دفعه)/, 100],
       [/اکتالیس\s*(?:بار|مرتبہ|مرتبه|دفعہ|دفعه)/, 41],
@@ -13894,7 +13947,6 @@
       if (wordPairs[i][0].test(s)) return wordPairs[i][1];
     }
 
-    // 4. Bare number ONLY inside dedicated .repeat-badge or Wazaif count column
     if (allowBareNumber) {
       var m3 = s.match(/^\(?(\d{1,4})\)?$/);
       if (m3) {
@@ -14001,7 +14053,19 @@
       }
     } catch (e) {}
 
-    var bottomSafe = Math.max(topSafe + 160, (window.innerHeight || 720) - 135);
+    // Bottom Dock is auto-hidden while Auto-Scroll is open -> extra reading viewport space!
+    var bottomReserve = 92;
+    try {
+      var bar = getActiveScrollBarEl();
+      if (bar && isScrollBarOpen(bar)) {
+        var br = bar.getBoundingClientRect();
+        if (br.top > window.innerHeight * 0.5 && br.height > 0) {
+          bottomReserve = Math.min(120, Math.max(76, Math.round(window.innerHeight - br.top + 14)));
+        }
+      }
+    } catch (e) {}
+
+    var bottomSafe = Math.max(topSafe + 170, (window.innerHeight || 720) - bottomReserve);
     return { top: topSafe + 10, bottom: bottomSafe };
   }
 
@@ -14048,38 +14112,57 @@
     return mins + ':' + (rem < 10 ? '0' : '') + rem;
   }
 
-  function ensurePausePill() {
-    if (pillEl && pillEl.isConnected) return pillEl;
-    pillEl = document.createElement('div');
-    pillEl.id = 'awRepeatPausePill';
-    pillEl.className = 'aw-repeat-pause-pill print-none';
-    pillEl.setAttribute('dir', 'ltr');
-    pillEl.innerHTML =
-      '<div class="aw-rp-row">' +
-        '<span class="aw-rp-dot" aria-hidden="true"></span>' +
-        '<span id="awRepeatPauseText" class="aw-rp-text">Repeating...</span>' +
-        '<button type="button" id="awRepeatSkipBtn" class="aw-rp-skip-btn">Skip ⏭</button>' +
-      '</div>' +
-      '<div class="aw-rp-progress-track"><div id="awRepeatPauseFill" class="aw-rp-progress-fill"></div></div>';
-    document.body.appendChild(pillEl);
+  function ensureInlineRepeatStrip() {
+    // Remove any legacy standalone pop-up pill if present
+    var legacy = document.getElementById('awRepeatPausePill');
+    if (legacy && legacy.parentNode) legacy.parentNode.removeChild(legacy);
 
-    pillTextEl = document.getElementById('awRepeatPauseText');
-    pillSkipBtn = document.getElementById('awRepeatSkipBtn');
-    pillBarFillEl = document.getElementById('awRepeatPauseFill');
+    var bar = getActiveScrollBarEl();
+    if (!bar) return null;
 
-    if (pillSkipBtn) {
-      pillSkipBtn.addEventListener('click', function (ev) {
+    if (stripEl && stripEl.isConnected && stripEl.parentNode === bar) return stripEl;
+
+    stripEl = document.getElementById('awInlineRepeatStrip');
+    if (!stripEl) {
+      stripEl = document.createElement('div');
+      stripEl.id = 'awInlineRepeatStrip';
+      stripEl.className = 'aw-inline-repeat-strip';
+      stripEl.setAttribute('dir', 'ltr');
+      stripEl.innerHTML =
+        '<div class="aw-rp-progress-track"><div id="awRepeatPauseFill" class="aw-rp-progress-fill"></div></div>' +
+        '<div class="aw-rp-row">' +
+          '<span class="aw-rp-left">' +
+            '<span class="aw-rp-dot" aria-hidden="true"></span>' +
+            '<span id="awRepeatPauseText" class="aw-rp-text">Repeating...</span>' +
+          '</span>' +
+          '<button type="button" id="awRepeatSkipBtn" class="aw-rp-skip-btn">Skip ⏭</button>' +
+        '</div>';
+    }
+
+    if (stripEl.parentNode !== bar) {
+      bar.insertBefore(stripEl, bar.firstChild);
+    }
+
+    stripTextEl = document.getElementById('awRepeatPauseText');
+    stripSkipBtn = document.getElementById('awRepeatSkipBtn');
+    stripBarFillEl = document.getElementById('awRepeatPauseFill');
+
+    if (stripSkipBtn && !stripSkipBtn.dataset.awSkipWired) {
+      stripSkipBtn.dataset.awSkipWired = '1';
+      stripSkipBtn.addEventListener('click', function (ev) {
         ev.preventDefault();
         ev.stopPropagation();
         skipActiveRepeatPause();
       });
     }
-    return pillEl;
+    return stripEl;
   }
 
-  function updatePausePillUI() {
+  function updatePauseStripUI() {
     if (!activePause) return;
-    ensurePausePill();
+    var bar = getActiveScrollBarEl();
+    ensureInlineRepeatStrip();
+
     var speed = getSelectedScrollSpeed();
     var pxPerSec = Math.max(8, (measuredBasePxPerSec || DEFAULT_BASE_PX_PER_SEC) * speed);
     var remSec = activePause.remainingPx / pxPerSec;
@@ -14087,15 +14170,18 @@
     var extraReps = Math.max(1, activePause.count - 1);
     var curRep = Math.min(activePause.count, 1 + Math.floor(doneFrac * extraReps));
 
-    if (pillTextEl) {
-      pillTextEl.textContent = '⏸ ' + curRep + '/' + activePause.count + ' (' + activePause.count + '×) • ' + formatSecMMSS(remSec);
+    if (stripTextEl) {
+      stripTextEl.textContent = '⏸ ' + curRep + '/' + activePause.count + ' (' + activePause.count + '×) • ' + formatSecMMSS(remSec);
     }
-    if (pillBarFillEl) {
-      pillBarFillEl.style.width = (doneFrac * 100).toFixed(1) + '%';
+    if (stripBarFillEl) {
+      stripBarFillEl.style.width = (doneFrac * 100).toFixed(1) + '%';
     }
-    if (pillEl) {
-      pillEl.classList.add('show');
+    if (bar) {
+      bar.classList.add('aw-as-has-repeat');
     }
+    document.documentElement.classList.add('aw-as-repeat-paused');
+    document.documentElement.classList.remove('aw-as-dimmed');
+    clearTimeout(dimTimer);
   }
 
   function clearActivePause(markDone) {
@@ -14106,7 +14192,10 @@
       }
       activePause = null;
     }
-    if (pillEl) pillEl.classList.remove('show');
+    var bar = getActiveScrollBarEl();
+    if (bar) bar.classList.remove('aw-as-has-repeat');
+    document.documentElement.classList.remove('aw-as-repeat-paused');
+    wakeHudBar();
   }
 
   function skipActiveRepeatPause() {
@@ -14125,11 +14214,11 @@
   function ensureWatchdog() {
     if (watchdogTimer) return;
     watchdogTimer = setInterval(function () {
+      syncUnifiedHudState();
       if (!activePause) return;
       var now = performance.now();
-      var bar = document.getElementById('autoScrollBar');
-      var barHidden = bar && !bar.classList.contains('show');
-      if (document.hidden || barHidden || (!isUserTouching && (now - lastHeartbeatTs > 950))) {
+      var bar = getActiveScrollBarEl();
+      if (document.hidden || (bar && !isScrollBarOpen(bar)) || (!isUserTouching && (now - lastHeartbeatTs > 950))) {
         clearActivePause(false);
         return;
       }
@@ -14141,12 +14230,10 @@
           return;
         }
       }
-      updatePausePillUI();
+      updatePauseStripUI();
     }, 180);
   }
 
-  // Called right at top of autoScrollStep's `if (!autoScrollTouchPaused && dtSec > 0)`
-  // Returns true to hold screen smoothly (without advancing scroll accumulator!)
   window.__awRepeatPauseStep = function (dtSec) {
     var dt = Number(dtSec);
     if (!Number.isFinite(dt) || dt <= 0) return false;
@@ -14158,7 +14245,6 @@
 
     var speed = getSelectedScrollSpeed();
 
-    // 1. If currently paused on a repeat segment, burn pause budget at EXACT selected speed
     if (activePause) {
       if (!activePause.el || !activePause.el.isConnected) {
         clearActivePause(false);
@@ -14179,11 +14265,10 @@
         calAccSec = 0;
         return false;
       }
-      updatePausePillUI();
+      updatePauseStripUI();
       return true;
     }
 
-    // 2. Live-calibrate actual base px/sec from real window.scrollY motion during normal scrolling
     var curY = window.scrollY || window.pageYOffset || 0;
     if (calStartY === null || curY < calStartY) {
       calStartY = curY;
@@ -14203,7 +14288,6 @@
       }
     }
 
-    // 3. Detect if any visible repeat segment has reached the comfortable reading zone
     var bounds = getReadingViewportBounds();
     var usableH = Math.max(120, bounds.bottom - bounds.top);
     var segments = collectVisibleRepeatSegments();
@@ -14242,7 +14326,7 @@
           remainingPx: totalPausePx
         };
         el.classList.add('aw-repeat-pausing');
-        updatePausePillUI();
+        updatePauseStripUI();
         return true;
       }
     }
@@ -14258,30 +14342,46 @@
   window.addEventListener('touchcancel', function () { isUserTouching = false; calStartY = null; calAccSec = 0; }, { passive: true });
 
   document.addEventListener('change', function (e) {
-    if (activePause && e.target && e.target.closest && e.target.closest('#autoScrollBar, .unav-scroll-bar')) {
-      setTimeout(updatePausePillUI, 20);
+    if (e.target && e.target.closest && e.target.closest('#autoScrollBar, .unav-scroll-bar')) {
+      wakeHudBar();
+      if (activePause) setTimeout(updatePauseStripUI, 20);
     }
   }, true);
 
   document.addEventListener('click', function (e) {
     if (!e.target || !e.target.closest) return;
-    if (e.target.closest('#autoScrollPlayBtn, #autoScrollCloseBtn, .unav-btn-play')) {
+    if (e.target.closest('#openAutoScrollBtn, #fabAutoScrollBtn, #autoScrollPlayBtn, #autoScrollCloseBtn, .unav-btn-play')) {
       setTimeout(function () {
+        syncUnifiedHudState();
         if (document.documentElement.getAttribute('data-aw-scrolling') !== '1') {
           clearActivePause(false);
+        } else {
+          wakeHudBar();
         }
-      }, 40);
-    } else if (activePause && e.target.closest('#autoScrollBar, .unav-scroll-bar')) {
-      setTimeout(updatePausePillUI, 30);
+      }, 45);
+    } else if (e.target.closest('#autoScrollBar, .unav-scroll-bar')) {
+      wakeHudBar();
+      if (activePause) setTimeout(updatePauseStripUI, 30);
     }
   }, true);
 
   if (typeof MutationObserver !== 'undefined') {
     new MutationObserver(function () {
-      if (document.documentElement.getAttribute('data-aw-scrolling') !== '1' && activePause) {
-        clearActivePause(false);
+      syncUnifiedHudState();
+      if (document.documentElement.getAttribute('data-aw-scrolling') !== '1') {
+        document.documentElement.classList.remove('aw-as-dimmed');
+        clearTimeout(dimTimer);
+        if (activePause) clearActivePause(false);
+      } else {
+        wakeHudBar();
       }
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-aw-scrolling'] });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(syncUnifiedHudState, 80); });
+  } else {
+    setTimeout(syncUnifiedHudState, 80);
   }
 
   window.addEventListener('hashchange', resetAllRepeatPauseState);

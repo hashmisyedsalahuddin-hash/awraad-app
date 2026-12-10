@@ -5246,98 +5246,151 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
     50% { opacity: 0.45; transform: scale(0.82); }
   }
 
-  html body #awRepeatPausePill.aw-repeat-pause-pill {
-    position: fixed !important;
+  /* 1. Bottom Dock smoothly swaps out while Auto-Scroll bar is open (1 slim bar instead of 2) */
+  html body.awraad-modern-ui #awraadBottomDock.awraad-bottom-dock {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease !important;
+  }
+  html.aw-as-bar-open body.awraad-modern-ui:not(.aw-tasbeeh-dock-open) #awraadBottomDock.awraad-bottom-dock {
+    transform: translate3d(0, 125%, 0) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* 2. Auto-Scroll Bar takes the Bottom Dock slot cleanly (zero multi-layer bottom stack) */
+  html.aw-as-bar-open body.awraad-modern-ui:not(.aw-tasbeeh-dock-open) #autoScrollBar.autoscroll-bar.show {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
     left: 50% !important;
-    bottom: 126px !important;
-    transform: translateX(-50%) translateY(16px) !important;
+    transform: translateX(-50%) translateY(0) !important;
     z-index: 100062 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 5px !important;
-    min-width: 210px !important;
-    max-width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 20px) !important;
+    padding: 6px 12px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36) !important;
+    transition: opacity 0.24s ease, bottom 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  html.aw-as-bar-open.aw-android-nav-visible body.awraad-modern-ui:not(.aw-tasbeeh-dock-open) #autoScrollBar.autoscroll-bar.show {
+    bottom: calc(8px + max(0px, var(--aw-android-nav-inset, 0px) - 6px)) !important;
+  }
+
+  /* 3. Hide redundant Floating Auto-Scroll FAB while Auto-Scroll bar is open,
+        and hide Scroll-to-Top button during active scrolling so reading viewport stays 100% clear */
+  html.aw-as-bar-open body #floatingReadingFabs #fabAutoScrollBtn {
+    opacity: 0 !important;
+    transform: scale(0.75) !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+  }
+  html[data-aw-scrolling="1"] body #floatingReadingFabs #scrollToTopBtn,
+  html.aw-as-repeat-paused body #floatingReadingFabs #scrollToTopBtn {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+  }
+  html.aw-as-bar-open body:not(.aw-tasbeeh-dock-open) #floatingReadingFabs.floating-reading-fab-group {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* 4. Gentle Auto-Dim during uninterrupted scrolling (still 1-tap clickable immediately) */
+  html.aw-as-dimmed:not(.aw-as-repeat-paused) body #autoScrollBar.autoscroll-bar.show {
+    opacity: 0.72 !important;
+  }
+  html body #autoScrollBar.autoscroll-bar.show:active,
+  html body #autoScrollBar.autoscroll-bar.show:focus-within {
+    opacity: 1 !important;
+  }
+
+  /* 5. Inline Repeat-Pause Strip MERGED inside #autoScrollBar (zero separate floating pop-up!) */
+  html body #autoScrollBar.autoscroll-bar.aw-as-has-repeat,
+  html body .unav-scroll-bar.aw-as-has-repeat {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    row-gap: 5px !important;
     padding: 7px 12px 6px 12px !important;
     border-radius: 18px !important;
-    background: linear-gradient(135deg, #0B3B2E 0%, #144D3D 60%, #17344E 100%) !important;
-    border: 1.5px solid #F2D384 !important;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42) !important;
-    color: #FFFFFF !important;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease !important;
-  }
-  html.aw-android-nav-visible body.awraad-modern-ui #awRepeatPausePill.aw-repeat-pause-pill {
-    bottom: calc(114px + max(0px, var(--aw-android-nav-inset, 0px) - 10px)) !important;
-  }
-  html body.aw-tasbeeh-dock-open #awRepeatPausePill.aw-repeat-pause-pill {
-    top: calc(110px + env(safe-area-inset-top, 0px)) !important;
-    bottom: auto !important;
-  }
-  html body #awRepeatPausePill.aw-repeat-pause-pill.show {
+    min-width: min(296px, calc(100vw - 24px)) !important;
     opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translateX(-50%) translateY(0) !important;
   }
-  html body #awRepeatPausePill .aw-rp-row {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 9px !important;
-  }
-  html body #awRepeatPausePill .aw-rp-dot {
-    width: 8px !important;
-    height: 8px !important;
-    border-radius: 50% !important;
-    background: #F2D384 !important;
-    flex-shrink: 0 !important;
-    animation: awRepeatPulseDot 1.2s ease-in-out infinite !important;
-  }
-  html body #awRepeatPausePill .aw-rp-text {
-    font-size: 12.5px !important;
-    font-weight: 800 !important;
-    font-variant-numeric: tabular-nums !important;
-    color: #F2D384 !important;
-    white-space: nowrap !important;
-  }
-  html body #awRepeatPausePill .aw-rp-skip-btn {
-    padding: 4px 10px !important;
-    border-radius: 999px !important;
-    border: 1px solid #FFF3C4 !important;
-    background: #F2D384 !important;
-    color: #072820 !important;
-    font-size: 11.5px !important;
-    font-weight: 800 !important;
-    line-height: 1.2 !important;
-    cursor: pointer !important;
-    white-space: nowrap !important;
-    flex-shrink: 0 !important;
-  }
-  html body #awRepeatPausePill .aw-rp-skip-btn:active {
-    transform: scale(0.94) !important;
-  }
-  html body #awRepeatPausePill .aw-rp-progress-track {
+  html body #autoScrollBar #awInlineRepeatStrip.aw-inline-repeat-strip,
+  html body .unav-scroll-bar #awInlineRepeatStrip.aw-inline-repeat-strip {
+    display: none !important;
+    order: -1 !important;
+    flex: 1 0 100% !important;
     width: 100% !important;
-    height: 3.5px !important;
+    box-sizing: border-box !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    padding-bottom: 5px !important;
+    border-bottom: 1px solid rgba(242, 211, 132, 0.32) !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important;
+    direction: ltr !important;
+  }
+  html body #autoScrollBar.aw-as-has-repeat #awInlineRepeatStrip.aw-inline-repeat-strip,
+  html body .unav-scroll-bar.aw-as-has-repeat #awInlineRepeatStrip.aw-inline-repeat-strip {
+    display: flex !important;
+  }
+  html body #awInlineRepeatStrip .aw-rp-progress-track {
+    width: 100% !important;
+    height: 3px !important;
     border-radius: 999px !important;
     background: rgba(255, 255, 255, 0.18) !important;
     overflow: hidden !important;
   }
-  html body #awRepeatPausePill .aw-rp-progress-fill {
+  html body #awInlineRepeatStrip .aw-rp-progress-fill {
     width: 0%;
     height: 100% !important;
     border-radius: 999px !important;
     background: linear-gradient(90deg, #F2D384, #FFF3C4) !important;
     transition: width 0.18s linear !important;
   }
+  html body #awInlineRepeatStrip .aw-rp-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  html body #awInlineRepeatStrip .aw-rp-left {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+  }
+  html body #awInlineRepeatStrip .aw-rp-dot {
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+    background: #F2D384 !important;
+    flex-shrink: 0 !important;
+    animation: awRepeatPulseDot 1.2s ease-in-out infinite !important;
+  }
+  html body #awInlineRepeatStrip .aw-rp-text {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    font-variant-numeric: tabular-nums !important;
+    color: #F2D384 !important;
+    white-space: nowrap !important;
+  }
+  html body #awInlineRepeatStrip .aw-rp-skip-btn {
+    padding: 3px 9px !important;
+    border-radius: 999px !important;
+    border: 1px solid #FFF3C4 !important;
+    background: #F2D384 !important;
+    color: #072820 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  html body #awInlineRepeatStrip .aw-rp-skip-btn:active {
+    transform: scale(0.94) !important;
+  }
 
+  /* 6. Clean Golden Focus Highlight on Active Paused Repeat Segment */
   html body .aw-repeat-pausing {
     outline: 2px solid #F2D384 !important;
     outline-offset: 2px !important;
-    box-shadow: 0 0 0 4px rgba(242, 211, 132, 0.28), 0 10px 26px rgba(0, 0, 0, 0.22) !important;
+    box-shadow: 0 0 0 4px rgba(242, 211, 132, 0.26), 0 8px 22px rgba(0, 0, 0, 0.18) !important;
     transition: box-shadow 0.25s ease, outline-color 0.25s ease !important;
   }
 }
