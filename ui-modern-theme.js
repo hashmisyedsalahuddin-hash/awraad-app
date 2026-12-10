@@ -3559,7 +3559,7 @@ function getSequencePaletteIndex(now) {
     ["Is tareekh ko koi event ya Urs darj nahi hai. Highlighted dates par tap karke tafseel dekhein.","No event or Urs recorded on this date. Tap any highlighted date for details.","Is tareekh ko koi event ya Urs darj nahi hai. Highlighted dates par tap karke tafseel dekhein.","اس تاریخ کو کوئی تقریب یا عرس درج نہیں ہے۔ تفصیل کے لیے نمایاں تاریخوں پر ٹیپ کریں۔","ഈ തീയതിയിൽ പ്രത്യേക പരിപാടികളോ ഉറൂസോ ഇല്ല. വിശദാംശങ്ങൾക്ക് അടയാളപ്പെടുത്തിയ തീയതികളിൽ ടാപ്പ് ചെയ്യുക.","इस तारीख़ को कोई कार्यक्रम या उर्स दर्ज नहीं है। विवरण के लिए हाइलाइट तारीख़ों पर टैप करें।"],
     ["Koi matching Urs nahi mila. Doosra Hijri mahina ya naam try karein.","No matching Urs found. Try another Hijri month or name.","Koi matching Urs nahi mila. Doosra Hijri mahina ya naam try karein.","کوئی مطابق عرس نہیں ملا۔ دوسرا ہجری مہینہ یا نام تلاش کریں۔","അനുയോജ്യമായ ഉറൂസ് കണ്ടെത്തിയില്ല. മറ്റൊരു ഹിജ്‌റി മാസമോ പേരോ ശ്രമിക്കുക.","कोई मिलता-जुलता उर्स नहीं मिला। दूसरा हिजरी महीना या नाम आज़माएँ।"],
     ["⚠️ Warning","⚠️ Warning","⚠️ Intibah (Warning)","⚠️ انتباہ","⚠️ മുന്നറിയിപ്പ്","⚠️ चेतावनी"],
-    ["App band karne ke liye dobara tap karein","Tap again to exit the app","App band karne ke liye dobara tap karein","ایپ بند کرنے کے لیے دوبارہ ٹیپ کریں","ആപ്പ് അടയ്ക്കാൻ വീണ്ടും ടാപ്പ് ചെയ്യുക","ऐप बंद करने के लिए फिर से टैप करें"],
+    ["App band karne ke liye dobara tap karein","Tap back again to exit the app","App band karne ke liye dobara tap karein","ایپ بند کرنے کے لیے دوبارہ ٹیپ کریں","ആപ്പ് അടയ്ക്കാൻ വീണ്ടും ടാപ്പ് ചെയ്യുക","ऐप बंद करने के लिए फिर से टैप करें"],
 
     // --- TOASTS & THEME STATUS MESSAGES ---
     ["Auto (Sunrise / Maghrib) Mode Active","Auto (Sunrise / Maghrib) Mode Active","Auto (Sunrise / Maghrib) Mode Chalu hai","آٹو (طلوع / مغرب) موڈ فعال ہے","ഓട്ടോ (സൂര്യോദയം / മഗ്‌രിബ്) മോഡ് സജീവം","ऑटो (सूर्योदय / मग़रिब) मोड चालू है"],
@@ -3635,6 +3635,17 @@ function getSequencePaletteIndex(now) {
 
   function translateDynamic(k, lang) {
     var m;
+    /* AW_EXIT_TOAST_DYN_I18N_V1 */
+    if (/(?:app\s+band\s+karne|bahar\s+nikalne|exit\s+karne).*(?:dobara|phir)/i.test(k) ||
+        /^(?:press|tap)\s+(?:back\s+)?again\s+to\s+exit/i.test(k)) {
+      return ({
+        en: 'Tap back again to exit the app',
+        roman: 'App band karne ke liye dobara tap karein',
+        ur: 'ایپ بند کرنے کے لیے دوبارہ بیک دبائیں',
+        ml: 'ആപ്പ് അടയ്ക്കാൻ വീണ്ടും ബാക്ക് അമർത്തുക',
+        hi: 'ऐप बंद करने के लिए फिर से बैक दबाएँ'
+      })[lang] || k;
+    }
 
     // 1. Target: 100
     m = k.match(/^Target:\s*(\d+)$/i);

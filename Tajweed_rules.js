@@ -7112,7 +7112,7 @@
             toast.className = 'exit-toast print-none';
             document.body.appendChild(toast);
         }
-        toast.textContent = message || 'App band karne ke liye dobara tap karein';
+        toast.textContent = /* AW_EXIT_TOAST_I18N_V1 */ ((typeof window.awT === 'function') ? window.awT(message || 'App band karne ke liye dobara tap karein') : (message || 'App band karne ke liye dobara tap karein'));
         // Restart animation cleanly
         toast.classList.remove('show');
         void toast.offsetWidth;
