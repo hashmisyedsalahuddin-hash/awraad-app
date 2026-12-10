@@ -12894,7 +12894,7 @@
     // PART 1: ONE-SHOT SPACING NORMALIZER (ZERO SUBTREE MUTATION OBSERVER!)
     var STAR_RE = /^[*٭✱✳✴]+$/;
     var END_SYM_RE = /[۝❀]/;
-    var WAQF_SYM_RE = /[۪ؕۙۚۖۗۘۛ۫]/;
+    var WAQF_SYM_RE = /[\u0615\u0617\u06D6-\u06DC\u06EA\u06EB]/;
 
     function getPrevTextNode(node, boundary) {
       var cur = node;
@@ -13110,6 +13110,39 @@
       var root = document.querySelector('.continuous-inner') || document.body;
       if (!root) return;
       wrapBareEndSymbols(root);
+      /* AW_WRAP_BARE_WAQF_V1 */
+      (function wrapBareWaqfSymbols(scope) {
+        if (!scope || !document.createTreeWalker) return;
+        var twW = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, null);
+        var hitsW = [];
+        var tnW;
+        while ((tnW = twW.nextNode())) {
+          if (!tnW.nodeValue || !WAQF_SYM_RE.test(tnW.nodeValue)) continue;
+          var peW = tnW.parentElement;
+          if (peW && peW.closest && peW.closest('.aw-sym-waqf, .rub-waqf-top, .waqf-mark, .rub-el-hizb, .rub-hizb-stack, script, style, textarea, input, select, option, button')) continue;
+          hitsW.push(tnW);
+        }
+        for (var wi = 0; wi < hitsW.length; wi++) {
+          var nW = hitsW[wi];
+          if (!nW.parentNode) continue;
+          var partsW = nW.nodeValue.split(/([\u0615\u0617\u06D6-\u06DC\u06EA\u06EB]+)/);
+          if (partsW.length < 2) continue;
+          var fragW = document.createDocumentFragment();
+          for (var wj = 0; wj < partsW.length; wj++) {
+            var segW = partsW[wj];
+            if (!segW) continue;
+            if (WAQF_SYM_RE.test(segW)) {
+              var spW = document.createElement('span');
+              spW.className = 'ayat-sym aw-sym-waqf no-tajweed';
+              spW.textContent = segW;
+              fragW.appendChild(spW);
+            } else {
+              fragW.appendChild(document.createTextNode(segW));
+            }
+          }
+          nW.parentNode.replaceChild(fragW, nW);
+        }
+      })(root);
       var syms = root.querySelectorAll('.ayat-sym:not(.rub-waqf-top)');
       for (var i = 0; i < syms.length; i++) {
         var sym = syms[i];

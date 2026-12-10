@@ -5395,3 +5395,53 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   }
 }
 /* === AW_SMART_REPEAT_AUTOPAUSE_CSS_V1_END === */
+
+/* === AW_UNIFORM_RUMOOZ_AUWQAAF_SIZE_V1_START === */
+@media screen {
+  /* 1. Exact Uniform Small Size (0.60em) & Font Metrics for ALL Rumooz-e-Auwqaaf Across Entire App */
+  html body .ayat-sym.aw-sym-waqf,
+  html body.awraad-modern-ui .ayat-sym.aw-sym-waqf,
+  html.custom-arabic-size-active body .ayat-sym.aw-sym-waqf,
+  html.custom-arabic-font-active body .ayat-sym.aw-sym-waqf,
+  html body .dua-entry .ayat-sym.aw-sym-waqf,
+  html body .bashair-text .ayat-sym.aw-sym-waqf,
+  html body .shijra-table .ayat-sym.aw-sym-waqf {
+    display: inline !important;
+    min-width: 0 !important;
+    font-family: "Scheherazade New", "Noto Naskh Arabic", "Amiri", serif !important;
+    font-size: 0.60em !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    line-height: 1 !important;
+    vertical-align: baseline !important;
+    margin: 0 0.14em !important;
+    padding: 0 !important;
+  }
+
+  /* 2. Stacked Waqf Above Rub-el-Hizb — Exact Same 0.60em Size & Font */
+  html body .rub-hizb-stack .rub-waqf-top,
+  html body.awraad-modern-ui .rub-hizb-stack .rub-waqf-top,
+  html.custom-arabic-size-active body .rub-hizb-stack .rub-waqf-top,
+  html.custom-arabic-font-active body .rub-hizb-stack .rub-waqf-top {
+    font-family: "Scheherazade New", "Noto Naskh Arabic", "Amiri", serif !important;
+    font-size: 0.60em !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    line-height: 1 !important;
+  }
+
+  /* 3. Standalone Letter Waqf Marks (.waqf-mark e.g. ط) — Exact Same 0.60em Size */
+  html body .waqf-mark,
+  html body.awraad-modern-ui .waqf-mark,
+  html.custom-arabic-size-active body .waqf-mark,
+  html.custom-arabic-font-active body .waqf-mark {
+    font-family: "Scheherazade New", "Noto Naskh Arabic", "Amiri", serif !important;
+    font-size: 0.60em !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    line-height: 1 !important;
+    vertical-align: super !important;
+    padding: 0 0.12em !important;
+  }
+}
+/* === AW_UNIFORM_RUMOOZ_AUWQAAF_SIZE_V1_END === */
