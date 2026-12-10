@@ -6142,20 +6142,14 @@
             const nightDuration = ((sunriseUtc - maghribUtc) % 24 + 24) % 24;
 
             if (fajrUtc === null) {
-                if (cfg.highLat === 'midnight') {
-                    fajrUtc = sunriseUtc - nightDuration / 2;
-                } else if (cfg.highLat === 'one_seventh') {
-                    fajrUtc = sunriseUtc - nightDuration / 7;
-                } else {
-                    fajrUtc = sunriseUtc - (methodObj.fajr / 60) * nightDuration;
-                }
+                if (cfg.highLat === 'midnight') fajrUtc = sunriseUtc - nightDuration / 2;
+                else if (cfg.highLat === 'one_seventh') fajrUtc = sunriseUtc - nightDuration / 7;
+                else fajrUtc = sunriseUtc - (methodObj.fajr / 60) * nightDuration;
             }
             if (ishaUtc === null) {
-                if (cfg.highLat === 'midnight') {
-                    ishaUtc = maghribUtc + nightDuration / 2;
-                } else if (cfg.highLat === 'one_seventh') {
-                    ishaUtc = maghribUtc + nightDuration / 7;
-                } else {
+                if (cfg.highLat === 'midnight') ishaUtc = maghribUtc + nightDuration / 2;
+                else if (cfg.highLat === 'one_seventh') ishaUtc = maghribUtc + nightDuration / 7;
+                else {
                     const ishaAngleVal = methodObj.ishaIsMinutes ? 15 : methodObj.isha;
                     ishaUtc = maghribUtc + (ishaAngleVal / 60) * nightDuration;
                 }
@@ -6166,43 +6160,86 @@
         const asrHa = asrHourAngle(shadowFactor, lat, decl);
         const asrUtc = asrHa !== null ? dhuhrUtc + asrHa : null;
 
-        // Extra Awqaat: Ishraaq (Sunrise + 20m), Chasht (1/4 Shar'i Day), Zahwa-e-Kubra (1/2 Shar'i Day), Ghuroob-e-Aftaab (Sunset)
         let shariDayDur = (fajrUtc !== null && sunsetUtc !== null) ? (sunsetUtc - fajrUtc) : null;
         if (shariDayDur !== null && shariDayDur <= 0) shariDayDur += 24;
-        let solarDayDur = (sunriseUtc !== null && sunsetUtc !== null) ? (sunsetUtc - sunriseUtc) : null;
-        if (solarDayDur !== null && solarDayDur <= 0) solarDayDur += 24;
 
         const ishraaqUtc = sunriseUtc !== null ? sunriseUtc + (20 / 60) : null;
-        const chashtUtc = (fajrUtc !== null && shariDayDur !== null)
-            ? fajrUtc + (shariDayDur / 4)
-            : (sunriseUtc !== null && solarDayDur !== null ? sunriseUtc + (solarDayDur / 4) : null);
-        const zahwaUtc = (fajrUtc !== null && shariDayDur !== null)
+        const dahwaUtc = (fajrUtc !== null && shariDayDur !== null)
             ? fajrUtc + (shariDayDur / 2)
             : dhuhrUtc;
+        const zuhrUtc = dhuhrUtc + (2 / 60);
 
         const tzOffsetHours = -date.getTimezoneOffset() / 60;
         const p = cfg.precautions;
 
+        const fajrStr = formatUtcHoursTo12Hr(fajrUtc, tzOffsetHours, p.fajr);
         const sunriseStr = formatUtcHoursTo12Hr(sunriseUtc, tzOffsetHours, p.sunrise);
+        const ishraaqStr = formatUtcHoursTo12Hr(ishraaqUtc, tzOffsetHours, p.sunrise);
+        const dahwaStr = formatUtcHoursTo12Hr(dahwaUtc, tzOffsetHours, 0);
+        const zuhrStr = formatUtcHoursTo12Hr(zuhrUtc, tzOffsetHours, p.dhuhr);
+        const asrStr = formatUtcHoursTo12Hr(asrUtc, tzOffsetHours, p.asr);
+        const ghuroobStr = formatUtcHoursTo12Hr(sunsetUtc, tzOffsetHours, 0);
         const maghribStr = formatUtcHoursTo12Hr(maghribUtc, tzOffsetHours, p.maghrib);
+        const ishaStr = formatUtcHoursTo12Hr(ishaUtc, tzOffsetHours, p.isha);
+
+        const fajrMin = utcHoursToLocalMinutes(fajrUtc, tzOffsetHours, p.fajr);
         const sunriseMin = utcHoursToLocalMinutes(sunriseUtc, tzOffsetHours, p.sunrise);
+        const ishraaqMin = utcHoursToLocalMinutes(ishraaqUtc, tzOffsetHours, p.sunrise);
+        const dahwaMin = utcHoursToLocalMinutes(dahwaUtc, tzOffsetHours, 0);
+        const zuhrMin = utcHoursToLocalMinutes(zuhrUtc, tzOffsetHours, p.dhuhr);
+        const asrMin = utcHoursToLocalMinutes(asrUtc, tzOffsetHours, p.asr);
+        const ghuroobMin = utcHoursToLocalMinutes(sunsetUtc, tzOffsetHours, 0);
         const maghribMin = utcHoursToLocalMinutes(maghribUtc, tzOffsetHours, p.maghrib);
+        const ishaMin = utcHoursToLocalMinutes(ishaUtc, tzOffsetHours, p.isha);
+
         syncSunThemeCache(date, sunriseMin, maghribMin, sunriseStr, maghribStr);
 
-        return {
-            fajr: formatUtcHoursTo12Hr(fajrUtc, tzOffsetHours, p.fajr),
+        const items = [
+            { id: 'fajr', elId: 'ptFajr', name: 'Fajr', time: fajrStr, mins: fajrMin, isMakrooh: false },
+            { id: 'sunrise', elId: 'ptSunrise', name: 'Sunrise', time: sunriseStr, mins: sunriseMin, isMakrooh: true },
+            { id: 'ishraaq', elId: 'ptIshraaq', name: 'Ishraaq & Chasht', time: ishraaqStr, mins: ishraaqMin, isMakrooh: false },
+            { id: 'dahwa', elId: 'ptZahwa', name: 'Dahwa-e-Kubra', time: dahwaStr, mins: dahwaMin, isMakrooh: true },
+            { id: 'zuhr', elId: 'ptDhuhr', name: 'Zuhr', time: zuhrStr, mins: zuhrMin, isMakrooh: false },
+            { id: 'asr', elId: 'ptAsr', name: 'Asr', time: asrStr, mins: asrMin, isMakrooh: false },
+            { id: 'ghuroob', elId: 'ptGhuroob', name: 'Ghuroob-e-Aftaab', time: ghuroobStr, mins: ghuroobMin, isMakrooh: true },
+            { id: 'maghrib', elId: 'ptMaghrib', name: 'Maghrib', time: maghribStr, mins: maghribMin, isMakrooh: false },
+            { id: 'isha', elId: 'ptIsha', name: 'Isha', time: ishaStr, mins: ishaMin, isMakrooh: false }
+        ];
+
+        const out = {
+            fajr: fajrStr,
             sunrise: sunriseStr,
-            ishraaq: formatUtcHoursTo12Hr(ishraaqUtc, tzOffsetHours, p.sunrise),
-            chasht: formatUtcHoursTo12Hr(chashtUtc, tzOffsetHours, 0),
-            zahwa: formatUtcHoursTo12Hr(zahwaUtc, tzOffsetHours, 0),
-            dhuhr: formatUtcHoursTo12Hr(dhuhrUtc + (2 / 60), tzOffsetHours, p.dhuhr),
-            asr: formatUtcHoursTo12Hr(asrUtc, tzOffsetHours, p.asr),
-            ghuroob: formatUtcHoursTo12Hr(sunsetUtc, tzOffsetHours, 0),
+            ishraaq: ishraaqStr,
+            dahwa: dahwaStr,
+            zahwa: dahwaStr,
+            zuhr: zuhrStr,
+            dhuhr: zuhrStr,
+            asr: asrStr,
+            ghuroob: ghuroobStr,
             maghrib: maghribStr,
-            isha: formatUtcHoursTo12Hr(ishaUtc, tzOffsetHours, p.isha),
+            isha: ishaStr,
             sunriseMin,
-            maghribMin
+            maghribMin,
+            items
         };
+
+        try {
+            const now = new Date();
+            if (
+                date.getFullYear() === now.getFullYear() &&
+                date.getMonth() === now.getMonth() &&
+                date.getDate() === now.getDate()
+            ) {
+                window.__awLastPrayerTimesObj = out;
+                setTimeout(() => {
+                    if (typeof window.awRenderUnifiedPrayerUI === 'function') {
+                        window.awRenderUnifiedPrayerUI(out);
+                    }
+                }, 0);
+            }
+        } catch (e) {}
+
+        return out;
     }
 
     function loadPrayerConfig() {
@@ -6240,17 +6277,26 @@
                 <div class="prayer-body">
                     <div id="prayerLocationLabel" class="prayer-meta-info"></div>
 
+                    <div id="ptLiveStatusCard" class="aw-pt-live-banner">
+                        <div class="aw-pt-live-top">
+                            <span id="ptLiveCurrentBadge" class="aw-pt-live-pill">Loading...</span>
+                        </div>
+                        <div class="aw-pt-live-bottom">
+                            <span id="ptLiveNextLabel" class="aw-pt-live-next">Next: --</span>
+                            <span id="ptLiveRemLabel" class="aw-pt-live-rem">Remaining: --</span>
+                        </div>
+                    </div>
+
                     <div class="prayer-times-list">
-                        <div class="prayer-row"><span class="prayer-name">Tuloo-e-Fajr (Fajr)</span><span id="ptFajr" class="prayer-time-val">--:--</span></div>
-                        <div class="prayer-row prayer-row-extra"><span class="prayer-name">Sunrise (Tuloo-e-Aftaab)</span><span id="ptSunrise" class="prayer-time-val">--:--</span></div>
-                        <div class="prayer-row prayer-row-extra"><span class="prayer-name">Ishraaq</span><span id="ptIshraaq" class="prayer-time-val">--:--</span></div>
-                        <div class="prayer-row prayer-row-extra"><span class="prayer-name">Chasht (Duha)</span><span id="ptChasht" class="prayer-time-val">--:--</span></div>
-                        <div class="prayer-row prayer-row-extra"><span class="prayer-name">Zahwa-e-Kubra</span><span id="ptZahwa" class="prayer-time-val">--:--</span></div>
-                        <div class="prayer-row"><span class="prayer-name">Dhuhr</span><span id="ptDhuhr" class="prayer-time-val">--:--</span></div>
-                        <div class="prayer-row"><span class="prayer-name">Asr</span><span id="ptAsr" class="prayer-time-val">--:--</span></div>
-                        <div class="prayer-row prayer-row-extra"><span class="prayer-name">Ghuroob-e-Aftaab (Sunset)</span><span id="ptGhuroob" class="prayer-time-val">--:--</span></div>
-                        <div class="prayer-row"><span class="prayer-name">Maghrib</span><span id="ptMaghrib" class="prayer-time-val">--:--</span></div>
-                        <div class="prayer-row"><span class="prayer-name">Isha</span><span id="ptIsha" class="prayer-time-val">--:--</span></div>
+                        <div class="prayer-row" data-pt-id="fajr"><span class="prayer-name-wrap"><span class="prayer-name">Fajr</span><span class="aw-pt-badge"></span></span><span id="ptFajr" class="prayer-time-val">--:--</span></div>
+                        <div class="prayer-row" data-pt-id="sunrise"><span class="prayer-name-wrap"><span class="prayer-name">Sunrise</span><span class="aw-pt-badge"></span></span><span id="ptSunrise" class="prayer-time-val">--:--</span></div>
+                        <div class="prayer-row" data-pt-id="ishraaq"><span class="prayer-name-wrap"><span class="prayer-name">Ishraaq &amp; Chasht</span><span class="aw-pt-badge"></span></span><span id="ptIshraaq" class="prayer-time-val">--:--</span></div>
+                        <div class="prayer-row" data-pt-id="dahwa"><span class="prayer-name-wrap"><span class="prayer-name">Dahwa-e-Kubra</span><span class="aw-pt-badge"></span></span><span id="ptZahwa" class="prayer-time-val">--:--</span></div>
+                        <div class="prayer-row" data-pt-id="zuhr"><span class="prayer-name-wrap"><span class="prayer-name">Zuhr</span><span class="aw-pt-badge"></span></span><span id="ptDhuhr" class="prayer-time-val">--:--</span></div>
+                        <div class="prayer-row" data-pt-id="asr"><span class="prayer-name-wrap"><span class="prayer-name">Asr</span><span class="aw-pt-badge"></span></span><span id="ptAsr" class="prayer-time-val">--:--</span></div>
+                        <div class="prayer-row" data-pt-id="ghuroob"><span class="prayer-name-wrap"><span class="prayer-name">Ghuroob-e-Aftaab</span><span class="aw-pt-badge"></span></span><span id="ptGhuroob" class="prayer-time-val">--:--</span></div>
+                        <div class="prayer-row" data-pt-id="maghrib"><span class="prayer-name-wrap"><span class="prayer-name">Maghrib</span><span class="aw-pt-badge"></span></span><span id="ptMaghrib" class="prayer-time-val">--:--</span></div>
+                        <div class="prayer-row" data-pt-id="isha"><span class="prayer-name-wrap"><span class="prayer-name">Isha</span><span class="aw-pt-badge"></span></span><span id="ptIsha" class="prayer-time-val">--:--</span></div>
                     </div>
 
                     <div class="pt-section-label">Calculation Method</div>
@@ -6320,7 +6366,7 @@
                         </div>
                     </div>
                     <div class="precaution-cell">
-                        <span class="precaution-label">Dhuhr</span>
+                        <span class="precaution-label">Zuhr</span>
                         <div class="precaution-step-controls">
                             <button type="button" class="precaution-mini-btn" data-p="dhuhr" data-d="-1">-</button>
                             <span id="pValDhuhr" class="precaution-val">0</span>
@@ -6422,9 +6468,8 @@
             document.getElementById('ptAsr').textContent = t.asr;
             document.getElementById('ptMaghrib').textContent = t.maghrib;
             document.getElementById('ptIsha').textContent = t.isha;
-            /* AW_EXTRA_AWQAAT_RENDER_V1 */
-            const _awExtraPtEl = { ptIshraaq: t.ishraaq, ptChasht: t.chasht, ptZahwa: t.zahwa, ptGhuroob: t.ghuroob };
-            Object.keys(_awExtraPtEl).forEach(function(_k) { const _el = document.getElementById(_k); if (_el) _el.textContent = _awExtraPtEl[_k] || '--:--'; });
+        /* AW_UNIFIED_PT_RENDER_CALL_V2 */
+        if (typeof window.awRenderUnifiedPrayerUI === 'function') window.awRenderUnifiedPrayerUI(t);
         }
 
         renderPrayerTimesRef = renderPrayerTimes;
@@ -6610,6 +6655,7 @@
     }
 
     function renderDrawerPrayerDetailsLine() {
+        if (typeof window.awRenderUnifiedPrayerUI === 'function' && window.awRenderUnifiedPrayerUI()) return;
         const el = document.getElementById('drawerPrayerDetailsLine');
         if (!el) return;
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
@@ -6711,10 +6757,10 @@
         bootPrayerTimes();
     }
 
-    /* AW_BOOT_SUN_THEME_SYNC_V1 */
-    function awRefreshSunThemeTimesNow() {
+
+    /* AW_UNIFIED_PRAYER_SYNC_V2_START */
+    function awResolveCurrentCoords() {
         try {
-            let coords = null;
             const keys = ['app_pt_coords', 'app_hijri_coords', 'awraad_gps_coords'];
             for (let i = 0; i < keys.length; i++) {
                 const raw = localStorage.getItem(keys[i]);
@@ -6723,25 +6769,208 @@
                 const lat = parsed && (typeof parsed.lat === 'number' ? parsed.lat : parsed.latitude);
                 const lon = parsed && (typeof parsed.lon === 'number' ? parsed.lon : parsed.longitude);
                 if (typeof lat === 'number' && typeof lon === 'number' && Number.isFinite(lat) && Number.isFinite(lon)) {
-                    coords = { lat, lon };
-                    break;
+                    return { lat, lon };
                 }
             }
-            if (!coords) {
-                const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-                coords = getDefaultCoordsByTimezone(tz);
-            }
-            if (coords) {
-                calculatePrayerTimes(new Date(), coords.lat, coords.lon, loadPrayerConfig());
-            }
         } catch (e) {}
+        try {
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            return getDefaultCoordsByTimezone(tz);
+        } catch (e) {}
+        return { lat: 17.3850, lon: 78.4867 };
     }
+
+    function awComputeTodayPrayerObj() {
+        try {
+            const coords = awResolveCurrentCoords();
+            if (!coords) return null;
+            return calculatePrayerTimes(new Date(), coords.lat, coords.lon, loadPrayerConfig());
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function awFormatRemDuration(diffMins) {
+        const m = Math.max(0, Math.round(diffMins));
+        if (m < 1) return '< 1m';
+        const hrs = Math.floor(m / 60);
+        const rem = m % 60;
+        if (hrs > 0 && rem > 0) return hrs + 'h ' + rem + 'm';
+        if (hrs > 0) return hrs + 'h';
+        return rem + 'm';
+    }
+
+    function awGetActivePrayerWindow(timesObj, now) {
+        const items = (timesObj && Array.isArray(timesObj.items))
+            ? timesObj.items.filter(it => typeof it.mins === 'number' && Number.isFinite(it.mins))
+            : [];
+        if (!items.length) return null;
+
+        const nowMins = now.getHours() * 60 + now.getMinutes();
+
+        // Determine currently active window (later entry wins on exact tie, e.g., Ghuroob == Maghrib when precaution is 0)
+        let current = items[items.length - 1];
+        for (let i = items.length - 1; i >= 0; i--) {
+            if (nowMins >= items[i].mins) {
+                current = items[i];
+                break;
+            }
+        }
+
+        // Determine strictly next window
+        let next = null;
+        let remMins = 0;
+        for (let i = 0; i < items.length; i++) {
+            if (items[i].mins > nowMins) {
+                next = items[i];
+                remMins = items[i].mins - nowMins;
+                break;
+            }
+        }
+        if (!next) {
+            next = items[0];
+            remMins = (1440 - nowMins) + next.mins;
+        }
+
+        return {
+            current,
+            next,
+            remainingText: awFormatRemDuration(remMins)
+        };
+    }
+
+    function awEscHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, function(ch) {
+            return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+        });
+    }
+
+    function awTranslateLabel(lbl) {
+        if (typeof window.awT === 'function') {
+            try { return window.awT(lbl); } catch (e) {}
+        }
+        return lbl;
+    }
+
+    function awRenderUnifiedPrayerUI(passedTimes) {
+        const timesObj = (passedTimes && Array.isArray(passedTimes.items))
+            ? passedTimes
+            : (window.__awLastPrayerTimesObj && Array.isArray(window.__awLastPrayerTimesObj.items)
+                ? window.__awLastPrayerTimesObj
+                : awComputeTodayPrayerObj());
+        if (!timesObj || !Array.isArray(timesObj.items)) return false;
+
+        window.__awLastPrayerTimesObj = timesObj;
+        const now = new Date();
+        const state = awGetActivePrayerWindow(timesObj, now);
+        if (!state) return false;
+
+        const cur = state.current;
+        const nxt = state.next;
+        const curNameDisplay = awTranslateLabel(cur.name);
+        const nxtNameDisplay = awTranslateLabel(nxt.name);
+        const statusPrefix = cur.isMakrooh ? 'Makrooh Waqt' : 'Now';
+        const statusText = statusPrefix + ': ' + curNameDisplay;
+        const nextText = 'Next: ' + nxtNameDisplay + ' (' + nxt.time + ')';
+        const remText = 'Remaining: ' + state.remainingText;
+
+        // 1. Update Prayer Times Pop-up (All 9 Uniform Rows + Active/Makrooh Highlight + Live Banner)
+        const modal = document.getElementById('prayerTimesModal');
+        if (modal) {
+            for (let i = 0; i < timesObj.items.length; i++) {
+                const it = timesObj.items[i];
+                const valEl = document.getElementById(it.elId);
+                if (valEl) valEl.textContent = it.time || '--:--';
+                const row = modal.querySelector('.prayer-row[data-pt-id="' + it.id + '"]');
+                if (row) {
+                    const isActive = (cur && cur.id === it.id);
+                    row.classList.toggle('aw-pt-now', isActive && !it.isMakrooh);
+                    row.classList.toggle('aw-pt-makrooh', isActive && it.isMakrooh);
+                    const badge = row.querySelector('.aw-pt-badge');
+                    if (badge) {
+                        badge.textContent = isActive ? (it.isMakrooh ? 'MAKROOH' : 'NOW') : '';
+                    }
+                }
+            }
+
+            const liveCard = document.getElementById('ptLiveStatusCard');
+            const liveBadge = document.getElementById('ptLiveCurrentBadge');
+            const liveNext = document.getElementById('ptLiveNextLabel');
+            const liveRem = document.getElementById('ptLiveRemLabel');
+            if (liveCard) liveCard.classList.toggle('is-makrooh', Boolean(cur.isMakrooh));
+            if (liveBadge) liveBadge.textContent = statusText;
+            if (liveNext) liveNext.textContent = nextText;
+            if (liveRem) liveRem.textContent = remText;
+        }
+
+        // 2. Update Menu Drawer Sticky Prayer Bar (100% Identical Naming, Timings, Active/Makrooh Highlight & Countdown)
+        const drawerBar = document.querySelector('#awraadSideDrawer .drawer-pt-sticky-bar');
+        if (drawerBar) {
+            const segItemsHtml = timesObj.items.map(function(it) {
+                const isAct = (cur && cur.id === it.id);
+                const cls = isAct
+                    ? (it.isMakrooh ? 'aw-drawer-pt-item is-makrooh' : 'aw-drawer-pt-item is-now')
+                    : 'aw-drawer-pt-item';
+                const tag = isAct ? (it.isMakrooh ? ' [MAKROOH]' : ' [NOW]') : '';
+                return '<span class="' + cls + '">' + awEscHtml(awTranslateLabel(it.name)) + ' ' + awEscHtml(it.time) + tag + '</span>';
+            }).join(' <span class="aw-drawer-pt-sep">•</span> ');
+
+            const fullSeg = segItemsHtml + ' <span class="aw-drawer-pt-sep">•</span> &nbsp;&nbsp;&nbsp;';
+            const pillCls = cur.isMakrooh ? 'drawer-pt-status-pill is-makrooh' : 'drawer-pt-status-pill is-now';
+
+            drawerBar.innerHTML =
+                '<div class="drawer-pt-head-row">' +
+                    '<span class="drawer-pt-title" data-i18n-orig="Prayer Times:">' + awEscHtml(awTranslateLabel('Prayer Times:')) + '</span>' +
+                    '<span class="' + pillCls + '">' + awEscHtml(statusText) + '</span>' +
+                '</div>' +
+                '<div class="drawer-pt-waqt-row drawer-pt-marquee">' +
+                    '<div class="drawer-pt-marquee-track">' +
+                        '<span class="drawer-pt-marquee-seg">' + fullSeg + '</span>' +
+                        '<span class="drawer-pt-marquee-seg" aria-hidden="true">' + fullSeg + '</span>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="drawer-pt-next-row">' +
+                    '<span class="drawer-pt-next-txt">' + awEscHtml(nextText) + '</span>' +
+                    '<span class="drawer-pt-rem-txt">' + awEscHtml(remText) + '</span>' +
+                '</div>';
+            return true;
+        }
+        return Boolean(modal);
+    }
+
+    function awRefreshSunThemeTimesNow() {
+        const obj = awComputeTodayPrayerObj();
+        if (obj) awRenderUnifiedPrayerUI(obj);
+    }
+
     window.awRefreshSunThemeTimes = awRefreshSunThemeTimesNow;
+    window.awRenderUnifiedPrayerUI = awRenderUnifiedPrayerUI;
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', awRefreshSunThemeTimesNow);
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(awRefreshSunThemeTimesNow, 40);
+            setTimeout(awRefreshSunThemeTimesNow, 350);
+        });
     } else {
-        awRefreshSunThemeTimesNow();
+        setTimeout(awRefreshSunThemeTimesNow, 40);
     }
+
+    // Auto-refresh live highlight & remaining timer every 30s + on wake/drawer/modal open
+    setInterval(function() { awRenderUnifiedPrayerUI(); }, 30000);
+    document.addEventListener('visibilitychange', function() {
+        if (!document.hidden) awRefreshSunThemeTimesNow();
+    });
+    window.addEventListener('focus', awRefreshSunThemeTimesNow);
+    document.addEventListener('click', function(e) {
+        const t = e.target && e.target.closest
+            ? e.target.closest('#menuToggleBtn, #openPrayerTimesBtn, [data-trigger="openPrayerTimesBtn"], .aw-lang-pill, #ptMethodOk, #ptPrecOk, #ptAsrOk, #ptHighLatOk')
+            : null;
+        if (t) {
+            setTimeout(awRefreshSunThemeTimesNow, 60);
+            setTimeout(awRefreshSunThemeTimesNow, 260);
+        }
+    }, true);
+    /* AW_UNIFIED_PRAYER_SYNC_V2_END */
 })();
 // ==========================================
 // PART 13: DOUBLE-TAP BACK TO EXIT & MODAL BACK HANDLER (PURE JS + CSS)

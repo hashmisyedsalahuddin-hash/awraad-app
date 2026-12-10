@@ -4810,22 +4810,283 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
 
 /* === AW_EXTRA_AWQAAT_AND_SUN_THEME_V1_START === */
 @media screen {
-  /* Clean visual distinction for Solar / Nafl Awqaat rows inside Prayer Times modal */
+  /* -------------------------------------------------------------------------
+     1. PRAYER TIMES POP-UP: LIVE STATUS BANNER (MATCHES MENU DRAWER 1:1)
+     ------------------------------------------------------------------------- */
+  html body #prayerTimesModal #ptLiveStatusCard.aw-pt-live-banner {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    padding: 10px 13px !important;
+    margin: 2px 0 12px 0 !important;
+    border-radius: 14px !important;
+    background: linear-gradient(135deg, #0B3E30 0%, #104E3E 60%, #143744 100%) !important;
+    border: 1.5px solid rgba(242, 211, 132, 0.72) !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22) !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important;
+    direction: ltr !important;
+  }
+  html body #prayerTimesModal #ptLiveStatusCard.aw-pt-live-banner.is-makrooh {
+    background: linear-gradient(135deg, #6E1418 0%, #8C2119 60%, #5B1914 100%) !important;
+    border-color: #FDE68A !important;
+  }
+  html body #prayerTimesModal #ptLiveStatusCard .aw-pt-live-top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  html body #prayerTimesModal #ptLiveStatusCard .aw-pt-live-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    font-style: normal !important;
+    letter-spacing: 0.2px !important;
+    background: rgba(242, 211, 132, 0.20) !important;
+    border: 1px solid rgba(242, 211, 132, 0.65) !important;
+    color: #F2D384 !important;
+  }
+  html body #prayerTimesModal #ptLiveStatusCard.is-makrooh .aw-pt-live-pill {
+    background: rgba(254, 226, 226, 0.18) !important;
+    border-color: #FDE68A !important;
+    color: #FEF3C7 !important;
+  }
+  html body #prayerTimesModal #ptLiveStatusCard .aw-pt-live-bottom {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    color: #FFFFFF !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  html body #prayerTimesModal #ptLiveStatusCard .aw-pt-live-rem {
+    color: #F2D384 !important;
+    white-space: nowrap !important;
+  }
+
+  /* -------------------------------------------------------------------------
+     2. PRAYER TIMES POP-UP: 100% UNIFORM TYPOGRAPHY ACROSS ALL 9 ROWS
+     ------------------------------------------------------------------------- */
+  html body #prayerTimesModal .prayer-times-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+  }
   html body #prayerTimesModal .prayer-times-list .prayer-row {
-    padding: 8px 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding: 10px 13px !important;
+    margin: 0 !important;
+    border-radius: 13px !important;
+    border: 1px solid var(--aw-border-subtle, rgba(13, 67, 52, 0.18)) !important;
+    border-style: solid !important;
+    background: var(--aw-control-bg, rgba(13, 67, 52, 0.05)) !important;
+    opacity: 1 !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important;
+    font-style: normal !important;
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
   }
-  html body #prayerTimesModal .prayer-times-list .prayer-row.prayer-row-extra {
-    opacity: 0.92;
-    border-style: dashed !important;
+  html body #prayerTimesModal .prayer-times-list .prayer-row .prayer-name-wrap {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    min-width: 0 !important;
   }
-  html body #prayerTimesModal .prayer-times-list .prayer-row.prayer-row-extra .prayer-name {
-    font-size: 13.5px !important;
-    font-weight: 600 !important;
+  html body #prayerTimesModal .prayer-times-list .prayer-row .prayer-name {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important;
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    line-height: 1.25 !important;
+    color: var(--aw-text-primary, #0F2A22) !important;
+    opacity: 1 !important;
   }
-  html body #prayerTimesModal .prayer-times-list .prayer-row.prayer-row-extra .prayer-time-val {
-    font-size: 14px !important;
+  html body #prayerTimesModal .prayer-times-list .prayer-row .prayer-time-val {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important;
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    line-height: 1.25 !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+    color: #7A4B1E !important;
+    opacity: 1 !important;
   }
-  /* Keep Auto (Sunrise / Maghrib) segmented button neatly centered on 2 compact lines */
+  html.dark-mode body.dark-mode #prayerTimesModal .prayer-times-list .prayer-row .prayer-name {
+    color: #F7FAFC !important;
+  }
+  html.dark-mode body.dark-mode #prayerTimesModal .prayer-times-list .prayer-row .prayer-time-val {
+    color: #F2D384 !important;
+  }
+
+  /* Badge inside Active / Makrooh Row */
+  html body #prayerTimesModal .prayer-times-list .prayer-row .aw-pt-badge {
+    display: none !important;
+    padding: 2px 7px !important;
+    border-radius: 999px !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    font-style: normal !important;
+    letter-spacing: 0.45px !important;
+    line-height: 1.2 !important;
+    text-transform: uppercase !important;
+  }
+
+  /* -------------------------------------------------------------------------
+     3. HIGHLIGHT: PRESENT ACTIVE NAMAAZ / NAFL ROW (LIGHT & DARK MODES)
+     ------------------------------------------------------------------------- */
+  html body #prayerTimesModal .prayer-times-list .prayer-row.aw-pt-now {
+    background: linear-gradient(135deg, #0D4B3A 0%, #156A51 100%) !important;
+    border: 1.5px solid #F2D384 !important;
+    box-shadow: 0 0 0 2px rgba(242, 211, 132, 0.34), 0 6px 16px rgba(10, 50, 38, 0.28) !important;
+  }
+  html body #prayerTimesModal .prayer-times-list .prayer-row.aw-pt-now .prayer-name {
+    color: #FFFFFF !important;
+  }
+  html body #prayerTimesModal .prayer-times-list .prayer-row.aw-pt-now .prayer-time-val {
+    color: #F2D384 !important;
+  }
+  html body #prayerTimesModal .prayer-times-list .prayer-row.aw-pt-now .aw-pt-badge {
+    display: inline-flex !important;
+    background: #F2D384 !important;
+    color: #072820 !important;
+  }
+  html.dark-mode body.dark-mode #prayerTimesModal .prayer-times-list .prayer-row.aw-pt-now {
+    background: linear-gradient(135deg, #F2D384 0%, #E5C16A 100%) !important;
+    border: 1.5px solid #FFF3C4 !important;
+    box-shadow: 0 0 0 2px rgba(242, 211, 132, 0.30), 0 6px 16px rgba(0, 0, 0, 0.36) !important;
+  }
+  html.dark-mode body.dark-mode #prayerTimesModal .prayer-times-list .prayer-row.aw-pt-now .prayer-name,
+  html.dark-mode body.dark-mode #prayerTimesModal .prayer-times-list .prayer-row.aw-pt-now .prayer-time-val {
+    color: #072820 !important;
+  }
+  html.dark-mode body.dark-mode #prayerTimesModal .prayer-times-list .prayer-row.aw-pt-now .aw-pt-badge {
+    background: #072820 !important;
+    color: #F2D384 !important;
+  }
+
+  /* -------------------------------------------------------------------------
+     4. HIGHLIGHT: PRESENT MAKROOH WAQT ROW (SUNRISE / DAHWA / GHUROOB)
+     ------------------------------------------------------------------------- */
+  html body #prayerTimesModal .prayer-times-list .prayer-row.aw-pt-makrooh {
+    background: linear-gradient(135deg, #7F1D1D 0%, #A8281B 100%) !important;
+    border: 1.5px solid #FDE68A !important;
+    box-shadow: 0 0 0 2px rgba(253, 230, 138, 0.35), 0 6px 16px rgba(127, 29, 29, 0.34) !important;
+  }
+  html body #prayerTimesModal .prayer-times-list .prayer-row.aw-pt-makrooh .prayer-name {
+    color: #FFFFFF !important;
+  }
+  html body #prayerTimesModal .prayer-times-list .prayer-row.aw-pt-makrooh .prayer-time-val {
+    color: #FDE68A !important;
+  }
+  html body #prayerTimesModal .prayer-times-list .prayer-row.aw-pt-makrooh .aw-pt-badge {
+    display: inline-flex !important;
+    background: #FDE68A !important;
+    color: #6E1418 !important;
+  }
+
+  /* -------------------------------------------------------------------------
+     5. MENU DRAWER STICKY PRAYER BAR (1:1 UNIFORMITY & ACTIVE/MAKROOH SYNC)
+     ------------------------------------------------------------------------- */
+  html body #awraadSideDrawer .drawer-pt-sticky-bar {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important;
+    font-style: normal !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-head-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    margin-bottom: 4px !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-title {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    color: #FFFFFF !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-status-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 2px 8px !important;
+    border-radius: 999px !important;
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    font-style: normal !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    max-width: 66% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-status-pill.is-now {
+    background: #F2D384 !important;
+    color: #072820 !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-status-pill.is-makrooh {
+    background: #DC2626 !important;
+    color: #FEF3C7 !important;
+    border: 1px solid #FDE68A !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-marquee-track,
+  html body.awraad-modern-ui #awraadSideDrawer .drawer-pt-marquee-track {
+    animation-duration: 28s !important;
+  }
+  html body #awraadSideDrawer .aw-drawer-pt-item {
+    display: inline-block !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    color: #F2D384 !important;
+    padding: 1px 4px !important;
+    border-radius: 6px !important;
+  }
+  html body #awraadSideDrawer .aw-drawer-pt-item.is-now {
+    background: #F2D384 !important;
+    color: #072820 !important;
+    font-weight: 800 !important;
+  }
+  html body #awraadSideDrawer .aw-drawer-pt-item.is-makrooh {
+    background: #DC2626 !important;
+    color: #FEF3C7 !important;
+    border: 1px solid #FDE68A !important;
+    font-weight: 800 !important;
+  }
+  html body #awraadSideDrawer .aw-drawer-pt-sep {
+    color: rgba(242, 211, 132, 0.55) !important;
+    margin: 0 3px !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-next-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin-top: 4px !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-next-txt {
+    color: #FFFFFF !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  html body #awraadSideDrawer .drawer-pt-rem-txt {
+    color: #F2D384 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Keep Auto (Sunrise / Maghrib) segmented button neatly centered */
   html body #settingsModal #awSegAuto.aw-seg-btn {
     line-height: 1.22 !important;
     padding: 6px 5px !important;
