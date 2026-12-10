@@ -14388,3 +14388,113 @@
   window.addEventListener('pagehide', resetAllRepeatPauseState);
 })();
 /* === AW_SMART_REPEAT_AUTOPAUSE_V2_END === */
+
+/* === AW_GLOBAL_SPACING_NORM_V1_START === */
+(function () {
+  'use strict';
+  if (window.__AW_GLOBAL_SPACING_NORM_V1__) return;
+  window.__AW_GLOBAL_SPACING_NORM_V1__ = true;
+
+  var BLOCK_TAGS = {
+    P: 1, DIV: 1, LI: 1, TR: 1, TD: 1, TH: 1, BR: 1, HR: 1,
+    H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, SECTION: 1, ARTICLE: 1, BLOCKQUOTE: 1
+  };
+
+  function isSkippedNode(node) {
+    var p = node && node.parentElement;
+    if (!p) return true;
+    return Boolean(p.closest(
+      'script, style, pre, code, textarea, select, option, .tajweed-iqlab-meem, .noon-qutni, .rub-waqf-top, .repeat-badge, .malfooz-bm-btn'
+    ));
+  }
+
+  function isInsideNoWrap(node) {
+    var p = node && node.parentElement;
+    if (!p) return false;
+    return Boolean(p.closest('.word-lock, .aw-end-lock, .wasl-wrapper, [style*="nowrap"]'));
+  }
+
+  function normalizeContainer(root) {
+    if (!root || !root.isConnected || root.dataset.awSpNormDone === '1') return;
+    root.dataset.awSpNormDone = '1';
+
+    var walker = document.createTreeWalker(
+      root,
+      NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+      null
+    );
+
+    var prevEndedSpace = true;
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeType === 1) {
+        if (BLOCK_TAGS[node.tagName]) prevEndedSpace = true;
+        continue;
+      }
+      if (isSkippedNode(node)) continue;
+
+      var orig = node.nodeValue;
+      if (!orig) continue;
+
+      var s = orig;
+      var inLock = isInsideNoWrap(node);
+
+      // 1. Replace wide Unicode spaces (strictly preserving ZWNJ \u200C and ZWJ \u200D)
+      s = s.replace(/[\u2000-\u200A\u202F\u205F\u3000\uFEFF]/g, ' ');
+
+      // 2. Collapse double spaces / nbsp mixes without breaking single orphan-lock nbsp
+      if (inLock) {
+        s = s.replace(/[ \t\u00A0]{2,}/g, '\u00A0');
+      } else {
+        s = s.replace(/(?:[ \t]+\u00A0[ \t]*|\u00A0[ \t]+|\u00A0{2,})/g, ' ');
+        s = s.replace(/[ \t]{2,}/g, ' ');
+      }
+
+      // 3. Remove extra spaces around Quranic brackets, punctuation & combining marks
+      s = s.replace(/(﴿|«|\()[ \t\u00A0]+/g, '$1');
+      s = s.replace(/[ \t\u00A0]+(﴾|»|\)|،|۔|؛|؟)/g, '$1');
+      s = s.replace(/[ \t\u00A0]+([\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E1\u06E3\u06E4\u06E7\u06E8\u06EA-\u06ED])/g, '$1');
+
+      // 4. Trim duplicate cross-span leading space
+      if (prevEndedSpace && /^[ \t\u00A0]+/.test(s)) {
+        var stripped = s.replace(/^[ \t\u00A0]+/, '');
+        if (stripped.length > 0 || !/\S/.test(s)) {
+          s = stripped;
+        }
+      }
+
+      if (s !== orig) {
+        node.nodeValue = s;
+      }
+
+      if (s.length > 0) {
+        prevEndedSpace = /[\s\u00A0]$/.test(s);
+      }
+    }
+  }
+
+  function runGlobalSpacingPass() {
+    var nodes = document.querySelectorAll(
+      '.dua-entry, .ruled-text, .bashair-text, .malfooz-text, .daily-malfooz-text, .urdu-text, .muqaddima-urdu, .shijra-table td, .qaseeda-misra'
+    );
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.parentElement && el.parentElement.closest('.dua-entry, .ruled-text, .bashair-text')) continue;
+      normalizeContainer(el);
+    }
+  }
+
+  function schedulePass() {
+    setTimeout(runGlobalSpacingPass, 180);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', schedulePass, { once: true });
+  } else {
+    schedulePass();
+  }
+  window.addEventListener('hashchange', function () {
+    setTimeout(runGlobalSpacingPass, 120);
+  });
+})();
+/* === AW_GLOBAL_SPACING_NORM_V1_END === */
