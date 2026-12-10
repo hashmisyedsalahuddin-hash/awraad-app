@@ -4629,3 +4629,255 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AW_THEME_TITLEBAR_SYNC_V1_END === */
+
+/* === AW_THEME_ACTIVE_HIGHLIGHT_V1_START === */
+(function () {
+  'use strict';
+  if (window.__AW_THEME_ACTIVE_HIGHLIGHT_V1__) return;
+  window.__AW_THEME_ACTIVE_HIGHLIGHT_V1__ = true;
+
+  var FALLBACK_LIGHT_GRAD = 'linear-gradient(135deg, #0B3B2E 0%, #156A51 100%)';
+  var FALLBACK_DARK_GRAD = 'linear-gradient(135deg, #115E49 0%, #1D8A6B 100%)';
+
+  function clamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function toHex(r, g, b) {
+    return '#' + [r, g, b].map(function (c) {
+      return ('0' + Math.round(clamp(c, 0, 255)).toString(16)).slice(-2);
+    }).join('').toUpperCase();
+  }
+  function parseHex(str) {
+    var m = String(str || '').trim().match(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/);
+    if (!m) return null;
+    var h = m[1];
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function cssColorToHex(s) {
+    var p = parseHex(s);
+    if (p) return toHex(p[0], p[1], p[2]);
+    var m = String(s || '').match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+    return m ? toHex(+m[1], +m[2], +m[3]) : '';
+  }
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b);
+    var h = 0, s = 0, l = (max + min) / 2;
+    if (max !== min) {
+      var d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h /= 6;
+    }
+    return [h, s, l];
+  }
+  function hslToRgb(h, s, l) {
+    var r, g, b;
+    if (s === 0) {
+      r = g = b = l;
+    } else {
+      var q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+      var p = 2 * l - q;
+      var hue2rgb = function (t) {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1 / 6) return p + (q - p) * 6 * t;
+        if (t < 1 / 2) return q;
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+        return p;
+      };
+      r = hue2rgb(h + 1 / 3);
+      g = hue2rgb(h);
+      b = hue2rgb(h - 1 / 3);
+    }
+    return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+  }
+  function hexLum(hex) {
+    var rgb = parseHex(hex);
+    if (!rgb) return 0.5;
+    var a = rgb.map(function (c) {
+      var v = c / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+  }
+  function makeReadableStop(h, s, targetL, maxLum) {
+    var l = targetL;
+    var rgb = hslToRgb(h, s, l);
+    var hx = toHex(rgb[0], rgb[1], rgb[2]);
+    var tries = 0;
+    while (hexLum(hx) > maxLum && l > 0.12 && tries < 10) {
+      l = Math.max(0.10, l - 0.03);
+      rgb = hslToRgb(h, s, l);
+      hx = toHex(rgb[0], rgb[1], rgb[2]);
+      tries++;
+    }
+    return hx;
+  }
+  function extractHexes(str) {
+    var out = [];
+    var re = /#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3}\b|rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+(?:\s*,\s*[\d.]+)?\s*\)/gi;
+    var m;
+    var s = String(str || '');
+    while ((m = re.exec(s)) !== null) {
+      var hx = cssColorToHex(m[0]);
+      if (hx) out.push(hx);
+    }
+    return out;
+  }
+  function pickMostVibrantHex(hexList) {
+    var best = hexList[0] || '#0D4B3A';
+    var bestScore = -1;
+    for (var i = 0; i < hexList.length; i++) {
+      var rgb = parseHex(hexList[i]);
+      if (!rgb) continue;
+      var hsl = rgbToHsl(rgb[0], rgb[1], rgb[2]);
+      // Prefer saturated mid-tone stops over near-black or near-white stops
+      var midBias = 1 - Math.abs(hsl[2] - 0.36);
+      var score = hsl[1] * 2.2 + midBias;
+      if (score > bestScore) {
+        bestScore = score;
+        best = hexList[i];
+      }
+    }
+    return best;
+  }
+
+  function computeActiveHighlight(pal, mode) {
+    var isNight = (mode === 'night') ||
+      (mode !== 'day' && (document.documentElement.classList.contains('dark-mode') || (document.body && document.body.classList.contains('dark-mode'))));
+
+    var customBg = '';
+    try { customBg = localStorage.getItem('app_custom_bg') || ''; } catch (e) {}
+    var seedHex = '';
+
+    if (customBg && parseHex(customBg)) {
+      seedHex = customBg;
+      isNight = hexLum(customBg) < 0.28;
+    } else {
+      var stops = [];
+      if (pal && pal.night && pal.night['--aw-bg-gradient']) {
+        stops = extractHexes(pal.night['--aw-bg-gradient']);
+      }
+      if (!stops.length) {
+        var csGrad = getComputedStyle(document.documentElement).getPropertyValue('--aw-modal-header-bg') ||
+                     getComputedStyle(document.documentElement).getPropertyValue('--aw-bg-gradient');
+        stops = extractHexes(csGrad);
+      }
+      if (pal && pal.swatchNight && parseHex(pal.swatchNight)) {
+        stops.push(pal.swatchNight);
+      }
+      seedHex = stops.length ? pickMostVibrantHex(stops) : (isNight ? '#115E49' : '#0B3B2E');
+    }
+
+    var rgb = parseHex(seedHex);
+    if (!rgb) {
+      return {
+        grad: isNight ? FALLBACK_DARK_GRAD : FALLBACK_LIGHT_GRAD,
+        border: 'rgba(242, 211, 132, 0.78)',
+        shadow: '0 4px 14px rgba(11, 59, 46, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24)',
+        text: '#FFFFFF',
+        icon: '#F2D384'
+      };
+    }
+
+    var hsl = rgbToHsl(rgb[0], rgb[1], rgb[2]);
+    var h = hsl[0];
+    var isNeutral = hsl[1] < 0.11;
+    var s1 = isNeutral ? Math.min(hsl[1], 0.08) : clamp(hsl[1] + 0.08, 0.44, 0.86);
+    var s2 = isNeutral ? Math.min(hsl[1], 0.10) : clamp(hsl[1] + 0.16, 0.52, 0.94);
+
+    var stop1, stop2;
+    if (isNight) {
+      // Elevated, luminous theme gradient that pops crisply against dark modal surfaces
+      stop1 = makeReadableStop(h, s1, isNeutral ? 0.28 : 0.29, 0.24);
+      stop2 = makeReadableStop((h + 0.025) % 1, s2, isNeutral ? 0.41 : 0.42, 0.29);
+    } else {
+      // Rich deep-to-vibrant theme gradient that pops crisply against light modal surfaces
+      stop1 = makeReadableStop(h, s1, isNeutral ? 0.20 : 0.18, 0.14);
+      stop2 = makeReadableStop((h + 0.02) % 1, s2, isNeutral ? 0.32 : 0.31, 0.23);
+    }
+
+    var glowRgb = parseHex(stop2) || rgb;
+    var glowAlpha = isNight ? 0.42 : 0.30;
+    var shadow = '0 4px 14px rgba(' + glowRgb[0] + ', ' + glowRgb[1] + ', ' + glowRgb[2] + ', ' + glowAlpha + '), inset 0 1px 0 rgba(255, 255, 255, ' + (isNight ? '0.28' : '0.22') + ')';
+
+    return {
+      grad: 'linear-gradient(135deg, ' + stop1 + ' 0%, ' + stop2 + ' 100%)',
+      border: isNight ? '#F2D384' : 'rgba(242, 211, 132, 0.72)',
+      shadow: shadow,
+      text: '#FFFFFF',
+      icon: '#F2D384'
+    };
+  }
+
+  function applyActiveHighlightTokens(pal, mode) {
+    var cfg = computeActiveHighlight(pal, mode);
+    var r = document.documentElement;
+    r.style.setProperty('--aw-active-grad', cfg.grad);
+    r.style.setProperty('--aw-active-border', cfg.border);
+    r.style.setProperty('--aw-active-shadow', cfg.shadow);
+    r.style.setProperty('--aw-active-text', cfg.text);
+    r.style.setProperty('--aw-active-icon', cfg.icon);
+
+    try {
+      var raw = localStorage.getItem('awraad_instant_boot_v1');
+      if (raw) {
+        var snap = JSON.parse(raw);
+        if (snap && snap.tokens) {
+          snap.tokens['--aw-active-grad'] = cfg.grad;
+          snap.tokens['--aw-active-border'] = cfg.border;
+          snap.tokens['--aw-active-shadow'] = cfg.shadow;
+          snap.tokens['--aw-active-text'] = cfg.text;
+          snap.tokens['--aw-active-icon'] = cfg.icon;
+          localStorage.setItem('awraad_instant_boot_v1', JSON.stringify(snap));
+        }
+      }
+    } catch (e) {}
+  }
+
+  window.awSyncActiveHighlightTokens = applyActiveHighlightTokens;
+
+  var prevContrast = window.awApplySmartContrast;
+  if (typeof prevContrast === 'function' && !prevContrast.__awActiveHlWrapped) {
+    window.awApplySmartContrast = function (pal, mode) {
+      var res = prevContrast.apply(this, arguments);
+      try { applyActiveHighlightTokens(pal, mode); } catch (e) {}
+      return res;
+    };
+    window.awApplySmartContrast.__awActiveHlWrapped = true;
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#paletteOkBtn, #resetDefaultColorsBtn, #darkModeToggleNav, .aw-palette-chip, #awSegAuto, #awSegLight, #awSegDark, #awDynamicBgChk')) {
+      setTimeout(function () {
+        if (localStorage.getItem('app_custom_bg')) {
+          applyActiveHighlightTokens(null, null);
+        } else if (typeof window.awApplyModernPaletteNow === 'function') {
+          window.awApplyModernPaletteNow();
+        }
+      }, 60);
+    }
+  });
+
+  function bootSync() {
+    if (typeof window.awApplyModernPaletteNow === 'function') {
+      try { window.awApplyModernPaletteNow(); } catch (e) {}
+    } else {
+      applyActiveHighlightTokens(null, null);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(bootSync, 0); });
+  } else {
+    bootSync();
+  }
+  window.addEventListener('pageshow', function () { setTimeout(bootSync, 40); });
+})();
+/* === AW_THEME_ACTIVE_HIGHLIGHT_V1_END === */

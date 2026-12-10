@@ -5632,3 +5632,113 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   }
 }
 /* === AW_UNIFORM_BARS_AND_THEME_TITLEBARS_V1_END === */
+
+/* === AW_THEME_ACTIVE_HIGHLIGHT_V1_START === */
+@media screen {
+  /* =========================================================================
+     THEME-MATCHED GRADIENT HIGHLIGHTS FOR ALL ACTIVE TABS & ACTIVE OPTIONS
+     (Strictly preserves Menu Drawer, Top Navbar, Bottom Dockbar & Palette Swatches)
+     ========================================================================= */
+
+  /* 1. All Active Tabs (Calendar/Events, Calendar Sub-tabs, Tasbeeh/Timer, Bookmarks/Search) */
+  html body #eventsModal#eventsModal .events-tabs .events-tab-btn.active,
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal .events-tabs .events-tab-btn.active,
+  html.dark-mode:not(.custom-bg-active) body.dark-mode:not(.custom-bg-active) #eventsModal#eventsModal .events-tabs .events-tab-btn.active,
+  html body #eventsModal#eventsModal .cal-subtabs .cal-subtab-btn.active,
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal .cal-subtabs .cal-subtab-btn.active,
+  html.dark-mode:not(.custom-bg-active) body.dark-mode:not(.custom-bg-active) #eventsModal#eventsModal .cal-subtabs .cal-subtab-btn.active,
+  html body #tasbeehModal#tasbeehModal #tasbeehModeTabs .aw-tb-tab-btn.active,
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal #tasbeehModeTabs .aw-tb-tab-btn.active,
+  html.dark-mode:not(.custom-bg-active) body.dark-mode:not(.custom-bg-active) #tasbeehModal#tasbeehModal #tasbeehModeTabs .aw-tb-tab-btn.active,
+  html body #bookmarksModal#bookmarksModal .ux-tab-btn.active,
+  html body #bookmarksModal#bookmarksModal .bm-tab-btn.active,
+  html body #bookmarksModal#bookmarksModal .bm-filter-btn.active,
+  html body #quickSearchModal#quickSearchModal .ux-tab-btn.active,
+  html body #quickSearchModal#quickSearchModal .search-tab-btn.active,
+  html body #quickSearchModal#quickSearchModal .search-filter-btn.active,
+  html body #quickSearchModal#quickSearchModal .search-scope-btn.active,
+  /* 2. All Active Options, Segmented Controls, Language Pills, App Chips & Selected Items */
+  html body #settingsModal#settingsModal .aw-seg-group .aw-seg-btn.active,
+  html body.awraad-modern-ui #settingsModal#settingsModal .aw-seg-group .aw-seg-btn.active,
+  html body #settingsModal#settingsModal .aw-lang-pills .aw-lang-pill.active,
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #settingsModal#settingsModal .aw-lang-pills .aw-lang-pill.active,
+  html body #settingsModal#settingsModal .yaad-apps-grid .yaad-app-chip.selected,
+  html:not(.dark-mode):not(.custom-bg-active) body:not(.dark-mode):not(.custom-bg-active) #settingsModal#settingsModal .yaad-apps-grid .yaad-app-chip.selected,
+  html body #settingsModal#settingsModal .yaad-preview-btn.playing,
+  html body #settingsModal#settingsModal .aw-palette-status-pill:not(.is-manual),
+  html body #eventsModal#eventsModal .cal-day-cell.selected,
+  html body .pt-submodal .pt-check-item.active,
+  html body .pt-submodal .pt-check-item.selected,
+  html body #tasbeehModal#tasbeehModal .aw-tb-preset-btn.active,
+  html body .ux-modal .cal-subtab-btn.active,
+  html body .prayer-modal .cal-subtab-btn.active,
+  html body .pt-submodal .cal-subtab-btn.active,
+  html body .events-modal .cal-subtab-btn.active,
+  html body .settings-modal .cal-subtab-btn.active,
+  html body .ux-modal .events-tab-btn.active,
+  html body .prayer-modal .events-tab-btn.active,
+  html body .pt-submodal .events-tab-btn.active,
+  html body .events-modal .events-tab-btn.active,
+  html body .settings-modal .events-tab-btn.active,
+  html body .ux-modal .search-chip.active,
+  html body .prayer-modal .search-chip.active,
+  html body .pt-submodal .search-chip.active,
+  html body .events-modal .search-chip.active,
+  html body .settings-modal .search-chip.active {
+    background: var(--aw-active-grad, var(--aw-modal-header-bg, linear-gradient(135deg, #0B3B2E 0%, #156A51 100%))) !important;
+    color: var(--aw-active-text, #FFFFFF) !important;
+    border-color: var(--aw-active-border, rgba(242, 211, 132, 0.78)) !important;
+    box-shadow: var(--aw-active-shadow, 0 4px 14px rgba(0, 0, 0, 0.28)) !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+  }
+
+  /* Ensure nested text spans inside active pills/chips stay crisp white */
+  html body #settingsModal#settingsModal .aw-lang-pills .aw-lang-pill.active span,
+  html body #settingsModal#settingsModal .yaad-apps-grid .yaad-app-chip.selected span,
+  html body #settingsModal#settingsModal .aw-seg-group .aw-seg-btn.active span,
+  html body #eventsModal#eventsModal .events-tabs .events-tab-btn.active span,
+  html body #eventsModal#eventsModal .cal-subtabs .cal-subtab-btn.active span,
+  html body #tasbeehModal#tasbeehModal #tasbeehModeTabs .aw-tb-tab-btn.active span:not(.aw-tb-tab-badge),
+  html body #eventsModal#eventsModal .cal-day-cell.selected span,
+  html body .pt-submodal .pt-check-item.active span,
+  html body .pt-submodal .pt-check-item.selected span {
+    color: var(--aw-active-text, #FFFFFF) !important;
+  }
+
+  /* Active Tab / Option Icons stay crisp gold */
+  html body #eventsModal#eventsModal .events-tabs .events-tab-btn.active svg,
+  html body #eventsModal#eventsModal .cal-subtabs .cal-subtab-btn.active svg,
+  html body #tasbeehModal#tasbeehModal #tasbeehModeTabs .aw-tb-tab-btn.active svg,
+  html body #settingsModal#settingsModal .aw-lang-pills .aw-lang-pill.active svg,
+  html body #settingsModal#settingsModal .yaad-apps-grid .yaad-app-chip.selected svg,
+  html body #settingsModal#settingsModal .aw-seg-group .aw-seg-btn.active svg,
+  html body .ux-modal .cal-subtab-btn.active svg,
+  html body .events-modal .cal-subtab-btn.active svg,
+  html body .settings-modal .cal-subtab-btn.active svg,
+  html body .ux-modal .events-tab-btn.active svg,
+  html body .events-modal .events-tab-btn.active svg,
+  html body .settings-modal .events-tab-btn.active svg,
+  html body .ux-modal .search-chip.active svg,
+  html body .events-modal .search-chip.active svg,
+  html body .settings-modal .search-chip.active svg {
+    color: var(--aw-active-icon, #F2D384) !important;
+    stroke: var(--aw-active-icon, #F2D384) !important;
+  }
+
+  /* Active Tasbeeh Timer Badge inside Active Tab */
+  html body #tasbeehModal#tasbeehModal #tasbeehModeTabs .aw-tb-tab-btn.active .aw-tb-tab-badge,
+  html.dark-mode body #tasbeehModal#tasbeehModal #tasbeehModeTabs .aw-tb-tab-btn.active .aw-tb-tab-badge {
+    background: rgba(0, 0, 0, 0.30) !important;
+    color: #F2D384 !important;
+    border-color: rgba(242, 211, 132, 0.65) !important;
+  }
+
+  /* Active ON State of Toggle Switches inside Settings */
+  html body.awraad-modern-ui #settingsModal#settingsModal .awake-toggle input:checked + .awake-track {
+    background: var(--aw-active-grad, linear-gradient(135deg, #0F6B50 0%, #178666 100%)) !important;
+    border-color: var(--aw-active-border, #F2D384) !important;
+    box-shadow: var(--aw-active-shadow, 0 0 12px rgba(242, 211, 132, 0.30)) !important;
+  }
+}
+/* === AW_THEME_ACTIVE_HIGHLIGHT_V1_END === */
