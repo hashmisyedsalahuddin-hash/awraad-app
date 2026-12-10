@@ -204,6 +204,12 @@
       lastTime = ts;
 
       if (!isTouchPaused && dt > 0 && dt < 0.25) {
+        /* AW_REPEAT_AUTOPAUSE_HOOK_V2_START */
+        if (window.__awRepeatPauseStep && window.__awRepeatPauseStep(dt)) {
+          rafId = requestAnimationFrame(stepScroll);
+          return;
+        }
+        /* AW_REPEAT_AUTOPAUSE_HOOK_V2_END */
         pixelCarry += BASE_PX_PER_SEC * SPEEDS[speedIndex] * dt;
         var wholePx = Math.floor(pixelCarry);
         if (wholePx >= 1) {

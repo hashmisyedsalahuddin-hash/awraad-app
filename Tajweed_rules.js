@@ -11233,6 +11233,12 @@
         autoScrollLastTs = ts;
 
         if (!autoScrollTouchPaused && dtSec > 0) {
+                /* AW_REPEAT_AUTOPAUSE_HOOK_V2_START */
+                if (window.__awRepeatPauseStep && window.__awRepeatPauseStep(dtSec)) {
+                    autoScrollRaf = requestAnimationFrame(autoScrollStep);
+                    return;
+                }
+                /* AW_REPEAT_AUTOPAUSE_HOOK_V2_END */
             const pxPerSec = 32 * autoScrollSpeed;
             autoScrollExactY += pxPerSec * dtSec;
             const curY = window.scrollY || window.pageYOffset || 0;
@@ -13794,3 +13800,491 @@
   });
 })();
 // === AW_FONT_LOCKED_MARKS_ENGINE_V1_END ===
+
+/* === AW_SMART_REPEAT_AUTOPAUSE_V2_START === */
+(function () {
+  'use strict';
+  if (window.__AW_SMART_REPEAT_AUTOPAUSE_V2__) return;
+  window.__AW_SMART_REPEAT_AUTOPAUSE_V2__ = true;
+
+  var DEFAULT_BASE_PX_PER_SEC = 42;
+  var measuredBasePxPerSec = DEFAULT_BASE_PX_PER_SEC;
+  var calStartY = null;
+  var calAccSec = 0;
+  var lastHeartbeatTs = 0;
+  var isUserTouching = false;
+
+  var activePause = null; // { el, count, totalPx, remainingPx }
+  var completedMap = new WeakMap();
+  var pillEl = null;
+  var pillTextEl = null;
+  var pillSkipBtn = null;
+  var pillBarFillEl = null;
+  var watchdogTimer = null;
+
+  var DIGIT_MAP = {
+    '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9',
+    '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'
+  };
+
+  function normDigits(str) {
+    return String(str || '').replace(/[٠-٩۰-۹]/g, function (d) { return DIGIT_MAP[d] || d; });
+  }
+
+  function getSelectedScrollSpeed() {
+    try {
+      var sel = document.querySelector('#autoScrollBar .autoscroll-speed-select, #autoScrollSpeedSelect, .autoscroll-speed-select');
+      if (sel && sel.value) {
+        var v = parseFloat(sel.value);
+        if (Number.isFinite(v) && v >= 0.1 && v <= 20) return v;
+      }
+      var unavBadge = document.querySelector('.unav-speed-badge');
+      if (unavBadge && unavBadge.textContent) {
+        var uv = parseFloat(unavBadge.textContent);
+        if (Number.isFinite(uv) && uv >= 0.1 && uv <= 20) return uv;
+      }
+      var lsVal = parseFloat(
+        localStorage.getItem('app_autoscroll_speed_v2') ||
+        localStorage.getItem('app_autoscroll_speed') ||
+        localStorage.getItem('awraad_scroll_speed') ||
+        '1'
+      );
+      if (Number.isFinite(lsVal) && lsVal >= 0.1 && lsVal <= 20) return lsVal;
+    } catch (e) {}
+    return 1;
+  }
+
+  function parseRepeatCountFromText(rawText, allowBareNumber) {
+    if (!rawText) return 0;
+    var s = normDigits(rawText).replace(/\u0640/g, '').replace(/[\u064B-\u065F\u0670]/g, '').replace(/\s+/g, ' ').trim();
+    if (!s) return 0;
+
+    // 1. Explicit number + repeat keyword (English / Roman Urdu / Urdu / Arabic)
+    var m1 = s.match(/(\d{1,4})\s*(?:times?|×|x\b|martabaa?h?|baar\b|bar\b|dafa[h]?|مرتبہ|مرتبه|بار|دفعہ|دفعه|مرات|مرة)/i);
+    if (m1) {
+      var n1 = parseInt(m1[1], 10);
+      if (n1 >= 2 && n1 <= 10000) return n1;
+    }
+
+    // 2. Prefix keyword + number (e.g. "x3", "× 7", "Repeat 3")
+    var m2 = s.match(/(?:×|\bx|repeat)\s*(\d{1,4})\b/i);
+    if (m2) {
+      var n2 = parseInt(m2[1], 10);
+      if (n2 >= 2 && n2 <= 10000) return n2;
+    }
+
+    // 3. Urdu / Arabic word counts paired with repeat words
+    var wordPairs = [
+      [/(?:ایک\s*سو|سو)\s*(?:بار|مرتبہ|مرتبه|دفعہ|دفعه)/, 100],
+      [/اکتالیس\s*(?:بار|مرتبہ|مرتبه|دفعہ|دفعه)/, 41],
+      [/چونتیس\s*(?:بار|مرتبہ|مرتبه|دفعہ|دفعه)/, 34],
+      [/تینتیس\s*(?:بار|مرتبہ|مرتبه|دفعہ|دفعه)/, 33],
+      [/چودہ\s*(?:بار|مرتبہ|مرتبه|دفعہ|دفعه)/, 14],
+      [/گیارہ\s*(?:بار|مرتبہ|مرتبه|دفعہ|دفعه)/, 11],
+      [/دس\s*(?:بار|مرتبہ|مرتبه|دفعہ|دفعه)/, 10],
+      [/سات\s*(?:بار|مرتبہ|مرتبه|دفعہ|دفعه)/, 7],
+      [/پانچ\s*(?:بار|مرتبہ|مرتبه|دفعہ|دفعه)/, 5],
+      [/تین\s*(?:بار|مرتبہ|مرتبه|دفعہ|دفعه)/, 3],
+      [/دو\s*(?:بار|مرتبہ|مرتبه|دفعہ|دفعه)/, 2],
+      [/ثلاثا/, 3],
+      [/سبعا/, 7],
+      [/عشرا/, 10]
+    ];
+    for (var i = 0; i < wordPairs.length; i++) {
+      if (wordPairs[i][0].test(s)) return wordPairs[i][1];
+    }
+
+    // 4. Bare number ONLY inside dedicated .repeat-badge or Wazaif count column
+    if (allowBareNumber) {
+      var m3 = s.match(/^\(?(\d{1,4})\)?$/);
+      if (m3) {
+        var n3 = parseInt(m3[1], 10);
+        if (n3 >= 2 && n3 <= 10000) return n3;
+      }
+      var m4 = s.match(/\b(\d{1,4})\b/);
+      if (m4) {
+        var n4 = parseInt(m4[1], 10);
+        if (n4 >= 2 && n4 <= 10000) return n4;
+      }
+    }
+    return 0;
+  }
+
+  function detectRepeatCountForEl(el) {
+    if (!el || el.nodeType !== 1) return 0;
+
+    if (el.tagName === 'TR') {
+      var tbl = el.closest('table');
+      if (!tbl || tbl.classList.contains('shajara-names-table') || !tbl.classList.contains('wazaif-table')) return 0;
+      var cells = el.children;
+      if (!cells || cells.length < 2) return 0;
+      if (cells.length >= 3) {
+        var cLast = parseRepeatCountFromText(cells[cells.length - 1].textContent, true);
+        if (cLast >= 2) return cLast;
+      }
+      for (var ci = 0; ci < cells.length; ci++) {
+        var cAny = parseRepeatCountFromText(cells[ci].textContent, false);
+        if (cAny >= 2) return cAny;
+      }
+      return 0;
+    }
+
+    var badge = el.querySelector('.repeat-badge');
+    if (badge) {
+      var bc = parseRepeatCountFromText(badge.textContent, true);
+      if (bc >= 2) return bc;
+    }
+
+    if (el.classList.contains('fourteen-times-box')) return 14;
+
+    var notes = el.querySelectorAll('.dua-note, .repeat-note, .urdu-note, .urdu-text, small');
+    for (var ni = 0; ni < notes.length; ni++) {
+      var nc = parseRepeatCountFromText(notes[ni].textContent, false);
+      if (nc >= 2) return nc;
+    }
+
+    var selfCount = parseRepeatCountFromText(el.textContent, false);
+    if (selfCount >= 2) return selfCount;
+
+    var prev = el.previousElementSibling;
+    if (prev && (prev.classList.contains('dua-note') || prev.classList.contains('repeat-badge') || prev.classList.contains('repeat-note'))) {
+      var pc = parseRepeatCountFromText(prev.textContent, prev.classList.contains('repeat-badge'));
+      if (pc >= 2) return pc;
+    }
+
+    return 0;
+  }
+
+  function isVisibleReadingNode(el) {
+    if (!el || !el.isConnected) return false;
+    if (el.offsetParent === null) return false;
+    if (el.closest('#injected-app-navbar, #awraadSideDrawer, #settingsModal, #prayerTimesModal, #eventsModal, #bookmarksModal, #quickSearchModal, #tasbeehModal, #awDockAwraadModal, .print-none')) {
+      return false;
+    }
+    var r = el.getBoundingClientRect();
+    return r.height > 18 && r.width > 40;
+  }
+
+  function collectVisibleRepeatSegments() {
+    var raw = document.querySelectorAll(
+      '.fourteen-times-box, .durood-repeat-box, .dua-entry, .shijra-table.wazaif-table tbody tr'
+    );
+    var matched = [];
+    for (var i = 0; i < raw.length; i++) {
+      var el = raw[i];
+      if (!isVisibleReadingNode(el)) continue;
+      var outerBox = el.parentElement && el.parentElement.closest('.fourteen-times-box, .durood-repeat-box, .dua-entry');
+      if (outerBox && detectRepeatCountForEl(outerBox) >= 2) continue;
+
+      var count = detectRepeatCountForEl(el);
+      if (count >= 2) {
+        matched.push({ el: el, count: count });
+      }
+    }
+    return matched;
+  }
+
+  function getReadingViewportBounds() {
+    var topSafe = 60;
+    try {
+      var nav = document.getElementById('injected-app-navbar');
+      if (nav) {
+        var nr = nav.getBoundingClientRect();
+        if (nr.height > 0 && nr.bottom > 0) topSafe = Math.max(topSafe, Math.round(nr.bottom));
+      }
+      var stickyChorus = document.getElementById('burdaStickyChorus');
+      if (stickyChorus && stickyChorus.offsetParent !== null) {
+        var sr = stickyChorus.getBoundingClientRect();
+        if (sr.height > 0 && sr.bottom > topSafe && sr.top <= topSafe + 20) {
+          topSafe = Math.round(sr.bottom);
+        }
+      }
+    } catch (e) {}
+
+    var bottomSafe = Math.max(topSafe + 160, (window.innerHeight || 720) - 135);
+    return { top: topSafe + 10, bottom: bottomSafe };
+  }
+
+  function countArabicWords(el) {
+    try {
+      var clone = el.cloneNode(true);
+      var drop = clone.querySelectorAll('.repeat-badge, .dua-note, .repeat-note, .bashair-ref, .urdu-text, .translation, .malfooz-bm-btn');
+      for (var i = 0; i < drop.length; i++) {
+        if (drop[i].parentNode) drop[i].parentNode.removeChild(drop[i]);
+      }
+      var txt = (clone.textContent || '').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').trim();
+      var words = txt.match(/[\u0621-\u064A\u0671-\u06D3]+/g);
+      return words ? words.length : 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function computeSinglePassPx(el) {
+    var rect = el.getBoundingClientRect();
+    var h = Math.max(48, rect.height || 80);
+
+    try {
+      var extras = el.querySelectorAll('.repeat-badge, .dua-note, .repeat-note');
+      var extraH = 0;
+      for (var i = 0; i < extras.length; i++) {
+        var er = extras[i].getBoundingClientRect();
+        if (er.height > 0 && er.height < h * 0.45) extraH += er.height;
+      }
+      h = Math.max(48, h - extraH * 0.65);
+    } catch (e) {}
+
+    var arWords = countArabicWords(el);
+    var base = Math.max(18, measuredBasePxPerSec || DEFAULT_BASE_PX_PER_SEC);
+    var wordFloorPx = arWords > 0 ? (arWords * base * 0.36) : 0;
+    var minOnePassPx = base * 1.6;
+    return Math.max(h, Math.min(h * 1.45, wordFloorPx), minOnePassPx);
+  }
+
+  function formatSecMMSS(sec) {
+    var s = Math.max(1, Math.ceil(sec));
+    var mins = Math.floor(s / 60);
+    var rem = s % 60;
+    return mins + ':' + (rem < 10 ? '0' : '') + rem;
+  }
+
+  function ensurePausePill() {
+    if (pillEl && pillEl.isConnected) return pillEl;
+    pillEl = document.createElement('div');
+    pillEl.id = 'awRepeatPausePill';
+    pillEl.className = 'aw-repeat-pause-pill print-none';
+    pillEl.setAttribute('dir', 'ltr');
+    pillEl.innerHTML =
+      '<div class="aw-rp-row">' +
+        '<span class="aw-rp-dot" aria-hidden="true"></span>' +
+        '<span id="awRepeatPauseText" class="aw-rp-text">Repeating...</span>' +
+        '<button type="button" id="awRepeatSkipBtn" class="aw-rp-skip-btn">Skip ⏭</button>' +
+      '</div>' +
+      '<div class="aw-rp-progress-track"><div id="awRepeatPauseFill" class="aw-rp-progress-fill"></div></div>';
+    document.body.appendChild(pillEl);
+
+    pillTextEl = document.getElementById('awRepeatPauseText');
+    pillSkipBtn = document.getElementById('awRepeatSkipBtn');
+    pillBarFillEl = document.getElementById('awRepeatPauseFill');
+
+    if (pillSkipBtn) {
+      pillSkipBtn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        skipActiveRepeatPause();
+      });
+    }
+    return pillEl;
+  }
+
+  function updatePausePillUI() {
+    if (!activePause) return;
+    ensurePausePill();
+    var speed = getSelectedScrollSpeed();
+    var pxPerSec = Math.max(8, (measuredBasePxPerSec || DEFAULT_BASE_PX_PER_SEC) * speed);
+    var remSec = activePause.remainingPx / pxPerSec;
+    var doneFrac = Math.max(0, Math.min(1, (activePause.totalPx - activePause.remainingPx) / Math.max(1, activePause.totalPx)));
+    var extraReps = Math.max(1, activePause.count - 1);
+    var curRep = Math.min(activePause.count, 1 + Math.floor(doneFrac * extraReps));
+
+    if (pillTextEl) {
+      pillTextEl.textContent = '⏸ ' + curRep + '/' + activePause.count + ' (' + activePause.count + '×) • ' + formatSecMMSS(remSec);
+    }
+    if (pillBarFillEl) {
+      pillBarFillEl.style.width = (doneFrac * 100).toFixed(1) + '%';
+    }
+    if (pillEl) {
+      pillEl.classList.add('show');
+    }
+  }
+
+  function clearActivePause(markDone) {
+    if (activePause) {
+      if (activePause.el) {
+        activePause.el.classList.remove('aw-repeat-pausing');
+        if (markDone) completedMap.set(activePause.el, Date.now());
+      }
+      activePause = null;
+    }
+    if (pillEl) pillEl.classList.remove('show');
+  }
+
+  function skipActiveRepeatPause() {
+    clearActivePause(true);
+    calStartY = null;
+    calAccSec = 0;
+  }
+
+  function resetAllRepeatPauseState() {
+    clearActivePause(false);
+    completedMap = new WeakMap();
+    calStartY = null;
+    calAccSec = 0;
+  }
+
+  function ensureWatchdog() {
+    if (watchdogTimer) return;
+    watchdogTimer = setInterval(function () {
+      if (!activePause) return;
+      var now = performance.now();
+      var bar = document.getElementById('autoScrollBar');
+      var barHidden = bar && !bar.classList.contains('show');
+      if (document.hidden || barHidden || (!isUserTouching && (now - lastHeartbeatTs > 950))) {
+        clearActivePause(false);
+        return;
+      }
+      if (activePause.el && activePause.el.isConnected) {
+        var bounds = getReadingViewportBounds();
+        var r = activePause.el.getBoundingClientRect();
+        if (r.bottom < bounds.top - 25 || r.top > window.innerHeight + 40) {
+          clearActivePause(true);
+          return;
+        }
+      }
+      updatePausePillUI();
+    }, 180);
+  }
+
+  // Called right at top of autoScrollStep's `if (!autoScrollTouchPaused && dtSec > 0)`
+  // Returns true to hold screen smoothly (without advancing scroll accumulator!)
+  window.__awRepeatPauseStep = function (dtSec) {
+    var dt = Number(dtSec);
+    if (!Number.isFinite(dt) || dt <= 0) return false;
+    if (dt > 0.35) dt = 0.016;
+
+    var now = performance.now();
+    lastHeartbeatTs = now;
+    ensureWatchdog();
+
+    var speed = getSelectedScrollSpeed();
+
+    // 1. If currently paused on a repeat segment, burn pause budget at EXACT selected speed
+    if (activePause) {
+      if (!activePause.el || !activePause.el.isConnected) {
+        clearActivePause(false);
+        return false;
+      }
+      var boundsNow = getReadingViewportBounds();
+      var curRect = activePause.el.getBoundingClientRect();
+      if (curRect.bottom < boundsNow.top - 25 || curRect.top > window.innerHeight + 40) {
+        clearActivePause(true);
+        return false;
+      }
+
+      var pxPerSec = Math.max(8, (measuredBasePxPerSec || DEFAULT_BASE_PX_PER_SEC) * speed);
+      activePause.remainingPx -= pxPerSec * dt;
+      if (activePause.remainingPx <= 0) {
+        clearActivePause(true);
+        calStartY = null;
+        calAccSec = 0;
+        return false;
+      }
+      updatePausePillUI();
+      return true;
+    }
+
+    // 2. Live-calibrate actual base px/sec from real window.scrollY motion during normal scrolling
+    var curY = window.scrollY || window.pageYOffset || 0;
+    if (calStartY === null || curY < calStartY) {
+      calStartY = curY;
+      calAccSec = 0;
+    } else {
+      calAccSec += dt;
+      if (calAccSec >= 0.45) {
+        var dy = curY - calStartY;
+        if (dy > 4) {
+          var sampleBase = dy / (calAccSec * Math.max(0.1, speed));
+          if (sampleBase >= 12 && sampleBase <= 160) {
+            measuredBasePxPerSec = measuredBasePxPerSec * 0.65 + sampleBase * 0.35;
+          }
+        }
+        calStartY = curY;
+        calAccSec = 0;
+      }
+    }
+
+    // 3. Detect if any visible repeat segment has reached the comfortable reading zone
+    var bounds = getReadingViewportBounds();
+    var usableH = Math.max(120, bounds.bottom - bounds.top);
+    var segments = collectVisibleRepeatSegments();
+
+    for (var i = 0; i < segments.length; i++) {
+      var item = segments[i];
+      var el = item.el;
+      var r = el.getBoundingClientRect();
+
+      if (completedMap.has(el)) {
+        if (r.top > window.innerHeight + 60) {
+          completedMap.delete(el);
+        }
+        continue;
+      }
+
+      var shouldTrigger = false;
+      if (r.height <= usableH) {
+        var idealTop = bounds.top + Math.min(52, Math.max(12, (usableH - r.height) * 0.38));
+        if (r.bottom <= bounds.bottom + 12 && r.top <= idealTop + 14 && r.top >= bounds.top - 22) {
+          shouldTrigger = true;
+        }
+      } else {
+        if (r.top <= bounds.top + 22 && r.top >= bounds.top - 36) {
+          shouldTrigger = true;
+        }
+      }
+
+      if (shouldTrigger) {
+        var onePassPx = computeSinglePassPx(el);
+        var totalPausePx = Math.max(onePassPx, (item.count - 1) * onePassPx);
+        activePause = {
+          el: el,
+          count: item.count,
+          totalPx: totalPausePx,
+          remainingPx: totalPausePx
+        };
+        el.classList.add('aw-repeat-pausing');
+        updatePausePillUI();
+        return true;
+      }
+    }
+
+    return false;
+  };
+
+  window.__awRepeatPauseReset = resetAllRepeatPauseState;
+  window.__awSkipRepeatPause = skipActiveRepeatPause;
+
+  window.addEventListener('touchstart', function () { isUserTouching = true; }, { passive: true });
+  window.addEventListener('touchend', function () { isUserTouching = false; calStartY = null; calAccSec = 0; }, { passive: true });
+  window.addEventListener('touchcancel', function () { isUserTouching = false; calStartY = null; calAccSec = 0; }, { passive: true });
+
+  document.addEventListener('change', function (e) {
+    if (activePause && e.target && e.target.closest && e.target.closest('#autoScrollBar, .unav-scroll-bar')) {
+      setTimeout(updatePausePillUI, 20);
+    }
+  }, true);
+
+  document.addEventListener('click', function (e) {
+    if (!e.target || !e.target.closest) return;
+    if (e.target.closest('#autoScrollPlayBtn, #autoScrollCloseBtn, .unav-btn-play')) {
+      setTimeout(function () {
+        if (document.documentElement.getAttribute('data-aw-scrolling') !== '1') {
+          clearActivePause(false);
+        }
+      }, 40);
+    } else if (activePause && e.target.closest('#autoScrollBar, .unav-scroll-bar')) {
+      setTimeout(updatePausePillUI, 30);
+    }
+  }, true);
+
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(function () {
+      if (document.documentElement.getAttribute('data-aw-scrolling') !== '1' && activePause) {
+        clearActivePause(false);
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-aw-scrolling'] });
+  }
+
+  window.addEventListener('hashchange', resetAllRepeatPauseState);
+  window.addEventListener('pagehide', resetAllRepeatPauseState);
+})();
+/* === AW_SMART_REPEAT_AUTOPAUSE_V2_END === */

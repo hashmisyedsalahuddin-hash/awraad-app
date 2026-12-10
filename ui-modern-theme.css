@@ -5238,3 +5238,107 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   }
 }
 /* === AW_DRAWER_PT_10S_STEP_FLOW_V1_END === */
+
+/* === AW_SMART_REPEAT_AUTOPAUSE_CSS_V1_START === */
+@media screen {
+  @keyframes awRepeatPulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.82); }
+  }
+
+  html body #awRepeatPausePill.aw-repeat-pause-pill {
+    position: fixed !important;
+    left: 50% !important;
+    bottom: 126px !important;
+    transform: translateX(-50%) translateY(16px) !important;
+    z-index: 100062 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    min-width: 210px !important;
+    max-width: calc(100vw - 24px) !important;
+    padding: 7px 12px 6px 12px !important;
+    border-radius: 18px !important;
+    background: linear-gradient(135deg, #0B3B2E 0%, #144D3D 60%, #17344E 100%) !important;
+    border: 1.5px solid #F2D384 !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42) !important;
+    color: #FFFFFF !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease !important;
+  }
+  html.aw-android-nav-visible body.awraad-modern-ui #awRepeatPausePill.aw-repeat-pause-pill {
+    bottom: calc(114px + max(0px, var(--aw-android-nav-inset, 0px) - 10px)) !important;
+  }
+  html body.aw-tasbeeh-dock-open #awRepeatPausePill.aw-repeat-pause-pill {
+    top: calc(110px + env(safe-area-inset-top, 0px)) !important;
+    bottom: auto !important;
+  }
+  html body #awRepeatPausePill.aw-repeat-pause-pill.show {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateX(-50%) translateY(0) !important;
+  }
+  html body #awRepeatPausePill .aw-rp-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 9px !important;
+  }
+  html body #awRepeatPausePill .aw-rp-dot {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 50% !important;
+    background: #F2D384 !important;
+    flex-shrink: 0 !important;
+    animation: awRepeatPulseDot 1.2s ease-in-out infinite !important;
+  }
+  html body #awRepeatPausePill .aw-rp-text {
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    font-variant-numeric: tabular-nums !important;
+    color: #F2D384 !important;
+    white-space: nowrap !important;
+  }
+  html body #awRepeatPausePill .aw-rp-skip-btn {
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+    border: 1px solid #FFF3C4 !important;
+    background: #F2D384 !important;
+    color: #072820 !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  html body #awRepeatPausePill .aw-rp-skip-btn:active {
+    transform: scale(0.94) !important;
+  }
+  html body #awRepeatPausePill .aw-rp-progress-track {
+    width: 100% !important;
+    height: 3.5px !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.18) !important;
+    overflow: hidden !important;
+  }
+  html body #awRepeatPausePill .aw-rp-progress-fill {
+    width: 0%;
+    height: 100% !important;
+    border-radius: 999px !important;
+    background: linear-gradient(90deg, #F2D384, #FFF3C4) !important;
+    transition: width 0.18s linear !important;
+  }
+
+  html body .aw-repeat-pausing {
+    outline: 2px solid #F2D384 !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 4px rgba(242, 211, 132, 0.28), 0 10px 26px rgba(0, 0, 0, 0.22) !important;
+    transition: box-shadow 0.25s ease, outline-color 0.25s ease !important;
+  }
+}
+/* === AW_SMART_REPEAT_AUTOPAUSE_CSS_V1_END === */
