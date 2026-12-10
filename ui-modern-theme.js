@@ -1410,7 +1410,7 @@ function getSequencePaletteIndex(now) {
             toast.className = 'awraad-theme-toast print-none';
             document.body.appendChild(toast);
         }
-        toast.textContent = msg;
+        toast.textContent = (typeof window.awT === 'function') ? window.awT(msg) : msg;
         toast.classList.add('show');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
@@ -3295,6 +3295,7 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_PRO_NAMING_I18N_V1_START === */
 (function () {
+  'use strict';
   var LANG_KEY = 'awraad_app_lang';
   var LANGS = [
     { code: 'en', label: 'English' },
@@ -3304,7 +3305,309 @@ function getSequencePaletteIndex(now) {
     { code: 'hi', label: 'हिन्दी' }
   ];
   var IDX = { en: 1, roman: 2, ur: 3, ml: 4, hi: 5 };
-  var ROWS = [["App Language","App Language","App ki Zaban","ایپ کی زبان","ആപ്പ് ഭാഷ","ऐप की भाषा"],["Choose your preferred interface language (Arabic Awraad & Durood remain unchanged).","Choose your preferred interface language (Arabic Awraad & Durood remain unchanged).","Apni pasand ki app language chunein (Arabic Awraad aur Durood same rahenge).","اپنی پسندیدہ زبان منتخب کریں (عربی اوراد اور درود جوں کے توں رہیں گے)۔","നിങ്ങൾക്ക് ഇഷ്ടമുള്ള ഭാഷ തിരഞ്ഞെടുക്കുക (അറബിക് ഔറാദും സ്വലാത്തും മാറ്റമില്ലാതെ തുടരും).","अपनी पसंद की भाषा चुनें (अरबी औराद और दुरूद वही रहेंगे)।"],["Theme","Theme","Theme","تھیم","തീം","थीम"],["Prayer","Prayer","Namaz","نماز","നമസ്കാരം","नमाज़"],["Namaz","Prayer","Namaz","نماز","നമസ്കാരം","नमाज़"],["Calendar","Calendar","Calendar","کیلنڈر","കലണ്ടർ","कैलेंडर"],["Live","Live","Live","لائیو","ലൈവ്","लाइव"],["Tasbeeh","Tasbeeh","Tasbeeh","تسبیح","തസ്ബീഹ്","तस्बीह"],["Settings","Settings","Settings","ترتیبات","ക്രമീകരണങ്ങൾ","सेटिंग्स"],["Home","Home","Home","ہوم","ഹോം","होम"],["Search","Search","Search","تلاش","തിരയുക","खोजें"],["Saved","Saved","Saved","محفوظ","സേവ് ചെയ്തവ","सेव्ड"],["Shajara","Shajara","Shajara","شجرہ","ശജറ","शजरा"],["Awraad","Awraad","Awraad","اوراد","ഔറാദ്","औराद"],["Urs","Urs","Urs","عرس","ഉറൂസ്","उर्स"],["Scroll","Scroll","Scroll","اسکرول","സ്ക്രോൾ","स्क्रॉल"],["Full","Menu","Menu","مینو","മെനു","मेनू"],["Navigation","Navigation","Navigation","نیویگیشن","നാവിഗേഷൻ","नेविगेशन"],["Main Menu","Main Menu","Main Menu","مرکزی مینو","പ്രധാന മെനു","मुख्य मेनू"],["Quick Search","Quick Search","Quick Search","فوری تلاش","വേഗത്തിലുള്ള തിരയൽ","त्वरित खोज"],["Bookmarks & Favorites","Bookmarks & Favorites","Bookmarks aur Favorites","بک مارکس اور پسندیدہ","ബുക്ക്മാർക്കുകളും പ്രിയപ്പെട്ടവയും","बुकमार्क और पसंदीदा"],["Shajara & Awraad","Shajara & Awraad","Shajara aur Awraad","شجرہ اور اوراد","ശജറയും ഔറാദും","शजरा और औराद"],["Shajara e Shareef","Shajara-e-Shareef","Shajara-e-Shareef","شجرہ شریف","ശജറ ശരീഫ്","शजरा-ए-शरीफ़"],["Silsila e Qadriya","Silsila-e-Qadriya","Silsila-e-Qadriya","سلسلہ قادریہ","ഖാദിരിയ്യ സിൽസില","सिलसिला-ए-क़ादरिया"],["Silsila e Chishtiya","Silsila-e-Chishtiya","Silsila-e-Chishtiya","سلسلہ چشتیہ","ചിശ്തിയ്യ സിൽസില","सिलसिला-ए-चिश्तिया"],["Silsila e Akbariya","Silsila-e-Akbariya","Silsila-e-Akbariya","سلسلہ اکبریہ","അക്ബരിയ്യ സിൽസില","सिलसिला-ए-अकबरिया"],["Asnad e Dalail-ul-Khairat","Asnad-e-Dalail-ul-Khairat","Asnad-e-Dalail-ul-Khairat","اسناد دلائل الخیرات","ദലാഇലുൽ ഖൈറാത്ത് അസ്നാദ്","अस्नाद-ए-दलाइल-उल-ख़ैरात"],["Awraad o Wazaef","Awraad & Wazaif","Awraad o Wazaif","اوراد و وظائف","ഔറാദുകളും വസാഇഫും","औराद व वज़ाइफ़"],["Rozana","Daily Wazaif","Rozana ke Maamoolat","روزانہ کے معمولات","ദൈനംദിന ഔറാദ്","रोज़ाना के मामूलात"],["Fajr / Maghrib","Fajr & Maghrib","Fajr aur Maghrib","فجر اور مغرب","ഫജ്‌ർ / മഗ്‌രിബ്","फ़ज्र और मग़रिब"],["Har Namaaz","After Every Prayer","Har Namaz ke Baad","ہر نماز کے بعد","ഓരോ നമസ്കാരത്തിനും ശേഷം","हर नमाज़ के बाद"],["Haftwaar","Weekly Wazaif","Haftawar Aamaal","ہفتہ واری اعمال","ആഴ്ചതോറുമുള്ളവ","साप्ताहिक आमाल"],["Majalis & Tools","Majalis & Tools","Majalis aur Tools","مجالس اور ٹولز","മജ്‌ലിസുകളും ടൂളുകളും","मजालिस और टूल्स"],["Live Session (Meet)","Live Majlis (Meet)","Live Majlis (Meet)","لائیو مجلس (میٹ)","ലൈവ് മജ്‌ലിസ് (മീറ്റ്)","लाइव मजलिस (मीट)"],["Calendar & Urs Alerts","Calendar & Urs Alerts","Calendar aur Urs Alerts","کیلنڈر اور عرس الرٹس","കലണ്ടറും ഉറൂസ് അലേർട്ടുകളും","कैलेंडर और उर्स अलर्ट"],["Tasbeeh Counter","Tasbeeh Counter","Tasbeeh Counter","تسبیح کاؤنٹر","തസ്ബീഹ് കൗണ്ടർ","तस्बीह काउंटर"],["Auto-Scroll Reading","Auto-Scroll Reader","Auto-Scroll Reading","آٹو اسکرول تلاوت","ഓട്ടോ-സ്ക്രോൾ വായന","ऑटो-स्क्रॉल रीडर"],["Prayer Times","Prayer Times","Namaz ke Auqaat","نماز کے اوقات","നമസ്കാര സമയങ്ങൾ","नमाज़ का समय"],["Prayer Times:","Prayer Times:","Namaz ke Auqaat:","نماز کے اوقات:","നമസ്കാര സമയങ്ങൾ:","नमाज़ का समय:"],["Preferences","Preferences","Preferences","ترجیحات","മുൻഗണനകൾ","प्राथमिकताएँ"],["Display & Font Settings","Settings & Preferences","Display aur Font Settings","ڈسپلے اور فونٹ ترتیبات","ഡിസ്പ്ലേ & ഫോണ്ട് ക്രമീകരണങ്ങൾ","डिस्प्ले और फ़ॉन्ट सेटिंग्स"],["Appearance & Display","Appearance & Display","Appearance aur Display","ظاہری شکل اور ڈسپلے","രൂപവും ഡിസ്പ്ലേയും","दिखावट और डिस्प्ले"],["Reading & Navigation","Reading & Navigation","Padhai aur Navigation","تلاوت اور نیویگیشن","വായനയും നാവിഗേഷനും","पढ़ाई और नेविगेशन"],["Tasbeeh & Overlay","Tasbeeh & Overlay","Tasbeeh aur Overlay","تسبیح اور اوورلے","തസ്ബീഹും ഓവർലേയും","तस्बीह और ओवरले"],["Prayer & Calendar","Prayer & Calendar","Namaz aur Calendar","نماز اور کیلنڈر","നമസ്കാരവും കലണ്ടറും","नमाज़ और कैलेंडर"],["Daily Dynamic Background","Daily Dynamic Background","Rozana Dynamic Background","روزانہ ڈائنامک بیک گراؤنڈ","ദൈനംദിന ഡൈനാമിക് പശ്ചാത്തലം","दैनिक डायनामिक बैकग्राउंड"],["Auto (Sunrise / Maghrib)","Auto (Sunrise / Maghrib)","Auto (Sunrise / Maghrib)","آٹو (طلوع / مغرب)","ഓട്ടോ (സൂര്യോദയം / മഗ്‌രിബ്)","ऑटो (सूर्योदय / मग़रिब)"],["Fajr","Fajr","Fajr","فجر","ഫജ്‌ർ","फ़ज्र"],["Sunrise","Sunrise","Sunrise","طلوعِ آفتاب","സൂര്യോദയം","सूर्योदय"],["Ishraaq & Chasht","Ishraaq & Chasht","Ishraaq & Chasht","اشراق و چاشت","ഇഷ്‌റാഖ് & ചാഷ്ത്","इशराक़ और चाश्त"],["Dahwa-e-Kubra","Dahwa-e-Kubra","Dahwa-e-Kubra","ضحوۂ کبریٰ","ദഹ്‌വത്തുൽ കുബ്‌റാ","दहवा-ए-कुब्रा"],["Zuhr","Zuhr","Zuhr","ظہر","ളുഹ്‌ർ","ज़ुहर"],["Asr","Asr","Asr","عصر","അസ്‌ർ","अस्र"],["Makrooh Time","Makrooh Time","Makrooh Time","مکروہ وقت","മക്റൂഹ് സമയം","मकरूह वक़्त"],["Maghrib","Maghrib","Maghrib","مغرب","മഗ്‌രിബ്","मग़रिब"],["Isha","Isha","Isha","عشاء","ഇശാ","इशा"],["Light","Light","Light","لائٹ","ലൈറ്റ്","लाइट"],["Dark","Dark","Dark","ڈارک","ഡാർക്ക്","डार्क"],["Allah & Huzoor Name Color","Sacred Name Highlighting","Muqaddas Naamon ka Rang","مقدس اسماء کا رنگ","പവിത്ര നാമങ്ങളുടെ നിറം","पवित्र नामों का रंग"],["Keep Awake","Keep Screen Awake","Screen On Rakhein","اسکرین روشن رکھیں","സ്ക്രീൻ ഓൺ ആക്കി വെക്കുക","स्क्रीन चालू रखें"],["Tajweed Colors","Tajweed Color Coding","Tajweed ke Rang","تجوید کے رنگ","തജ്‌വീദ് നിറങ്ങൾ","तजवीद रंग"],["Always-on-Top Overlay","Always-on-Top Overlay","Always-on-Top Overlay","آلویز آن ٹاپ اوورلے","ഓൾവെയ്‌സ്-ഓൺ-ടോപ്പ് ഓവർലേ","ऑलवेज़-ऑन-टॉप ओवरले"],["Android system overlay permission","Android system overlay permission","Android system overlay permission","اینڈرائیڈ اوورلے کی اجازت","ആൻഡ്രോയിഡ് ഓവർലേ അനുമതി","एंड्रॉइड ओवरले अनुमति"],["Grant Permission","Grant Permission","Permission Dein","اجازت دیں","അനുമതി നൽകുക","अनुमति दें"],["Optional Scroll Button","Floating Auto-Scroll Button","Floating Auto-Scroll Button","فلوٹنگ آٹو اسکرول بٹن","ഫ്ലോട്ടിംഗ് ഓട്ടോ-സ്ക്രോൾ ബട്ടൺ","फ़्लोटिंग ऑटो-स्क्रॉल बटन"],["Set to Default Colors","Restore Default Colors","Default Rang Wapas Karein","اصل رنگ بحال کریں","ഡിഫോൾട്ട് നിറങ്ങൾ പുനഃസ്ഥാപിക്കുക","डिफ़ॉल्ट रंग वापस करें"],["Preview","Live Preview","Preview","پیش نظارہ","പ്രിവ്യൂ","प्रीव्यू"],["Arabic Font Size","Arabic Font Size","Arabic Font Size","عربی فونٹ سائز","അറബിക് ഫോണ്ട് വലിപ്പം","अरबी फ़ॉन्ट आकार"],["Urdu Font Size","Urdu Font Size","Urdu Font Size","اردو فونٹ سائز","ഉർദു ഫോണ്ട് വലിപ്പം","उर्दू फ़ॉन्ट आकार"],["Line Spacing","Line Spacing","Line Spacing","سطروں کا فاصلہ","വരികൾക്കിടയിലെ അകലം","लाइन स्पेसिंग"],["Brightness","Screen Brightness","Screen Brightness","اسکرین کی روشنی","സ്ക്രീൻ തെളിച്ചം","स्क्रीन ब्राइटनेस"],["Arabic Font","Arabic Script Font","Arabic Font","عربی فونٹ","അറബിക് ഫോണ്ട്","अरबी फ़ॉन्ट"],["Urdu Font","Urdu Script Font","Urdu Font","اردو فونٹ","ഉർദു ഫോണ്ട്","उर्दू फ़ॉन्ट"],["App Font","Interface Font","App Font","ایپ فونٹ","ആപ്പ് ഫോണ്ട്","ऐप फ़ॉन्ट"],["Hijri Calendar Correction","Hijri Date Adjustment","Hijri Tareekh Adjustment","ہجری تاریخ کی درستگی","ഹിജ്‌റി തീയതി ക്രമീകരണം","हिजरी तारीख़ समायोजन"],["Change hijri day after maghrib time","Advance Hijri Date After Maghrib","Maghrib ke Baad Hijri Din Badlein","مغرب کے بعد ہجری دن بدلیں","മഗ്‌രിബിന് ശേഷം ഹിജ്‌റി ദിവസം മാറ്റുക","मग़रिब के बाद हिजरी दिन बदलें"],["Open Tasbeeh Counter","Open Tasbeeh Counter","Tasbeeh Counter Kholein","تسبیح کاؤنٹر کھولیں","തസ്ബീഹ് കൗണ്ടർ തുറക്കുക","तस्बीह काउंटर खोलें"],["Prayer Times & Calculation Method","Prayer Times & Calculation","Namaz ke Auqaat aur Hisab","نماز کے اوقات اور حساب","നമസ്കാര സമയവും കണക്കുകൂട്ടലും","नमाज़ का समय और गणना"],["Default Settings (Reset All)","Reset All Settings","Saari Settings Reset Karein","تمام ترتیبات ری سیٹ کریں","എല്ലാ ക്രമീകരണങ്ങളും റീസെറ്റ് ചെയ്യുക","सभी सेटिंग्स रीसेट करें"],["🔄 Default Settings","Reset All Settings","Settings Reset Karein","ترتیبات ری سیٹ کریں","ക്രമീകരണങ്ങൾ റീസെറ്റ് ചെയ്യുക","सेटिंग्स रीसेट करें"],["Cancel","Cancel","Cancel","منسوخ کریں","റദ്ദാക്കുക","रद्द करें"],["OK","Apply","OK","ٹھیک ہے","ശരി","ठीक है"],["Reset All","Reset All","Sab Reset Karein","سب ری سیٹ کریں","എല്ലാം റീസെറ്റ് ചെയ്യുക","सब रीसेट करें"],["Tap to Count","Tap to Count","Gin-ne ke liye Tap karein","گننے کے لیے ٹیپ کریں","എണ്ണാൻ ടാപ്പ് ചെയ്യുക","गिनने के लिए टैप करें"],["Tajweed Color Guide","Tajweed Color Guide","Tajweed Color Guide","تجوید رنگ رہنمائی","തജ്‌വീദ് നിറങ്ങളുടെ വഴികാട്ടി","तजवीद रंग मार्गदर्शिका"],["Yaad e Haq Reminder (Ghaflat Avoider)","Yaad e Haq Reminder (Ghaflat Avoider)","Yaad e Haq Reminder (Ghaflat Avoider)","یادِ حق یاددہانی (غفلت سے بچاؤ)","യാദെ ഹഖ് ഓർമ്മപ്പെടുത്തൽ (അശ്രദ്ധ ഒഴിവാക്കൽ)","याद-ए-हक़ रिमाइंडर (ग़फ़लत से बचाव)"],["Plays a gentle spiritual reminder when selected social media or entertainment apps exceed your time limit. Automatically pauses when the screen is off, locked, or during calls.","Plays a gentle spiritual reminder when selected social media or entertainment apps exceed your time limit. Automatically pauses when the screen is off, locked, or during calls.","Jab aap selected social media ya entertainment apps par limit se zyada waqt guzarte hain to Allah ki yaad dilata hai. Screen off, phone lock ya call par automatically band rehta hai.","جب آپ منتخب سوشل میڈیا یا تفریحی ایپس پر مقررہ وقت سے زیادہ دیر گزارتے ہیں تو اللہ کی یاد دلاتا ہے۔ اسکرین بند، فون لاک یا کال کے دوران خودکار طور پر بند رہتا ہے۔","തിരഞ്ഞെടുത്ത സോഷ്യൽ മീഡിയ അല്ലെങ്കിൽ വിനോദ ആപ്പുകളിൽ പരിധിയിലധികം സമയം ചെലവഴിക്കുമ്പോൾ അല്ലാഹുവിന്റെ ഓർമ്മപ്പെടുത്തൽ നൽകുന്നു. സ്ക്രീൻ ഓഫ്, ലോക്ക് അല്ലെങ്കിൽ കോൾ സമയത്ത് സ്വയമേവ നിൽക്കും.","चुने गए सोशल मीडिया या मनोरंजन ऐप्स पर तय सीमा से अधिक समय बिताने पर अल्लाह की याद दिलाता है। स्क्रीन ऑफ़, लॉक या कॉल के दौरान अपने आप बंद रहता है।"],["Enable Yaad e Haq Reminder","Enable Yaad e Haq Reminder","Yaad e Haq Reminder Chalu Karein","یادِ حق یاددہانی فعال کریں","യാദെ ഹഖ് ഓർമ്മപ്പെടുത്തൽ ഓൺ ചെയ്യുക","याद-ए-हक़ रिमाइंडर चालू करें"],["OFF (Opt-in — enable anytime)","OFF (Opt-in — enable anytime)","OFF (Aapki choice — jab chahein ON karein)","بند (آپ کی مرضی — جب چاہیں چالو کریں)","ഓഫ് (നിങ്ങളുടെ ഇഷ്ടപ്രകാരം ഓൺ ചെയ്യാം)","बंद (आपकी पसंद — जब चाहें चालू करें)"],["OFF (Zero background activity)","OFF (Zero background activity)","OFF (Background mein kuch nahi chal raha)","بند (بیک گراؤنڈ میں کوئی سرگرمی نہیں)","ഓഫ് (ബാക്ക്ഗ്രൗണ്ട് പ്രവർത്തനമില്ല)","बंद (बैकग्राउंड में कोई गतिविधि नहीं)"],["Checking Usage Access permission...","Checking Usage Access permission...","Usage Access permission check ho rahi hai...","یوزیج ایکسیس اجازت چیک کی جا رہی ہے...","യൂസേജ് ആക്സസ് അനുമതി പരിശോധിക്കുന്നു...","यूज़ेज एक्सेस अनुमति जाँची जा रही है..."],["Grant Usage Access","Grant Usage Access","Usage Access Dein","اجازت دیں","അനുമതി നൽകുക","अनुमति दें"],["✅ Usage Access Permission Granted","Usage Access Permission Granted","✅ Usage Access Permission Mil Gayi","✅ یوزیج ایکسیس اجازت مل گئی ہے","✅ യൂസേജ് ആക്സസ് അനുമതി ലഭിച്ചു","✅ यूज़ेज एक्सेस अनुमति मिल गई"],["Usage Access required to monitor selected apps","Usage Access required to monitor selected apps","Selected apps monitor karne ke liye Usage Access allow karein","منتخب ایپس کی نگرانی کے لیے یوزیج ایکسیس کی اجازت دیں","തിരഞ്ഞെടുത്ത ആപ്പുകൾ നിരീക്ഷിക്കാൻ യൂസേജ് ആക്സസ് നൽകുക","चुने गए ऐप्स की निगरानी के लिए यूज़ेज एक्सेस दें"],["One-time Usage Access permission required when enabled","One-time Usage Access permission required when enabled","ON karne par ek baar Usage Access permission deni hogi","چالو کرنے پر ایک بار یوزیج ایکسیس اجازت دینی ہوگی","ഓൺ ചെയ്യുമ്പോൾ ഒരിക്കൽ യൂസേജ് ആക്സസ് അനുമതി നൽകണം","चालू करने पर एक बार यूज़ेज एक्सेस अनुमति देनी होगी"],["Available in Android APK (audio preview active here)","Available in Android APK (audio preview active here)","Android APK feature (yahan audio preview chalega)","اینڈرائیڈ اے پی کے فیچر (یہاں آڈیو پریویو چلے گا)","ആൻഡ്രോയിഡ് എപികെ ഫീച്ചർ (ഓഡിയോ പ്രിവ്യൂ ഇവിടെ പ്രവർത്തിക്കും)","एंड्रॉइड एपीके फ़ीचर (यहाँ ऑडियो प्रीव्यू चलेगा)"],["App Usage Limit","App Usage Limit","App Usage Limit","ایپ استعمال کی حد","ആപ്പ് ഉപയോഗ പരിധി","ऐप उपयोग सीमा"],["Repeat Interval","Repeat Interval","Repeat Waqt","دہرانے کا وقفہ","ആവർത്തന ഇടവേള","दोहराने का अंतराल"],["1 min (Test)","1 min (Test)","1 min (Test)","1 منٹ (ٹیسٹ)","1 മിനിറ്റ് (ടെസ്റ്റ്)","1 मिनट (टेस्ट)"],["5 minutes","5 minutes","5 minute","5 منٹ","5 മിനിറ്റ്","5 मिनट"],["10 minutes","10 minutes","10 minute","10 منٹ","10 മിനിറ്റ്","10 मिनट"],["15 minutes","15 minutes","15 minute","15 منٹ","15 മിനിറ്റ്","15 मिनट"],["20 minutes","20 minutes","20 minute","20 منٹ","20 മിനിറ്റ്","20 मिनट"],["30 minutes","30 minutes","30 minute","30 منٹ","30 മിനിറ്റ്","30 मिनट"],["45 minutes","45 minutes","45 minute","45 منٹ","45 മിനിറ്റ്","45 मिनट"],["60 minutes","60 minutes","60 minute","60 منٹ","60 മിനിറ്റ്","60 मिनट"],["Same as limit","Same as limit","Limit ke barabar","حد کے برابر","പരിധിക്ക് തുല്യം","सीमा के बराबर"],["Every 5 min","Every 5 min","Har 5 minute","ہر 5 منٹ","ഓരോ 5 മിനിറ്റും","हर 5 मिनट"],["Every 10 min","Every 10 min","Har 10 minute","ہر 10 منٹ","ഓരോ 10 മിനിറ്റും","हर 10 मिनट"],["Every 15 min","Every 15 min","Har 15 minute","ہر 15 منٹ","ഓരോ 15 മിനിറ്റും","हर 15 मिनट"],["Every 30 min","Every 30 min","Har 30 minute","ہر 30 منٹ","ഓരോ 30 മിനിറ്റും","हर 30 मिनट"],["Reminder Audio","Reminder Audio","Reminder Audio","یاددہانی آڈیو","ഓർമ്മപ്പെടുത്തൽ ഓഡിയോ","रिमाइंडर ऑडियो"],["▶ Test","▶ Preview","▶ Test","▶ سنیں","▶ കേൾക്കുക","▶ सुनें"],["■ Stop","■ Stop","■ Rokein","■ روکیں","■ നിർത്തുക","■ रोकें"],["Respect Silent & Vibrate Mode","Respect Silent & Vibrate Mode","Silent aur Vibrate Mode ka Lihaaz","سائلنٹ اور وائبریٹ موڈ کا احترام","സൈലന്റ് & വൈബ്രേറ്റ് മോഡ് പാലിക്കുക","साइलेंट और वाइब्रेट मोड का सम्मान"],["Mute audio reminders while phone is on silent or vibrate","Mute audio reminders while phone is on silent or vibrate","Phone silent ya vibrate par ho to awaaz na baje","فون سائلنٹ یا وائبریٹ پر ہو تو آواز نہ بجے","ഫോൺ സൈലന്റ് അല്ലെങ്കിൽ വൈബ്രേറ്റ് മോഡിലാണെങ്കിൽ ശബ്ദം ഒഴിവാക്കുക","फ़ोन साइलेंट या वाइब्रेट पर हो तो आवाज़ न बजे"],["Monitored Apps","Monitored Apps","Monitor hone wale Apps","نگرانی والی ایپس","നിരീക്ഷിക്കുന്ന ആപ്പുകൾ","निगरानी वाले ऐप्स"],["+ Select Other Installed Apps","+ Select Other Installed Apps","+ Phone ke aur Apps Chunein","+ فون کی دیگر ایپس منتخب کریں","+ മറ്റ് ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പുകൾ തിരഞ്ഞെടുക്കുക","+ फ़ोन के अन्य ऐप्स चुनें"],["Search installed apps...","Search installed apps...","Installed apps search karein...","انسٹال شدہ ایپس تلاش کریں...","ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പുകൾ തിരയുക...","इंस्टॉल किए गए ऐप्स खोजें..."],["No matching apps found","No matching apps found","Koi app nahi mila","کوئی ایپ نہیں ملی","ആപ്പുകൾ ഒന്നും കണ്ടെത്തിയില്ല","कोई ऐप नहीं मिला"],["Loading installed apps...","Loading installed apps...","Phone ke apps load ho rahe hain...","ایپس لوڈ ہو رہی ہیں...","ആപ്പുകൾ ലോഡ് ചെയ്യുന്നു...","ऐप्स लोड हो रहे हैं..."],["Unable to load installed apps","Unable to load installed apps","Apps load nahi ho sake","ایپس لوڈ نہیں ہو سکیں","ആപ്പുകൾ ലോഡ് ചെയ്യാനായില്ല","ऐप्स लोड नहीं हो सके"],["Daily Hizb & Bashair Widget","Daily Hizb & Bashair Widget","Rozana Hizb aur Bashair Widget","روزانہ حزب اور بشائر ویجیٹ","ദൈനംദിന ഹിസ്ബ് & ബഷാഇർ വിഡ്ജറ്റ്","दैनिक हिज़्ब और बशाइर विजेट"],["Displays daily Dalail-ul-Khairat Hizb, Bashair-ul-Khairaat, and Awraad on your Home Screen. Font size auto-adapts to widget size, and long Duroods auto-scroll smoothly.","Displays daily Dalail-ul-Khairat Hizb, Bashair-ul-Khairaat, and Awraad on your Home Screen. Font size auto-adapts to widget size, and long Duroods auto-scroll smoothly.","Aaj ka Dalail-ul-Khairat Hizb, Bashair-ul-Khairaat aur Awraad Home Screen Widget mein dikhenge. Font size widget ke mutabiq Auto set hota hai aur bada Durood smooth auto-scroll hota hai.","آج کا دلائل الخیرات حزب، بشائر الخیرات اور اوراد ہوم اسکرین ویجیٹ میں نظر آئیں گے۔ فونٹ سائز ویجیٹ کے مطابق خودکار سیٹ ہوتا ہے اور طویل درود آٹو اسکرول ہوتا ہے۔","ദൈനംദിന ദലാഇലുൽ ഖൈറാത്ത് ഹിസ്ബ്, ബഷാഇറുൽ ഖൈറാത്ത്, ഔറാദുകൾ എന്നിവ ഹോം സ്ക്രീനിൽ കാണിക്കുന്നു. ഫോണ്ട് വലിപ്പം വിഡ്ജറ്റിനനുസരിച്ച് സ്വയം ക്രമീകരിക്കുകയും വലിയ സ്വലാത്തുകൾ ഓട്ടോ-സ്ക്രോൾ ചെയ്യുകയും ചെയ്യും.","आज का दलाइल-उल-ख़ैरात हिज़्ब, बशाइर-उल-ख़ैरात और औराद होम स्क्रीन विजेट में दिखेंगे। फ़ॉन्ट आकार विजेट के अनुसार अपने आप सेट होता है और बड़े दुरूद ऑटो-स्क्रॉल होते हैं।"],["Daily Hizb Widget is ready","Daily Hizb Widget is ready","Aaj ka Hizb Widget ready hai","آج کا حزب ویجیٹ تیار ہے","ദൈനംദിന ഹിസ്ബ് വിഡ്ജറ്റ് തയ്യാറാണ്","दैनिक हिज़्ब विजेट तैयार है"],["+ Add to Home Screen","+ Add to Home Screen","+ Home Screen par Lagayein","+ ہوم اسکرین پر لگائیں","+ ഹോം സ്ക്രീനിൽ ചേർക്കുക","+ होम स्क्रीन पर जोड़ें"],["Content Source","Content Source","Widget ka Mazmoon","ویجیٹ کا مواد","ഉള്ളടക്കം തിരഞ്ഞെടുക്കുക","विजेट सामग्री"],["Today's Dalail Hizb (Auto)","Today's Dalail Hizb (Auto)","Aaj ka Dalail Hizb (Auto)","آج کا دلائل حزب (آٹو)","ഇന്നത്തെ ദലാഇൽ ഹിസ്ബ് (ഓട്ടോ)","आज का दलाइल हिज़्ब (ऑटो)"],["Bashair-ul-Khairaat","Bashair-ul-Khairaat","Bashair-ul-Khairaat","بشائر الخیرات","ബഷാഇറുൽ ഖൈറാത്ത്","बशाइर-उल-ख़ैरात"],["Daily Awraad & Usboo","Daily Awraad & Usboo","Rozana Awraad aur Usboo","روزانہ اوراد اور اسبوع","ദൈനംദിന ഔറാദ് & ഉസ്ബൂഅ്","दैनिक औराद और उस्बू"],["All Combined (Mix)","All Combined (Mix)","Sab Mix (Hizb + Bashair + Daily)","سب شامل (مکس)","എല്ലാം ഒരുമിച്ച് (മിക്സ്)","सभी मिलाकर (मिक्स)"],["Rotation Interval","Rotation Interval","Seegha Badalne ka Waqt","صیغہ بدلنے کا وقفہ","മാറ്റുന്ന ഇടവേള","बदलने का समय"],["Every 5 minutes","Every 5 minutes","Har 5 minute","ہر 5 منٹ","ഓരോ 5 മിനിറ്റും","हर 5 मिनट"],["Every 10 minutes","Every 10 minutes","Har 10 minute","ہر 10 منٹ","ഓരോ 10 മിനിറ്റും","हर 10 मिनट"],["Every 15 minutes","Every 15 minutes","Har 15 minute","ہر 15 منٹ","ഓരോ 15 മിനിറ്റും","हर 15 मिनट"],["Every 30 minutes","Every 30 minutes","Har 30 minute","ہر 30 منٹ","ഓരോ 30 മിനിറ്റും","हर 30 मिनट"],["Every 60 minutes","Every 60 minutes","Har 60 minute","ہر 60 منٹ","ഓരോ 60 മിനിറ്റും","हर 60 मिनट"],["Manual Only","Manual Only","Sirf Manual","صرف مینوئل","മാനുവൽ മാത്രം","केवल मैनुअल"],["Font Size","Font Size","Font Size","فونٹ سائز","ഫോണ്ട് വലിപ്പം","फ़ॉन्ट आकार"],["Auto (Fit Widget)","Auto (Fit Widget)","Auto (Widget Size)","آٹو (ویجیٹ کے مطابق)","ഓട്ടോ (വിഡ്ജറ്റ് വലിപ്പം)","ऑटो (विजेट के अनुसार)"],["Small (16sp)","Small (16sp)","Chhota (16sp)","چھوٹا (16sp)","ചെറുത് (16sp)","छोटा (16sp)"],["Medium (20sp)","Medium (20sp)","Darmiyana (20sp)","درمیانہ (20sp)","ഇടത്തരം (20sp)","मध्यम (20sp)"],["Large (24sp)","Large (24sp)","Bada (24sp)","بڑا (24sp)","വലുത് (24sp)","बड़ा (24sp)"],["Long Text Scroll","Long Text Scroll","Bade Durood ka Scroll","طویل درود کا اسکرول","വലിയ വാചക സ്ക്രോൾ","लंबे दुरूद का स्क्रॉल"],["Auto-Scroll (Normal)","Auto-Scroll (Normal)","Auto-Scroll (Normal)","آٹو اسکرول (نارمل)","ഓട്ടോ-സ്ക്രോൾ (സാധാരണ)","ऑटो-स्क्रॉल (सामान्य)"],["Auto-Scroll (Fast)","Auto-Scroll (Fast)","Auto-Scroll (Tez)","آٹو اسکرول (تیز)","ഓട്ടോ-സ്ക്രോൾ (വേഗം)","ऑटो-स्क्रॉल (तेज़)"],["Auto-Scroll (Slow)","Auto-Scroll (Slow)","Auto-Scroll (Aahista)","آٹو اسکرول (آہستہ)","ഓട്ടോ-സ്ക്രോൾ (സാവധാനം)","ऑटो-स्क्रॉल (धीमा)"],["Manual Scroll","Manual Scroll","Manual Scroll","مینوئل اسکرول","മാനുവൽ സ്ക്രോൾ","मैनुअल स्क्रॉल"],["Display Language","Display Language","Arabic / Tarjuma","عربی / ترجمہ","അറബിക് / പരിഭാഷ","अरबी / अनुवाद"],["Arabic Only","Arabic Only","Sirf Arabic Seegha","صرف عربی صیغہ","അറബിക് മാത്രം","केवल अरबी"],["Arabic + Urdu Translation","Arabic + Urdu Translation","Arabic + Urdu Tarjuma","عربی + اردو ترجمہ","അറബിക് + ഉർദു പരിഭാഷ","अरबी + उर्दू अनुवाद"],["Arabic + English Translation","Arabic + English Translation","Arabic + English Tarjuma","عربی + انگریزی ترجمہ","അറബിക് + ഇംഗ്ലീഷ് പരിഭാഷ","अरबी + अंग्रेज़ी अनुवाद"],["Urdu Translation Only","Urdu Translation Only","Sirf Urdu Tarjuma","صرف اردو ترجمہ","ഉർദു പരിഭാഷ മാത്രം","केवल उर्दू अनुवाद"],["English Translation Only","English Translation Only","Sirf English Tarjuma","صرف انگریزی ترجمہ","ഇംഗ്ലീഷ് പരിഭാഷ മാത്രം","केवल अंग्रेज़ी अनुवाद"],["Widget Theme","Widget Theme","Widget ka Style","ویجیٹ اسٹائل","വിഡ്ജറ്റ് തീം","विजेट थीम"],["Emerald & Gold (Dark)","Emerald & Gold (Dark)","Emerald & Gold (Dark)","زمرد اور سونا (ڈارک)","എമറാൾഡ് & ഗോൾഡ് (ഡാർക്ക്)","एमराल्ड और गोल्ड (डार्क)"],["Ivory & Gold (Light)","Ivory & Gold (Light)","Ivory & Gold (Light)","آئیوری اور سونا (لائٹ)","ഐവറി & ഗോൾഡ് (ലൈറ്റ്)","आइवरी और गोल्ड (लाइट)"],["Resize anytime; font size and auto-scroll adapt automatically.","Resize anytime; font size and auto-scroll adapt automatically.","Widget resize karne par font aur auto-scroll khud adjust ho jayenge.","ویجیٹ کا سائز بدلنے پر فونٹ اور آٹو اسکرول خودکار سیٹ ہو جائیں گے۔","വിഡ്ജറ്റ് വലിപ്പം മാറ്റുമ്പോൾ ഫോണ്ടും ഓട്ടോ-സ്ക്രോളും സ്വയം ക്രമീകരിക്കപ്പെടും.","विजेट का आकार बदलने पर फ़ॉन्ट और ऑटो-स्क्रॉल अपने आप सेट हो जाएंगे।"],["Reset Progress","Reset Progress","Aaj ka Reset Karein","آج کا ری سیٹ کریں","ഇന്നത്തേത് റീസെറ്റ് ചെയ്യുക","आज का रीसेट करें"],["Live Session, Calendar & Urs","Live Majlis, Calendar & Urs","Live Majlis, Calendar aur Urs","لائیو مجلس، کیلنڈر اور عرس","ലൈവ് മജ്‌ലിസ്, കലണ്ടർ & ഉറൂസ്","लाइव मजलिस, कैलेंडर और उर्स"],["Live Session","Live Majlis","Live Majlis","لائیو مجلس","ലൈവ് മജ്‌ലിസ്","लाइव मजलिस"],["Calendar & Urs","Calendar & Urs","Calendar aur Urs","کیلنڈر اور عرس","കലണ്ടറും ഉറൂസും","कैलेंडर और उर्स"],["Upcoming","Upcoming","Aane Wale","آنے والے","വരാനിരിക്കുന്നവ","आगामी"],["Hijri Calendar","Hijri Calendar","Hijri Calendar","ہجری کیلنڈر","ഹിജ്‌റി കലണ്ടർ","हिजरी कैलेंडर"],["Shajara Urs","Shajara Urs","Shajara Urs","شجرہ عرس","ശജറ ഉറൂസ്","शजरा उर्स"],["Join Google Meet","Join Google Meet","Google Meet Join Karein","گوگل میٹ جوائن کریں","ഗൂഗിൾ മീറ്റിൽ ചേരുക","गूगल मीट से जुड़ें"],["Copy Link","Copy Link","Link Copy Karein","لنک کاپی کریں","ലിങ്ക് പകർത്തുക","लिंक कॉपी करें"],["Add Reminder","Add Reminder","Reminder Lagayein","یاددہانی لگائیں","ഓർമ്മപ്പെടുത്തൽ ചേർക്കുക","रिमाइंडर जोड़ें"],["Add to Calendar","Add to Calendar","Calendar mein Jodein","کیلنڈر میں شامل کریں","കലണ്ടറിൽ ചേർക്കുക","कैलेंडर में जोड़ें"],["Join Meet","Join Meet","Meet Join Karein","میٹ جوائن کریں","മീറ്റിൽ ചേരുക","मीट से जुड़ें"],["Urs & Youm-e-Wisaal Alerts","Urs & Youm-e-Wisaal Alerts","Urs aur Youm-e-Wisaal Alerts","عرس اور یومِ وصال الرٹس","ഉറൂസ് & യൗമുൽ വിസാൽ അലേർട്ടുകൾ","उर्स और यौम-ए-विसाल अलर्ट"],["Test","Test","Test","ٹیسٹ","ടെസ്റ്റ്","टेस्ट"],["Days","Days","Din","دن","ദിവസം","दिन"],["Hours","Hours","Ghante","گھنٹے","മണിക്കൂർ","घंटे"],["Mins","Mins","Minute","منٹ","മിനിറ്റ്","मिनट"],["Secs","Secs","Second","سیکنڈ","സെക്കൻഡ്","सेकंड"],["Continue Reading • Last Visited","Continue Reading • Last Visited","Padhai Jaari Rakhein • Aakhri Safha","تلاوت جاری رکھیں • آخری صفحہ","വായന തുടരുക • അവസാനം വായിച്ചത്","पढ़ाई जारी रखें • अंतिम पृष्ठ"],["Continue Reading","Continue Reading","Padhai Jaari Rakhein","تلاوت جاری رکھیں","വായന തുടരുക","पढ़ाई जारी रखें"],["Bookmark","Bookmark","Bookmark","بک مارک","ബുക്ക്മാർക്ക്","बुकमार्क"],["All","All","Sab","سب","എല്ലാം","सभी"],["Pages & Duas","Pages & Duas","Safhat aur Duain","صفحات اور دعائیں","പേജുകളും ദുആകളും","पृष्ठ और दुआएँ"],["Malfoozat","Malfoozat","Malfoozat","ملفوظات","മൽഫൂസാത്ത്","मलफ़ूज़ात"],["This Page","This Page","Is Safhe par","اس صفحے پر","ഈ പേജിൽ","इस पृष्ठ पर"],["Search Dua, Hizb, Shaykh, Malfooz #...","Search Dua, Hizb, Shaykh, Malfooz #...","Dua, Hizb, Shaykh ya Malfooz search karein...","دعا، حزب، شیخ یا ملفوظ تلاش کریں...","ദുആ, ഹിസ്ബ്, ശൈഖ്, മൽഫൂസ് തിരയുക...","दुआ, हिज़्ब, शेख़ या मलफ़ूज़ खोजें..."],["Search Shaykh / No...","Search Shaykh / No...","Shaykh ka naam ya number search karein...","شیخ کا نام یا نمبر تلاش کریں...","ശൈഖിന്റെ പേര് / നമ്പർ തിരയുക...","शेख़ का नाम या नंबर खोजें..."],["📜 View All Shajara Mashaykheen Urs →","View All Shajara Mashaykheen Urs →","Saare Shajara Mashaykheen ke Urs Dekhein →","تمام شجرہ مشائخ کے عرس دیکھیں ←","എല്ലാ ശജറ മശാഇഖ് ഉറൂസുകളും കാണുക →","सभी शजरा मशाइख़ के उर्स देखें →"],["🌙 Switch to Hijri & Shajara Urs Calendar","Switch to Hijri & Shajara Urs Calendar","Hijri aur Shajara Urs Calendar Kholein","ہجری اور شجرہ عرس کیلنڈر دیکھیں","ഹിജ്‌റി & ശജറ ഉറൂസ് കലണ്ടറിലേക്ക് മാറുക","हिजरी और शजरा उर्स कैलेंडर खोलें"],["🌐 Switch to Google Calendar Embed","Switch to Google Calendar","Google Calendar Kholein","گوگل کیلنڈر دیکھیں","ഗൂഗിൾ കലണ്ടറിലേക്ക് മാറുക","गूगल कैलेंडर खोलें"],["Is tareekh ko koi event ya Urs darj nahi hai. Highlighted dates par tap karke tafseel dekhein.","No event or Urs recorded on this date. Tap any highlighted date for details.","Is tareekh ko koi event ya Urs darj nahi hai. Highlighted dates par tap karke tafseel dekhein.","اس تاریخ کو کوئی تقریب یا عرس درج نہیں ہے۔ تفصیل کے لیے نمایاں تاریخوں پر ٹیپ کریں۔","ഈ തീയതിയിൽ പ്രത്യേക പരിപാടികളോ ഉറൂസോ ഇല്ല. വിശദാംശങ്ങൾക്ക് അടയാളപ്പെടുത്തിയ തീയതികളിൽ ടാപ്പ് ചെയ്യുക.","इस तारीख़ को कोई कार्यक्रम या उर्स दर्ज नहीं है। विवरण के लिए हाइलाइट तारीख़ों पर टैप करें।"],["Koi matching Urs nahi mila. Doosra Hijri mahina ya naam try karein.","No matching Urs found. Try another Hijri month or name.","Koi matching Urs nahi mila. Doosra Hijri mahina ya naam try karein.","کوئی مطابق عرس نہیں ملا۔ دوسرا ہجری مہینہ یا نام تلاش کریں۔","അനുയോജ്യമായ ഉറൂസ് കണ്ടെത്തിയില്ല. മറ്റൊരു ഹിജ്‌റി മാസമോ പേരോ ശ്രമിക്കുക.","कोई मिलता-जुलता उर्स नहीं मिला। दूसरा हिजरी महीना या नाम आज़माएँ।"]];
+
+  // Format: [sourceKey, English, Roman English, Urdu, Malayalam, Hindi]
+  var ROWS = [
+    ["App Language","App Language","App ki Zaban","ایپ کی زبان","ആപ്പ് ഭാഷ","ऐप की भाषा"],
+    ["Choose your preferred interface language (Arabic Awraad & Durood remain unchanged).","Choose your preferred interface language (Arabic Awraad & Durood remain unchanged).","Apni pasand ki app language chunein (Arabic Awraad aur Durood same rahenge).","اپنی پسندیدہ زبان منتخب کریں (عربی اوراد اور درود جوں کے توں رہیں گے)۔","നിങ്ങൾക്ക് ഇഷ്ടമുള്ള ഭാഷ തിരഞ്ഞെടുക്കുക (അറബിക് ഔറാദും സ്വലാത്തും മാറ്റമില്ലാതെ തുടരും).","अपनी पसंद की भाषा चुनें (अरबी औराद और दुरूद वही रहेंगे)।"],
+    ["Theme","Theme","Theme","تھیم","തീം","थीम"],
+    ["Prayer","Prayer","Namaz","نماز","നമസ്കാരം","नमाज़"],
+    ["Namaz","Prayer","Namaz","نماز","നമസ്കാരം","नमाज़"],
+    ["Calendar","Calendar","Calendar","کیلنڈر","കലണ്ടർ","कैलेंडर"],
+    ["Live","Live","Live","لائیو","ലൈവ്","लाइव"],
+    ["Tasbeeh","Tasbeeh","Tasbeeh","تسبیح","തസ്ബീഹ്","तस्बीह"],
+    ["📿 Tasbeeh","📿 Tasbeeh","📿 Tasbeeh","📿 تسبیح","📿 തസ്ബീഹ്","📿 तस्बीह"],
+    ["Timer","Timer","Timer","ٹائمر","ടൈമർ","टाइमर"],
+    ["⏱️ Timer","⏱️ Timer","⏱️ Timer","⏱️ ٹائمر","⏱️ ടൈമർ","⏱️ टाइमर"],
+    ["Zikr Timer","Zikr Timer","Zikr Timer","ذکر ٹائمر","ദിക്ർ ടൈമർ","ज़िक्र टाइमर"],
+    ["⏱️ Zikr Timer","⏱️ Zikr Timer","⏱️ Zikr Timer","⏱️ ذکر ٹائمر","⏱️ ദിക്ർ ടൈമർ","⏱️ ज़िक्र टाइमर"],
+    ["Settings","Settings","Settings","ترتیبات","ക്രമീകരണങ്ങൾ","सेटिंग्स"],
+    ["Home","Home","Home","ہوم","ഹോം","होम"],
+    ["Search","Search","Search","تلاش","തിരയുക","खोजें"],
+    ["Saved","Saved","Saved","محفوظ","സേവ് ചെയ്തവ","सेव्ड"],
+    ["Shajara","Shajara","Shajara","شجرہ","ശജറ","शजरा"],
+    ["Awraad","Awraad","Awraad","اوراد","ഔറാദ്","औराद"],
+    ["Urs","Urs","Urs","عرس","ഉറൂസ്","उर्स"],
+    ["Scroll","Scroll","Scroll","اسکرول","സ്ക്രോൾ","स्क्रॉल"],
+    ["Full","Menu","Menu","مینو","മെനു","मेनू"],
+    ["Navigation","Navigation","Navigation","نیویگیشن","നാവിഗേഷൻ","नेविगेशन"],
+    ["Main Menu","Main Menu","Main Menu","مرکزی مینو","പ്രധാന മെനു","मुख्य मेनू"],
+    ["Quick Search","Quick Search","Quick Search","فوری تلاش","വേഗത്തിലുള്ള തിരയൽ","त्वरित खोज"],
+    ["Bookmarks & Favorites","Bookmarks & Favorites","Bookmarks aur Favorites","بک مارکس اور پسندیدہ","ബുക്ക്മാർക്കുകളും പ്രിയപ്പെട്ടവയും","बुकमार्क और पसंदीदा"],
+    ["Bookmarks","Bookmarks","Bookmarks","بک مارکس","ബുക്ക്മാർക്കുകൾ","बुकमार्क"],
+    ["Shajara & Awraad","Shajara & Awraad","Shajara aur Awraad","شجرہ اور اوراد","ശജറയും ഔറാദും","शजरा और औराद"],
+    ["Shajara e Shareef","Shajara-e-Shareef","Shajara-e-Shareef","شجرہ شریف","ശജറ ശരീഫ്","शजरा-ए-शरीफ़"],
+    ["Silsila e Qadriya","Silsila-e-Qadriya","Silsila-e-Qadriya","سلسلہ قادریہ","ഖാദിരിയ്യ സിൽസില","सिलसिला-ए-क़ादरिया"],
+    ["Silsila e Chishtiya","Silsila-e-Chishtiya","Silsila-e-Chishtiya","سلسلہ چشتیہ","ചിശ്തിയ്യ സിൽസില","सिलसिला-ए-चिश्तिया"],
+    ["Silsila e Akbariya","Silsila-e-Akbariya","Silsila-e-Akbariya","سلسلہ اکبریہ","അക്ബരിയ്യ സിൽസില","सिलसिला-ए-अकबरिया"],
+    ["Asnad e Dalail-ul-Khairat","Asnad-e-Dalail-ul-Khairat","Asnad-e-Dalail-ul-Khairat","اسناد دلائل الخیرات","ദലാഇലുൽ ഖൈറാത്ത് അസ്നാദ്","अस्नाद-ए-दलाइल-उल-ख़ैरात"],
+    ["Awraad o Wazaef","Awraad & Wazaif","Awraad o Wazaif","اوراد و وظائف","ഔറാദുകളും വസാഇഫും","औराद व वज़ाइफ़"],
+    ["Select Awraad & Wazaif","Select Awraad & Wazaif","Awraad aur Wazaif Chunein","اوراد و وظائف منتخب کریں","ഔറാദും വസാഇഫും തിരഞ്ഞെടുക്കുക","औराद व वज़ाइफ़ चुनें"],
+    ["Rozana","Daily Wazaif","Rozana ke Maamoolat","روزانہ کے معمولات","ദൈനംദിന ഔറാദ്","रोज़ाना के मामूलात"],
+    ["Fajr / Maghrib","Fajr & Maghrib","Fajr aur Maghrib","فجر اور مغرب","ഫജ്‌ർ / മഗ്‌രിബ്","फ़ज्र और मग़रिब"],
+    ["Har Namaaz","After Every Prayer","Har Namaz ke Baad","ہر نماز کے بعد","ഓരോ നമസ്കാരത്തിനും ശേഷം","हर नमाज़ के बाद"],
+    ["Haftwaar","Weekly Wazaif","Haftawar Aamaal","ہفتہ واری اعمال","ആഴ്ചതോറുമുള്ളവ","साप्ताहिक आमाल"],
+    ["Majalis & Tools","Majalis & Tools","Majalis aur Tools","مجالس اور ٹولز","മജ്‌ലിസുകളും ടൂളുകളും","मजालिस और टूल्स"],
+    ["Live Session (Meet)","Live Majlis (Meet)","Live Majlis (Meet)","لائیو مجلس (میٹ)","ലൈവ് മജ്‌ലിസ് (മീറ്റ്)","लाइव मजलिस (मीट)"],
+    ["Calendar & Urs Alerts","Calendar & Urs Alerts","Calendar aur Urs Alerts","کیلنڈر اور عرس الرٹس","കലണ്ടറും ഉറൂസ് അലേർട്ടുകളും","कैलेंडर और उर्स अलर्ट"],
+    ["Tasbeeh Counter","Tasbeeh Counter","Tasbeeh Counter","تسبیح کاؤنٹر","തസ്ബീഹ് കൗണ്ടർ","तस्बीह काउंटर"],
+    ["Auto-Scroll Reading","Auto-Scroll Reader","Auto-Scroll Reading","آٹو اسکرول تلاوت","ഓട്ടോ-സ്ക്രോൾ വായന","ऑटो-स्क्रॉल रीडर"],
+    ["Prayer Times","Prayer Times","Namaz ke Auqaat","نماز کے اوقات","നമസ്കാര സമയങ്ങൾ","नमाज़ का समय"],
+    ["Prayer Times:","Prayer Times:","Namaz ke Auqaat:","نماز کے اوقات:","നമസ്കാര സമയങ്ങൾ:","नमाज़ का समय:"],
+    ["Preferences","Preferences","Preferences","ترجیحات","മുൻഗണനകൾ","प्राथमिकताएँ"],
+    ["Display & Font Settings","Settings & Preferences","Display aur Font Settings","ڈسپلے اور فونٹ ترتیبات","ഡിസ്പ്ലേ & ഫോണ്ട് ക്രമീകരണങ്ങൾ","डिस्प्ले और फ़ॉन्ट सेटिंग्स"],
+    ["Appearance & Display","Appearance & Display","Appearance aur Display","ظاہری شکل اور ڈسپلے","രൂപവും ഡിസ്പ്ലേയും","दिखावट और डिस्प्ले"],
+    ["Reading & Navigation","Reading & Navigation","Padhai aur Navigation","تلاوت اور نیویگیشن","വായനയും നാവിഗേഷനും","पढ़ाई और नेविगेशन"],
+    ["Tasbeeh & Overlay","Tasbeeh & Overlay","Tasbeeh aur Overlay","تسبیح اور اوورلے","തസ്ബീഹും ഓവർലേയും","तस्बीह और ओवरले"],
+    ["Prayer & Calendar","Prayer & Calendar","Namaz aur Calendar","نماز اور کیلنڈر","നമസ്കാരവും കലണ്ടറും","नमाज़ और कैलेंडर"],
+    ["Daily Dynamic Background","Daily Dynamic Background","Rozana Dynamic Background","روزانہ ڈائنامک بیک گراؤنڈ","ദൈനംദിന ഡൈനാമിക് പശ്ചാത്തലം","दैनिक डायनामिक बैकग्राउंड"],
+    ["Auto (Sunrise / Maghrib)","Auto (Sunrise / Maghrib)","Auto (Sunrise / Maghrib)","آٹو (طلوع / مغرب)","ഓട്ടോ (സൂര്യോദയം / മഗ്‌രിബ്)","ऑटो (सूर्योदय / मग़रिब)"],
+    ["Auto Dynamic • Sunrise / Maghrib","Auto Dynamic • Sunrise / Maghrib","Auto Dynamic • Tulu / Maghrib","آٹو ڈائنامک • طلوع / مغرب","ഓട്ടോ ഡൈനാമിക് • സൂര്യോദയം / മഗ്‌രിബ്","ऑटो डायनामिक • सूर्योदय / मग़रिब"],
+    ["Active: Light Day","Active: Light Day","Active: Light Day","فعال: لائٹ ڈے","സജീവം: ലൈറ്റ് ഡേ","सक्रिय: लाइट डे"],
+    ["AUTO","AUTO","AUTO","آٹو","ഓട്ടോ","ऑटो"],
+    ["MANUAL","MANUAL","MANUAL","مینوئل","മാനുവൽ","मैनुअल"],
+    ["Active","Active","Active","فعال","സജീവം","सक्रिय"],
+    ["Fajr","Fajr","Fajr","فجر","ഫജ്‌ർ","फ़ज्र"],
+    ["Sunrise","Sunrise","Sunrise","طلوعِ آفتاب","സൂര്യോദയം","सूर्योदय"],
+    ["Ishraaq & Chasht","Ishraaq & Chasht","Ishraaq & Chasht","اشراق و چاشت","ഇഷ്‌റാഖ് & ചാഷ്ത്","इशराक़ और चाश्त"],
+    ["Dahwa-e-Kubra","Dahwa-e-Kubra","Dahwa-e-Kubra","ضحوۂ کبریٰ","ദഹ്‌വത്തുൽ കുബ്‌റാ","दहवा-ए-कुब्रा"],
+    ["Zuhr","Zuhr","Zuhr","ظہر","ളുഹ്‌ർ","ज़ुहर"],
+    ["Asr","Asr","Asr","عصر","അസ്‌ർ","अस्र"],
+    ["Makrooh Time","Makrooh Time","Makrooh Time","مکروہ وقت","മക്റൂഹ് സമയം","मकरूह वक़्त"],
+    ["Maghrib","Maghrib","Maghrib","مغرب","മഗ്‌രിബ്","मग़रिब"],
+    ["Isha","Isha","Isha","عشاء","ഇശാ","इशा"],
+    ["NOW","NOW","ABHI","ابھی","ഇപ്പോൾ","अभी"],
+    ["MAKROOH","MAKROOH","MAKROOH","مکروہ","മക്റൂഹ്","मकरूह"],
+    ["Light","Light","Light","لائٹ","ലൈറ്റ്","लाइट"],
+    ["Dark","Dark","Dark","ڈارک","ഡാർക്ക്","डार्क"],
+    ["Allah & Huzoor Name Color","Sacred Name Highlighting","Muqaddas Naamon ka Rang","مقدس اسماء کا رنگ","പവിത്ര നാമങ്ങളുടെ നിറം","पवित्र नामों का रंग"],
+    ["Keep Awake","Keep Screen Awake","Screen On Rakhein","اسکرین روشن رکھیں","സ്ക്രീൻ ഓൺ ആക്കി വെക്കുക","स्क्रीन चालू रखें"],
+    ["Tajweed Colors","Tajweed Color Coding","Tajweed ke Rang","تجوید کے رنگ","തജ്‌വീദ് നിറങ്ങൾ","तजवीद रंग"],
+    ["Always-on-Top Overlay","Always-on-Top Overlay","Always-on-Top Overlay","آلویز آن ٹاپ اوورلے","ഓൾവെയ്‌സ്-ഓൺ-ടോപ്പ് ഓവർലേ","ऑलवेज़-ऑन-टॉप ओवरले"],
+    ["Android system overlay permission","Android system overlay permission","Android system overlay permission","اینڈرائیڈ اوورلے کی اجازت","ആൻഡ്രോയിഡ് ഓവർലേ അനുമതി","एंड्रॉइड ओवरले अनुमति"],
+    ["Grant Permission","Grant Permission","Permission Dein","اجازت دیں","അനുമതി നൽകുക","अनुमति दें"],
+    ["✅ In-app Always-on-Top active (System overlay works in Android APK)","✅ In-app Always-on-Top active (System overlay works in Android APK)","✅ In-app Always-on-Top chalu hai (System overlay Android APK mein kaam karta hai)","✅ ایپ کے اندر آلویز آن ٹاپ فعال ہے (سسٹم اوورلے اینڈرائیڈ APK میں کام کرتا ہے)","✅ ഇൻ-ആപ്പ് ഓൾവെയ്‌സ്-ഓൺ-ടോപ്പ് സജീവം (സിസ്റ്റം ഓവർലേ ആൻഡ്രോയിഡ് APK-ൽ പ്രവർത്തിക്കും)","✅ इन-ऐप ऑलवेज़-ऑन-टॉप चालू है (सिस्टम ओवरले एंड्रॉइड APK में काम करता है)"],
+    ["✅ System Overlay Permission Granted (Active over apps)","✅ System Overlay Permission Granted (Active over apps)","✅ System Overlay Permission mil gayi (Doosre apps par active)","✅ سسٹم اوورلے کی اجازت مل گئی ہے (دوسری ایپس پر فعال)","✅ സിസ്റ്റം ഓവർലേ അനുമതി ലഭിച്ചു (മറ്റ് ആപ്പുകൾക്ക് മുകളിൽ സജീവം)","✅ सिस्टम ओवरले अनुमति मिल गई (अन्य ऐप्स के ऊपर सक्रिय)"],
+    ["⚠️ Allow \"Display over other apps\" for system overlay","⚠️ Allow \"Display over other apps\" for system overlay","⚠️ System overlay ke liye \"Display over other apps\" allow karein","⚠️ سسٹم اوورلے کے لیے \"Display over other apps\" کی اجازت دیں","⚠️ സിസ്റ്റം ഓവർലേയ്ക്കായി \"Display over other apps\" അനുവദിക്കുക","⚠️ सिस्टम ओवरले के लिए \"Display over other apps\" की अनुमति दें"],
+    ["Optional Scroll Button","Floating Auto-Scroll Button","Floating Auto-Scroll Button","فلوٹنگ آٹو اسکرول بٹن","ഫ്ലോട്ടിംഗ് ഓട്ടോ-സ്ക്രോൾ ബട്ടൺ","फ़्लोटिंग ऑटो-स्क्रॉल बटन"],
+    ["Set to Default Colors","Restore Default Colors","Default Rang Wapas Karein","اصل رنگ بحال کریں","ഡിഫോൾട്ട് നിറങ്ങൾ പുനഃസ്ഥാപിക്കുക","डिफ़ॉल्ट रंग वापस करें"],
+    ["Preview","Live Preview","Preview","پیش نظارہ","പ്രിവ്യൂ","प्रीव्यू"],
+    ["Arabic Font Size","Arabic Font Size","Arabic Font Size","عربی فونٹ سائز","അറബിക് ഫോണ്ട് വലിപ്പം","अरबी फ़ॉन्ट आकार"],
+    ["Urdu Font Size","Urdu Font Size","Urdu Font Size","اردو فونٹ سائز","ഉർദു ഫോണ്ട് വലിപ്പം","उर्दू फ़ॉन्ट आकार"],
+    ["Line Spacing","Line Spacing","Line Spacing","سطروں کا فاصلہ","വരികൾക്കിടയിലെ അകലം","लाइन स्पेसिंग"],
+    ["Default (3.2)","Default (3.2)","Default (3.2)","ڈیفالٹ (3.2)","ഡിഫോൾട്ട് (3.2)","डिफ़ॉल्ट (3.2)"],
+    ["Default (3.2x)","Default (3.2x)","Default (3.2x)","ڈیفالٹ (3.2x)","ഡിഫോൾട്ട് (3.2x)","डिफ़ॉल्ट (3.2x)"],
+    ["Default","Default","Default","ڈیفالٹ","ഡിഫോൾട്ട്","डिफ़ॉल्ट"],
+    ["Brightness","Screen Brightness","Screen Brightness","اسکرین کی روشنی","സ്ക്രീൻ തെളിച്ചം","स्क्रीन ब्राइटनेस"],
+    ["Arabic Font","Arabic Script Font","Arabic Font","عربی فونٹ","അറബിക് ഫോണ്ട്","अरबी फ़ॉन्ट"],
+    ["Urdu Font","Urdu Script Font","Urdu Font","اردو فونٹ","ഉർദു ഫോണ്ട്","उर्दू फ़ॉन्ट"],
+    ["App Font","Interface Font","App Font","ایپ فونٹ","ആപ്പ് ഫോണ്ട്","ऐप फ़ॉन्ट"],
+    ["Hijri Calendar Correction","Hijri Date Adjustment","Hijri Tareekh Adjustment","ہجری تاریخ کی درستگی","ഹിജ്‌റി തീയതി ക്രമീകരണം","हिजरी तारीख़ समायोजन"],
+    ["Change hijri day after maghrib time","Advance Hijri Date After Maghrib","Maghrib ke Baad Hijri Din Badlein","مغرب کے بعد ہجری دن بدلیں","മഗ്‌രിബിന് ശേഷം ഹിജ്‌റി ദിവസം മാറ്റുക","मग़रिब के बाद हिजरी दिन बदलें"],
+    ["Open Tasbeeh Counter","Open Tasbeeh Counter","Tasbeeh Counter Kholein","تسبیح کاؤنٹر کھولیں","തസ്ബീഹ് കൗണ്ടർ തുറക്കുക","तस्बीह काउंटर खोलें"],
+    ["Prayer Times & Calculation Method","Prayer Times & Calculation","Namaz ke Auqaat aur Hisab","نماز کے اوقات اور حساب","നമസ്കാര സമയവും കണക്കുകൂട്ടലും","नमाज़ का समय और गणना"],
+    ["Asr Calculation","Asr Calculation","Asr ka Hisab","عصر کا حساب","അസ്‌ർ കണക്കുകൂട്ടൽ","अस्र की गणना"],
+    ["Angle Based Method","Angle-Based Method","Angle Based Tareeqa","زاویہ پر مبنی طریقہ","ആംഗിൾ അധിഷ്ഠിത രീതി","एंगल आधारित विधि"],
+    ["Hanafi","Hanafi","Hanafi","حنفی","ഹനഫി","हनफ़ी"],
+    ["Shafi","Shafi'i","Shafi","شافعی","ഷാഫിഈ","शाफ़ई"],
+    ["Default Settings (Reset All)","Reset All Settings","Saari Settings Reset Karein","تمام ترتیبات ری سیٹ کریں","എല്ലാ ക്രമീകരണങ്ങളും റീസെറ്റ് ചെയ്യുക","सभी सेटिंग्स रीसेट करें"],
+    ["🔄 Default Settings","Reset All Settings","Settings Reset Karein","ترتیبات ری سیٹ کریں","ക്രമീകരണങ്ങൾ റീസെറ്റ് ചെയ്യുക","सेटिंग्स रीसेट करें"],
+    ["✅ Default Settings apply ho gayi hain!","✅ Default settings applied!","✅ Default Settings apply ho gayi hain!","✅ ڈیفالٹ ترتیبات لاگو ہو گئی ہیں!","✅ ഡിഫോൾട്ട് ക്രമീകരണങ്ങൾ ബാധകമാക്കി!","✅ डिफ़ॉल्ट सेटिंग्स लागू हो गई हैं!"],
+    ["Cancel","Cancel","Cancel","منسوخ کریں","റദ്ദാക്കുക","रद्द करें"],
+    ["OK","Apply","OK","ٹھیک ہے","ശരി","ठीक है"],
+    ["Reset All","Reset All","Sab Reset Karein","سب ری سیٹ کریں","എല്ലാം റീസെറ്റ് ചെയ്യുക","सब रीसेट करें"],
+    ["Reset","Reset","Reset","ری سیٹ","റീസെറ്റ്","रीसेट"],
+    ["Start","Start","Shuru Karein","شروع کریں","ആരംഭിക്കുക","शुरू करें"],
+    ["Pause","Pause","Rokein","روکیں","താൽക്കാലികമായി നിർത്തുക","रोकें"],
+    ["Resume","Resume","Jaari Rakhein","جاری رکھیں","തുടരുക","जारी रखें"],
+    ["Stop","Stop","Band Karein","بند کریں","നിർത്തുക","बंद करें"],
+    ["Skip","Skip","Skip Karein","آگے بڑھیں","ഒഴിവാക്കുക","स्किप करें"],
+    ["Auto Mode","Auto Mode","Auto Mode","آٹو موڈ","ഓട്ടോ മോഡ്","ऑटो मोड"],
+    ["3x Allah audio on start & finish","3x Allah audio on start & finish","Shuru aur khatam par 3 baar Allah ki awaaz","شروع اور اختتام پر 3 مرتبہ اللہ کی آواز","തുടക്കത്തിലും അവസാനത്തിലും 3 തവണ അല്ലാഹു ശബ്ദം","शुरू और अंत में 3 बार अल्लाह की आवाज़"],
+    ["Tap to Count","Tap to Count","Gin-ne ke liye Tap karein","گننے کے لیے ٹیپ کریں","എണ്ണാൻ ടാപ്പ് ചെയ്യുക","गिनने के लिए टैप करें"],
+    ["Tajweed Color Guide","Tajweed Color Guide","Tajweed Color Guide","تجوید رنگ رہنمائی","തജ്‌വീദ് നിറങ്ങളുടെ വഴികാട്ടി","तजवीद रंग मार्गदर्शिका"],
+    ["Tajweed Rules Guide","Tajweed Rules Guide","Tajweed Qawaid Guide","قواعدِ تجوید رہنمائی","തജ്‌വീദ് നിയമങ്ങളുടെ വഴികാട്ടി","तजवीद नियम मार्गदर्शिका"],
+    ["Yaad e Haq Reminder (Ghaflat Avoider)","Yaad e Haq Reminder (Ghaflat Avoider)","Yaad e Haq Reminder (Ghaflat Avoider)","یادِ حق یاددہانی (غفلت سے بچاؤ)","യാദെ ഹഖ് ഓർമ്മപ്പെടുത്തൽ (അശ്രദ്ധ ഒഴിവാക്കൽ)","याद-ए-हक़ रिमाइंडर (ग़फ़लत से बचाव)"],
+    ["Plays a gentle spiritual reminder when selected social media or entertainment apps exceed your time limit. Automatically pauses when the screen is off, locked, or during calls.","Plays a gentle spiritual reminder when selected social media or entertainment apps exceed your time limit. Automatically pauses when the screen is off, locked, or during calls.","Jab aap selected social media ya entertainment apps par limit se zyada waqt guzarte hain to Allah ki yaad dilata hai. Screen off, phone lock ya call par automatically band rehta hai.","جب آپ منتخب سوشل میڈیا یا تفریحی ایپس پر مقررہ وقت سے زیادہ دیر گزارتے ہیں تو اللہ کی یاد دلاتا ہے۔ اسکرین بند، فون لاک یا کال کے دوران خودکار طور پر بند رہتا ہے۔","തിരഞ്ഞെടുത്ത സോഷ്യൽ മീഡിയ അല്ലെങ്കിൽ വിനോദ ആപ്പുകളിൽ പരിധിയിലധികം സമയം ചെലവഴിക്കുമ്പോൾ അല്ലാഹുവിന്റെ ഓർമ്മപ്പെടുത്തൽ നൽകുന്നു. സ്ക്രീൻ ഓഫ്, ലോക്ക് അല്ലെങ്കിൽ കോൾ സമയത്ത് സ്വയമേവ നിൽക്കും.","चुने गए सोशल मीडिया या मनोरंजन ऐप्स पर तय सीमा से अधिक समय बिताने पर अल्लाह की याद दिलाता है। स्क्रीन ऑफ़, लॉक या कॉल के दौरान अपने आप बंद रहता है।"],
+    ["Enable Yaad e Haq Reminder","Enable Yaad e Haq Reminder","Yaad e Haq Reminder Chalu Karein","یادِ حق یاددہانی فعال کریں","യാദെ ഹഖ് ഓർമ്മപ്പെടുത്തൽ ഓൺ ചെയ്യുക","याद-ए-हक़ रिमाइंडर चालू करें"],
+    ["OFF (Opt-in — enable anytime)","OFF (Opt-in — enable anytime)","OFF (Aapki choice — jab chahein ON karein)","بند (آپ کی مرضی — جب چاہیں چالو کریں)","ഓഫ് (നിങ്ങളുടെ ഇഷ്ടപ്രകാരം ഓൺ ചെയ്യാം)","बंद (आपकी पसंद — जब चाहें चालू करें)"],
+    ["OFF (Zero background activity)","OFF (Zero background activity)","OFF (Background mein kuch nahi chal raha)","بند (بیک گراؤنڈ میں کوئی سرگرمی نہیں)","ഓഫ് (ബാക്ക്ഗ്രൗണ്ട് പ്രവർത്തനമില്ല)","बंद (बैकग्राउंड में कोई गतिविधि नहीं)"],
+    ["OFF (Default)","OFF (Default)","OFF (Default)","بند (ڈیفالٹ)","ഓഫ് (ഡിഫോൾട്ട്)","बंद (डिफ़ॉल्ट)"],
+    ["Saved ON (Active in Android APK)","Saved ON (Active in Android APK)","ON save ho gaya (Android APK mein active rahega)","آن محفوظ ہو گیا (اینڈرائیڈ APK میں فعال)","ഓൺ സേവ് ചെയ്തു (ആൻഡ്രോയിഡ് APK-ൽ സജീവം)","ऑन सेव हो गया (एंड्रॉइड APK में सक्रिय)"],
+    ["ON — Usage Access permission pending","ON — Usage Access permission pending","ON — Usage Access permission baqi hai","آن — یوزیج ایکسیس اجازت باقی ہے","ഓൺ — യൂസേജ് ആക്സസ് അനുമതി ബാക്കിയാണ്","ऑन — यूज़ेज एक्सेस अनुमति लंबित है"],
+    ["ON — Select at least one app","ON — Select at least one app","ON — Kam az kam ek app chunein","آن — کم از کم ایک ایپ منتخب کریں","ഓൺ — കുറഞ്ഞത് ഒരു ആപ്പ് തിരഞ്ഞെടുക്കുക","ऑन — कम से कम एक ऐप चुनें"],
+    ["Checking Usage Access permission...","Checking Usage Access permission...","Usage Access permission check ho rahi hai...","یوزیج ایکسیس اجازت چیک کی جا رہی ہے...","യൂസേജ് ആക്സസ് അനുമതി പരിശോധിക്കുന്നു...","यूज़ेज एक्सेस अनुमति जाँची जा रही है..."],
+    ["Grant Usage Access","Grant Usage Access","Usage Access Dein","اجازت دیں","അനുമതി നൽകുക","अनुमति दें"],
+    ["✅ Usage Access Permission Granted","✅ Usage Access Permission Granted","✅ Usage Access Permission Mil Gayi","✅ یوزیج ایکسیس اجازت مل گئی ہے","✅ യൂസേജ് ആക്സസ് അനുമതി ലഭിച്ചു","✅ यूज़ेज एक्सेस अनुमति मिल गई"],
+    ["Usage Access required to monitor selected apps","Usage Access required to monitor selected apps","Selected apps monitor karne ke liye Usage Access allow karein","منتخب ایپس کی نگرانی کے لیے یوزیج ایکسیس کی اجازت دیں","തിരഞ്ഞെടുത്ത ആപ്പുകൾ നിരീക്ഷിക്കാൻ യൂസേജ് ആക്സസ് നൽകുക","चुने गए ऐप्स की निगरानी के लिए यूज़ेज एक्सेस दें"],
+    ["One-time Usage Access permission required when enabled","One-time Usage Access permission required when enabled","ON karne par ek baar Usage Access permission deni hogi","چالو کرنے پر ایک بار یوزیج ایکسیس اجازت دینی ہوگی","ഓൺ ചെയ്യുമ്പോൾ ഒരിക്കൽ യൂസേജ് ആക്സസ് അനുമതി നൽകണം","चालू करने पर एक बार यूज़ेज एक्सेस अनुमति देनी होगी"],
+    ["Available in Android APK (audio preview active here)","Available in Android APK (audio preview active here)","Android APK feature (yahan audio preview chalega)","اینڈرائیڈ اے پی کے فیچر (یہاں آڈیو پریویو چلے گا)","ആൻഡ്രോയിഡ് എപികെ ഫീച്ചർ (ഓഡിയോ പ്രിവ്യൂ ഇവിടെ പ്രവർത്തിക്കും)","एंड्रॉइड एपीके फ़ीचर (यहाँ ऑडियो प्रीव्यू चलेगा)"],
+    ["Installed apps picker is available in Android APK","Installed apps picker is available in Android APK","Installed apps picker Android APK mein kaam karta hai","انسٹال شدہ ایپس کی فہرست اینڈرائیڈ APK میں دستیاب ہے","ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പുകളുടെ ലിസ്റ്റ് ആൻഡ്രോയിഡ് APK-ൽ ലഭ്യമാണ്","इंस्टॉल किए गए ऐप्स की सूची एंड्रॉइड APK में उपलब्ध है"],
+    ["App Usage Limit","App Usage Limit","App Usage Limit","ایپ استعمال کی حد","ആപ്പ് ഉപയോഗ പരിധി","ऐप उपयोग सीमा"],
+    ["Repeat Interval","Repeat Interval","Repeat Waqt","دہرانے کا وقفہ","ആവർത്തന ഇടവേള","दोहराने का अंतराल"],
+    ["1 min (Test)","1 min (Test)","1 min (Test)","1 منٹ (ٹیسٹ)","1 മിനിറ്റ് (ടെസ്റ്റ്)","1 मिनट (टेस्ट)"],
+    ["5 minutes","5 minutes","5 minute","5 منٹ","5 മിനിറ്റ്","5 मिनट"],
+    ["10 minutes","10 minutes","10 minute","10 منٹ","10 മിനിറ്റ്","10 मिनट"],
+    ["15 minutes","15 minutes","15 minute","15 منٹ","15 മിനിറ്റ്","15 मिनट"],
+    ["20 minutes","20 minutes","20 minute","20 منٹ","20 മിനിറ്റ്","20 मिनट"],
+    ["30 minutes","30 minutes","30 minute","30 منٹ","30 മിനിറ്റ്","30 मिनट"],
+    ["45 minutes","45 minutes","45 minute","45 منٹ","45 മിനിറ്റ്","45 मिनट"],
+    ["60 minutes","60 minutes","60 minute","60 منٹ","60 മിനിറ്റ്","60 मिनट"],
+    ["Same as limit","Same as limit","Limit ke barabar","حد کے برابر","പരിധിക്ക് തുല്യം","सीमा के बराबर"],
+    ["Every 5 min","Every 5 min","Har 5 minute","ہر 5 منٹ","ഓരോ 5 മിനിറ്റും","हर 5 मिनट"],
+    ["Every 10 min","Every 10 min","Har 10 minute","ہر 10 منٹ","ഓരോ 10 മിനിറ്റും","हर 10 मिनट"],
+    ["Every 15 min","Every 15 min","Har 15 minute","ہر 15 منٹ","ഓരോ 15 മിനിറ്റും","हर 15 मिनट"],
+    ["Every 30 min","Every 30 min","Har 30 minute","ہر 30 منٹ","ഓരോ 30 മിനിറ്റും","हर 30 मिनट"],
+    ["Reminder Audio","Reminder Audio","Reminder Audio","یاددہانی آڈیو","ഓർമ്മപ്പെടുത്തൽ ഓഡിയോ","रिमाइंडर ऑडियो"],
+    ["▶ Test","▶ Preview","▶ Test","▶ سنیں","▶ കേൾക്കുക","▶ सुनें"],
+    ["■ Stop","■ Stop","■ Rokein","■ روکیں","■ നിർത്തുക","■ रोकें"],
+    ["Respect Silent & Vibrate Mode","Respect Silent & Vibrate Mode","Silent aur Vibrate Mode ka Lihaaz","سائلنٹ اور وائبریٹ موڈ کا احترام","സൈലന്റ് & വൈബ്രേറ്റ് മോഡ് പാലിക്കുക","साइलेंट और वाइब्रेट मोड का सम्मान"],
+    ["Mute audio reminders while phone is on silent or vibrate","Mute audio reminders while phone is on silent or vibrate","Phone silent ya vibrate par ho to awaaz na baje","فون سائلنٹ یا وائبریٹ پر ہو تو آواز نہ بجے","ഫോൺ സൈലന്റ് അല്ലെങ്കിൽ വൈബ്രേറ്റ് മോഡിലാണെങ്കിൽ ശബ്ദം ഒഴിവാക്കുക","फ़ोन साइलेंट या वाइब्रेट पर हो तो आवाज़ न बजे"],
+    ["Monitored Apps","Monitored Apps","Monitor hone wale Apps","نگرانی والی ایپس","നിരീക്ഷിക്കുന്ന ആപ്പുകൾ","निगरानी वाले ऐप्स"],
+    ["+ Select Other Installed Apps","+ Select Other Installed Apps","+ Phone ke aur Apps Chunein","+ فون کی دیگر ایپس منتخب کریں","+ മറ്റ് ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പുകൾ തിരഞ്ഞെടുക്കുക","+ फ़ोन के अन्य ऐप्स चुनें"],
+    ["Search installed apps...","Search installed apps...","Installed apps search karein...","انسٹال شدہ ایپس تلاش کریں...","ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പുകൾ തിരയുക...","इंस्टॉल किए गए ऐप्स खोजें..."],
+    ["No matching apps found","No matching apps found","Koi app nahi mila","کوئی ایپ نہیں ملی","ആപ്പുകൾ ഒന്നും കണ്ടെത്തിയില്ല","कोई ऐप नहीं मिला"],
+    ["Loading installed apps...","Loading installed apps...","Phone ke apps load ho rahe hain...","ایپس لوڈ ہو رہی ہیں...","ആപ്പുകൾ ലോഡ് ചെയ്യുന്നു...","ऐप्स लोड हो रहे हैं..."],
+    ["Unable to load installed apps","Unable to load installed apps","Apps load nahi ho sake","ایپس لوڈ نہیں ہو سکیں","ആപ്പുകൾ ലോഡ് ചെയ്യാനായില്ല","ऐप्स लोड नहीं हो सके"],
+    ["Daily Hizb & Bashair Widget","Daily Hizb & Bashair Widget","Rozana Hizb aur Bashair Widget","روزانہ حزب اور بشائر ویجیٹ","ദൈനംദിന ഹിസ്ബ് & ബഷാഇർ വിഡ്ജറ്റ്","दैनिक हिज़्ब और बशाइर विजेट"],
+    ["Displays daily Dalail-ul-Khairat Hizb, Bashair-ul-Khairaat, and Awraad on your Home Screen. Font size auto-adapts to widget size, and long Duroods auto-scroll smoothly.","Displays daily Dalail-ul-Khairat Hizb, Bashair-ul-Khairaat, and Awraad on your Home Screen. Font size auto-adapts to widget size, and long Duroods auto-scroll smoothly.","Aaj ka Dalail-ul-Khairat Hizb, Bashair-ul-Khairaat aur Awraad Home Screen Widget mein dikhenge. Font size widget ke mutabiq Auto set hota hai aur bada Durood smooth auto-scroll hota hai.","آج کا دلائل الخیرات حزب، بشائر الخیرات اور اوراد ہوم اسکرین ویجیٹ میں نظر آئیں گے۔ فونٹ سائز ویجیٹ کے مطابق خودکار سیٹ ہوتا ہے اور طویل درود آٹو اسکرول ہوتا ہے۔","ദൈനംദിന ദലാഇലുൽ ഖൈറാത്ത് ഹിസ്ബ്, ബഷാഇറുൽ ഖൈറാത്ത്, ഔറാദുകൾ എന്നിവ ഹോം സ്ക്രീനിൽ കാണിക്കുന്നു. ഫോണ്ട് വലിപ്പം വിഡ്ജറ്റിനനുസരിച്ച് സ്വയം ക്രമീകരിക്കുകയും വലിയ സ്വലാത്തുകൾ ഓട്ടോ-സ്ക്രോൾ ചെയ്യുകയും ചെയ്യും.","आज का दलाइल-उल-ख़ैरात हिज़्ब, बशाइर-उल-ख़ैरात और औराद होम स्क्रीन विजेट में दिखेंगे। फ़ॉन्ट आकार विजेट के अनुसार अपने आप सेट होता है और बड़े दुरूद ऑटो-स्क्रॉल होते हैं।"],
+    ["Daily Hizb Widget is ready","Daily Hizb Widget is ready","Aaj ka Hizb Widget ready hai","آج کا حزب ویجیٹ تیار ہے","ദൈനംദിന ഹിസ്ബ് വിഡ്ജറ്റ് തയ്യാറാണ്","दैनिक हिज़्ब विजेट तैयार है"],
+    ["Android APK Home Screen Widget (settings saved)","Android APK Home Screen Widget (settings saved)","Android APK Home Screen Widget (settings save ho gayi)","اینڈرائیڈ APK ہوم اسکرین ویجیٹ (ترتیبات محفوظ)","ആൻഡ്രോയിഡ് APK ഹോം സ്ക്രീൻ വിഡ്ജറ്റ് (ക്രമീകരണങ്ങൾ സേവ് ചെയ്തു)","एंड्रॉइड APK होम स्क्रीन विजेट (सेटिंग्स सेव हैं)"],
+    ["Widget ready — tap to add to Home Screen","Widget ready — tap to add to Home Screen","Widget ready hai — Home Screen par jodne ke liye tap karein","ویجیٹ تیار ہے — ہوم اسکرین پر شامل کرنے کے لیے ٹیپ کریں","വിഡ്ജറ്റ് തയ്യാറാണ് — ഹോം സ്ക്രീനിൽ ചേർക്കാൻ ടാപ്പ് ചെയ്യുക","विजेट तैयार है — होम स्क्रीन पर जोड़ने के लिए टैप करें"],
+    ["Tap \"Add\" on the Home Screen confirmation prompt.","Tap \"Add\" on the Home Screen confirmation prompt.","Home Screen confirmation par \"Add\" tap karein.","ہوم اسکرین کی تصدیق پر \"Add\" پر ٹیپ کریں۔","ഹോം സ്ക്രീൻ സ്ഥിരീകരണത്തിൽ \"Add\" ടാപ്പ് ചെയ്യുക.","होम स्क्रीन पुष्टि पर \"Add\" टैप करें।"],
+    ["Long-press Home Screen → Widgets → Awraad e Alaviya Nooriya.","Long-press Home Screen → Widgets → Awraad e Alaviya Nooriya.","Home Screen par der tak dabayein → Widgets → Awraad e Alaviya Nooriya.","ہوم اسکرین کو دیر تک دبائیں ← Widgets ← Awraad e Alaviya Nooriya۔","ഹോം സ്ക്രീനിൽ ദീർഘനേരം അമർത്തുക → Widgets → Awraad e Alaviya Nooriya.","होम स्क्रीन पर देर तक दबाएँ → Widgets → Awraad e Alaviya Nooriya."],
+    ["Today's widget progress has been reset.","Today's widget progress has been reset.","Aaj ka widget progress reset ho gaya hai.","آج کے ویجیٹ کی پیش رفت ری سیٹ کر دی گئی ہے۔","ഇന്നത്തെ വിഡ്ജറ്റ് പുരോഗതി റീസെറ്റ് ചെയ്തു.","आज की विजेट प्रगति रीसेट कर दी गई है।"],
+    ["+ Add to Home Screen","+ Add to Home Screen","+ Home Screen par Lagayein","+ ہوم اسکرین پر لگائیں","+ ഹോം സ്ക്രീനിൽ ചേർക്കുക","+ होम स्क्रीन पर जोड़ें"],
+    ["Content Source","Content Source","Widget ka Mazmoon","ویجیٹ کا مواد","ഉള്ളടക്കം തിരഞ്ഞെടുക്കുക","विजेट सामग्री"],
+    ["Today's Dalail Hizb (Auto)","Today's Dalail Hizb (Auto)","Aaj ka Dalail Hizb (Auto)","آج کا دلائل حزب (آٹو)","ഇന്നത്തെ ദലാഇൽ ഹിസ്ബ് (ഓട്ടോ)","आज का दलाइल हिज़्ब (ऑटो)"],
+    ["Bashair-ul-Khairaat","Bashair-ul-Khairaat","Bashair-ul-Khairaat","بشائر الخیرات","ബഷാഇറുൽ ഖൈറാത്ത്","बशाइर-उल-ख़ैरात"],
+    ["Daily Awraad & Usboo","Daily Awraad & Usboo","Rozana Awraad aur Usboo","روزانہ اوراد اور اسبوع","ദൈനംദിന ഔറാദ് & ഉസ്ബൂഅ്","दैनिक औराद और उस्बू"],
+    ["All Combined (Mix)","All Combined (Mix)","Sab Mix (Hizb + Bashair + Daily)","سب شامل (مکس)","എല്ലാം ഒരുമിച്ച് (മിക്സ്)","सभी मिलाकर (मिक्स)"],
+    ["Rotation Interval","Rotation Interval","Seegha Badalne ka Waqt","صیغہ بدلنے کا وقفہ","മാറ്റുന്ന ഇടവേള","बदलने का समय"],
+    ["Every 5 minutes","Every 5 minutes","Har 5 minute","ہر 5 منٹ","ഓരോ 5 മിനിറ്റും","हर 5 मिनट"],
+    ["Every 10 minutes","Every 10 minutes","Har 10 minute","ہر 10 منٹ","ഓരോ 10 മിനിറ്റും","हर 10 मिनट"],
+    ["Every 15 minutes","Every 15 minutes","Har 15 minute","ہر 15 منٹ","ഓരോ 15 മിനിറ്റും","हर 15 मिनट"],
+    ["Every 30 minutes","Every 30 minutes","Har 30 minute","ہر 30 منٹ","ഓരോ 30 മിനിറ്റും","हर 30 मिनट"],
+    ["Every 60 minutes","Every 60 minutes","Har 60 minute","ہر 60 منٹ","ഓരോ 60 മിനിറ്റും","हर 60 मिनट"],
+    ["Manual Only","Manual Only","Sirf Manual","صرف مینوئل","മാനുവൽ മാത്രം","केवल मैनुअल"],
+    ["Font Size","Font Size","Font Size","فونٹ سائز","ഫോണ്ട് വലിപ്പം","फ़ॉन्ट आकार"],
+    ["Auto (Fit Widget)","Auto (Fit Widget)","Auto (Widget Size)","آٹو (ویجیٹ کے مطابق)","ഓട്ടോ (വിഡ്ജറ്റ് വലിപ്പം)","ऑटो (विजेट के अनुसार)"],
+    ["Auto Fit (App Font Size)","Auto Fit (App Font Size)","Auto Fit (App Font Size)","آٹو فٹ (ایپ فونٹ سائز)","ഓട്ടോ ഫിറ്റ് (ആപ്പ് ഫോണ്ട് വലിപ്പം)","ऑटो फ़िट (ऐप फ़ॉन्ट आकार)"],
+    ["Small (16sp)","Small (16sp)","Chhota (16sp)","چھوٹا (16sp)","ചെറുത് (16sp)","छोटा (16sp)"],
+    ["Medium (20sp)","Medium (20sp)","Darmiyana (20sp)","درمیانہ (20sp)","ഇടത്തരം (20sp)","मध्यम (20sp)"],
+    ["Large (24sp)","Large (24sp)","Bada (24sp)","بڑا (24sp)","വലുത് (24sp)","बड़ा (24sp)"],
+    ["Long Text Scroll","Long Text Scroll","Bade Durood ka Scroll","طویل درود کا اسکرول","വലിയ വാചക സ്ക്രോൾ","लंबे दुरूद का स्क्रॉल"],
+    ["Slow Motion Float — Right to Left (14s)","Slow Motion Float — Right to Left (14s)","Slow Motion Float — Dayein se Bayein (14s)","سلو موشن فلوٹ — دائیں سے بائیں (14 سیکنڈ)","സ്ലോ മോഷൻ ഫ്ലോട്ട് — വലത്തുനിന്ന് ഇടത്തോട്ട് (14s)","स्लो मोशन फ़्लोट — दाएँ से बाएँ (14s)"],
+    ["Gentle Float — Right to Left (9.5s)","Gentle Float — Right to Left (9.5s)","Gentle Float — Dayein se Bayein (9.5s)","ہلکا فلوٹ — دائیں سے بائیں (9.5 سیکنڈ)","ജെന്റിൽ ഫ്ലോട്ട് — വലത്തുനിന്ന് ഇടത്തോട്ട് (9.5s)","जेंटल फ़्लोट — दाएँ से बाएँ (9.5s)"],
+    ["Ultra Slow Float — Right to Left (20s)","Ultra Slow Float — Right to Left (20s)","Bohot Aahista Float — Dayein se Bayein (20s)","انتہائی آہستہ فلوٹ — دائیں سے بائیں (20 سیکنڈ)","അൾട്രാ സ്ലോ ഫ്ലോട്ട് — വലത്തുനിന്ന് ഇടത്തോട്ട് (20s)","अत्यंत धीमा फ़्लोट — दाएँ से बाएँ (20s)"],
+    ["Manual Scroll (Swipe)","Manual Scroll (Swipe)","Manual Scroll (Swipe)","مینوئل اسکرول (سوائپ)","മാനുവൽ സ്ക്രോൾ (സ്വൈപ്പ്)","मैनुअल स्क्रॉल (स्वाइप)"],
+    ["Auto-Scroll (Normal)","Auto-Scroll (Normal)","Auto-Scroll (Normal)","آٹو اسکرول (نارمل)","ഓട്ടോ-സ്ക്രോൾ (സാധാരണ)","ऑटो-स्क्रॉल (सामान्य)"],
+    ["Auto-Scroll (Fast)","Auto-Scroll (Fast)","Auto-Scroll (Tez)","آٹو اسکرول (تیز)","ഓട്ടോ-സ്ക്രോൾ (വേഗം)","ऑटो-स्क्रॉल (तेज़)"],
+    ["Auto-Scroll (Slow)","Auto-Scroll (Slow)","Auto-Scroll (Aahista)","آٹو اسکرول (آہستہ)","ഓട്ടോ-സ്ക്രോൾ (സാവധാനം)","ऑटो-स्क्रॉल (धीमा)"],
+    ["Manual Scroll","Manual Scroll","Manual Scroll","مینوئل اسکرول","മാനുവൽ സ്ക്രോൾ","मैनुअल स्क्रॉल"],
+    ["Display Language","Display Language","Arabic / Tarjuma","عربی / ترجمہ","അറബിക് / പരിഭാഷ","अरबी / अनुवाद"],
+    ["Arabic Only","Arabic Only","Sirf Arabic Seegha","صرف عربی صیغہ","അറബിക് മാത്രം","केवल अरबी"],
+    ["Arabic + Urdu Translation","Arabic + Urdu Translation","Arabic + Urdu Tarjuma","عربی + اردو ترجمہ","അറബിക് + ഉർദു പരിഭാഷ","अरबी + उर्दू अनुवाद"],
+    ["Arabic + English Translation","Arabic + English Translation","Arabic + English Tarjuma","عربی + انگریزی ترجمہ","അറബിക് + ഇംഗ്ലീഷ് പരിഭാഷ","अरबी + अंग्रेज़ी अनुवाद"],
+    ["Urdu Translation Only","Urdu Translation Only","Sirf Urdu Tarjuma","صرف اردو ترجمہ","ഉർദു പരിഭാഷ മാത്രം","केवल उर्दू अनुवाद"],
+    ["English Translation Only","English Translation Only","Sirf English Tarjuma","صرف انگریزی ترجمہ","ഇംഗ്ലീഷ് പരിഭാഷ മാത്രം","केवल अंग्रेज़ी अनुवाद"],
+    ["Widget Theme","Widget Theme","Widget ka Style","ویجیٹ اسٹائل","വിഡ്ജറ്റ് തീം","विजेट थीम"],
+    ["Emerald & Gold (Dark)","Emerald & Gold (Dark)","Emerald & Gold (Dark)","زمرد اور سونا (ڈارک)","എമറാൾഡ് & ഗോൾഡ് (ഡാർക്ക്)","एमराल्ड और गोल्ड (डार्क)"],
+    ["Ivory & Gold (Light)","Ivory & Gold (Light)","Ivory & Gold (Light)","آئیوری اور سونا (لائٹ)","ഐവറി & ഗോൾഡ് (ലൈറ്റ്)","आइवरी और गोल्ड (लाइट)"],
+    ["Resize anytime; font size and auto-scroll adapt automatically.","Resize anytime; font size and auto-scroll adapt automatically.","Widget resize karne par font aur auto-scroll khud adjust ho jayenge.","ویجیٹ کا سائز بدلنے پر فونٹ اور آٹو اسکرول خودکار سیٹ ہو جائیں گے۔","വിഡ്ജറ്റ് വലിപ്പം മാറ്റുമ്പോൾ ഫോണ്ടും ഓട്ടോ-സ്ക്രോളും സ്വയം ക്രമീകരിക്കപ്പെടും.","विजेट का आकार बदलने पर फ़ॉन्ट और ऑटो-स्क्रॉल अपने आप सेट हो जाएंगे।"],
+    ["Reset Progress","Reset Progress","Aaj ka Reset Karein","آج کا ری سیٹ کریں","ഇന്നത്തേത് റീസെറ്റ് ചെയ്യുക","आज का रीसेट करें"],
+    ["Live Session, Calendar & Urs","Live Majlis, Calendar & Urs","Live Majlis, Calendar aur Urs","لائیو مجلس، کیلنڈر اور عرس","ലൈവ് മജ്‌ലിസ്, കലണ്ടർ & ഉറൂസ്","लाइव मजलिस, कैलेंडर और उर्स"],
+    ["Live Session","Live Majlis","Live Majlis","لائیو مجلس","ലൈവ് മജ്‌ലിസ്","लाइव मजलिस"],
+    ["Calendar & Urs","Calendar & Urs","Calendar aur Urs","کیلنڈر اور عرس","കലണ്ടറും ഉറൂസും","कैलेंडर और उर्स"],
+    ["Upcoming","Upcoming","Aane Wale","آنے والے","വരാനിരിക്കുന്നവ","आगामी"],
+    ["Hijri Calendar","Hijri Calendar","Hijri Calendar","ہجری کیلنڈر","ഹിജ്‌റി കലണ്ടർ","हिजरी कैलेंडर"],
+    ["Shajara Urs","Shajara Urs","Shajara Urs","شجرہ عرس","ശജറ ഉറൂസ്","शजरा उर्स"],
+    ["Join Google Meet","Join Google Meet","Google Meet Join Karein","گوگل میٹ جوائن کریں","ഗൂഗിൾ മീറ്റിൽ ചേരുക","गूगल मीट से जुड़ें"],
+    ["Copy Link","Copy Link","Link Copy Karein","لنک کاپی کریں","ലിങ്ക് പകർത്തുക","लिंक कॉपी करें"],
+    ["✓ Link Copied!","✓ Link Copied!","✓ Link Copy ho gaya!","✓ لنک کاپی ہو گیا!","✓ ലിങ്ക് പകർത്തി!","✓ लिंक कॉपी हो गया!"],
+    ["Add Reminder","Add Reminder","Reminder Lagayein","یاددہانی لگائیں","ഓർമ്മപ്പെടുത്തൽ ചേർക്കുക","रिमाइंडर जोड़ें"],
+    ["Add to Calendar","Add to Calendar","Calendar mein Jodein","کیلنڈر میں شامل کریں","കലണ്ടറിൽ ചേർക്കുക","कैलेंडर में जोड़ें"],
+    ["Join Meet","Join Meet","Meet Join Karein","میٹ جوائن کریں","മീറ്റിൽ ചേരുക","मीट से जुड़ें"],
+    ["Urs & Youm-e-Wisaal Alerts","Urs & Youm-e-Wisaal Alerts","Urs aur Youm-e-Wisaal Alerts","عرس اور یومِ وصال الرٹس","ഉറൂസ് & യൗമുൽ വിസാൽ അലേർട്ടുകൾ","उर्स और यौम-ए-विसाल अलर्ट"],
+    ["⏰ Subah 7:00 AM","⏰ Morning 7:00 AM","⏰ Subah 7:00 AM","⏰ صبح 7:00 بجے","⏰ രാവിലെ 7:00 AM","⏰ सुबह 7:00 AM"],
+    ["🌇 Maghrib 6:30 PM (Shab-e-Urs)","🌇 Maghrib 6:30 PM (Eve of Urs)","🌇 Maghrib 6:30 PM (Shab-e-Urs)","🌇 مغرب 6:30 بجے (شبِ عرس)","🌇 മഗ്‌രിബ് 6:30 PM (ഉറൂസ് രാത്രി)","🌇 मग़रिब 6:30 PM (शब-ए-उर्स)"],
+    ["🔔 Dono (Maghrib & Subah 7 AM)","🔔 Both (Maghrib & 7:00 AM)","🔔 Dono (Maghrib aur Subah 7 AM)","🔔 دونوں (مغرب اور صبح 7 بجے)","🔔 രണ്ടും (മഗ്‌രിബും രാവിലെ 7 AM-ഉം)","🔔 दोनों (मग़रिब और सुबह 7 AM)"],
+    ["🔴 LIVE NOW","🔴 LIVE NOW","🔴 ABHI LIVE HAI","🔴 ابھی لائیو","🔴 ഇപ്പോൾ ലൈവ്","🔴 अभी लाइव"],
+    ["🟢 UPCOMING SESSION","🟢 UPCOMING SESSION","🟢 AANE WALI MAJLIS","🟢 آنے والی مجلس","🟢 വരാനിരിക്കുന്ന മജ്‌ലിസ്","🟢 आगामी मजलिस"],
+    ["Abhi koi event list mein nahi hai.","No events listed yet.","Abhi koi event list mein nahi hai.","ابھی فہرست میں کوئی تقریب موجود نہیں ہے۔","ഇതുവരെ പരിപാടികളൊന്നും പട്ടികയിൽ ഇല്ല.","अभी सूची में कोई कार्यक्रम नहीं है।"],
+    ["Test","Test","Test","ٹیسٹ","ടെസ്റ്റ്","टेस्ट"],
+    ["Days","Days","Din","دن","ദിവസം","दिन"],
+    ["Hours","Hours","Ghante","گھنٹے","മണിക്കൂർ","घंटे"],
+    ["Mins","Mins","Minute","منٹ","മിനിറ്റ്","मिनट"],
+    ["Secs","Secs","Second","سیکنڈ","സെക്കൻഡ്","सेकंड"],
+    ["Continue Reading • Last Visited","Continue Reading • Last Visited","Padhai Jaari Rakhein • Aakhri Safha","تلاوت جاری رکھیں • آخری صفحہ","വായന തുടരുക • അവസാനം വായിച്ചത്","पढ़ाई जारी रखें • अंतिम पृष्ठ"],
+    ["Continue Reading","Continue Reading","Padhai Jaari Rakhein","تلاوت جاری رکھیں","വായന തുടരുക","पढ़ाई जारी रखें"],
+    ["Bookmark","Bookmark","Bookmark","بک مارک","ബുക്ക്മാർക്ക്","बुकमार्क"],
+    ["Bookmarked","Bookmarked","Bookmarked","محفوظ شدہ","ബുക്ക്മാർക്ക് ചെയ്തു","बुकमार्क किया गया"],
+    ["★ Star","★ Star","★ Star","★ پسندیدہ","★ സ്റ്റാർ","★ स्टार"],
+    ["All","All","Sab","سب","എല്ലാം","सभी"],
+    ["Pages & Duas","Pages & Duas","Safhat aur Duain","صفحات اور دعائیں","പേജുകളും ദുആകളും","पृष्ठ और दुआएँ"],
+    ["Malfoozat","Malfoozat","Malfoozat","ملفوظات","മൽഫൂസാത്ത്","मलफ़ूज़ात"],
+    ["This Page","This Page","Is Safhe par","اس صفحے پر","ഈ പേജിൽ","इस पृष्ठ पर"],
+    ["Search Dua, Hizb, Shaykh, Malfooz #...","Search Dua, Hizb, Shaykh, Malfooz #...","Dua, Hizb, Shaykh ya Malfooz search karein...","دعا، حزب، شیخ یا ملفوظ تلاش کریں...","ദുആ, ഹിസ്ബ്, ശൈഖ്, മൽഫൂസ് തിരയുക...","दुआ, हिज़्ब, शेख़ या मलफ़ूज़ खोजें..."],
+    ["Search Shaykh / No...","Search Shaykh / No...","Shaykh ka naam ya number search karein...","شیخ کا نام یا نمبر تلاش کریں...","ശൈഖിന്റെ പേര് / നമ്പർ തിരയുക...","शेख़ का नाम या नंबर खोजें..."],
+    ["Search pages ya sections...","Search pages or sections...","Pages ya sections search karein...","صفحات یا حصے تلاش کریں...","പേജുകളോ വിഭാഗങ്ങളോ തിരയുക...","पेज या सेक्शन खोजें..."],
+    ["Target","Target","Target","ہدف","ലക്ഷ്യം","लक्ष्य"],
+    ["📜 View All Shajara Mashaykheen Urs →","View All Shajara Mashaykheen Urs →","Saare Shajara Mashaykheen ke Urs Dekhein →","تمام شجرہ مشائخ کے عرس دیکھیں ←","എല്ലാ ശജറ മശാഇഖ് ഉറൂസുകളും കാണുക →","सभी शजरा मशाइख़ के उर्स देखें →"],
+    ["🌙 Switch to Hijri & Shajara Urs Calendar","Switch to Hijri & Shajara Urs Calendar","Hijri aur Shajara Urs Calendar Kholein","ہجری اور شجرہ عرس کیلنڈر دیکھیں","ഹിജ്‌റി & ശജറ ഉറൂസ് കലണ്ടറിലേക്ക് മാറുക","हिजरी और शजरा उर्स कैलेंडर खोलें"],
+    ["🌐 Switch to Google Calendar Embed","Switch to Google Calendar","Google Calendar Kholein","گوگل کیلنڈر دیکھیں","ഗൂഗിൾ കലണ്ടറിലേക്ക് മാറുക","गूगल कैलेंडर खोलें"],
+    ["Is tareekh ko koi event ya Urs darj nahi hai. Highlighted dates par tap karke tafseel dekhein.","No event or Urs recorded on this date. Tap any highlighted date for details.","Is tareekh ko koi event ya Urs darj nahi hai. Highlighted dates par tap karke tafseel dekhein.","اس تاریخ کو کوئی تقریب یا عرس درج نہیں ہے۔ تفصیل کے لیے نمایاں تاریخوں پر ٹیپ کریں۔","ഈ തീയതിയിൽ പ്രത്യേക പരിപാടികളോ ഉറൂസോ ഇല്ല. വിശദാംശങ്ങൾക്ക് അടയാളപ്പെടുത്തിയ തീയതികളിൽ ടാപ്പ് ചെയ്യുക.","इस तारीख़ को कोई कार्यक्रम या उर्स दर्ज नहीं है। विवरण के लिए हाइलाइट तारीख़ों पर टैप करें।"],
+    ["Koi matching Urs nahi mila. Doosra Hijri mahina ya naam try karein.","No matching Urs found. Try another Hijri month or name.","Koi matching Urs nahi mila. Doosra Hijri mahina ya naam try karein.","کوئی مطابق عرس نہیں ملا۔ دوسرا ہجری مہینہ یا نام تلاش کریں۔","അനുയോജ്യമായ ഉറൂസ് കണ്ടെത്തിയില്ല. മറ്റൊരു ഹിജ്‌റി മാസമോ പേരോ ശ്രമിക്കുക.","कोई मिलता-जुलता उर्स नहीं मिला। दूसरा हिजरी महीना या नाम आज़माएँ।"],
+    ["⚠️ Warning","⚠️ Warning","⚠️ Intibah (Warning)","⚠️ انتباہ","⚠️ മുന്നറിയിപ്പ്","⚠️ चेतावनी"],
+    ["App band karne ke liye dobara tap karein","Tap again to exit the app","App band karne ke liye dobara tap karein","ایپ بند کرنے کے لیے دوبارہ ٹیپ کریں","ആപ്പ് അടയ്ക്കാൻ വീണ്ടും ടാപ്പ് ചെയ്യുക","ऐप बंद करने के लिए फिर से टैप करें"],
+
+    // --- TOASTS & THEME STATUS MESSAGES ---
+    ["Auto (Sunrise / Maghrib) Mode Active","Auto (Sunrise / Maghrib) Mode Active","Auto (Sunrise / Maghrib) Mode Chalu hai","آٹو (طلوع / مغرب) موڈ فعال ہے","ഓട്ടോ (സൂര്യോദയം / മഗ്‌രിബ്) മോഡ് സജീവം","ऑटो (सूर्योदय / मग़रिब) मोड चालू है"],
+    ["Daily Dynamic Background ON (Sunrise / Maghrib)","Daily Dynamic Background ON (Sunrise / Maghrib)","Rozana Dynamic Background ON (Sunrise / Maghrib)","روزانہ ڈائنامک بیک گراؤنڈ آن (طلوع / مغرب)","ദൈനംദിന ഡൈനാമിക് പശ്ചാത്തലം ഓൺ (സൂര്യോദയം / മഗ്‌രിബ്)","दैनिक डायनामिक बैकग्राउंड ऑन (सूर्योदय / मग़रिब)"],
+    ["Daily Dynamic Background OFF","Daily Dynamic Background OFF","Rozana Dynamic Background OFF","روزانہ ڈائنامک بیک گراؤنڈ بند","ദൈനംദിന ഡൈനാമിക് പശ്ചാത്തലം ഓഫ്","दैनिक डायनामिक बैकग्राउंड बंद"],
+    ["Manual Light Palette Active","Manual Light Palette Active","Manual Light Theme Chalu hai","مینوئل لائٹ تھیم فعال ہے","മാനുവൽ ലൈറ്റ് തീം സജീവം","मैनुअल लाइट थीम चालू है"],
+    ["Manual Glossy Dark Active","Manual Glossy Dark Active","Manual Dark Theme Chalu hai","مینوئل ڈارک تھیم فعال ہے","മാനുവൽ ഡാർക്ക് തീം സജീവം","मैनुअल डार्क थीम चालू है"],
+    ["Sacred Name Colors ON","Sacred Name Colors ON","Muqaddas Naamon ka Rang ON","مقدس اسماء کا رنگ آن","പവിത്ര നാമങ്ങളുടെ നിറം ഓൺ","पवित्र नामों का रंग ऑन"],
+    ["Sacred Name Colors OFF","Sacred Name Colors OFF","Muqaddas Naamon ka Rang OFF","مقدس اسماء کا رنگ بند","പവിത്ര നാമങ്ങളുടെ നിറം ഓഫ്","पवित्र नामों का रंग बंद"],
+
+    // --- TOOLTIPS (title) & BUTTON TIPS (aria-label) ---
+    ["Adjust Brightness","Adjust Brightness","Brightness kam ya zyada karein","اسکرین کی روشنی کم یا زیادہ کریں","തെളിച്ചം ക്രമീകരിക്കുക","ब्राइटनेस कम या ज़्यादा करें"],
+    ["Back to Top","Back to Top","Upar wapas jayein","اوپر واپس جائیں","മുകളിലേക്ക് പോകുക","ऊपर वापस जाएँ"],
+    ["Bookmark Page","Bookmark Page","Is safhe ko Bookmark karein","اس صفحے کو بک مارک کریں","ഈ പേജ് ബുക്ക്മാർക്ക് ചെയ്യുക","इस पृष्ठ को बुकमार्क करें"],
+    ["Clear","Clear","Saaf karein","صاف کریں","മായ്ക്കുക","साफ़ करें"],
+    ["Close","Close","Band karein","بند کریں","അടയ്ക്കുക","बंद करें"],
+    ["Close Menu","Close Menu","Menu band karein","مینو بند کریں","മെനു അടയ്ക്കുക","मेनू बंद करें"],
+    ["Open Menu","Open Menu","Menu kholein","مینو کھولیں","മെനു തുറക്കുക","मेनू खोलें"],
+    ["Full Sidebar Menu","Full Sidebar Menu","Poora Sidebar Menu","مکمل سائیڈ بار مینو","പൂർണ്ണ സൈഡ്ബാർ മെനു","पूरा साइडबार मेनू"],
+    ["Full Menu","Full Menu","Poora Menu","مکمل مینو","പൂർണ്ണ മെനു","पूरा मेनू"],
+    ["Navigation Menu","Navigation Menu","Navigation Menu","نیویگیشن مینو","നാവിഗേഷൻ മെനു","नेविगेशन मेनू"],
+    ["Quick Sidebar Shortcuts","Quick Sidebar Shortcuts","Quick Sidebar Shortcuts","فوری سائیڈ بار شارٹ کٹس","ക്വിക്ക് സൈഡ്ബാർ ഷോർട്ട്കട്ടുകൾ","त्वरित साइडबार शॉर्टकट"],
+    ["Quick Tools","Quick Tools","Quick Tools","فوری ٹولز","ക്വിക്ക് ടൂളുകൾ","त्वरित टूल्स"],
+    ["Decrease Day","Decrease Day","Ek din kam karein","ایک دن کم کریں","ഒരു ദിവസം കുറയ്ക്കുക","एक दिन कम करें"],
+    ["Increase Day","Increase Day","Ek din badhayein","ایک دن بڑھائیں","ഒരു ദിവസം കൂട്ടുക","एक दिन बढ़ाएँ"],
+    ["Decrease Size (min 45%)","Decrease Size (min 45%)","Size chhota karein (kam az kam 45%)","سائز چھوٹا کریں (کم از کم 45%)","വലിപ്പം കുറയ്ക്കുക (കുറഞ്ഞത് 45%)","आकार छोटा करें (न्यूनतम 45%)"],
+    ["Increase Size (max 115%)","Increase Size (max 115%)","Size bada karein (zyada se zyada 115%)","سائز بڑا کریں (زیادہ سے زیادہ 115%)","വലിപ്പം കൂട്ടുക (പരമാവധി 115%)","आकार बड़ा करें (अधिकतम 115%)"],
+    ["Drag to move","Drag to move","Hilanay ke liye drag karein","ہلانے کے لیے ڈریگ کریں","നീക്കാൻ വലിച്ചിടുക","हिलाने के लिए ड्रैग करें"],
+    ["Drag ya Tap karke open karein","Drag or tap to open","Drag ya Tap karke kholein","کھولنے کے لیے ڈریگ یا ٹیپ کریں","തുറക്കാൻ വലിച്ചിടുക അല്ലെങ്കിൽ ടാപ്പ് ചെയ്യുക","खोलने के लिए ड्रैग या टैप करें"],
+    ["Enable / Disable Urs Notifications","Enable / Disable Urs Notifications","Urs notifications ON / OFF karein","عرس نوٹیفکیشنز آن / آف کریں","ഉറൂസ് അറിയിപ്പുകൾ ഓൺ / ഓഫ് ചെയ്യുക","उर्स सूचनाएँ चालू / बंद करें"],
+    ["Faster","Faster","Tez karein","تیز کریں","വേഗത്തിലാക്കുക","तेज़ करें"],
+    ["Slower","Slower","Aahista karein","آہستہ کریں","സാവധാനത്തിലാക്കുക","धीमा करें"],
+    ["Hands-Free Auto-Scroll","Hands-Free Auto-Scroll","Hands-Free Auto-Scroll","ہینڈز فری آٹو اسکرول","ഹാൻഡ്‌സ്-ഫ്രീ ഓട്ടോ-സ്ക്രോൾ","हैंड्स-फ़्री ऑटो-स्क्रॉल"],
+    ["Auto Scroll","Auto-Scroll","Auto-Scroll","آٹو اسکرول","ഓട്ടോ-സ്ക്രോൾ","ऑटो-स्क्रॉल"],
+    ["Auto-Scroll","Auto-Scroll","Auto-Scroll","آٹو اسکرول","ഓട്ടോ-സ്ക്രോൾ","ऑटो-स्क्रॉल"],
+    ["Auto Scroll Controls","Auto-Scroll Controls","Auto-Scroll Controls","آٹو اسکرول کنٹرولز","ഓട്ടോ-സ്ക്രോൾ നിയന്ത്രണങ്ങൾ","ऑटो-स्क्रॉल नियंत्रण"],
+    ["Scroll Speed","Scroll Speed","Scroll ki Raftar","اسکرول کی رفتار","സ്ക്രോൾ വേഗത","स्क्रॉल गति"],
+    ["Minimize","Minimize","Chhota karein (Minimize)","چھوٹا کریں (منیمائز)","ചെറുതാക്കുക","छोटा करें (मिनिमाइज़)"],
+    ["Pick Background Color","Pick Background Color","Background ka rang chunein","بیک گراؤنڈ کا رنگ منتخب کریں","പശ്ചാത്തല നിറം തിരഞ്ഞെടുക്കുക","बैकग्राउंड रंग चुनें"],
+    ["Pick Text Color","Pick Text Color","Text ka rang chunein","تحریر کا رنگ منتخب کریں","ടെക്സ്റ്റ് നിറം തിരഞ്ഞെടുക്കുക","टेक्स्ट का रंग चुनें"],
+    ["Remove","Remove","Hatayein","ہٹائیں","നീക്കം ചെയ്യുക","हटाएँ"],
+    ["Switch Language (Urdu/English)","Switch Language (Urdu/English)","Zaban badlein (Urdu/English)","زبان بدلیں (اردو/انگریزی)","ഭാഷ മാറ്റുക (ഉർദു/ഇംഗ്ലീഷ്)","भाषा बदलें (उर्दू/अंग्रेज़ी)"],
+    ["Tap to pick palette","Tap to pick palette","Theme chunnay ke liye tap karein","تھیم منتخب کرنے کے لیے ٹیپ کریں","തീം തിരഞ്ഞെടുക്കാൻ ടാപ്പ് ചെയ്യുക","थीम चुनने के लिए टैप करें"],
+    ["Toggle Dark/Light Mode","Toggle Dark/Light Mode","Dark / Light Mode badlein","ڈارک / لائٹ موڈ بدلیں","ഡാർക്ക് / ലൈറ്റ് മോഡ് മാറ്റുക","डार्क / लाइट मोड बदलें"],
+    ["Toggle Dark/Light Mode (Syncs with Sunrise/Maghrib)","Toggle Dark/Light Mode (Syncs with Sunrise/Maghrib)","Dark / Light Mode badlein (Sunrise / Maghrib se sync)","ڈارک / لائٹ موڈ بدلیں (طلوع / مغرب سے ہم آہنگ)","ഡാർക്ക് / ലൈറ്റ് മോഡ് മാറ്റുക (സൂര്യോദയം/മഗ്‌രിബ് സമന്വയം)","डार्क / लाइट मोड बदलें (सूर्योदय / मग़रिब से सिंक)"],
+    ["Toggle Theme","Toggle Theme","Theme badlein","تھیم بدلیں","തീം മാറ്റുക","थीम बदलें"],
+    ["Qaseeda Burda Fasls","Qaseeda Burda Chapters","Qaseeda Burda ki Faslein","قصیدہ بردہ کی فصلیں","ഖസീദത്തുൽ ബുർദ അധ്യായങ്ങൾ","क़सीदा बुरदा के अध्याय"]
+  ];
 
   var LOOKUP = Object.create(null);
   function normKey(s) {
@@ -3324,37 +3627,343 @@ function getSequencePaletteIndex(now) {
     return 'en';
   }
 
-  function translateText(raw, lang) {
+  function trWord(key, lang) {
+    var row = LOOKUP[normKey(key)];
+    if (!row) return key;
+    return row[IDX[lang] || 1] || row[1] || key;
+  }
+
+  function translateDynamic(k, lang) {
+    var m;
+
+    // 1. Target: 100
+    m = k.match(/^Target:\s*(\d+)$/i);
+    if (m) {
+      return ({
+        en: 'Target: ' + m[1],
+        roman: 'Target: ' + m[1],
+        ur: 'ہدف: ' + m[1],
+        ml: 'ലക്ഷ്യം: ' + m[1],
+        hi: 'लक्ष्य: ' + m[1]
+      })[lang] || k;
+    }
+
+    // 2. Theme: <Palette Name>
+    m = k.match(/^Theme:\s*(.+)$/);
+    if (m) {
+      return ({
+        en: 'Theme: ' + m[1],
+        roman: 'Theme: ' + m[1],
+        ur: 'تھیم: ' + m[1],
+        ml: 'തീം: ' + m[1],
+        hi: 'थीम: ' + m[1]
+      })[lang] || k;
+    }
+
+    // 3. Auto Dynamic • Night (Maghrib T1 – Sunrise T2) / Light (Sunrise T1 – Maghrib T2)
+    m = k.match(/^Auto Dynamic • (Night|Light) \((Sunrise|Maghrib) ([^–-]+)[–-]\s*(Sunrise|Maghrib) ([^)]+)\)$/);
+    if (m) {
+      var isN = m[1] === 'Night';
+      var t1 = m[3].trim(), t2 = m[5].trim();
+      return ({
+        en: k,
+        roman: 'Auto Dynamic • ' + (isN ? ('Raat (Maghrib ' + t1 + ' – Sunrise ' + t2 + ')') : ('Din (Sunrise ' + t1 + ' – Maghrib ' + t2 + ')')),
+        ur: 'آٹو ڈائنامک • ' + (isN ? ('رات (مغرب ' + t1 + ' – طلوع ' + t2 + ')') : ('دن (طلوع ' + t1 + ' – مغرب ' + t2 + ')')),
+        ml: 'ഓട്ടോ ഡൈനാമിക് • ' + (isN ? ('രാത്രി (മഗ്‌രിബ് ' + t1 + ' – സൂര്യോദയം ' + t2 + ')') : ('പകൽ (സൂര്യോദയം ' + t1 + ' – മഗ്‌രിബ് ' + t2 + ')')),
+        hi: 'ऑटो डायनामिक • ' + (isN ? ('रात (मग़रिब ' + t1 + ' – सूर्योदय ' + t2 + ')') : ('दिन (सूर्योदय ' + t1 + ' – मग़रिब ' + t2 + ')'))
+      })[lang] || k;
+    }
+
+    // 4. Manual Theme • Glossy Dark / Light
+    m = k.match(/^Manual Theme • (Glossy Dark|Light)$/);
+    if (m) {
+      var isDk = m[1] === 'Glossy Dark';
+      return ({
+        en: k,
+        roman: 'Manual Theme • ' + (isDk ? 'Dark Mode' : 'Light Mode'),
+        ur: 'مینوئل تھیم • ' + (isDk ? 'ڈارک موڈ' : 'لائٹ موڈ'),
+        ml: 'മാനുവൽ തീം • ' + (isDk ? 'ഡാർക്ക്' : 'ലൈറ്റ്'),
+        hi: 'मैनुअल थीम • ' + (isDk ? 'डार्क' : 'लाइट')
+      })[lang] || k;
+    }
+
+    // 5. (Night|Light Day|Day) [Mode] (•|—) Auto resumes at <Time>
+    m = k.match(/^(Night|Light Day|Day)( Mode)?\s*([•—-])\s*Auto resumes at (.+)$/);
+    if (m) {
+      var isNight5 = m[1] === 'Night';
+      var tm5 = m[4].trim();
+      return ({
+        en: (isNight5 ? 'Night' : 'Day') + (m[2] || '') + ' ' + m[3] + ' Auto resumes at ' + tm5,
+        roman: (isNight5 ? 'Night Mode' : 'Day Mode') + ' • ' + tm5 + ' par Auto chalu hoga',
+        ur: (isNight5 ? 'نائٹ موڈ' : 'ڈے موڈ') + ' • ' + tm5 + ' پر آٹو بحال ہوگا',
+        ml: (isNight5 ? 'നൈറ്റ് മോഡ്' : 'ഡേ മോഡ്') + ' • ' + tm5 + '-ന് ഓട്ടോ പുനരാരംഭിക്കും',
+        hi: (isNight5 ? 'नाइट मोड' : 'डे मोड') + ' • ' + tm5 + ' पर ऑटो फिर शुरू होगा'
+      })[lang] || k;
+    }
+
+    // 6. Auto Sunrise/Maghrib Active (Day|Night) — Tap to switch
+    m = k.match(/^Auto Sunrise\/Maghrib Active \((Day|Night)\) — Tap to switch$/);
+    if (m) {
+      var isN6 = m[1] === 'Night';
+      return ({
+        en: k,
+        roman: 'Auto Sunrise/Maghrib chalu hai (' + (isN6 ? 'Night' : 'Day') + ') — badalne ke liye tap karein',
+        ur: 'آٹو طلوع/مغرب فعال (' + (isN6 ? 'رات' : 'دن') + ') — بدلنے کے لیے ٹیپ کریں',
+        ml: 'ഓട്ടോ സൂര്യോദയം/മഗ്‌രിബ് സജീവം (' + (isN6 ? 'രാത്രി' : 'പകൽ') + ') — മാറ്റാൻ ടാപ്പ് ചെയ്യുക',
+        hi: 'ऑटो सूर्योदय/मग़रिब चालू है (' + (isN6 ? 'रात' : 'दिन') + ') — बदलने के लिए टैप करें'
+      })[lang] || k;
+    }
+
+    // 7. Auto (Sunrise / Maghrib) Synced • (Day|Night) Mode
+    m = k.match(/^Auto \(Sunrise \/ Maghrib\) Synced • (Day|Night) Mode$/);
+    if (m) {
+      var isN7 = m[1] === 'Night';
+      return ({
+        en: k,
+        roman: 'Auto (Sunrise / Maghrib) Sync ho gaya • ' + (isN7 ? 'Night Mode' : 'Day Mode'),
+        ur: 'آٹو (طلوع / مغرب) ہم آہنگ • ' + (isN7 ? 'نائٹ موڈ' : 'ڈے موڈ'),
+        ml: 'ഓട്ടോ (സൂര്യോദയം / മഗ്‌രിബ്) സമന്വയിപ്പിച്ചു • ' + (isN7 ? 'നൈറ്റ് മോഡ്' : 'ഡേ മോഡ്'),
+        hi: 'ऑटो (सूर्योदय / मग़रिब) सिंक हुआ • ' + (isN7 ? 'नाइट मोड' : 'डे मोड')
+      })[lang] || k;
+    }
+
+    // 8. (Glossy Dark Night|Light Day) • X / Y Themes
+    m = k.match(/^(Glossy Dark Night|Light Day) • (\d+) \/ (\d+) Themes$/);
+    if (m) {
+      var isN8 = m[1] === 'Glossy Dark Night';
+      return ({
+        en: k,
+        roman: (isN8 ? 'Dark Night' : 'Light Day') + ' • ' + m[2] + ' / ' + m[3] + ' Themes',
+        ur: (isN8 ? 'ڈارک نائٹ' : 'لائٹ ڈے') + ' • ' + m[2] + ' / ' + m[3] + ' تھیمز',
+        ml: (isN8 ? 'ഡാർക്ക് നൈറ്റ്' : 'ലൈറ്റ് ഡേ') + ' • ' + m[2] + ' / ' + m[3] + ' തീമുകൾ',
+        hi: (isN8 ? 'डार्क नाइट' : 'लाइट डे') + ' • ' + m[2] + ' / ' + m[3] + ' थीम'
+      })[lang] || k;
+    }
+
+    // 9. (✅ Active|✅ Ready) • N apps • M min limit
+    m = k.match(/^✅ (Active|Ready) • (\d+) apps • (\d+) min limit$/);
+    if (m) {
+      var isAct = m[1] === 'Active';
+      return ({
+        en: k,
+        roman: '✅ ' + (isAct ? 'Chalu hai' : 'Taiyar hai') + ' • ' + m[2] + ' apps • ' + m[3] + ' min limit',
+        ur: '✅ ' + (isAct ? 'فعال' : 'تیار') + ' • ' + m[2] + ' ایپس • ' + m[3] + ' منٹ حد',
+        ml: '✅ ' + (isAct ? 'സജീവം' : 'തയ്യാർ') + ' • ' + m[2] + ' ആപ്പുകൾ • ' + m[3] + ' മിനിറ്റ് പരിധി',
+        hi: '✅ ' + (isAct ? 'सक्रिय' : 'तैयार') + ' • ' + m[2] + ' ऐप्स • ' + m[3] + ' मिनट सीमा'
+      })[lang] || k;
+    }
+
+    // 10. <Label> • <Done> / <Tot> Completed [• <W> Active]
+    m = k.match(/^(.+?) • (\d+) \/ (\d+) Completed(?: • (\d+) Active)?$/);
+    if (m) {
+      var wPartEn = m[4] ? (' • ' + m[4] + ' Active') : '';
+      return ({
+        en: m[1] + ' • ' + m[2] + ' / ' + m[3] + ' Completed' + wPartEn,
+        roman: m[1] + ' • ' + m[2] + ' / ' + m[3] + ' Mukammal' + (m[4] ? (' • ' + m[4] + ' Active') : ''),
+        ur: m[1] + ' • ' + m[2] + ' / ' + m[3] + ' مکمل' + (m[4] ? (' • ' + m[4] + ' فعال') : ''),
+        ml: m[1] + ' • ' + m[2] + ' / ' + m[3] + ' പൂർത്തിയായി' + (m[4] ? (' • ' + m[4] + ' സജീവം') : ''),
+        hi: m[1] + ' • ' + m[2] + ' / ' + m[3] + ' पूर्ण' + (m[4] ? (' • ' + m[4] + ' सक्रिय') : '')
+      })[lang] || k;
+    }
+
+    // 11. 📜 View All N Shajara Mashaykheen Urs →
+    m = k.match(/^📜?\s*View All (\d+) Shajara Mashaykheen Urs →$/);
+    if (m) {
+      return ({
+        en: '📜 View All ' + m[1] + ' Shajara Mashaykheen Urs →',
+        roman: '📜 Saare ' + m[1] + ' Shajara Mashaykheen ke Urs Dekhein →',
+        ur: '📜 تمام ' + m[1] + ' شجرہ مشائخ کے عرس دیکھیں ←',
+        ml: '📜 എല്ലാ ' + m[1] + ' ശജറ മശാഇഖ് ഉറൂസുകളും കാണുക →',
+        hi: '📜 सभी ' + m[1] + ' शजरा मशाइख़ के उर्स देखें →'
+      })[lang] || k;
+    }
+
+    // 12. All Hijri Months (N)
+    m = k.match(/^All Hijri Months \((\d+)\)$/);
+    if (m) {
+      return ({
+        en: k,
+        roman: 'Saare Hijri Mahine (' + m[1] + ')',
+        ur: 'تمام ہجری مہینے (' + m[1] + ')',
+        ml: 'എല്ലാ ഹിജ്‌റി മാസങ്ങളും (' + m[1] + ')',
+        hi: 'सभी हिजरी महीने (' + m[1] + ')'
+      })[lang] || k;
+    }
+
+    // 13. ⏱️ Timer: MM:SS
+    m = k.match(/^⏱️\s*Timer:\s*(.+)$/);
+    if (m) {
+      return ({
+        en: '⏱️ Timer: ' + m[1],
+        roman: '⏱️ Timer: ' + m[1],
+        ur: '⏱️ ٹائمر: ' + m[1],
+        ml: '⏱️ ടൈമർ: ' + m[1],
+        hi: '⏱️ टाइमर: ' + m[1]
+      })[lang] || k;
+    }
+
+    // 14. Drawer Prayer Status: Now: <Prayer> | Next: <Prayer> (<Time>) | Remaining: <Dur>
+    m = k.match(/^Now:\s*(.+)$/);
+    if (m) {
+      var pNow = trWord(m[1], lang);
+      return ({
+        en: 'Now: ' + pNow,
+        roman: 'Abhi: ' + pNow,
+        ur: 'ابھی: ' + pNow,
+        ml: 'ഇപ്പോൾ: ' + pNow,
+        hi: 'अभी: ' + pNow
+      })[lang] || k;
+    }
+    m = k.match(/^Next:\s*(.+?)\s*\(([^)]+)\)$/);
+    if (m) {
+      var pNxt = trWord(m[1], lang);
+      return ({
+        en: 'Next: ' + pNxt + ' (' + m[2] + ')',
+        roman: 'Agla: ' + pNxt + ' (' + m[2] + ')',
+        ur: 'اگلا: ' + pNxt + ' (' + m[2] + ')',
+        ml: 'അടുത്തത്: ' + pNxt + ' (' + m[2] + ')',
+        hi: 'अगला: ' + pNxt + ' (' + m[2] + ')'
+      })[lang] || k;
+    }
+    m = k.match(/^Remaining:\s*(.+)$/);
+    if (m) {
+      return ({
+        en: 'Remaining: ' + m[1],
+        roman: 'Baqi Waqt: ' + m[1],
+        ur: 'باقی وقت: ' + m[1],
+        ml: 'ബാക്കിയുള്ള സമയം: ' + m[1],
+        hi: 'शेष समय: ' + m[1]
+      })[lang] || k;
+    }
+
+    // 15. <City> • Hanafi / Shafi
+    m = k.match(/^(.+?)\s*•\s*(Hanafi|Shafi)$/);
+    if (m) {
+      return m[1] + ' • ' + trWord(m[2], lang);
+    }
+
+    // 16. <Name> (Default)
+    m = k.match(/^(.+?)\s*\(Default\)$/);
+    if (m && m[1].length < 40) {
+      return m[1] + ' (' + trWord('Default', lang) + ')';
+    }
+
+    return null;
+  }
+
+  function translateAny(raw, lang) {
     var k = normKey(raw);
     if (!k) return raw;
     var row = LOOKUP[k];
-    if (!row) return raw;
-    return row[IDX[lang] || 1] || row[1] || raw;
+    if (row) return row[IDX[lang] || 1] || row[1] || raw;
+    var dyn = translateDynamic(k, lang);
+    return dyn !== null ? dyn : raw;
   }
 
-  // Scoped ONLY to UI chrome & modals (never walks heavy Arabic Awraad/Durood text!)
+  // Scoped strictly to UI chrome, modals, floating tools & toasts (ZERO lag on Arabic text)
   var UI_SCOPES = [
     '#injected-app-navbar',
     '#awraadSideDrawer',
     '#awraadShortcutRail',
+    '#awraadShortcutFlyout',
     '.awraad-bottom-dock',
     '#awDockAwraadModal',
     '.awraad-theme-banner',
     '#settingsModal',
     '#prayerTimesModal',
+    '.pt-submodal',
+    '.hijri-stepper-modal',
+    '.palette-modal',
     '#eventsModal',
     '#bookmarksModal',
     '#quickSearchModal',
     '#tasbeehModal',
+    '#tasbeehMinimized',
     '#autoScrollBar',
+    '#floatingReadingFabs',
+    '#awraadThemeToast',
+    '#uxToast',
+    '.ux-toast',
+    '#resetAllConfirmModal',
+    '#navWarningModal',
+    '.ux-modal',
+    '.unav-dock',
+    '.unav-scroll-bar',
+    '.unav-backdrop',
     '.continue-reading-card',
     '#mainContinueCard',
-    '.nav-card .urdu-sub'
+    '.nav-card .urdu-sub',
+    '.title-sub',
+    '.qaseeda-fasl-nav',
+    '#qaseedaFaslNav',
+    '.aw-repeat-pause-strip',
+    '#awRepeatPauseStrip'
   ];
+
+  var textNodeMeta = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
+
+  function translateAttr(el, attrName, lang) {
+    if (!el.hasAttribute(attrName)) return;
+    var cur = normKey(el.getAttribute(attrName));
+    if (!cur) return;
+    var origAttr = 'data-i18n-' + attrName + '-orig';
+    var lastAttr = 'data-i18n-' + attrName + '-last';
+    var prevLast = el.getAttribute(lastAttr);
+    var orig = el.getAttribute(origAttr);
+
+    // If app code dynamically updated this attribute since our last write, refresh orig!
+    if (!orig || (prevLast !== null && cur !== prevLast)) {
+      var probe = translateAny(cur, lang);
+      if (probe !== cur || LOOKUP[cur]) {
+        orig = cur;
+        el.setAttribute(origAttr, orig);
+      } else {
+        return;
+      }
+    }
+
+    var nextVal = translateAny(orig, lang);
+    if (nextVal !== cur) {
+      el.setAttribute(attrName, nextVal);
+    }
+    el.setAttribute(lastAttr, nextVal);
+  }
+
+  function translateMixedTextNodes(el, lang) {
+    if (!textNodeMeta) return;
+    var child = el.firstChild;
+    while (child) {
+      if (child.nodeType === 3) {
+        var raw = child.nodeValue || '';
+        var trimmed = normKey(raw);
+        if (trimmed && /[A-Za-z]/.test(trimmed)) {
+          var meta = textNodeMeta.get(child);
+          var orig = meta ? meta.orig : null;
+          if (!orig || (meta && trimmed !== meta.last)) {
+            var probe = translateAny(trimmed, lang);
+            if (probe !== trimmed || LOOKUP[trimmed]) {
+              orig = trimmed;
+            } else {
+              child = child.nextSibling;
+              continue;
+            }
+          }
+          var nextTxt = translateAny(orig, lang);
+          if (nextTxt !== trimmed) {
+            var lead = raw.match(/^\s*/)[0];
+            var trail = raw.match(/\s*$/)[0];
+            child.nodeValue = lead + nextTxt + trail;
+          }
+          textNodeMeta.set(child, { orig: orig, last: nextTxt });
+        }
+      }
+      child = child.nextSibling;
+    }
+  }
 
   function translateElementTree(rootEl, lang) {
     if (!rootEl) return;
-    var nodes = rootEl.querySelectorAll('span, div, p, a, button, label, option, h1, h2, h3, h4, strong, input[placeholder]');
+    var nodes = rootEl.querySelectorAll('span, div, p, a, button, label, option, h1, h2, h3, h4, strong, input[placeholder], [title], [aria-label]');
     var list = [rootEl];
     for (var k = 0; k < nodes.length; k++) list.push(nodes[k]);
 
@@ -3362,32 +3971,34 @@ function getSequencePaletteIndex(now) {
       var el = list[i];
       if (!el || el.nodeType !== 1) continue;
       if (el.closest && el.closest('#settingsPreviewBox, .settings-preview-box, .dua-entry, .ruled-text, .aw-lang-pills')) continue;
+      if (el.id !== 'awPalettePickerRow' && el.closest && el.closest('#awPalettePickerRow')) continue;
 
-      if (el.hasAttribute('placeholder')) {
-        var origPh = el.getAttribute('data-i18n-ph');
-        if (!origPh) {
-          origPh = normKey(el.getAttribute('placeholder'));
-          if (LOOKUP[origPh]) el.setAttribute('data-i18n-ph', origPh);
-        }
-        if (origPh && LOOKUP[origPh]) {
-          el.setAttribute('placeholder', translateText(origPh, lang));
-        }
-      }
+      // 1. Translate tooltips, button tips & placeholders on every eligible UI element
+      translateAttr(el, 'placeholder', lang);
+      translateAttr(el, 'title', lang);
+      translateAttr(el, 'aria-label', lang);
 
-      // Only translate leaf elements or single-text-node elements so child icons/SVGs are preserved
+      // 2. Translate leaf text OR direct text nodes alongside icons/inputs (preserving SVGs & checkboxes!)
       if (el.children.length === 0) {
+        var cur = normKey(el.textContent);
+        if (!cur) continue;
+        var prevLast = el.getAttribute('data-i18n-last');
         var orig = el.getAttribute('data-i18n-orig');
-        if (!orig) {
-          var cur = normKey(el.textContent);
-          if (cur && LOOKUP[cur]) {
+
+        if (!orig || (prevLast !== null && cur !== prevLast)) {
+          var probe = translateAny(cur, lang);
+          if (probe !== cur || LOOKUP[cur]) {
             orig = cur;
             el.setAttribute('data-i18n-orig', orig);
+          } else {
+            continue;
           }
         }
-        if (orig && LOOKUP[orig]) {
-          var nextTxt = translateText(orig, lang);
-          if (el.textContent !== nextTxt) el.textContent = nextTxt;
-        }
+        var nextTxt = translateAny(orig, lang);
+        if (el.textContent !== nextTxt) el.textContent = nextTxt;
+        el.setAttribute('data-i18n-last', nextTxt);
+      } else if (el.tagName === 'BUTTON' || el.tagName === 'A' || el.tagName === 'LABEL' || el.tagName === 'DIV' || el.tagName === 'SPAN') {
+        translateMixedTextNodes(el, lang);
       }
     }
   }
@@ -3431,27 +4042,34 @@ function getSequencePaletteIndex(now) {
   }
 
   var scheduled = false;
+  var applyingNow = false;
   function applyAppLanguage() {
     scheduled = false;
-    var lang = getLang();
-    document.documentElement.setAttribute('data-aw-lang', lang);
-    if (document.body) document.body.setAttribute('data-aw-lang', lang);
+    if (applyingNow) return;
+    applyingNow = true;
+    try {
+      var lang = getLang();
+      document.documentElement.setAttribute('data-aw-lang', lang);
+      if (document.body) document.body.setAttribute('data-aw-lang', lang);
 
-    var sm = document.getElementById('settingsModal');
-    if (sm && sm.dataset.modernCategorized === '1') {
-      injectLanguageSelectorCard(sm);
-    }
-
-    for (var i = 0; i < UI_SCOPES.length; i++) {
-      var els = document.querySelectorAll(UI_SCOPES[i]);
-      for (var j = 0; j < els.length; j++) {
-        translateElementTree(els[j], lang);
+      var sm = document.getElementById('settingsModal');
+      if (sm && sm.dataset.modernCategorized === '1') {
+        injectLanguageSelectorCard(sm);
       }
+
+      for (var i = 0; i < UI_SCOPES.length; i++) {
+        var els = document.querySelectorAll(UI_SCOPES[i]);
+        for (var j = 0; j < els.length; j++) {
+          translateElementTree(els[j], lang);
+        }
+      }
+    } finally {
+      applyingNow = false;
     }
   }
 
   function scheduleApply() {
-    if (scheduled) return;
+    if (scheduled || applyingNow) return;
     scheduled = true;
     requestAnimationFrame(applyAppLanguage);
   }
@@ -3463,7 +4081,7 @@ function getSequencePaletteIndex(now) {
   }
 
   window.awT = function (text) {
-    return translateText(text, getLang());
+    return translateAny(text, getLang());
   };
   window.AWRAAD_I18N = {
     getLang: getLang,
@@ -3472,25 +4090,62 @@ function getSequencePaletteIndex(now) {
     t: window.awT
   };
 
+  // Re-translate dynamic theme labels & tooltips whenever active palette/mode changes
+  var prevContrast = window.awApplySmartContrast;
+  if (typeof prevContrast === 'function' && !prevContrast.__awI18nWrapped) {
+    window.awApplySmartContrast = function () {
+      var res = prevContrast.apply(this, arguments);
+      setTimeout(scheduleApply, 10);
+      return res;
+    };
+    window.awApplySmartContrast.__awI18nWrapped = true;
+  }
+
+  var observedUiIds = Object.create(null);
+  function attachScopedObserver(el) {
+    if (!el || !el.id || observedUiIds[el.id] || typeof MutationObserver === 'undefined') return;
+    observedUiIds[el.id] = true;
+    new MutationObserver(function () {
+      if (!applyingNow) scheduleApply();
+    }).observe(el, { childList: true, subtree: true, characterData: true });
+  }
+
+  function hookDynamicUiObservers() {
+    var ids = ['awraadThemeToast', 'uxToast', 'awraadSideDrawer', 'tasbeehModal', 'prayerTimesModal', 'eventsModal', 'bookmarksModal', 'quickSearchModal'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (el) attachScopedObserver(el);
+    }
+  }
+
   function bootI18n() {
     applyAppLanguage();
-    // Lightweight observer watching ONLY modals/direct body children (zero lag on Arabic scroll)
+    hookDynamicUiObservers();
     if (typeof MutationObserver !== 'undefined' && document.body) {
       var mo = new MutationObserver(function (mutations) {
+        if (applyingNow) return;
         for (var i = 0; i < mutations.length; i++) {
           var t = mutations[i].target;
-          if (t === document.body || (t && t.id && /Modal|Drawer|Rail|navbar|settings|events|prayer|bookmarks|quickSearch|tasbeeh/i.test(t.id))) {
+          if (t === document.body) {
+            hookDynamicUiObservers();
             scheduleApply();
             return;
           }
         }
       });
       mo.observe(document.body, { childList: true, subtree: false });
+
       document.addEventListener('click', function (e) {
-        var t = e.target && e.target.closest ? e.target.closest('button, a, .awraad-dock-btn, .shortcut-rail-btn') : null;
+        var t = e.target && e.target.closest ? e.target.closest('button, a, select, input, .awraad-dock-btn, .shortcut-rail-btn') : null;
         if (!t) return;
-        if (t.closest('#settingsModal') && !t.classList.contains('aw-lang-pill')) return;
-        setTimeout(scheduleApply, 60);
+        if (t.closest('#settingsModal') && !t.classList.contains('aw-lang-pill') && !t.closest('#yaadReminderCatCard, #awHomeWidgetCatCard, .aw-seg-group, #awDynamicBgChk, #awSacredColorToggle')) return;
+        setTimeout(scheduleApply, 70);
+      }, true);
+
+      document.addEventListener('change', function (e) {
+        if (e.target && e.target.closest && e.target.closest('#settingsModal, #tasbeehModal, #eventsModal, #prayerTimesModal')) {
+          setTimeout(scheduleApply, 50);
+        }
       }, true);
     }
   }
