@@ -5547,3 +5547,103 @@ function getSequencePaletteIndex(now) {
   window.addEventListener('pageshow', function () { setTimeout(bootSync, 40); });
 })();
 /* === AW_THEME_ACTIVE_HIGHLIGHT_V1_END === */
+
+/* === AW_JEWEL_DIAMOND_PINS_V1_START === */
+(function () {
+  'use strict';
+  if (window.__AW_JEWEL_DIAMOND_PINS_V1__) return;
+  window.__AW_JEWEL_DIAMOND_PINS_V1__ = true;
+
+  var NEW_THEMES = [{"id":"diamond-ruby-shimmer","name":"Ruby Diamond Shimmer","day":["#FFF5F6","#FCE8EA","#F4C8CF"],"night":["#3B0202","#5C0003","#BD1E2D"],"accent":"#F2D384"},{"id":"diamond-crimson-velvet-gold","name":"Crimson Velvet & Gold","day":["#FFF8F2","#F7E8D4","#EBD1A7"],"night":["#280104","#3B0202","#8A6512"],"accent":"#D4AF37"},{"id":"diamond-frost-crystal","name":"Diamond Frost & Crystal","day":["#FFFFFF","#E3ECF5","#BACFE3"],"night":["#0E1A28","#1E324A","#496582"],"accent":"#E3ECF5"},{"id":"diamond-garnet-rose","name":"Garnet Rose Gradient","day":["#FFF5F7","#FCE4E8","#F4B8C2"],"night":["#420107","#7D020D","#B52637"],"accent":"#F2D384"},{"id":"diamond-imperial-gold-ruby","name":"Imperial Gold & Ruby","day":["#FFF9EF","#F7E7C8","#E8C98F"],"night":["#3F040B","#7A0915","#8C6608"],"accent":"#D4AF37"},{"id":"diamond-midnight-shimmer","name":"Midnight Diamond Shimmer","day":["#F7F9FC","#E3ECF5","#C6D6E8"],"night":["#1B0104","#280104","#3E556E"],"accent":"#BACFE3"},{"id":"diamond-ruby-blush-rose","name":"Ruby Shimmer & Blush Rose","day":["#FFF6F8","#FCE8EA","#F48C98"],"night":["#4A0B18","#78172B","#C93F54"],"accent":"#FCE8EA"},{"id":"diamond-platinum-royal-gold","name":"Platinum Ice & Royal Gold","day":["#FAFBFD","#E3ECF5","#E8D9B5"],"night":["#16202C","#2A3B4F","#7A6424"],"accent":"#D4AF37"},{"id":"pin-malachite-mint-1","name":"Pin • Malachite Mint","day":["#F5FAF6","#E0F0E4","#C3E4D0"],"night":["#072C11","#0E5D23","#0F9E4D"],"accent":"#F2D384"},{"id":"diamond-pin-antique-gold-2","name":"Diamond • Antique Gold","day":["#FAF9F4","#F2EDDE","#E9E3BF"],"night":["#302403","#654C06","#A69807"],"accent":"#E3ECF5"}];
+  var DIAMOND_IDS = ["diamond-ruby-shimmer","diamond-crimson-velvet-gold","diamond-frost-crystal","diamond-garnet-rose","diamond-imperial-gold-ruby","diamond-midnight-shimmer","diamond-ruby-blush-rose","diamond-platinum-royal-gold","diamond-pin-antique-gold-2"];
+  var PIN_IDS = ["pin-malachite-mint-1","diamond-pin-antique-gold-2"];
+
+  var diamondNameSet = Object.create(null);
+  var pinNameSet = Object.create(null);
+  for (var i = 0; i < NEW_THEMES.length; i++) {
+    var t = NEW_THEMES[i];
+    if (DIAMOND_IDS.indexOf(t.id) !== -1) diamondNameSet[t.name] = true;
+    if (PIN_IDS.indexOf(t.id) !== -1) pinNameSet[t.name] = true;
+  }
+
+  if (typeof window.__awMergeExtraPalettesV2 === 'function') {
+    window.__awMergeExtraPalettesV2(NEW_THEMES);
+  }
+
+  function enhancePalettePickerWithDropdown() {
+    var picker = document.getElementById('awPalettePickerRow');
+    if (!picker) return;
+
+    var chips = picker.querySelectorAll('.aw-palette-chip');
+    var diamondCount = 0;
+    var pinCount = 0;
+
+    for (var i = 0; i < chips.length; i++) {
+      var ch = chips[i];
+      var nm = ch.getAttribute('title') || '';
+      var isDia = Boolean(diamondNameSet[nm]);
+      var isPin = Boolean(pinNameSet[nm]);
+      if (isDia) {
+        ch.classList.add('aw-chip-diamond');
+        ch.setAttribute('data-aw-group', isPin ? 'diamond-pin' : 'diamond');
+        diamondCount++;
+        if (isPin) pinCount++;
+      } else if (isPin) {
+        ch.classList.add('aw-chip-pin');
+        ch.setAttribute('data-aw-group', 'pin');
+        pinCount++;
+      } else {
+        ch.setAttribute('data-aw-group', 'existing');
+      }
+    }
+
+    if (document.getElementById('awThemeGroupSelect')) return;
+
+    var row = document.createElement('div');
+    row.className = 'aw-theme-filter-row';
+    var opts = '<option value="all">All Themes (' + chips.length + ')</option>' +
+               '<option value="diamond">💎 Jewel &amp; Diamond Themes (' + diamondCount + ')</option>';
+    if (pinCount > 0) {
+      opts += '<option value="pin">🎨 Pinterest Pins Unique (' + pinCount + ')</option>';
+    }
+    opts += '<option value="existing">🌿 Existing App Themes (' + Math.max(0, chips.length - NEW_THEMES.length) + ')</option>';
+
+    row.innerHTML =
+      '<span class="aw-theme-filter-lbl">Collection:</span>' +
+      '<select id="awThemeGroupSelect" class="aw-theme-filter-select" aria-label="Filter Theme Collection">' + opts + '</select>';
+
+    picker.parentNode.insertBefore(row, picker);
+
+    var sel = row.querySelector('#awThemeGroupSelect');
+    sel.addEventListener('change', function () {
+      var mode = sel.value;
+      var allChips = picker.querySelectorAll('.aw-palette-chip');
+      for (var k = 0; k < allChips.length; k++) {
+        var c = allChips[k];
+        var g = c.getAttribute('data-aw-group') || 'existing';
+        var show = (mode === 'all') ||
+                   (mode === 'diamond' && (g === 'diamond' || g === 'diamond-pin')) ||
+                   (mode === 'pin' && (g === 'pin' || g === 'diamond-pin')) ||
+                   (mode === 'existing' && g === 'existing');
+        c.style.display = show ? '' : 'none';
+      }
+      picker.scrollTop = 0;
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#openSettingsBtn, [data-trigger="openSettingsBtn"], #awTbSettingsBtn')) {
+      setTimeout(enhancePalettePickerWithDropdown, 60);
+      setTimeout(enhancePalettePickerWithDropdown, 220);
+    }
+  }, true);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(enhancePalettePickerWithDropdown, 150); });
+  } else {
+    setTimeout(enhancePalettePickerWithDropdown, 150);
+  }
+})();
+/* === AW_JEWEL_DIAMOND_PINS_V1_END === */
