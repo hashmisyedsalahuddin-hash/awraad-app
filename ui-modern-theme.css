@@ -6068,3 +6068,92 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   }
 }
 /* === AW_JEWEL_DIAMOND_PINS_CSS_V1_END === */
+
+/* === AW_LUXURY_DRAWER_PRAYER_FIX_V1_START === */
+@media screen {
+  /* =========================================================================
+     FIX: Drawer Items Edge Clipping + Refined Clean Prayer Times Card Effect
+     (Strictly Scoped to Luxury Themes — Existing App Themes 100% Untouched)
+     ========================================================================= */
+
+  /* 1. Menu Drawer Items: exact calc(100% - 20px) centered, zero right-edge clipping, clean beveled sheen */
+  html.aw-luxury-theme body.awraad-modern-ui #awraadSideDrawer .drawer-item {
+    width: calc(100% - 20px) !important;
+    max-width: calc(100% - 20px) !important;
+    margin: 5px auto !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    border-radius: 12px !important;
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 56%, rgba(242, 211, 132, 0.09) 100%) !important;
+    background-size: 100% 100% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 3px 10px rgba(0, 0, 0, 0.18) !important;
+  }
+  html[data-aw-palette^="floral-"] body.awraad-modern-ui #awraadSideDrawer .drawer-item {
+    border-color: rgba(252, 232, 234, 0.24) !important;
+  }
+  html[data-aw-palette^="peacock-"] body.awraad-modern-ui #awraadSideDrawer .drawer-item {
+    border-color: rgba(140, 224, 245, 0.26) !important;
+  }
+
+  /* 2. Drawer Prayer Times Card: centered (zero edge cut), uncluttered crystal sheen (no overlapping circles or floating top diamond) */
+  html.aw-luxury-theme body.awraad-modern-ui #awraadSideDrawer .drawer-pt-sticky-bar {
+    width: calc(100% - 20px) !important;
+    max-width: calc(100% - 20px) !important;
+    margin: 8px auto 6px auto !important;
+    padding: 11px 13px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    border-radius: 14px !important;
+    background-image:
+      radial-gradient(circle at 92% 10%, rgba(242, 211, 132, 0.22) 0%, transparent 48%),
+      linear-gradient(128deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.03) 44%, rgba(0, 0, 0, 0.12) 100%),
+      var(--aw-modal-header-bg, linear-gradient(135deg, #3B0202 0%, #5C0003 55%, #8F162E 100%)) !important;
+    background-size: 100% 100%, 100% 100%, cover !important;
+    background-position: center, center, center !important;
+    background-repeat: no-repeat, no-repeat, no-repeat !important;
+    border: 1.25px solid rgba(242, 211, 132, 0.62) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(242, 211, 132, 0.22) !important;
+  }
+  html[data-aw-palette^="floral-"] body.awraad-modern-ui #awraadSideDrawer .drawer-pt-sticky-bar {
+    background-image:
+      radial-gradient(circle at 92% 10%, rgba(252, 232, 234, 0.20) 0%, transparent 48%),
+      linear-gradient(128deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(0, 0, 0, 0.12) 100%),
+      var(--aw-modal-header-bg, linear-gradient(135deg, #4A0207 0%, #750310 55%, #BA1B30 100%)) !important;
+    border-color: rgba(242, 211, 132, 0.58) !important;
+  }
+  html[data-aw-palette^="peacock-"] body.awraad-modern-ui #awraadSideDrawer .drawer-pt-sticky-bar {
+    background-image:
+      radial-gradient(circle at 92% 10%, rgba(140, 224, 245, 0.22) 0%, transparent 48%),
+      linear-gradient(128deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(0, 0, 0, 0.12) 100%),
+      var(--aw-modal-header-bg, linear-gradient(135deg, #032028 0%, #064758 55%, #0E7B73 100%)) !important;
+    border-color: rgba(140, 224, 245, 0.54) !important;
+  }
+
+  /* 3. Prayer Times Popup Hero: matching clean satin crystal finish (no clutter behind text) */
+  html.aw-luxury-theme body.awraad-modern-ui .prayer-card .pt-hero,
+  html.aw-luxury-theme body.awraad-modern-ui .prayer-card .prayer-next-card,
+  html.aw-luxury-theme body.awraad-modern-ui .prayer-card .next-prayer-banner {
+    background-image:
+      radial-gradient(circle at 92% 12%, rgba(242, 211, 132, 0.22) 0%, transparent 50%),
+      linear-gradient(128deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.03) 45%, rgba(0, 0, 0, 0.10) 100%),
+      var(--aw-modal-header-bg, linear-gradient(135deg, #3B0202, #5C0003)) !important;
+    background-size: 100% 100%, 100% 100%, cover !important;
+    background-position: center, center, center !important;
+    background-repeat: no-repeat, no-repeat, no-repeat !important;
+    border: 1.25px solid rgba(242, 211, 132, 0.62) !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
+  }
+  html[data-aw-palette^="peacock-"] body.awraad-modern-ui .prayer-card .pt-hero,
+  html[data-aw-palette^="peacock-"] body.awraad-modern-ui .prayer-card .prayer-next-card,
+  html[data-aw-palette^="peacock-"] body.awraad-modern-ui .prayer-card .next-prayer-banner {
+    background-image:
+      radial-gradient(circle at 92% 12%, rgba(140, 224, 245, 0.22) 0%, transparent 50%),
+      linear-gradient(128deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(0, 0, 0, 0.10) 100%),
+      var(--aw-modal-header-bg, linear-gradient(135deg, #032028, #064758)) !important;
+    border-color: rgba(140, 224, 245, 0.54) !important;
+  }
+}
+/* === AW_LUXURY_DRAWER_PRAYER_FIX_V1_END === */
