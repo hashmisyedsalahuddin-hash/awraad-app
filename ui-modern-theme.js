@@ -5549,13 +5549,168 @@ function getSequencePaletteIndex(now) {
 /* === AW_WORLD_PALETTES_V1_START === */
 (function () {
   'use strict';
-  if (window.__AW_WORLD_PALETTES_V1__) return;
-  window.__AW_WORLD_PALETTES_V1__ = true;
+  if (window.__AW_WORLD_PALETTES_DEDUP_V2__) return;
+  window.__AW_WORLD_PALETTES_DEDUP_V2__ = true;
 
-  var WORLD_PALETTES = [{"id":"world-hibiscus-coral","name":"Hibiscus Coral","day":["#FFF6F3","#FDE5DC","#F7C6B5"],"night":["#3B0F0A","#732018","#B33B2E"],"accent":"#FFE0B2"},{"id":"world-jaipur-saffron","name":"Jaipur Saffron","day":["#FFF9F0","#FCECD2","#F5D6A3"],"night":["#381F04","#6E3E09","#AD6514"],"accent":"#FFE59E"},{"id":"world-baltic-amber","name":"Baltic Amber","day":["#FFFBF0","#FAF0D1","#EFE0A6"],"night":["#302204","#5E4409","#966E14"],"accent":"#FCE6A4"},{"id":"world-fez-emerald","name":"Fez Emerald","day":["#F0FAF6","#D4F2E7","#A8E2CD"],"night":["#04291E","#08543E","#108765"],"accent":"#F2D384"},{"id":"world-majorelle-blue","name":"Majorelle Blue","day":["#F2F4FF","#DBE0FF","#B8C2FF"],"night":["#0C144A","#1B2B91","#3147CC"],"accent":"#CFD8FF"},{"id":"world-wisteria-fuji","name":"Japanese Wisteria","day":["#F7F5FC","#EAE4F7","#D4C8EB"],"night":["#1E1633","#3D2E66","#614B9E"],"accent":"#E6DDFC"},{"id":"world-deccan-plum","name":"Deccan Plum","day":["#FAF3F8","#F0DFEC","#DDBED7"],"night":["#290C24","#521848","#852975"],"accent":"#F5D6EE"},{"id":"world-benarasi-magenta","name":"Benarasi Magenta","day":["#FFF3F9","#FCE0EE","#F5BCDA"],"night":["#380722","#700F45","#B01C6E"],"accent":"#F2D384"}];
+  var WORLD_PALETTES = [{"id":"world-hibiscus-coral","name":"Hibiscus Coral","day":["#FFF6F3","#FDE5DC","#F7C6B5"],"night":["#3B0F0A","#732018","#B33B2E"],"accent":"#FFE0B2"},{"id":"world-jaipur-saffron","name":"Jaipur Saffron","day":["#FFF9F0","#FCECD2","#F5D6A3"],"night":["#381F04","#6E3E09","#AD6514"],"accent":"#FFE59E"}];
 
-  if (typeof window.__awMergeExtraPalettesV2 === 'function') {
+  if (WORLD_PALETTES.length && typeof window.__awMergeExtraPalettesV2 === 'function') {
     window.__awMergeExtraPalettesV2(WORLD_PALETTES);
+  }
+
+  function _parseColorsFromStyle(str) {
+    var out = [];
+    if (!str) return out;
+    var rm = str.match(/rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+/gi) || [];
+    for (var i = 0; i < rm.length; i++) {
+      var nums = rm[i].match(/\d+/g);
+      if (nums && nums.length >= 3) {
+        out.push([parseInt(nums[0], 10), parseInt(nums[1], 10), parseInt(nums[2], 10)]);
+      }
+    }
+    var hm = str.match(/#([0-9a-fA-F]{6})\b/g) || [];
+    for (var j = 0; j < hm.length; j++) {
+      var h = hm[j].slice(1);
+      out.push([parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]);
+    }
+    return out;
+  }
+
+  function _rgbToHsl(rgb) {
+    var r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b);
+    var h = 0, s = 0, l = (max + min) / 2;
+    if (max !== min) {
+      var d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h /= 6;
+    }
+    return [h * 360, s, l];
+  }
+
+  function _hslToRgb(hDeg, s, l) {
+    var h = (((hDeg % 360) + 360) % 360) / 360;
+    if (s === 0) { var v = Math.round(l * 255); return [v, v, v]; }
+    var q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    var p = 2 * l - q;
+    function f(t) {
+      if (t < 0) t += 1;
+      if (t > 1) t -= 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 1 / 2) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
+    }
+    return [Math.round(f(h + 1 / 3) * 255), Math.round(f(h) * 255), Math.round(f(h - 1 / 3) * 255)];
+  }
+
+  function _rgbToLab(rgb) {
+    var lin = [];
+    for (var i = 0; i < 3; i++) {
+      var v = rgb[i] / 255;
+      lin.push(v > 0.04045 ? Math.pow((v + 0.055) / 1.055, 2.4) : v / 12.92);
+    }
+    var x = (lin[0] * 0.4124564 + lin[1] * 0.3575761 + lin[2] * 0.1804375) / 0.95047;
+    var y = (lin[0] * 0.2126729 + lin[1] * 0.7151522 + lin[2] * 0.0721750) / 1.00000;
+    var z = (lin[0] * 0.0193339 + lin[1] * 0.1191920 + lin[2] * 0.9503041) / 1.08883;
+    function f(t) { return t > 0.008856 ? Math.pow(t, 1 / 3) : 7.787 * t + 16 / 116; }
+    x = f(x); y = f(y); z = f(z);
+    return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+  }
+
+  function _deltaE(c1, c2) {
+    var a = _rgbToLab(c1), b = _rgbToLab(c2);
+    return Math.sqrt(Math.pow(a[0] - b[0], 2) + Math.pow(a[1] - b[1], 2) + Math.pow(a[2] - b[2], 2));
+  }
+
+  function _sameColor(c1, c2) {
+    if (!c1 || !c2) return false;
+    var h1 = _rgbToHsl(c1), h2 = _rgbToHsl(c2);
+    // Pale pastel light-mode chips need tighter threshold so distinct soft tints stay visible
+    if (h1[2] > 0.78 && h2[2] > 0.78) {
+      var hdL = Math.min(Math.abs(h1[0] - h2[0]), 360 - Math.abs(h1[0] - h2[0]));
+      return _deltaE(c1, c2) < 6.5 && (hdL < 14 || (h1[1] < 0.15 && h2[1] < 0.15));
+    }
+    if (_deltaE(c1, c2) < 16.5) return true;
+    if (h1[1] < 0.16 && h2[1] < 0.16) return Math.abs(h1[2] - h2[2]) < 0.22;
+    if (h1[1] >= 0.16 && h2[1] >= 0.16) {
+      var hd = Math.min(Math.abs(h1[0] - h2[0]), 360 - Math.abs(h1[0] - h2[0]));
+      if (hd < 18 && Math.abs(h1[1] - h2[1]) < 0.30 && Math.abs(h1[2] - h2[2]) < 0.20) return true;
+      var n1 = _hslToRgb(h1[0], h1[1], 0.42);
+      var n2 = _hslToRgb(h2[0], h2[1], 0.42);
+      if (_deltaE(n1, n2) < 17) return true;
+    }
+    return false;
+  }
+
+  function dedupSettingsChips() {
+    var picker = document.getElementById('awPalettePickerRow');
+    if (!picker) return;
+    var chips = picker.querySelectorAll('.aw-palette-chip');
+    if (!chips.length) return;
+
+    var kept = [];
+    var seenNames = Object.create(null);
+
+    for (var i = 0; i < chips.length; i++) {
+      var ch = chips[i];
+      ch.style.display = '';
+      ch.removeAttribute('data-aw-dedup');
+
+      var nm = (ch.getAttribute('title') || '').trim().toLowerCase();
+      var rawStyle = (ch.style.background || '') + ' ' + (ch.style.backgroundImage || '');
+      var cols = _parseColorsFromStyle(rawStyle);
+      if (!cols.length && window.getComputedStyle) {
+        var cs = window.getComputedStyle(ch);
+        cols = _parseColorsFromStyle((cs.backgroundImage || '') + ' ' + (cs.backgroundColor || ''));
+      }
+      var sig = cols.length >= 2 ? cols[1] : (cols[0] || null);
+      var isAct = ch.classList.contains('active');
+
+      var dupIdx = -1;
+      if (nm && seenNames[nm] !== undefined) {
+        dupIdx = seenNames[nm];
+      } else if (sig) {
+        for (var k = 0; k < kept.length; k++) {
+          if (kept[k].sig && _sameColor(sig, kept[k].sig)) {
+            dupIdx = k;
+            break;
+          }
+        }
+      }
+
+      if (dupIdx !== -1) {
+        if (isAct && !kept[dupIdx].el.classList.contains('active')) {
+          kept[dupIdx].el.style.display = 'none';
+          kept[dupIdx].el.setAttribute('data-aw-dedup', '1');
+          kept[dupIdx] = { el: ch, sig: sig, nm: nm };
+        } else {
+          ch.style.display = 'none';
+          ch.setAttribute('data-aw-dedup', '1');
+        }
+      } else {
+        if (nm) seenNames[nm] = kept.length;
+        kept.push({ el: ch, sig: sig, nm: nm });
+      }
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#openSettingsBtn, [data-trigger="openSettingsBtn"], #awTbSettingsBtn, #darkModeToggle, #awModeLightBtn, #awModeDarkBtn')) {
+      setTimeout(dedupSettingsChips, 60);
+      setTimeout(dedupSettingsChips, 220);
+    }
+  }, true);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(dedupSettingsChips, 160); });
+  } else {
+    setTimeout(dedupSettingsChips, 160);
   }
 })();
 /* === AW_WORLD_PALETTES_V1_END === */
