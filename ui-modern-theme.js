@@ -5675,12 +5675,12 @@ function getSequencePaletteIndex(now) {
 /* === AW_NAV_CARD_ART_JS_V1_START === */
 (function () {
   'use strict';
-  if (window.__AW_PLAQUE_NAV_CARDS_V2__) return;
-  window.__AW_PLAQUE_NAV_CARDS_V2__ = true;
+  if (window.__AW_MANDALA_CENTER_PLAQUES_V3__) return;
+  window.__AW_MANDALA_CENTER_PLAQUES_V3__ = true;
 
-  var ART = {"arched-dome":"./assets/nav-cards/arched-dome.webp","courtyard":"./assets/nav-cards/courtyard.webp","crescent-moon":"./assets/nav-cards/crescent-moon.webp","dalail-main":"./assets/nav-cards/dalail-main.webp","durood-heart":"./assets/nav-cards/durood-heart.webp","emerald-dome":"./assets/nav-cards/emerald-dome.webp","emerald-drape":"./assets/nav-cards/emerald-drape.webp","glowing-heart":"./assets/nav-cards/glowing-heart.webp","gold-frame":"./assets/nav-cards/gold-frame.webp","kaaba-relief":"./assets/nav-cards/kaaba-relief.webp","lamp-dome":"./assets/nav-cards/lamp-dome.webp","lantern-path":"./assets/nav-cards/lantern-path.webp","madinah-palms":"./assets/nav-cards/madinah-palms.webp","marble-mosque":"./assets/nav-cards/marble-mosque.webp","mustafa-dome":"./assets/nav-cards/mustafa-dome.webp","ornate-dome":"./assets/nav-cards/ornate-dome.webp","palm-dome":"./assets/nav-cards/palm-dome.webp","ribbon-madinah":"./assets/nav-cards/ribbon-madinah.webp","sunset-dome":"./assets/nav-cards/sunset-dome.webp"};
-  var FALLBACK_POOL = ["emerald-dome","arched-dome","sunset-dome","madinah-palms","ornate-dome","courtyard","palm-dome","gold-frame","marble-mosque","ribbon-madinah","lantern-path","lamp-dome","durood-heart","mustafa-dome","kaaba-relief","glowing-heart","crescent-moon","emerald-drape"];
+  var MANDALA_PHOTO_URL = "./assets/nav-cards/mandala-frame.webp";
 
+  // NOTE: .daily-malfooz-container intentionally EXCLUDED so Malfoozat stays 100% original!
   var CARD_SELECTOR = [
     '.nav-card',
     '.sub-nav-card',
@@ -5690,248 +5690,290 @@ function getSequencePaletteIndex(now) {
     '.menu-card',
     '.category-card',
     '.quick-nav-card',
-    '.continue-reading-card',
-    '.daily-malfooz-container'
+    '.continue-reading-card'
   ].join(', ');
 
   function norm(s) {
     return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
   }
 
-  function hashIdx(str, len) {
-    if (!len) return 0;
-    var h = 2166136261;
-    for (var i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = (h * 16777619) >>> 0;
+  function isMalfoozElement(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.classList && el.classList.contains('daily-malfooz-container')) return true;
+    if (el.closest('.daily-malfooz-container, [id*="malfooz" i], [id*="malfuz" i], [class*="malfooz" i], [class*="malfuz" i]')) {
+      return true;
     }
-    return h % len;
+    var meta = norm([
+      el.id || '',
+      el.className || '',
+      el.getAttribute('onclick') || '',
+      el.getAttribute('data-target') || '',
+      el.getAttribute('data-screen') || '',
+      el.getAttribute('data-section') || ''
+    ].join(' '));
+    if (/(?:malfooz|malfuz|ملفوظ)/i.test(meta)) return true;
+    return false;
   }
 
-  function pickArt(slot, sig) {
-    if (slot && ART[slot]) return ART[slot];
-    if (FALLBACK_POOL.length) {
-      return ART[FALLBACK_POOL[hashIdx(sig || slot || 'awraad', FALLBACK_POOL.length)]];
+  // Actively strip any previously applied plaque elements/classes from Malfoozat
+  function restoreMalfoozatCleanly() {
+    var malNodes = document.querySelectorAll('.daily-malfooz-container, [id*="malfooz" i], [id*="malfuz" i], [class*="malfooz" i], [class*="malfuz" i]');
+    for (var i = 0; i < malNodes.length; i++) {
+      var m = malNodes[i];
+      m.classList.remove('aw-art-card', 'aw-art-wide', 'aw-art-compact', 'aw-art-medallion-card', 'aw-plaque-grid');
+      var extras = m.querySelectorAll(':scope > .aw-plaque-tab, :scope > .aw-plaque-num, :scope > .aw-plaque-medallion-wrap, :scope > .aw-plaque-mandala-panel, :scope > .aw-art-layer');
+      for (var j = 0; j < extras.length; j++) extras[j].remove();
+      if (m.parentElement && m.classList.contains('daily-malfooz-container')) {
+        m.parentElement.classList.remove('aw-plaque-grid');
+      }
     }
-    return '';
   }
 
-  function matchHizbMedallion(sig) {
+  // Extract clean primary visible title of ANY section/subsection card (excluding our injected elements & icons)
+  function extractVisibleTitle(card) {
+    var titleEl = card.querySelector('.nav-card-title, .sub-nav-title, .bashair-title, .card-title, .title, h2, h3, h4, strong');
+    var raw = '';
+    if (titleEl && !titleEl.closest('.aw-plaque-tab, .aw-plaque-num, .aw-plaque-mandala-panel')) {
+      raw = titleEl.textContent || '';
+    }
+    if (!raw.trim()) {
+      var clone = card.cloneNode(true);
+      var kill = clone.querySelectorAll('.aw-plaque-tab, .aw-plaque-num, .aw-plaque-mandala-panel, .aw-plaque-medallion-wrap, .aw-art-layer, svg, .nav-card-icon, .card-icon, .nav-arrow, .arrow, .badge, small, .subtitle, .nav-card-sub, .nav-card-desc, p');
+      for (var i = 0; i < kill.length; i++) kill[i].remove();
+      raw = clone.textContent || '';
+    }
+    // Strip leading emojis, arrows, bullets & numbering
+    raw = raw
+      .replace(/[\u2600-\u27BF\uD83C-\uDBFF\uDC00-\uDFFF]+/g, ' ')
+      .replace(/^\s*(?:\d+[\.)\-:]\s*|[•✦◆❀→←›»]+\s*)+/, '')
+      .replace(/\s*[→←›»]+\s*$/, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (!raw) return 'أوراد';
+    if (raw.length > 34) {
+      var words = raw.split(' ');
+      raw = words.slice(0, 3).join(' ');
+      if (raw.length > 32) raw = raw.slice(0, 30) + '…';
+    }
+    return raw;
+  }
+
+  function isRtlText(str) {
+    return /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(str || '');
+  }
+
+  function matchHizbArabic(sig) {
     if (/(?:hizb[-_\s]*1\b|hizb[-_\s]*awal|awwal|monday|\bpeer\b|الحزب\s*الأول|پیر|پہلا\s*حزب)/i.test(sig)) {
-      return { arabic: 'الحِزبُ<br>الأوَّل', tab: 'Monday • Peer', num: '1' };
+      return { center: 'الحِزبُ\nالأوَّل', tab: 'Monday • Peer', num: '1', rtl: true };
     }
     if (/(?:hizb[-_\s]*2\b|hizb[-_\s]*[st]hani|tuesday|mangal|الحزب\s*الثاني|منگل|دوسرا\s*حزب)/i.test(sig)) {
-      return { arabic: 'الحِزبُ<br>الثَّاني', tab: 'Tuesday • Mangal', num: '2' };
+      return { center: 'الحِزبُ\nالثَّاني', tab: 'Tuesday • Mangal', num: '2', rtl: true };
     }
     if (/(?:hizb[-_\s]*3\b|hizb[-_\s]*[st]halis|wednesday|budh|الحزب\s*الثالث|بدھ|تیسرا\s*حزب)/i.test(sig)) {
-      return { arabic: 'الحِزبُ<br>الثَّالِث', tab: 'Wednesday • Budh', num: '3' };
+      return { center: 'الحِزبُ\nالثَّالِث', tab: 'Wednesday • Budh', num: '3', rtl: true };
     }
     if (/(?:hizb[-_\s]*4\b|hizb[-_\s]*rab[ei]|thursday|jumeraat|jumerat|الحزب\s*الرابع|جمعرات|چوتھا\s*حزب)/i.test(sig)) {
-      return { arabic: 'الحِزبُ<br>الرَّابِع', tab: 'Thursday • Jumeraat', num: '4' };
+      return { center: 'الحِزبُ\nالرَّابِع', tab: 'Thursday • Jumeraat', num: '4', rtl: true };
     }
     if (/(?:hizb[-_\s]*5\b|hizb[-_\s]*khamis|friday|\bjuma\b|jumma|الحزب\s*الخامس|جمعہ|پانچواں\s*حزب)/i.test(sig)) {
-      return { arabic: 'الحِزبُ<br>الخَامِس', tab: 'Friday • Juma', num: '5' };
+      return { center: 'الحِزبُ\nالخَامِس', tab: 'Friday • Juma', num: '5', rtl: true };
     }
     if (/(?:hizb[-_\s]*6\b|hizb[-_\s]*sadis|saturday|hafta|الحزب\s*السادس|ہفتہ|چھٹا\s*حزب)/i.test(sig)) {
-      return { arabic: 'الحِزبُ<br>السَّادِس', tab: 'Saturday • Hafta', num: '6' };
+      return { center: 'الحِزبُ\nالسَّادِس', tab: 'Saturday • Hafta', num: '6', rtl: true };
     }
     if (/(?:hizb[-_\s]*7\b|hizb[-_\s]*sab[ei]|sunday|itwaar|itwar|الحزب\s*السابع|اتوار|ساتواں\s*حزب)/i.test(sig)) {
-      return { arabic: 'الحِزبُ<br>السَّابِع', tab: 'Sunday • Itwaar', num: '7' };
+      return { center: 'الحِزبُ\nالسَّابِع', tab: 'Sunday • Itwaar', num: '7', rtl: true };
     }
     if (/(?:khatm|khatam|completion\s*dua|دعاء\s*الختم|دعائے\s*ختم)/i.test(sig)) {
-      return { arabic: 'دُعَاءُ<br>الخَتم', tab: 'Dua-e-Khatm', num: '✦' };
+      return { center: 'دُعَاءُ\nالخَتم', tab: 'Dua-e-Khatm', num: '✦', rtl: true };
     }
     if (/(?:muqaddim|muqadam|niyyat|niyat|ibtid|intro|مقدمہ|المقدمة)/i.test(sig) && /(?:dalail|khairat|hizb|durood|salawat)/i.test(sig)) {
-      return { arabic: 'المُقَدِّمَة', tab: 'Muqaddimah', num: '✦' };
+      return { center: 'المُقَدِّمَة', tab: 'Muqaddimah', num: '✦', rtl: true };
     }
     return null;
   }
 
-  function resolvePlaqueSpec(el) {
-    var parentScreen = el.closest('[id]');
-    var parentId = parentScreen ? parentScreen.id : '';
-    var sig = norm([
-      el.id || '',
-      el.getAttribute('onclick') || '',
-      el.getAttribute('data-target') || '',
-      el.getAttribute('data-screen') || '',
-      el.getAttribute('data-section') || '',
-      parentId,
-      el.textContent || ''
-    ].join(' '));
-
-    var hizb = matchHizbMedallion(sig);
-    if (hizb) {
-      return { type: 'calligraphy', arabic: hizb.arabic, tab: hizb.tab, fixedNum: hizb.num };
-    }
-    if (/(?:dalail|dala.?il|دلائل)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('dalail-main', sig), tab: 'دَلَائِلُ الخَيرَات' };
-    }
-    if (/(?:asma[-_\s]*ul[-_\s]*husna|99\s*names|اسماء\s*الحسنی)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('kaaba-relief', sig), tab: 'أَسْمَاءُ اللهِ الحُسْنَى' };
-    }
-    if (/(?:asma[-_\s]*un[-_\s]*nabi|names\s*of\s*(?:the\s*)?prophet|اسماء\s*النبی)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('mustafa-dome', sig), tab: 'أَسْمَاءُ النَّبِي ﷺ' };
-    }
-    if (el.classList.contains('daily-malfooz-container') || /(?:malfooz|malfuz|ملفوظ)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('lantern-path', sig), tab: 'Daily Malfooz', fixedNum: '✦' };
-    }
-    if (el.classList.contains('continue-reading-card') || /(?:continue\s*reading|bookmark|favorite|پسندیدہ)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('courtyard', sig), tab: 'Continue Reading', fixedNum: '✦' };
-    }
-    if (/(?:shajara|shajra|شجرہ|silsila|سلسلہ)/i.test(sig)) {
-      var shSlot = /(?:qadriya|qadir|قادری)/i.test(sig) ? 'emerald-dome' :
-                   /(?:chishti|چشتی)/i.test(sig) ? 'madinah-palms' :
-                   /(?:naqshband|sohraward|نقشبند)/i.test(sig) ? 'arched-dome' : 'glowing-heart';
-      return { type: 'photo', img: pickArt(shSlot, sig), tab: 'شجرہ شریف' };
-    }
-    if (/(?:bashair|بشائر)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('durood-heart', sig), tab: 'بشائر الخيرات' };
-    }
-    if (/(?:qaseeda|qasida|burda|ghausia|قصیدہ)/i.test(sig)) {
-      var qSlot = /(?:ghaus|غوث)/i.test(sig) ? 'palm-dome' : 'gold-frame';
-      return { type: 'photo', img: pickArt(qSlot, sig), tab: 'قصیدہ شریف' };
-    }
-    if (/(?:durood|darood|salawat|درود|صلوات|naat|نعت|salam|سلام)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('durood-heart', sig), tab: 'درود و سلام' };
-    }
-    if (/(?:fajr|subah|morning|ishraaq|ishraq|chasht|فجر|صبح)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('arched-dome', sig), tab: 'اورادِ صبح' };
-    }
-    if (/(?:maghrib|shaam|evening|asr|مغرب|شام)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('sunset-dome', sig), tab: 'اورادِ شام' };
-    }
-    if (/(?:isha|night|tahajjud|raat|عشاء|رات|تہجد)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('lantern-path', sig), tab: 'اورادِ شب' };
-    }
-    if (/(?:awraad|aurad|wazaif|wazifa|اوراد|وظائف)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('emerald-dome', sig), tab: 'اوراد و وظائف' };
-    }
-    if (/(?:prayer|namaz|salah|qibla|نماز|قبلہ)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('kaaba-relief', sig), tab: 'اوقاتِ نماز' };
-    }
-    if (/(?:calendar|urs|hijri|ramzan|ramadan|عرس|کیلنڈر)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('crescent-moon', sig), tab: 'تقویم و اعراس' };
-    }
-    if (/(?:tasbeeh|tasbih|zikr|dhikr|counter|تسبیح|ذکر)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('emerald-drape', sig), tab: 'تسبیح و ذکر' };
-    }
-    if (/(?:majlis|live|meet|مجلس)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('ribbon-madinah', sig), tab: 'محفل و مجلس' };
-    }
-    if (/(?:surah|quran|manzil|ayat|yaseen|kahf|mulk|rahman|waqiah|سورہ|قرآن|منزل)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('marble-mosque', sig), tab: 'قرآن و سورہ' };
-    }
-    if (/(?:dua|duaa|munajat|istighfar|tauba|دعا|مناجات|استغفار)/i.test(sig)) {
-      return { type: 'photo', img: pickArt('ornate-dome', sig), tab: 'دعا و مناجات' };
-    }
-
-    return { type: 'photo', img: pickArt('', sig), tab: '✦' };
+  function resolveTabLabel(sig, isContinue) {
+    if (isContinue) return 'Continue Reading';
+    if (/(?:dalail|dala.?il|دلائل)/i.test(sig)) return 'دَلَائِلُ الخَيرَات';
+    if (/(?:asma[-_\s]*ul[-_\s]*husna|99\s*names|اسماء\s*الحسنی)/i.test(sig)) return 'أَسْمَاءُ اللهِ الحُسْنَى';
+    if (/(?:asma[-_\s]*un[-_\s]*nabi|names\s*of\s*(?:the\s*)?prophet|اسماء\s*النبی)/i.test(sig)) return 'أَسْمَاءُ النَّبِي ﷺ';
+    if (/(?:shajara|shajra|شجرہ|silsila|سلسلہ)/i.test(sig)) return 'شجرہ شریف';
+    if (/(?:bashair|بشائر)/i.test(sig)) return 'بشائر الخيرات';
+    if (/(?:qaseeda|qasida|burda|ghausia|قصیدہ)/i.test(sig)) return 'قصیدہ شریف';
+    if (/(?:durood|darood|salawat|درود|صلوات|naat|نعت|salam|سلام)/i.test(sig)) return 'درود و سلام';
+    if (/(?:fajr|subah|morning|ishraaq|ishraq|chasht|فجر|صبح)/i.test(sig)) return 'اورادِ صبح';
+    if (/(?:maghrib|shaam|evening|asr|مغرب|شام)/i.test(sig)) return 'اورادِ شام';
+    if (/(?:isha|night|tahajjud|raat|عشاء|رات|تہجد)/i.test(sig)) return 'اورادِ شب';
+    if (/(?:awraad|aurad|wazaif|wazifa|اوراد|وظائف)/i.test(sig)) return 'اوراد و وظائف';
+    if (/(?:prayer|namaz|salah|qibla|نماز|قبلہ)/i.test(sig)) return 'اوقاتِ نماز';
+    if (/(?:calendar|urs|hijri|ramzan|ramadan|عرس|کیلنڈر)/i.test(sig)) return 'تقویم و اعراس';
+    if (/(?:tasbeeh|tasbih|zikr|dhikr|counter|تسبیح|ذکر)/i.test(sig)) return 'تسبیح و ذکر';
+    if (/(?:majlis|live|meet|مجلس)/i.test(sig)) return 'محفل و مجلس';
+    if (/(?:surah|quran|manzil|ayat|yaseen|kahf|mulk|rahman|waqiah|سورہ|قرآن|منزل)/i.test(sig)) return 'قرآن و سورہ';
+    if (/(?:dua|duaa|munajat|istighfar|tauba|دعا|مناجات|استغفار)/i.test(sig)) return 'دعا و مناجات';
+    return '✦';
   }
 
-  function decoratePlaque(card, seqNum) {
+  function setCenterText(txtEl, label, forceRtl) {
+    var clean = String(label || '').trim();
+    var rtl = forceRtl || isRtlText(clean);
+    var plainLen = clean.replace(/\n/g, ' ').length;
+
+    txtEl.className = 'aw-plaque-center-txt';
+    if (rtl) txtEl.classList.add('aw-txt-rtl');
+    if (plainLen > 20) txtEl.classList.add('aw-txt-sm');
+    else if (plainLen > 12) txtEl.classList.add('aw-txt-md');
+
+    txtEl.textContent = '';
+    var lines = clean.split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      if (i > 0) txtEl.appendChild(document.createElement('br'));
+      txtEl.appendChild(document.createTextNode(lines[i]));
+    }
+  }
+
+  function decorateCard(card, seqNum) {
     if (!card || card.nodeType !== 1) return;
     if (card.closest('#awraadSideDrawer, #settingsModal, .settings-modal')) return;
+    if (isMalfoozElement(card)) return;
 
-    // Remove any legacy V1 soft-fade layer cleanly
-    var oldLayer = card.querySelector(':scope > .aw-art-layer');
-    if (oldLayer) oldLayer.remove();
+    // Clean up any legacy V1/V2 medallion wrappers
+    var oldWraps = card.querySelectorAll(':scope > .aw-art-layer, :scope > .aw-plaque-medallion-wrap');
+    for (var o = 0; o < oldWraps.length; o++) oldWraps[o].remove();
     card.classList.remove('aw-art-wide', 'aw-art-compact', 'aw-art-medallion-card');
 
-    // Mark direct parent grid so multi-column nav grids stack cleanly like full-width plaques
+    // Stack grid containers (except any container directly holding Malfoozat)
     var parent = card.parentElement;
     if (parent && !/^(BODY|HTML|MAIN)$/i.test(parent.tagName)) {
       if (parent.classList && /(?:grid|nav|cards|list|menu|container|section)/i.test(parent.className)) {
-        parent.classList.add('aw-plaque-grid');
+        if (!parent.querySelector(':scope > .daily-malfooz-container')) {
+          parent.classList.add('aw-plaque-grid');
+        }
       }
     }
 
-    var spec = resolvePlaqueSpec(card);
+    var parentScreen = card.closest('[id]');
+    var parentId = parentScreen ? parentScreen.id : '';
+    var visibleTitle = extractVisibleTitle(card);
+    var isContinue = card.classList.contains('continue-reading-card');
+
+    var sig = norm([
+      card.id || '',
+      card.getAttribute('onclick') || '',
+      card.getAttribute('data-target') || '',
+      card.getAttribute('data-screen') || '',
+      card.getAttribute('data-section') || '',
+      parentId,
+      visibleTitle
+    ].join(' '));
+
+    var hizb = matchHizbArabic(sig);
+    var centerLabel = hizb ? hizb.center : visibleTitle;
+    var tabLabel = hizb ? hizb.tab : resolveTabLabel(sig, isContinue);
+    var numVal = (hizb && hizb.num) ? hizb.num : (isContinue ? '✦' : String(seqNum));
+
     card.classList.add('aw-art-card');
 
-    // Update or create Left Gold Diamond Number Badge
+    // 1. Left Gold Diamond Number Badge
     var numEl = card.querySelector(':scope > .aw-plaque-num');
-    var numVal = spec.fixedNum || String(seqNum);
     if (!numEl) {
       numEl = document.createElement('div');
       numEl.className = 'aw-plaque-num';
       numEl.setAttribute('aria-hidden', 'true');
-      var span = document.createElement('span');
-      span.className = 'aw-plaque-num-val';
-      span.textContent = numVal;
-      numEl.appendChild(span);
+      var sp = document.createElement('span');
+      sp.className = 'aw-plaque-num-val';
+      sp.textContent = numVal;
+      numEl.appendChild(sp);
       card.insertBefore(numEl, card.firstChild);
     } else {
-      var sp = numEl.querySelector('.aw-plaque-num-val');
-      if (sp) sp.textContent = numVal;
+      var spExist = numEl.querySelector('.aw-plaque-num-val');
+      if (spExist) spExist.textContent = numVal;
     }
 
-    // Create Top-Center Arched Gold Tab
-    if (!card.querySelector(':scope > .aw-plaque-tab')) {
-      var tabEl = document.createElement('div');
+    // 2. Top-Center Arched Gold Tab
+    var tabEl = card.querySelector(':scope > .aw-plaque-tab');
+    if (!tabEl) {
+      tabEl = document.createElement('div');
       tabEl.className = 'aw-plaque-tab';
       tabEl.setAttribute('aria-hidden', 'true');
-      tabEl.textContent = spec.tab || '✦';
       card.insertBefore(tabEl, card.firstChild);
     }
+    tabEl.textContent = tabLabel;
 
-    // Create Right Circular Gold-Rimmed Medallion (Artwork or Arabic Calligraphy)
-    if (!card.querySelector(':scope > .aw-plaque-medallion-wrap')) {
-      var wrap = document.createElement('div');
-      wrap.className = 'aw-plaque-medallion-wrap';
-      wrap.setAttribute('aria-hidden', 'true');
+    // 3. Right Emerald-Gold Mandala Panel + Center Section/Subsection Name Circle
+    var panel = card.querySelector(':scope > .aw-plaque-mandala-panel');
+    var txtEl;
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.className = 'aw-plaque-mandala-panel';
+      panel.setAttribute('aria-hidden', 'true');
 
-      var med = document.createElement('div');
-      med.className = 'aw-plaque-medallion' + (spec.type === 'calligraphy' ? ' aw-is-calligraphy' : '');
-
-      if (spec.type === 'calligraphy' && spec.arabic) {
-        var txt = document.createElement('span');
-        txt.className = 'aw-plaque-medallion-txt';
-        txt.innerHTML = spec.arabic;
-        med.appendChild(txt);
-      } else if (spec.img) {
-        med.style.backgroundImage = 'url("' + spec.img + '")';
+      var bg = document.createElement('div');
+      bg.className = 'aw-plaque-mandala-bg';
+      if (MANDALA_PHOTO_URL) {
+        bg.classList.add('aw-has-photo');
+        bg.style.backgroundImage = 'url("' + MANDALA_PHOTO_URL + '")';
       }
 
-      wrap.appendChild(med);
-      card.appendChild(wrap);
+      var circle = document.createElement('div');
+      circle.className = 'aw-plaque-center-circle';
+
+      txtEl = document.createElement('span');
+      txtEl.className = 'aw-plaque-center-txt';
+      circle.appendChild(txtEl);
+
+      panel.appendChild(bg);
+      panel.appendChild(circle);
+      card.appendChild(panel);
+    } else {
+      txtEl = panel.querySelector('.aw-plaque-center-txt');
+    }
+
+    if (txtEl) {
+      setCenterText(txtEl, centerLabel, Boolean(hizb && hizb.rtl));
     }
   }
 
   var scanTimer = null;
   function scanAllPlaques() {
+    restoreMalfoozatCleanly();
+
     var nodes = document.querySelectorAll(CARD_SELECTOR);
     var counterByParent = new Map();
 
     for (var i = 0; i < nodes.length; i++) {
       var card = nodes[i];
       if (card.closest('#awraadSideDrawer, #settingsModal, .settings-modal')) continue;
-      var isBanner = card.classList.contains('daily-malfooz-container') || card.classList.contains('continue-reading-card');
+      if (isMalfoozElement(card)) continue;
+
+      var isContinue = card.classList.contains('continue-reading-card');
       var key = card.parentElement || document.body;
       var count = counterByParent.get(key) || 0;
-      if (!isBanner) {
+      if (!isContinue) {
         count += 1;
         counterByParent.set(key, count);
       }
-      decoratePlaque(card, count || 1);
+      decorateCard(card, count || 1);
     }
   }
 
   function scheduleScan(delay) {
     if (scanTimer) clearTimeout(scanTimer);
-    scanTimer = setTimeout(scanAllPlaques, typeof delay === 'number' ? delay : 80);
+    scanTimer = setTimeout(scanAllPlaques, typeof delay === 'number' ? delay : 90);
   }
 
   function boot() {
     scanAllPlaques();
-    setTimeout(scanAllPlaques, 280);
-    setTimeout(scanAllPlaques, 900);
+    setTimeout(scanAllPlaques, 300);
+    setTimeout(scanAllPlaques, 950);
 
     if (typeof MutationObserver === 'function' && document.body) {
       var mo = new MutationObserver(function (muts) {
         for (var i = 0; i < muts.length; i++) {
           if (muts[i].addedNodes && muts[i].addedNodes.length) {
-            scheduleScan(90);
+            scheduleScan(100);
             return;
           }
         }
@@ -5939,7 +5981,10 @@ function getSequencePaletteIndex(now) {
       mo.observe(document.body, { childList: true, subtree: true });
     }
 
-    document.addEventListener('click', function () { scheduleScan(110); }, true);
+    document.addEventListener('click', function () {
+      scheduleScan(120);
+      setTimeout(scanAllPlaques, 420);
+    }, true);
   }
 
   if (document.readyState === 'loading') {

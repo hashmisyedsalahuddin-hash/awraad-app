@@ -5767,12 +5767,11 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
 /* === AW_NAV_CARD_ART_V1_START === */
 @media screen {
   /* =========================================================================
-     AWRAAD ROYAL ISLAMIC MANUSCRIPT PLAQUE NAV CARDS V2
-     (Left Gold Diamond Number + Top Arched Tab + Right Circular Gold Medallion)
-     (100% Theme-Adaptive Day/Night, Zero Inline HTML, Zero Preflight Issues)
+     AWRAAD ROYAL PLAQUE + EMERALD-GOLD MANDALA CENTER-NAME NAV CARDS V3
+     (Malfoozat 100% untouched/restored | Light+Dark+RTL safe | Preflight safe)
      ========================================================================= */
 
-  /* Stack decorated nav-card containers into clean full-width horizontal plaques */
+  /* Stack decorated nav-card containers into full-width plaques */
   .aw-plaque-grid {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 13px !important;
@@ -5784,13 +5783,13 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
     box-sizing: border-box !important;
   }
 
-  /* Main Ornate Gold-Framed Plaque Surface */
+  /* Main Ornate Gold-Framed Plaque Surface (NEVER applied to Malfoozat) */
   .aw-art-card {
     position: relative !important;
-    overflow: visible !important;
+    overflow: hidden !important;
     isolation: isolate;
-    min-height: 92px !important;
-    padding: 23px 94px 14px 52px !important;
+    min-height: 102px !important;
+    padding: 24px 124px 14px 50px !important;
     border-radius: 16px !important;
     text-align: center !important;
     display: flex !important;
@@ -5805,35 +5804,33 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
     transform: scale(0.986);
   }
 
-  /* Dark Mode Royal Emerald/Theme-Synced Double Gold Border & Inner Frame */
+  /* Dark Mode Royal Double Gold Border */
   html.dark-mode .aw-art-card {
     background-image:
-      radial-gradient(ellipse at 50% 0%, rgba(242, 211, 132, 0.13) 0%, transparent 62%),
-      radial-gradient(ellipse at 92% 50%, rgba(242, 211, 132, 0.14) 0%, transparent 45%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.20) 100%),
+      radial-gradient(ellipse at 50% 0%, rgba(242, 211, 132, 0.12) 0%, transparent 60%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.22) 100%),
       var(--aw-surface-card) !important;
-    border: 1.5px solid rgba(226, 190, 98, 0.80) !important;
+    border: 1.5px solid rgba(226, 190, 98, 0.82) !important;
     box-shadow:
       0 8px 20px -6px rgba(0, 0, 0, 0.48),
       inset 0 0 0 3px rgba(0, 0, 0, 0.22),
-      inset 0 0 0 4.2px rgba(226, 190, 98, 0.36) !important;
+      inset 0 0 0 4.2px rgba(226, 190, 98, 0.34) !important;
   }
 
   /* Light Mode Illuminated Parchment Double Gold Border */
   html:not(.dark-mode) .aw-art-card {
     background-image:
-      radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 62%),
-      radial-gradient(ellipse at 92% 50%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(196, 158, 72, 0.08) 100%) !important;
-    border: 1.5px solid rgba(182, 138, 44, 0.76) !important;
+      radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 60%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(196, 158, 72, 0.08) 100%) !important;
+    border: 1.5px solid rgba(182, 138, 44, 0.78) !important;
     box-shadow:
       0 6px 16px -6px rgba(32, 24, 10, 0.18),
       inset 0 0 0 3px rgba(255, 252, 242, 0.65),
       inset 0 0 0 4.2px rgba(182, 138, 44, 0.32) !important;
   }
 
-  /* Keep card text/children cleanly centered above decorative layers */
-  .aw-art-card > :not(.aw-plaque-tab):not(.aw-plaque-num):not(.aw-plaque-medallion-wrap) {
+  /* Card text & children stay cleanly centered above decorative layers */
+  .aw-art-card > :not(.aw-plaque-tab):not(.aw-plaque-num):not(.aw-plaque-mandala-panel) {
     position: relative;
     z-index: 2;
     max-width: 100%;
@@ -5850,22 +5847,22 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   /* === 1. TOP-CENTER ARCHED GOLD TAB === */
   .aw-plaque-tab {
     position: absolute;
-    top: -1px;
-    left: 50%;
+    top: 0;
+    left: calc(50% - 34px);
     transform: translateX(-50%);
     z-index: 3;
     pointer-events: none;
-    max-width: calc(100% - 146px);
-    padding: 2px 13px 3px 13px;
-    border-radius: 0 0 11px 11px;
-    font-size: 9.5px;
+    max-width: calc(100% - 178px);
+    padding: 2px 12px 3px 12px;
+    border-radius: 0 0 10px 10px;
+    font-size: 9.2px;
     font-weight: 700;
-    letter-spacing: 0.35px;
+    letter-spacing: 0.3px;
     line-height: 1.25;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    border: 1.2px solid rgba(226, 190, 98, 0.78);
+    border: 1.15px solid rgba(226, 190, 98, 0.78);
     border-top: none;
   }
 
@@ -5885,7 +5882,7 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   /* === 2. LEFT GOLD DIAMOND NUMBER BADGE === */
   .aw-plaque-num {
     position: absolute;
-    left: 13px;
+    left: 12px;
     top: 50%;
     transform: translateY(-50%) rotate(45deg);
     z-index: 3;
@@ -5933,90 +5930,177 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
     color: #6B4B10;
   }
 
-  /* === 3. RIGHT CIRCULAR GOLD-RIMMED ARTWORK / CALLIGRAPHY MEDALLION === */
-  .aw-plaque-medallion-wrap {
+  /* === 3. RIGHT EMERALD-GOLD MANDALA PANEL WITH CENTER SECTION/SUBSECTION NAME === */
+  .aw-plaque-mandala-panel {
     position: absolute;
-    right: 9px;
-    top: 50%;
-    transform: translateY(-50%);
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 116px;
     z-index: 3;
     pointer-events: none;
-    width: 76px;
-    height: 76px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none'%3E%3Cpath d='M26 78 C14 70 10 56 18 44 C26 52 30 66 26 78 Z' fill='%23E5C267' fill-opacity='0.34' stroke='%23F6DF98' stroke-width='0.9'/%3E%3Cpath d='M16 66 C8 56 10 42 22 36 C24 48 22 58 16 66 Z' fill='%23FFF3C4' fill-opacity='0.28' stroke='%23E5C267' stroke-width='0.8'/%3E%3Ccircle cx='18' cy='76' r='5.5' fill='%23FFF3C4' fill-opacity='0.78' stroke='%23C99738' stroke-width='1'/%3E%3Ccircle cx='18' cy='76' r='2' fill='%23C99738'/%3E%3Ccircle cx='29' cy='83' r='4' fill='%23F6DF98' fill-opacity='0.75' stroke='%23B8860B' stroke-width='0.9'/%3E%3Ccircle cx='11' cy='65' r='3.5' fill='%23F6DF98' fill-opacity='0.72'/%3E%3Ccircle cx='80' cy='18' r='4.2' fill='%23FFF3C4' fill-opacity='0.65' stroke='%23C99738' stroke-width='0.9'/%3E%3Ccircle cx='86' cy='28' r='2.8' fill='%23F6DF98' fill-opacity='0.65'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 86px 86px;
-    background-position: center;
-    background-repeat: no-repeat;
+    overflow: hidden;
   }
 
-  .aw-plaque-medallion {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #09241B;
-    background-size: cover;
+  .aw-plaque-mandala-bg {
+    position: absolute;
+    inset: 0;
+    background-color: #073826;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg transform='translate(110 110)' fill='none' stroke='%23E5C267'%3E%3Ccircle r='102' stroke-opacity='0.48' stroke-width='1.4' stroke-dasharray='3 3'/%3E%3Ccircle r='86' stroke-opacity='0.64' stroke-width='1.2'/%3E%3Cpath d='M0-98 C22-70 22-36 0-10 C-22-36 -22-70 0-98 Z' fill='%230F6B46' fill-opacity='0.68' stroke-width='1.35'/%3E%3Cpath d='M0-98 C22-70 22-36 0-10 C-22-36 -22-70 0-98 Z' transform='rotate(30)' fill='%230B5638' fill-opacity='0.62' stroke-width='1.2'/%3E%3Cpath d='M0-98 C22-70 22-36 0-10 C-22-36 -22-70 0-98 Z' transform='rotate(60)' fill='%230F6B46' fill-opacity='0.68' stroke-width='1.35'/%3E%3Cpath d='M0-98 C22-70 22-36 0-10 C-22-36 -22-70 0-98 Z' transform='rotate(90)' fill='%230B5638' fill-opacity='0.62' stroke-width='1.2'/%3E%3Cpath d='M0-98 C22-70 22-36 0-10 C-22-36 -22-70 0-98 Z' transform='rotate(120)' fill='%230F6B46' fill-opacity='0.68' stroke-width='1.35'/%3E%3Cpath d='M0-98 C22-70 22-36 0-10 C-22-36 -22-70 0-98 Z' transform='rotate(150)' fill='%230B5638' fill-opacity='0.62' stroke-width='1.2'/%3E%3Cpath d='M0-98 C22-70 22-36 0-10 C-22-36 -22-70 0-98 Z' transform='rotate(180)' fill='%230F6B46' fill-opacity='0.68' stroke-width='1.35'/%3E%3Cpath d='M0-98 C22-70 22-36 0-10 C-22-36 -22-70 0-98 Z' transform='rotate(210)' fill='%230B5638' fill-opacity='0.62' stroke-width='1.2'/%3E%3Cpath d='M0-98 C22-70 22-36 0-10 C-22-36 -22-70 0-98 Z' transform='rotate(240)' fill='%230F6B46' fill-opacity='0.68' stroke-width='1.35'/%3E%3Cpath d='M0-98 C22-70 22-36 0-10 C-22-36 -22-70 0-98 Z' transform='rotate(270)' fill='%230B5638' fill-opacity='0.62' stroke-width='1.2'/%3E%3Cpath d='M0-98 C22-70 22-36 0-10 C-22-36 -22-70 0-98 Z' transform='rotate(300)' fill='%230F6B46' fill-opacity='0.68' stroke-width='1.35'/%3E%3Cpath d='M0-98 C22-70 22-36 0-10 C-22-36 -22-70 0-98 Z' transform='rotate(330)' fill='%230B5638' fill-opacity='0.62' stroke-width='1.2'/%3E%3Ccircle r='68' stroke='%23F6DF98' stroke-opacity='0.82' stroke-width='1.8'/%3E%3Ccircle cx='0' cy='-82' r='4' fill='%23FFF0B8'/%3E%3Ccircle cx='41' cy='-71' r='3.5' fill='%23F6DF98'/%3E%3Ccircle cx='71' cy='-41' r='4' fill='%23FFF0B8'/%3E%3Ccircle cx='82' cy='0' r='4' fill='%23FFF0B8'/%3E%3Ccircle cx='71' cy='41' r='3.5' fill='%23F6DF98'/%3E%3Ccircle cx='41' cy='71' r='4' fill='%23FFF0B8'/%3E%3Ccircle cx='0' cy='82' r='4' fill='%23FFF0B8'/%3E%3Ccircle cx='-41' cy='71' r='3.5' fill='%23F6DF98'/%3E%3Ccircle cx='-71' cy='41' r='4' fill='%23FFF0B8'/%3E%3Ccircle cx='-82' cy='0' r='4' fill='%23FFF0B8'/%3E%3Ccircle cx='-71' cy='-41' r='3.5' fill='%23F6DF98'/%3E%3Ccircle cx='-41' cy='-71' r='4' fill='%23FFF0B8'/%3E%3C/g%3E%3C/svg%3E"),
+      radial-gradient(circle at 52% 50%, #0E6342 0%, #073826 65%, #031F15 100%);
+    background-size: 116px 116px, cover;
     background-position: center;
     background-repeat: no-repeat;
-    border: 2.2px solid #E5C267;
-    box-shadow:
-      0 0 0 2px rgba(72, 50, 14, 0.82),
-      0 0 0 3.8px rgba(242, 211, 132, 0.46),
-      0 4px 12px rgba(0, 0, 0, 0.50),
-      inset 0 0 8px rgba(0, 0, 0, 0.38);
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 76%, rgba(0, 0, 0, 0.48) 91%, transparent 100%);
+    mask-image: linear-gradient(to left, #000 0%, #000 76%, rgba(0, 0, 0, 0.48) 91%, transparent 100%);
     transform: translateZ(0);
   }
 
-  html:not(.dark-mode) .aw-plaque-medallion {
-    border-color: #C49634;
+  /* When the user's real attached mandala-frame.webp is present, cover the panel cleanly */
+  .aw-plaque-mandala-bg.aw-has-photo {
+    background-size: cover !important;
+    background-position: center center !important;
+  }
+
+  /* Sculpted Gold-Rimmed Center Black Circle (sits dead-center over the mandala) */
+  .aw-plaque-center-circle {
+    position: relative;
+    z-index: 2;
+    width: 68px;
+    height: 68px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 28%, #16211B 0%, #060907 72%, #020302 100%);
+    border: 2.6px solid #E5C168;
     box-shadow:
-      0 0 0 2px rgba(255, 250, 236, 0.92),
-      0 0 0 3.6px rgba(196, 150, 52, 0.50),
-      0 4px 10px rgba(32, 24, 10, 0.22);
-  }
-
-  /* Dalail-ul-Khairat Ahzaab Calligraphy Medallion (matches cards #2 & #6 style) */
-  .aw-plaque-medallion.aw-is-calligraphy {
-    background-image: radial-gradient(circle at 35% 30%, #15402E 0%, #071D14 70%, #030E0A 100%) !important;
-    padding: 4px;
-    box-sizing: border-box;
-  }
-
-  .aw-plaque-medallion-txt {
-    font-family: "Amiri", "Scheherazade New", "Traditional Arabic", "Noto Naskh Arabic", serif;
-    font-size: 13.5px;
-    font-weight: 700;
-    line-height: 1.24;
-    color: #F8E5B0;
-    direction: rtl;
+      0 0 0 2px rgba(92, 66, 18, 0.90),
+      0 0 0 4px rgba(246, 223, 152, 0.48),
+      0 4px 12px rgba(0, 0, 0, 0.65),
+      inset 0 0 8px rgba(242, 211, 132, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92), 0 0 6px rgba(242, 211, 132, 0.36);
+    padding: 5px;
+    box-sizing: border-box;
+    transform: translateZ(0);
   }
 
-  /* Subtle adjustment for compact narrow screens (<360px) */
+  .aw-plaque-center-txt {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 1.18;
+    color: #FBE9B8;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 6px rgba(242, 211, 132, 0.34);
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .aw-plaque-center-txt.aw-txt-rtl {
+    font-family: "Amiri", "Scheherazade New", "Traditional Arabic", "Noto Naskh Arabic", serif;
+    direction: rtl;
+    font-size: 13px;
+    line-height: 1.24;
+  }
+
+  .aw-plaque-center-txt.aw-txt-md {
+    font-size: 8.6px;
+    line-height: 1.14;
+  }
+
+  .aw-plaque-center-txt.aw-txt-sm {
+    font-size: 7.8px;
+    line-height: 1.12;
+  }
+
+  .aw-plaque-center-txt.aw-txt-rtl.aw-txt-md {
+    font-size: 11.4px;
+    line-height: 1.20;
+  }
+
+  .aw-plaque-center-txt.aw-txt-rtl.aw-txt-sm {
+    font-size: 10.2px;
+    line-height: 1.18;
+  }
+
+  /* === RTL (URDU / ARABIC INTERFACE) AUTOMATIC MIRROR === */
+  html[dir="rtl"] .aw-art-card,
+  body[dir="rtl"] .aw-art-card,
+  body.lang-ur .aw-art-card,
+  body.lang-ar .aw-art-card {
+    padding: 24px 50px 14px 124px !important;
+  }
+
+  html[dir="rtl"] .aw-plaque-num,
+  body[dir="rtl"] .aw-plaque-num,
+  body.lang-ur .aw-plaque-num,
+  body.lang-ar .aw-plaque-num {
+    left: auto;
+    right: 12px;
+  }
+
+  html[dir="rtl"] .aw-plaque-tab,
+  body[dir="rtl"] .aw-plaque-tab,
+  body.lang-ur .aw-plaque-tab,
+  body.lang-ar .aw-plaque-tab {
+    left: calc(50% + 34px);
+  }
+
+  html[dir="rtl"] .aw-plaque-mandala-panel,
+  body[dir="rtl"] .aw-plaque-mandala-panel,
+  body.lang-ur .aw-plaque-mandala-panel,
+  body.lang-ar .aw-plaque-mandala-panel {
+    right: auto;
+    left: 0;
+  }
+
+  html[dir="rtl"] .aw-plaque-mandala-bg,
+  body[dir="rtl"] .aw-plaque-mandala-bg,
+  body.lang-ur .aw-plaque-mandala-bg,
+  body.lang-ar .aw-plaque-mandala-bg {
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 76%, rgba(0, 0, 0, 0.48) 91%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 76%, rgba(0, 0, 0, 0.48) 91%, transparent 100%);
+  }
+
+  html[dir="rtl"] .aw-plaque-center-circle,
+  body[dir="rtl"] .aw-plaque-center-circle,
+  body.lang-ur .aw-plaque-center-circle,
+  body.lang-ar .aw-plaque-center-circle {
+    margin-left: 0;
+    margin-right: 6px;
+  }
+
+  /* Compact narrow mobile screens (<360px) */
   @media (max-width: 359px) {
     .aw-art-card {
-      padding: 22px 84px 13px 46px !important;
-      min-height: 86px !important;
+      padding: 23px 108px 13px 44px !important;
+      min-height: 94px !important;
     }
-    .aw-plaque-medallion-wrap {
-      right: 6px;
-      width: 68px;
-      height: 68px;
+    html[dir="rtl"] .aw-art-card,
+    body[dir="rtl"] .aw-art-card,
+    body.lang-ur .aw-art-card,
+    body.lang-ar .aw-art-card {
+      padding: 23px 44px 13px 108px !important;
     }
-    .aw-plaque-medallion {
-      width: 58px;
-      height: 58px;
+    .aw-plaque-mandala-panel {
+      width: 102px;
+    }
+    .aw-plaque-center-circle {
+      width: 60px;
+      height: 60px;
     }
     .aw-plaque-num {
-      left: 10px;
+      left: 9px;
       width: 24px;
       height: 24px;
     }
