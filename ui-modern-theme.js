@@ -5545,3 +5545,17 @@ function getSequencePaletteIndex(now) {
   window.addEventListener('pageshow', function () { setTimeout(bootSync, 40); });
 })();
 /* === AW_THEME_ACTIVE_HIGHLIGHT_V1_END === */
+
+/* === AW_WORLD_PALETTES_V1_START === */
+(function () {
+  'use strict';
+  if (window.__AW_WORLD_PALETTES_V1__) return;
+  window.__AW_WORLD_PALETTES_V1__ = true;
+
+  var WORLD_PALETTES = [{"id":"world-hibiscus-coral","name":"Hibiscus Coral","day":["#FFF6F3","#FDE5DC","#F7C6B5"],"night":["#3B0F0A","#732018","#B33B2E"],"accent":"#FFE0B2"},{"id":"world-jaipur-saffron","name":"Jaipur Saffron","day":["#FFF9F0","#FCECD2","#F5D6A3"],"night":["#381F04","#6E3E09","#AD6514"],"accent":"#FFE59E"},{"id":"world-baltic-amber","name":"Baltic Amber","day":["#FFFBF0","#FAF0D1","#EFE0A6"],"night":["#302204","#5E4409","#966E14"],"accent":"#FCE6A4"},{"id":"world-fez-emerald","name":"Fez Emerald","day":["#F0FAF6","#D4F2E7","#A8E2CD"],"night":["#04291E","#08543E","#108765"],"accent":"#F2D384"},{"id":"world-majorelle-blue","name":"Majorelle Blue","day":["#F2F4FF","#DBE0FF","#B8C2FF"],"night":["#0C144A","#1B2B91","#3147CC"],"accent":"#CFD8FF"},{"id":"world-wisteria-fuji","name":"Japanese Wisteria","day":["#F7F5FC","#EAE4F7","#D4C8EB"],"night":["#1E1633","#3D2E66","#614B9E"],"accent":"#E6DDFC"},{"id":"world-deccan-plum","name":"Deccan Plum","day":["#FAF3F8","#F0DFEC","#DDBED7"],"night":["#290C24","#521848","#852975"],"accent":"#F5D6EE"},{"id":"world-benarasi-magenta","name":"Benarasi Magenta","day":["#FFF3F9","#FCE0EE","#F5BCDA"],"night":["#380722","#700F45","#B01C6E"],"accent":"#F2D384"}];
+
+  if (typeof window.__awMergeExtraPalettesV2 === 'function') {
+    window.__awMergeExtraPalettesV2(WORLD_PALETTES);
+  }
+})();
+/* === AW_WORLD_PALETTES_V1_END === */
