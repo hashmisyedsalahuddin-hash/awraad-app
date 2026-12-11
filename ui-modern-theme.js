@@ -1286,6 +1286,108 @@ window.awApplySmartContrast=function(pal,mode){
         return PALETTES.length;
     };
 
+/* === AW_DEDUP_HELPER_V1_START === */
+window.__awDeduplicatePalettesV1 = function () {
+  if (!Array.isArray(PALETTES) || PALETTES.length < 2) return PALETTES ? PALETTES.length : 0;
+
+  function parseHex(str) {
+    var m = String(str || '').trim().match(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/);
+    if (!m) return null;
+    var h = m[1];
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function extractHexes(val) {
+    if (!val) return [];
+    if (Array.isArray(val)) return val.filter(function (x) { return typeof x === 'string'; });
+    if (typeof val === 'string') return val.match(/#[0-9a-fA-F]{3,6}\b/g) || [];
+    return [];
+  }
+  function rgbToLab(rgb) {
+    var lin = [];
+    for (var i = 0; i < 3; i++) {
+      var v = rgb[i] / 255;
+      lin.push(v > 0.04045 ? Math.pow((v + 0.055) / 1.055, 2.4) : v / 12.92);
+    }
+    var x = (lin[0] * 0.4124564 + lin[1] * 0.3575761 + lin[2] * 0.1804375) / 0.95047;
+    var y = (lin[0] * 0.2126729 + lin[1] * 0.7151522 + lin[2] * 0.0721750) / 1.00000;
+    var z = (lin[0] * 0.0193339 + lin[1] * 0.1191920 + lin[2] * 0.9503041) / 1.08883;
+    function f(t) { return t > 0.008856 ? Math.pow(t, 1 / 3) : 7.787 * t + 16 / 116; }
+    x = f(x); y = f(y); z = f(z);
+    return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+  }
+  function deltaE(c1, c2) {
+    if (!c1 || !c2) return 999;
+    var a = rgbToLab(c1), b = rgbToLab(c2);
+    var dL = a[0] - b[0], da = a[1] - b[1], db = a[2] - b[2];
+    return Math.sqrt(dL * dL + da * da + db * db);
+  }
+  function getSig(p) {
+    var nList = extractHexes(p.night).concat(extractHexes(p.swatchNight), extractHexes(p.nightBg), extractHexes(p.darkBg), extractHexes(p.dark));
+    var dList = extractHexes(p.day).concat(extractHexes(p.swatchDay), extractHexes(p.dayBg), extractHexes(p.lightBg), extractHexes(p.light));
+    var nMid = nList.length >= 2 ? parseHex(nList[1]) : parseHex(nList[0]);
+    var nHi = nList.length ? parseHex(nList[nList.length - 1]) : nMid;
+    var dMid = dList.length >= 2 ? parseHex(dList[1]) : parseHex(dList[0]);
+    return {
+      id: String(p.id || '').trim().toLowerCase(),
+      name: String(p.name || '').trim().toLowerCase(),
+      nMid: nMid,
+      nHi: nHi || nMid,
+      dMid: dMid
+    };
+  }
+  function isDuplicateOrIdentical(a, b) {
+    if (a.id && b.id && a.id === b.id) return true;
+    if (a.name && b.name && a.name === b.name) return true;
+    if (!a.nMid || !b.nMid) return false;
+    var dMid = deltaE(a.nMid, b.nMid);
+    var dHi = deltaE(a.nHi, b.nHi);
+    var dDay = (a.dMid && b.dMid) ? deltaE(a.dMid, b.dMid) : 0;
+    // Balanced perceptual match: removes exact duplicates & identical clones while keeping every distinct shade!
+    if (dMid < 5.5 && dHi < 7.0) return true;
+    if (dMid < 8.5 && dHi < 10.0 && dDay < 9.5) return true;
+    return false;
+  }
+
+  var activeId = '';
+  try {
+    activeId = String(document.documentElement.getAttribute('data-aw-palette') || '').toLowerCase();
+  } catch (e) {}
+
+  var kept = [];
+  var keptSigs = [];
+  for (var i = 0; i < PALETTES.length; i++) {
+    var item = PALETTES[i];
+    if (!item || typeof item !== 'object') continue;
+    var sig = getSig(item);
+    var dupIdx = -1;
+    if (i > 0) {
+      for (var k = 0; k < keptSigs.length; k++) {
+        if (isDuplicateOrIdentical(sig, keptSigs[k])) {
+          dupIdx = k;
+          break;
+        }
+      }
+    }
+    if (dupIdx === -1) {
+      kept.push(item);
+      keptSigs.push(sig);
+    } else if (activeId && sig.id === activeId && dupIdx > 0 && keptSigs[dupIdx].id !== activeId) {
+      kept[dupIdx] = item;
+      keptSigs[dupIdx] = sig;
+    }
+  }
+
+  if (kept.length !== PALETTES.length) {
+    PALETTES.splice(0, PALETTES.length);
+    for (var j = 0; j < kept.length; j++) PALETTES.push(kept[j]);
+  }
+      try { if (typeof applyModernPalette === 'function') applyModernPalette(); } catch (e) {}
+  return PALETTES.length;
+};
+/* === AW_DEDUP_HELPER_V1_END === */
+
+
     function hashStr(str) {
         var h = 2166136261;
         for (var i = 0; i < str.length; i++) {
@@ -5549,168 +5651,23 @@ function getSequencePaletteIndex(now) {
 /* === AW_WORLD_PALETTES_V1_START === */
 (function () {
   'use strict';
-  if (window.__AW_WORLD_PALETTES_DEDUP_V2__) return;
-  window.__AW_WORLD_PALETTES_DEDUP_V2__ = true;
+  if (window.__AW_WORLD_PALETTES_REAL_DEDUP_V3__) return;
+  window.__AW_WORLD_PALETTES_REAL_DEDUP_V3__ = true;
 
-  var WORLD_PALETTES = [{"id":"world-hibiscus-coral","name":"Hibiscus Coral","day":["#FFF6F3","#FDE5DC","#F7C6B5"],"night":["#3B0F0A","#732018","#B33B2E"],"accent":"#FFE0B2"},{"id":"world-jaipur-saffron","name":"Jaipur Saffron","day":["#FFF9F0","#FCECD2","#F5D6A3"],"night":["#381F04","#6E3E09","#AD6514"],"accent":"#FFE59E"}];
+  var WORLD_PALETTES = [{"id":"world-venetian-crimson","name":"Venetian Crimson","day":["#FFF5F5","#FCE3E5","#F3C2C7"],"night":["#2E0408","#5C0B15","#961A28"],"accent":"#F2D384"},{"id":"world-damascus-rose","name":"Damascus Rose","day":["#FFF5F8","#FBE2EA","#F0BDD0"],"night":["#33091B","#661436","#9E2B57"],"accent":"#FCE4EC"},{"id":"world-pomegranate-wine","name":"Pomegranate Wine","day":["#FCF4F6","#F4DFE5","#E2BCC7"],"night":["#24050E","#470E1F","#781D38"],"accent":"#F0CFA0"},{"id":"world-hibiscus-coral","name":"Hibiscus Coral","day":["#FFF6F3","#FDE5DC","#F7C6B5"],"night":["#3B0F0A","#732018","#B33B2E"],"accent":"#FFE0B2"},{"id":"world-burmese-ruby","name":"Burmese Ruby","day":["#FFF4F6","#FDE0E6","#F6B8C6"],"night":["#38020A","#730618","#B81430"],"accent":"#F2D384"},{"id":"world-alhambra-terracotta","name":"Alhambra Terracotta","day":["#FFF7F2","#FBE7DB","#EFCAB4"],"night":["#361409","#6B2A14","#A64624"],"accent":"#F5D49B"},{"id":"world-marrakesh-clay","name":"Marrakesh Clay","day":["#FDF7F3","#F5E5D9","#E4C7B2"],"night":["#2E170E","#592D1D","#8C4B32"],"accent":"#F2D384"},{"id":"world-persimmon-kaki","name":"Japanese Kaki","day":["#FFF7F0","#FDE8D4","#F7CCA6"],"night":["#3B1906","#75340E","#B5551B"],"accent":"#FFE2A8"},{"id":"world-jaipur-saffron","name":"Jaipur Saffron","day":["#FFF9F0","#FCECD2","#F5D6A3"],"night":["#381F04","#6E3E09","#AD6514"],"accent":"#FFE59E"},{"id":"world-solar-copper","name":"Solar Copper","day":["#FCF7F2","#F4E5D5","#E3C8AA"],"night":["#2E190B","#593317","#8F5528"],"accent":"#F3D19C"},{"id":"world-baltic-amber","name":"Baltic Amber","day":["#FFFBF0","#FAF0D1","#EFE0A6"],"night":["#302204","#5E4409","#966E14"],"accent":"#FCE6A4"},{"id":"world-sahara-ochre","name":"Sahara Ochre","day":["#FCF9F0","#F3EAD1","#E3D3A6"],"night":["#29200A","#524016","#856A26"],"accent":"#F5E2A8"},{"id":"world-cordoba-olive","name":"Cordoba Olive","day":["#F8FAF0","#ECF0D6","#D7DFB0"],"night":["#1C2409","#384714","#5C7324"],"accent":"#E8E3A3"},{"id":"world-kyoto-matcha","name":"Kyoto Matcha","day":["#F5FAF2","#E2F0DA","#C4DFB6"],"night":["#142611","#284D23","#427A3A"],"accent":"#DCEFB8"},{"id":"world-sicilian-pistachio","name":"Sicilian Pistachio","day":["#F4FAF4","#DFF2DF","#BCE2BC"],"night":["#102917","#1F522E","#35824C"],"accent":"#D4F5C4"},{"id":"world-tuscan-cypress","name":"Tuscan Cypress","day":["#F3F8F4","#DEECE1","#BCD6C3"],"night":["#0E2417","#1D472F","#2F704B"],"accent":"#E6D690"},{"id":"world-eucalyptus-sage","name":"Eucalyptus Sage","day":["#F3F8F6","#DFECE7","#C0D9D0"],"night":["#132621","#264A41","#3E7568"],"accent":"#D2EFE6"},{"id":"world-fez-emerald","name":"Fez Emerald","day":["#F0FAF6","#D4F2E7","#A8E2CD"],"night":["#04291E","#08543E","#108765"],"accent":"#F2D384"},{"id":"world-malachite-jade","name":"Malachite Jade","day":["#EFFAF7","#D2F2EA","#A3E2D2"],"night":["#052B24","#0B594B","#148F78"],"accent":"#B8F5E3"},{"id":"world-nordic-pine","name":"Nordic Pine","day":["#F2F7F6","#DBE9E6","#B9D3CE"],"night":["#0C1F1D","#183D3A","#29635E"],"accent":"#D5ECE8"},{"id":"world-isfahan-turquoise","name":"Isfahan Turquoise","day":["#EFFAFB","#D1F1F5","#A3E1EA"],"night":["#05262E","#0B4E5E","#147F96"],"accent":"#9EE8F5"},{"id":"world-aegean-seafoam","name":"Aegean Seafoam","day":["#F0FAFA","#D5F0F0","#AEDDDD"],"night":["#09292B","#135257","#22838A"],"accent":"#C4F5F5"},{"id":"world-aurora-teal","name":"Aurora Borealis","day":["#EEFAF8","#CEF0EB","#9EDFD5"],"night":["#042429","#094D4F","#14857E"],"accent":"#A8F5E8"},{"id":"world-alexandrite-teal","name":"Alexandrite Teal","day":["#F1F8FA","#D8EAF0","#B4D4DF"],"night":["#0B212E","#17435C","#286C91"],"accent":"#B8E4FA"},{"id":"world-lagoon-cyan","name":"Maldives Lagoon","day":["#EEF9FC","#CFEEF8","#9EDBF0"],"night":["#052436","#0A4B70","#1379B0"],"accent":"#B0E8FF"},{"id":"world-glacier-aqua","name":"Glacier Aqua","day":["#F2F9FC","#DCEEF5","#BADCEB"],"night":["#0E2533","#1D4963","#317499"],"accent":"#D1F0FF"},{"id":"world-chefchaouen-azure","name":"Chefchaouen Azure","day":["#F0F7FF","#D6E9FF","#ADCFFF"],"night":["#081E3B","#113E78","#1F64BD"],"accent":"#B8DCFF"},{"id":"world-santorini-cobalt","name":"Santorini Cobalt","day":["#F0F5FF","#D6E4FF","#AEC8FF"],"night":["#091A42","#133585","#2255C7"],"accent":"#C4DAFF"},{"id":"world-majorelle-blue","name":"Majorelle Blue","day":["#F2F4FF","#DBE0FF","#B8C2FF"],"night":["#0C144A","#1B2B91","#3147CC"],"accent":"#CFD8FF"},{"id":"world-samarkand-lapis","name":"Samarkand Lapis","day":["#F2F5FC","#DCE4F7","#B9C9ED"],"night":["#0B1736","#17306E","#294FA8"],"accent":"#F2D384"},{"id":"world-aizome-indigo","name":"Aizome Indigo","day":["#F3F5FA","#DFE4F2","#C0CAE3"],"night":["#0E1529","#1D2B52","#314782"],"accent":"#D8E3FF"},{"id":"world-fjord-slate","name":"Nordic Fjord Slate","day":["#F4F7FA","#E1E9F0","#C3D3E0"],"night":["#121E29","#243B52","#3B5E80"],"accent":"#D4E6F5"},{"id":"world-ceylon-sapphire","name":"Ceylon Sapphire","day":["#F1F6FC","#D8E7F7","#B3D0EE"],"night":["#061C38","#0D3870","#185CAD"],"accent":"#F2D384"},{"id":"world-royal-byzantium","name":"Royal Byzantium","day":["#F8F3FC","#ECE0F7","#D6BFEB"],"night":["#220B38","#451670","#7027B0"],"accent":"#E8D1FF"},{"id":"world-siberian-amethyst","name":"Siberian Amethyst","day":["#F7F4FC","#E9E0F7","#D1BFEA"],"night":["#1F103B","#3E2075","#6437B5"],"accent":"#E3D4FF"},{"id":"world-wisteria-fuji","name":"Japanese Wisteria","day":["#F7F5FC","#EAE4F7","#D4C8EB"],"night":["#1E1633","#3D2E66","#614B9E"],"accent":"#E6DDFC"},{"id":"world-lavender-provence","name":"Provence Lavender","day":["#F8F6FC","#ECE6F7","#D8CCE9"],"night":["#241B36","#47366B","#6E56A3"],"accent":"#EAE2FA"},{"id":"world-deccan-plum","name":"Deccan Plum","day":["#FAF3F8","#F0DFEC","#DDBED7"],"night":["#290C24","#521848","#852975"],"accent":"#F5D6EE"},{"id":"world-mulberry-silk","name":"Mulberry Silk","day":["#FBF3F7","#F2DFEA","#E0BED2"],"night":["#2E0D22","#5C1B44","#942F6E"],"accent":"#FAD9EC"},{"id":"world-twilight-indigo","name":"Twilight Violet","day":["#F5F4FB","#E4E0F5","#C9C2E8"],"night":["#161233","#2D2566","#493D9E"],"accent":"#DDD8FF"},{"id":"world-benarasi-magenta","name":"Benarasi Magenta","day":["#FFF3F9","#FCE0EE","#F5BCDA"],"night":["#380722","#700F45","#B01C6E"],"accent":"#F2D384"},{"id":"world-orchid-fuchsia","name":"Orchid Fuchsia","day":["#FDF4FA","#F7E0F1","#EABCE0"],"night":["#330A2B","#661556","#A12688"],"accent":"#FAD9F4"},{"id":"world-sakura-blossom","name":"Kyoto Sakura","day":["#FFF6F8","#FDE6EC","#F7C8D5"],"night":["#361420","#6B2940","#A34565"],"accent":"#FFE0E9"},{"id":"world-dusty-mauve","name":"Dusty Mauve","day":["#FAF5F7","#EFE3E8","#DBC4CE"],"night":["#2B1922","#543243","#82516A"],"accent":"#F0DCE5"},{"id":"world-mysore-sandalwood","name":"Mysore Sandalwood","day":["#FCF8F2","#F4E9D8","#E3CEB0"],"night":["#2B1F11","#543D22","#85633A"],"accent":"#F5DEC0"},{"id":"world-cinnamon-bark","name":"Ceylon Cinnamon","day":["#FBF6F2","#F2E4D9","#DEC3AE"],"night":["#2B160C","#542C19","#85482B"],"accent":"#F2D5BE"},{"id":"world-clove-espresso","name":"Arabian Espresso","day":["#F9F6F3","#EDE5DD","#D6C7B8"],"night":["#21160F","#422C1F","#6B4935"],"accent":"#EBD9C5"},{"id":"world-smoky-quartz","name":"Smoky Quartz","day":["#F8F7F5","#EAE7E2","#D4CFC6"],"night":["#1F1D1A","#3D3933","#635D54"],"accent":"#EBE4D8"},{"id":"world-graphite-steel","name":"Graphite Steel","day":["#F5F7F9","#E3E8EE","#C7D1DC"],"night":["#151B22","#2A3645","#44576E"],"accent":"#DCE6F2"},{"id":"world-sumi-ink","name":"Japanese Sumi Ink","day":["#F6F7F8","#E6E8EB","#CCD0D6"],"night":["#121417","#24282E","#3D434D"],"accent":"#E2E6EC"},{"id":"world-platinum-frost","name":"Platinum Frost","day":["#F8FAFC","#E6EEF5","#CCDCEB"],"night":["#16222E","#2B4054","#466582"],"accent":"#E3F0FC"},{"id":"world-warm-sandstone","name":"Petra Sandstone","day":["#FCF7F4","#F5E6DE","#E5C9BA"],"night":["#2E1C15","#59372A","#8C5945"],"accent":"#F5DDD0"},{"id":"world-dawn-apricot","name":"Dawn Apricot","day":["#FFF8F2","#FDE9D8","#F7CEAE"],"night":["#361B0B","#6B3617","#A65829"],"accent":"#FFE2C7"},{"id":"world-monsoon-storm","name":"Monsoon Storm","day":["#F3F6F9","#DFEAEE","#C0D4DC"],"night":["#101D24","#203947","#355D73"],"accent":"#CFE7F2"},{"id":"world-cardamom-mist","name":"Malabar Cardamom","day":["#F6F9F4","#E6EFE0","#CCDDC0"],"night":["#1B2616","#354A2B","#557546"],"accent":"#E2F0D5"},{"id":"world-peacock-verdigris","name":"Antique Verdigris","day":["#F0F9F7","#D6EFEA","#B0DDD5"],"night":["#0B2623","#164D47","#267D73"],"accent":"#C4F2EB"},{"id":"world-imperial-topaz","name":"Imperial Topaz","day":["#FFF9EE","#FCEBD0","#F5D39D"],"night":["#331D06","#663A0D","#A3601A"],"accent":"#FFE4A8"},{"id":"world-rose-quartz","name":"Rose Quartz","day":["#FFF6F7","#FCE6E9","#F5C7CE"],"night":["#36161C","#692C38","#A1495A"],"accent":"#FFE0E6"}];
 
-  if (WORLD_PALETTES.length && typeof window.__awMergeExtraPalettesV2 === 'function') {
+  if (typeof window.__awMergeExtraPalettesV2 === 'function') {
     window.__awMergeExtraPalettesV2(WORLD_PALETTES);
   }
-
-  function _parseColorsFromStyle(str) {
-    var out = [];
-    if (!str) return out;
-    var rm = str.match(/rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+/gi) || [];
-    for (var i = 0; i < rm.length; i++) {
-      var nums = rm[i].match(/\d+/g);
-      if (nums && nums.length >= 3) {
-        out.push([parseInt(nums[0], 10), parseInt(nums[1], 10), parseInt(nums[2], 10)]);
-      }
-    }
-    var hm = str.match(/#([0-9a-fA-F]{6})\b/g) || [];
-    for (var j = 0; j < hm.length; j++) {
-      var h = hm[j].slice(1);
-      out.push([parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]);
-    }
-    return out;
+  if (typeof window.__awDeduplicatePalettesV1 === 'function') {
+    window.__awDeduplicatePalettesV1();
   }
-
-  function _rgbToHsl(rgb) {
-    var r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255;
-    var max = Math.max(r, g, b), min = Math.min(r, g, b);
-    var h = 0, s = 0, l = (max + min) / 2;
-    if (max !== min) {
-      var d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
-      else if (max === g) h = (b - r) / d + 2;
-      else h = (r - g) / d + 4;
-      h /= 6;
-    }
-    return [h * 360, s, l];
-  }
-
-  function _hslToRgb(hDeg, s, l) {
-    var h = (((hDeg % 360) + 360) % 360) / 360;
-    if (s === 0) { var v = Math.round(l * 255); return [v, v, v]; }
-    var q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-    var p = 2 * l - q;
-    function f(t) {
-      if (t < 0) t += 1;
-      if (t > 1) t -= 1;
-      if (t < 1 / 6) return p + (q - p) * 6 * t;
-      if (t < 1 / 2) return q;
-      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
-      return p;
-    }
-    return [Math.round(f(h + 1 / 3) * 255), Math.round(f(h) * 255), Math.round(f(h - 1 / 3) * 255)];
-  }
-
-  function _rgbToLab(rgb) {
-    var lin = [];
-    for (var i = 0; i < 3; i++) {
-      var v = rgb[i] / 255;
-      lin.push(v > 0.04045 ? Math.pow((v + 0.055) / 1.055, 2.4) : v / 12.92);
-    }
-    var x = (lin[0] * 0.4124564 + lin[1] * 0.3575761 + lin[2] * 0.1804375) / 0.95047;
-    var y = (lin[0] * 0.2126729 + lin[1] * 0.7151522 + lin[2] * 0.0721750) / 1.00000;
-    var z = (lin[0] * 0.0193339 + lin[1] * 0.1191920 + lin[2] * 0.9503041) / 1.08883;
-    function f(t) { return t > 0.008856 ? Math.pow(t, 1 / 3) : 7.787 * t + 16 / 116; }
-    x = f(x); y = f(y); z = f(z);
-    return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
-  }
-
-  function _deltaE(c1, c2) {
-    var a = _rgbToLab(c1), b = _rgbToLab(c2);
-    return Math.sqrt(Math.pow(a[0] - b[0], 2) + Math.pow(a[1] - b[1], 2) + Math.pow(a[2] - b[2], 2));
-  }
-
-  function _sameColor(c1, c2) {
-    if (!c1 || !c2) return false;
-    var h1 = _rgbToHsl(c1), h2 = _rgbToHsl(c2);
-    // Pale pastel light-mode chips need tighter threshold so distinct soft tints stay visible
-    if (h1[2] > 0.78 && h2[2] > 0.78) {
-      var hdL = Math.min(Math.abs(h1[0] - h2[0]), 360 - Math.abs(h1[0] - h2[0]));
-      return _deltaE(c1, c2) < 6.5 && (hdL < 14 || (h1[1] < 0.15 && h2[1] < 0.15));
-    }
-    if (_deltaE(c1, c2) < 16.5) return true;
-    if (h1[1] < 0.16 && h2[1] < 0.16) return Math.abs(h1[2] - h2[2]) < 0.22;
-    if (h1[1] >= 0.16 && h2[1] >= 0.16) {
-      var hd = Math.min(Math.abs(h1[0] - h2[0]), 360 - Math.abs(h1[0] - h2[0]));
-      if (hd < 18 && Math.abs(h1[1] - h2[1]) < 0.30 && Math.abs(h1[2] - h2[2]) < 0.20) return true;
-      var n1 = _hslToRgb(h1[0], h1[1], 0.42);
-      var n2 = _hslToRgb(h2[0], h2[1], 0.42);
-      if (_deltaE(n1, n2) < 17) return true;
-    }
-    return false;
-  }
-
-  function dedupSettingsChips() {
-    var picker = document.getElementById('awPalettePickerRow');
-    if (!picker) return;
-    var chips = picker.querySelectorAll('.aw-palette-chip');
-    if (!chips.length) return;
-
-    var kept = [];
-    var seenNames = Object.create(null);
-
-    for (var i = 0; i < chips.length; i++) {
-      var ch = chips[i];
-      ch.style.display = '';
-      ch.removeAttribute('data-aw-dedup');
-
-      var nm = (ch.getAttribute('title') || '').trim().toLowerCase();
-      var rawStyle = (ch.style.background || '') + ' ' + (ch.style.backgroundImage || '');
-      var cols = _parseColorsFromStyle(rawStyle);
-      if (!cols.length && window.getComputedStyle) {
-        var cs = window.getComputedStyle(ch);
-        cols = _parseColorsFromStyle((cs.backgroundImage || '') + ' ' + (cs.backgroundColor || ''));
-      }
-      var sig = cols.length >= 2 ? cols[1] : (cols[0] || null);
-      var isAct = ch.classList.contains('active');
-
-      var dupIdx = -1;
-      if (nm && seenNames[nm] !== undefined) {
-        dupIdx = seenNames[nm];
-      } else if (sig) {
-        for (var k = 0; k < kept.length; k++) {
-          if (kept[k].sig && _sameColor(sig, kept[k].sig)) {
-            dupIdx = k;
-            break;
-          }
-        }
-      }
-
-      if (dupIdx !== -1) {
-        if (isAct && !kept[dupIdx].el.classList.contains('active')) {
-          kept[dupIdx].el.style.display = 'none';
-          kept[dupIdx].el.setAttribute('data-aw-dedup', '1');
-          kept[dupIdx] = { el: ch, sig: sig, nm: nm };
-        } else {
-          ch.style.display = 'none';
-          ch.setAttribute('data-aw-dedup', '1');
-        }
-      } else {
-        if (nm) seenNames[nm] = kept.length;
-        kept.push({ el: ch, sig: sig, nm: nm });
-      }
-    }
-  }
-
-  document.addEventListener('click', function (e) {
-    var t = e.target;
-    if (!t || !t.closest) return;
-    if (t.closest('#openSettingsBtn, [data-trigger="openSettingsBtn"], #awTbSettingsBtn, #darkModeToggle, #awModeLightBtn, #awModeDarkBtn')) {
-      setTimeout(dedupSettingsChips, 60);
-      setTimeout(dedupSettingsChips, 220);
-    }
-  }, true);
-
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { setTimeout(dedupSettingsChips, 160); });
-  } else {
-    setTimeout(dedupSettingsChips, 160);
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof window.__awDeduplicatePalettesV1 === 'function') {
+        window.__awDeduplicatePalettesV1();
+      }
+    });
   }
 })();
 /* === AW_WORLD_PALETTES_V1_END === */
