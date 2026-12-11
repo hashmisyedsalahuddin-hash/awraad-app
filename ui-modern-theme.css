@@ -5773,77 +5773,225 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
 /* === AW_JEWEL_DIAMOND_PINS_CSS_V1_START === */
 @media screen {
   /* =========================================================================
-     DIAMOND & JEWEL THEMES INTEGRATION (Zero Lag, Strictly Scoped to diamond-*)
+     DIAMOND & JEWEL THEMES — FULL VISUAL EFFECTS SUITE V2
+     (Strictly Scoped to [data-aw-palette^="diamond-"] — Existing Themes 100% Untouched)
      ========================================================================= */
 
-  /* 1. Faceted Gem Background Pattern (GPU-fixed gloss layer, zero scroll repaints) */
-  html.dark-mode[data-aw-palette^="diamond-"] .awraad-gloss-layer,
-  body.awraad-modern-ui.dark-mode[data-aw-palette^="diamond-"] .awraad-gloss-layer {
+  /* 1. FACETED GEM BACKGROUND (Crystal-clear polygonal pattern behind all pages, 60fps GPU) */
+  html[data-aw-palette^="diamond-"]:not(.custom-bg-active) .continuous-frame,
+  html[data-aw-palette^="diamond-"]:not(.custom-bg-active) .continuous-inner {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  html.dark-mode[data-aw-palette^="diamond-"]:not(.custom-bg-active) .awraad-gloss-layer,
+  body.awraad-modern-ui.dark-mode[data-aw-palette^="diamond-"]:not(.custom-bg-active) .awraad-gloss-layer {
     background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='0.9'%3E%3Cpolygon points='60,4 116,60 60,116 4,60'/%3E%3Cpolygon points='60,22 98,60 60,98 22,60'/%3E%3Cline x1='60' y1='4' x2='60' y2='116'/%3E%3Cline x1='4' y1='60' x2='116' y2='60'/%3E%3Cline x1='32' y1='32' x2='88' y2='88'/%3E%3Cline x1='88' y1='32' x2='32' y2='88'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none'%3E%3Cpolygon points='80,4 156,80 80,156 4,80' stroke='%23F2D384' stroke-opacity='0.24' stroke-width='1.1'/%3E%3Cpolygon points='80,26 134,80 80,134 26,80' stroke='%23FFFFFF' stroke-opacity='0.18' stroke-width='0.9'/%3E%3Cpolygon points='80,4 134,80 80,54 26,80' fill='%23FFFFFF' fill-opacity='0.045'/%3E%3Cpolygon points='80,156 134,80 80,106 26,80' fill='%23000000' fill-opacity='0.09'/%3E%3Cline x1='80' y1='4' x2='80' y2='156' stroke='%23F2D384' stroke-opacity='0.16' stroke-width='0.8'/%3E%3Cline x1='4' y1='80' x2='156' y2='80' stroke='%23F2D384' stroke-opacity='0.16' stroke-width='0.8'/%3E%3Cline x1='0' y1='0' x2='160' y2='160' stroke='%23FFFFFF' stroke-opacity='0.10' stroke-width='0.75'/%3E%3Cline x1='160' y1='0' x2='0' y2='160' stroke='%23FFFFFF' stroke-opacity='0.10' stroke-width='0.75'/%3E%3C/g%3E%3C/svg%3E"),
       var(--aw-bg-gloss),
       var(--aw-bg-gloss-secondary) !important;
-    background-size: 132px 132px, cover, cover !important;
+    background-size: 160px 160px, cover, cover !important;
     background-repeat: repeat, no-repeat, no-repeat !important;
-    opacity: 0.92 !important;
+    opacity: 1 !important;
   }
 
-  html:not(.dark-mode)[data-aw-palette^="diamond-"] .awraad-gloss-layer,
-  body.awraad-modern-ui:not(.dark-mode)[data-aw-palette^="diamond-"] .awraad-gloss-layer {
+  html:not(.dark-mode)[data-aw-palette^="diamond-"]:not(.custom-bg-active) .awraad-gloss-layer,
+  body.awraad-modern-ui:not(.dark-mode)[data-aw-palette^="diamond-"]:not(.custom-bg-active) .awraad-gloss-layer {
     background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%235B6E87' stroke-opacity='0.13' stroke-width='0.9'%3E%3Cpolygon points='60,4 116,60 60,116 4,60'/%3E%3Cpolygon points='60,22 98,60 60,98 22,60'/%3E%3Cline x1='60' y1='4' x2='60' y2='116'/%3E%3Cline x1='4' y1='60' x2='116' y2='60'/%3E%3Cline x1='32' y1='32' x2='88' y2='88'/%3E%3Cline x1='88' y1='32' x2='32' y2='88'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none'%3E%3Cpolygon points='80,4 156,80 80,156 4,80' stroke='%235B6E87' stroke-opacity='0.18' stroke-width='1.1'/%3E%3Cpolygon points='80,26 134,80 80,134 26,80' stroke='%23FFFFFF' stroke-opacity='0.65' stroke-width='1'/%3E%3Cpolygon points='80,4 134,80 80,54 26,80' fill='%23FFFFFF' fill-opacity='0.24'/%3E%3Cline x1='80' y1='4' x2='80' y2='156' stroke='%237A5A2B' stroke-opacity='0.12' stroke-width='0.8'/%3E%3Cline x1='4' y1='80' x2='156' y2='80' stroke='%237A5A2B' stroke-opacity='0.12' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E"),
       var(--aw-bg-gloss),
       var(--aw-bg-gloss-secondary) !important;
-    background-size: 132px 132px, cover, cover !important;
+    background-size: 160px 160px, cover, cover !important;
     background-repeat: repeat, no-repeat, no-repeat !important;
-    opacity: 0.85 !important;
+    opacity: 0.96 !important;
   }
 
-  /* 2. Glassmorphic Diamond Cards (Crisp crystal-cut border glint, ZERO backdrop-filter lag) */
-  html.dark-mode:not(.custom-bg-active)[data-aw-palette^="diamond-"] body.awraad-modern-ui .nav-card,
-  html.dark-mode:not(.custom-bg-active)[data-aw-palette^="diamond-"] body.awraad-modern-ui .sub-nav-card,
-  html.dark-mode:not(.custom-bg-active)[data-aw-palette^="diamond-"] body.awraad-modern-ui .screen-header,
-  html.dark-mode:not(.custom-bg-active)[data-aw-palette^="diamond-"] body.awraad-modern-ui .daily-malfooz-container,
-  html.dark-mode:not(.custom-bg-active)[data-aw-palette^="diamond-"] body.awraad-modern-ui .awraad-theme-banner,
-  html.dark-mode:not(.custom-bg-active)[data-aw-palette^="diamond-"] body.awraad-modern-ui .continue-reading-card {
-    border: 1.25px solid rgba(255, 255, 255, 0.34) !important;
-    box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 rgba(242, 211, 132, 0.28) !important;
+  /* Faceted Gem Prayer Card (Menu Drawer Prayer Bar + Prayer Times Modal Hero) */
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #awraadSideDrawer .drawer-pt-sticky-bar {
+    position: relative !important;
+    margin: 8px 10px 6px 10px !important;
+    padding: 24px 12px 11px 12px !important;
+    border-radius: 16px !important;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='18' viewBox='0 0 26 18'%3E%3Cg fill='none' stroke='%23F2D384' stroke-width='1.15' stroke-linejoin='round'%3E%3Cpolygon points='5,1 21,1 25,6 13,17 1,6' fill='%23F2D384' fill-opacity='0.16'/%3E%3Cline x1='1' y1='6' x2='25' y2='6'/%3E%3Cpolyline points='5,1 9,6 13,17 17,6 21,1'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(90deg, transparent 8%, rgba(242, 211, 132, 0.52) 34%, transparent 45%, transparent 55%, rgba(242, 211, 132, 0.52) 66%, transparent 92%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='140' viewBox='0 0 240 140'%3E%3Cg fill='none'%3E%3Cpolygon points='0,0 74,0 44,58 0,36' fill='%23FFFFFF' fill-opacity='0.07' stroke='%23F2D384' stroke-opacity='0.44' stroke-width='1'/%3E%3Cpolygon points='0,36 44,58 26,140 0,140' fill='%23000000' fill-opacity='0.14' stroke='%23F2D384' stroke-opacity='0.34' stroke-width='0.9'/%3E%3Cpolygon points='74,0 120,26 44,58' fill='%23F2D384' fill-opacity='0.06' stroke='%23F2D384' stroke-opacity='0.36' stroke-width='0.9'/%3E%3Cpolygon points='240,0 166,0 196,58 240,36' fill='%23FFFFFF' fill-opacity='0.07' stroke='%23F2D384' stroke-opacity='0.44' stroke-width='1'/%3E%3Cpolygon points='240,36 196,58 214,140 240,140' fill='%23000000' fill-opacity='0.14' stroke='%23F2D384' stroke-opacity='0.34' stroke-width='0.9'/%3E%3Cpolygon points='166,0 120,26 196,58' fill='%23F2D384' fill-opacity='0.06' stroke='%23F2D384' stroke-opacity='0.36' stroke-width='0.9'/%3E%3C/g%3E%3C/svg%3E"),
+      var(--aw-modal-header-bg, linear-gradient(135deg, #3B0202 0%, #5C0003 55%, #8F162E 100%)) !important;
+    background-size: 24px 17px, 100% 1px, 100% 100%, cover !important;
+    background-position: center 5px, center 13px, center center, center center !important;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat !important;
+    border: 1.4px solid rgba(242, 211, 132, 0.78) !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 rgba(242, 211, 132, 0.32) !important;
   }
 
-  html:not(.dark-mode):not(.custom-bg-active)[data-aw-palette^="diamond-"] body.awraad-modern-ui .nav-card,
-  html:not(.dark-mode):not(.custom-bg-active)[data-aw-palette^="diamond-"] body.awraad-modern-ui .sub-nav-card,
-  html:not(.dark-mode):not(.custom-bg-active)[data-aw-palette^="diamond-"] body.awraad-modern-ui .screen-header,
-  html:not(.dark-mode):not(.custom-bg-active)[data-aw-palette^="diamond-"] body.awraad-modern-ui .daily-malfooz-container,
-  html:not(.dark-mode):not(.custom-bg-active)[data-aw-palette^="diamond-"] body.awraad-modern-ui .awraad-theme-banner,
-  html:not(.dark-mode):not(.custom-bg-active)[data-aw-palette^="diamond-"] body.awraad-modern-ui .continue-reading-card {
-    border: 1.25px solid rgba(255, 255, 255, 0.78) !important;
-    box-shadow: 0 8px 22px -10px rgba(24, 38, 60, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(186, 207, 227, 0.55) !important;
-  }
-
-  /* Faceted Gem sheen inside Prayer Hero & Drawer Prayer Sticky Bar */
   html[data-aw-palette^="diamond-"] body.awraad-modern-ui .prayer-card .pt-hero,
   html[data-aw-palette^="diamond-"] body.awraad-modern-ui .prayer-card .prayer-next-card,
   html[data-aw-palette^="diamond-"] body.awraad-modern-ui .prayer-card .next-prayer-banner {
     background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cpolygon points='45,4 86,45 45,86 4,45' fill='none' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='1'/%3E%3C/svg%3E"),
-      var(--aw-modal-header-bg, linear-gradient(135deg, #3B0202, #5C0003)) !important;
-    background-size: 90px 90px, cover !important;
-    border: 1.25px solid rgba(255, 255, 255, 0.42) !important;
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='18' viewBox='0 0 26 18'%3E%3Cg fill='none' stroke='%23F2D384' stroke-width='1.15' stroke-linejoin='round'%3E%3Cpolygon points='5,1 21,1 25,6 13,17 1,6' fill='%23F2D384' fill-opacity='0.16'/%3E%3Cline x1='1' y1='6' x2='25' y2='6'/%3E%3Cpolyline points='5,1 9,6 13,17 17,6 21,1'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='140' viewBox='0 0 240 140'%3E%3Cg fill='none'%3E%3Cpolygon points='0,0 74,0 44,58 0,36' fill='%23FFFFFF' fill-opacity='0.07' stroke='%23F2D384' stroke-opacity='0.44' stroke-width='1'/%3E%3Cpolygon points='0,36 44,58 26,140 0,140' fill='%23000000' fill-opacity='0.14' stroke='%23F2D384' stroke-opacity='0.34' stroke-width='0.9'/%3E%3Cpolygon points='74,0 120,26 44,58' fill='%23F2D384' fill-opacity='0.06' stroke='%23F2D384' stroke-opacity='0.36' stroke-width='0.9'/%3E%3Cpolygon points='240,0 166,0 196,58 240,36' fill='%23FFFFFF' fill-opacity='0.07' stroke='%23F2D384' stroke-opacity='0.44' stroke-width='1'/%3E%3Cpolygon points='240,36 196,58 214,140 240,140' fill='%23000000' fill-opacity='0.14' stroke='%23F2D384' stroke-opacity='0.34' stroke-width='0.9'/%3E%3Cpolygon points='166,0 120,26 196,58' fill='%23F2D384' fill-opacity='0.06' stroke='%23F2D384' stroke-opacity='0.36' stroke-width='0.9'/%3E%3C/g%3E%3C/svg%3E"),
+      var(--aw-modal-header-bg, linear-gradient(135deg, #3B0202 0%, #5C0003 55%, #8F162E 100%)) !important;
+    background-size: 24px 17px, 100% 100%, cover !important;
+    background-position: center 6px, center center, center center !important;
+    background-repeat: no-repeat, no-repeat, no-repeat !important;
+    border: 1.5px solid rgba(242, 211, 132, 0.78) !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.36) !important;
   }
 
-  /* 3. Diamond Sparkle Highlights (Dividers + Sacred Name subtle glow when ON) */
+  /* Glowing Faceted Crystal Pill on Prayer "Now:" Status Badge */
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #awraadSideDrawer .drawer-pt-sticky-bar .drawer-pt-now,
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #prayerTimesModal .drawer-pt-now,
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #awraadSideDrawer .drawer-pt-sticky-bar .drawer-pt-badge,
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #prayerTimesModal .drawer-pt-badge,
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #awraadSideDrawer .drawer-pt-sticky-bar .drawer-pt-status,
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #prayerTimesModal .drawer-pt-status,
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #awraadSideDrawer .drawer-pt-sticky-bar .pt-now-pill,
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #prayerTimesModal .pt-now-pill,
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #awraadSideDrawer .drawer-pt-sticky-bar .pt-status-pill,
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #prayerTimesModal .pt-status-pill,
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #awraadSideDrawer .drawer-pt-sticky-bar .drawer-badge-pill,
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #prayerTimesModal .drawer-badge-pill {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(242, 211, 132, 0.28) 50%, rgba(255, 255, 255, 0.16) 100%), var(--aw-active-grad, linear-gradient(135deg, #7D020D, #BD1E2D)) !important;
+    color: #FFFFFF !important;
+    border: 1.25px solid rgba(255, 255, 255, 0.76) !important;
+    box-shadow: 0 0 14px rgba(242, 211, 132, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55) !important;
+  }
+
+  /* 2. GLASSMORPHIC BEVELED DIAMOND CARDS & SPARKLING CRYSTAL BUTTONS
+        (Pure multi-layer background-image = zero ::before/::after collision & 60fps scroll) */
+  html.dark-mode[data-aw-palette^="diamond-"]:not(.custom-bg-active) body.awraad-modern-ui .nav-card,
+  html.dark-mode[data-aw-palette^="diamond-"]:not(.custom-bg-active) body.awraad-modern-ui .sub-nav-card,
+  html.dark-mode[data-aw-palette^="diamond-"]:not(.custom-bg-active) body.awraad-modern-ui .bashair-nav-card,
+  html.dark-mode[data-aw-palette^="diamond-"]:not(.custom-bg-active) body.awraad-modern-ui .screen-header,
+  html.dark-mode[data-aw-palette^="diamond-"]:not(.custom-bg-active) body.awraad-modern-ui .daily-malfooz-container,
+  html.dark-mode[data-aw-palette^="diamond-"]:not(.custom-bg-active) body.awraad-modern-ui .continue-reading-card,
+  html.dark-mode[data-aw-palette^="diamond-"]:not(.custom-bg-active) body.awraad-modern-ui .awraad-theme-banner,
+  html.dark-mode[data-aw-palette^="diamond-"]:not(.custom-bg-active) body.awraad-modern-ui .aw-settings-cat-card {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M18 2 L20.4 15.6 L34 18 L20.4 20.4 L18 34 L15.6 20.4 L2 18 L15.6 15.6 Z' fill='%23FFFFFF' fill-opacity='0.92'/%3E%3Ccircle cx='18' cy='18' r='5' fill='%23F2D384' fill-opacity='0.45'/%3E%3C/svg%3E"),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 44%, rgba(255, 255, 255, 0.02) 64%, rgba(242, 211, 132, 0.14) 100%),
+      var(--aw-surface-card) !important;
+    background-size: 22px 22px, 100% 100%, 100% 100% !important;
+    background-position: right 4px top 3px, center, center !important;
+    background-repeat: no-repeat, no-repeat, no-repeat !important;
+    border: 1.35px solid rgba(255, 255, 255, 0.42) !important;
+    border-bottom: 2.5px solid rgba(242, 211, 132, 0.68) !important;
+    box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.58), inset 0 1.5px 0 rgba(255, 255, 255, 0.44), inset 0 -1.5px 0 rgba(242, 211, 132, 0.34) !important;
+  }
+
+  html:not(.dark-mode)[data-aw-palette^="diamond-"]:not(.custom-bg-active) body.awraad-modern-ui .nav-card,
+  html:not(.dark-mode)[data-aw-palette^="diamond-"]:not(.custom-bg-active) body.awraad-modern-ui .sub-nav-card,
+  html:not(.dark-mode)[data-aw-palette^="diamond-"]:not(.custom-bg-active) body.awraad-modern-ui .bashair-nav-card,
+  html:not(.dark-mode)[data-aw-palette^="diamond-"]:not(.custom-bg-active) body.awraad-modern-ui .screen-header,
+  html:not(.dark-mode)[data-aw-palette^="diamond-"]:not(.custom-bg-active) body.awraad-modern-ui .daily-malfooz-container,
+  html:not(.dark-mode)[data-aw-palette^="diamond-"]:not(.custom-bg-active) body.awraad-modern-ui .continue-reading-card,
+  html:not(.dark-mode)[data-aw-palette^="diamond-"]:not(.custom-bg-active) body.awraad-modern-ui .awraad-theme-banner,
+  html:not(.dark-mode)[data-aw-palette^="diamond-"]:not(.custom-bg-active) body.awraad-modern-ui .aw-settings-cat-card {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M18 2 L20.4 15.6 L34 18 L20.4 20.4 L18 34 L15.6 20.4 L2 18 L15.6 15.6 Z' fill='%23FFFFFF' fill-opacity='0.92'/%3E%3Ccircle cx='18' cy='18' r='5' fill='%23F2D384' fill-opacity='0.45'/%3E%3C/svg%3E"),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.18) 48%, rgba(186, 207, 227, 0.24) 100%) !important;
+    background-size: 20px 20px, 100% 100% !important;
+    background-position: right 4px top 3px, center !important;
+    background-repeat: no-repeat, no-repeat !important;
+    border: 1.35px solid rgba(255, 255, 255, 0.90) !important;
+    border-bottom: 2.5px solid rgba(186, 207, 227, 0.85) !important;
+    box-shadow: 0 8px 22px -10px rgba(24, 38, 60, 0.24), inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1.5px 0 rgba(142, 168, 195, 0.42) !important;
+  }
+
+  /* Beveled Crystal Buttons inside Menu Drawer (keeps Drawer Menu Gradient intact!) */
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #awraadSideDrawer .drawer-item {
+    border-radius: 12px !important;
+    margin: 4px 10px !important;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M18 2 L20.4 15.6 L34 18 L20.4 20.4 L18 34 L15.6 20.4 L2 18 L15.6 15.6 Z' fill='%23FFFFFF' fill-opacity='0.92'/%3E%3Ccircle cx='18' cy='18' r='5' fill='%23F2D384' fill-opacity='0.45'/%3E%3C/svg%3E"),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(242, 211, 132, 0.10) 100%) !important;
+    background-size: 16px 16px, 100% 100% !important;
+    background-position: right 5px top 3px, center !important;
+    background-repeat: no-repeat, no-repeat !important;
+    border: 1px solid rgba(255, 255, 255, 0.26) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 3px 10px rgba(0, 0, 0, 0.22) !important;
+  }
+
+  /* Sparkling Crystal Action Pills & Theme Banner Badge */
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui .awraad-tb-btn,
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui .yaad-preview-btn,
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui .aw-quick-row-btn,
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui .settings-default-btn {
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(242, 211, 132, 0.18) 100%) !important;
+    border: 1.2px solid rgba(242, 211, 132, 0.72) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 10px rgba(0, 0, 0, 0.18) !important;
+  }
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #awraadThemeBanner .awraad-tb-icon {
+    background: var(--aw-modal-header-bg, linear-gradient(135deg, #3B0202, #7D020D)) !important;
+    border: 1.35px solid rgba(255, 255, 255, 0.62) !important;
+    box-shadow: 0 0 14px rgba(242, 211, 132, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+  }
+
+  /* 3. DIAMOND SPARKLE HIGHLIGHTS & GLOWING (— ◆ ◆ —) DIVIDERS */
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #awraadSideDrawer .drawer-group-label {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    text-align: center !important;
+    color: #F2D384 !important;
+    text-shadow: 0 0 8px rgba(242, 211, 132, 0.45) !important;
+    padding: 8px 12px 4px 12px !important;
+  }
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #awraadSideDrawer .drawer-group-label::before,
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #awraadSideDrawer .drawer-group-label::after {
+    content: "◆ ✦" !important;
+    flex: 1 1 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    font-size: 9px !important;
+    letter-spacing: 3px !important;
+    color: #FFF6DC !important;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.72), 0 0 12px rgba(242, 211, 132, 0.65) !important;
+    border-bottom: 1px solid rgba(242, 211, 132, 0.45) !important;
+    line-height: 0.2 !important;
+    padding-bottom: 4px !important;
+  }
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #awraadSideDrawer .drawer-group-label::before {
+    justify-content: flex-end !important;
+  }
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui #awraadSideDrawer .drawer-group-label::after {
+    content: "✦ ◆" !important;
+    justify-content: flex-start !important;
+  }
+
+  /* Glowing Diamond Divider Accent under Section Headings & Settings Category Heads */
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui .section-heading {
+    border: 1.25px solid rgba(242, 211, 132, 0.68) !important;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M18 2 L20.4 15.6 L34 18 L20.4 20.4 L18 34 L15.6 20.4 L2 18 L15.6 15.6 Z' fill='%23FFFFFF' fill-opacity='0.92'/%3E%3Ccircle cx='18' cy='18' r='5' fill='%23F2D384' fill-opacity='0.45'/%3E%3C/svg%3E"),
+      linear-gradient(90deg, transparent 5%, rgba(242, 211, 132, 0.55) 50%, transparent 95%) !important;
+    background-size: 18px 18px, 100% 1.5px !important;
+    background-position: right 6px top 4px, center bottom !important;
+    background-repeat: no-repeat, no-repeat !important;
+  }
   html[data-aw-palette^="diamond-"] body.awraad-modern-ui .aw-settings-cat-head {
-    border-bottom: 1px solid rgba(242, 211, 132, 0.42) !important;
+    border-bottom: 1.25px solid rgba(242, 211, 132, 0.55) !important;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14) !important;
   }
-  html[data-aw-palette^="diamond-"] body.awraad-modern-ui .awraad-tb-icon {
-    box-shadow: 0 0 12px rgba(242, 211, 132, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+  html[data-aw-palette^="diamond-"] body.awraad-modern-ui .aw-settings-cat-title::after {
+    content: "  ◆" !important;
+    font-size: 9px !important;
+    opacity: 0.85 !important;
   }
+
+  /* Faceted Sacred Name Sparkle Highlighting (STRICTLY when Sacred Name Color toggle is ON!) */
   html.dark-mode:not(.aw-sacred-off)[data-aw-palette^="diamond-"] body.awraad-modern-ui:not(.aw-sacred-off) .allah-name,
   html.dark-mode:not(.aw-sacred-off)[data-aw-palette^="diamond-"] body.awraad-modern-ui:not(.aw-sacred-off) .prophet-name {
-    text-shadow: 0 0 8px rgba(255, 255, 255, 0.34), 0 1px 2px rgba(0, 0, 0, 0.72) !important;
+    text-shadow: 0 0 10px rgba(242, 211, 132, 0.62), 0 0 4px rgba(255, 255, 255, 0.55), 0 1px 2px rgba(0, 0, 0, 0.78) !important;
+  }
+  html:not(.dark-mode):not(.aw-sacred-off)[data-aw-palette^="diamond-"] body.awraad-modern-ui:not(.aw-sacred-off) .allah-name,
+  html:not(.dark-mode):not(.aw-sacred-off)[data-aw-palette^="diamond-"] body.awraad-modern-ui:not(.aw-sacred-off) .prophet-name {
+    text-shadow: 0 0 8px rgba(242, 211, 132, 0.55) !important;
   }
 
-  /* 4. Settings Theme Collection Dropdown & Diamond Swatch Ring */
+  /* 4. Settings Theme Collection Dropdown & Diamond Swatch Indicator */
   .aw-theme-filter-row {
     display: flex;
     align-items: center;
@@ -5869,7 +6017,7 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
     color: var(--aw-text-primary) !important;
   }
   body.awraad-modern-ui #awPalettePickerRow .aw-palette-chip.aw-chip-diamond {
-    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85), 0 2px 6px rgba(0, 0, 0, 0.28) !important;
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.88), 0 2px 6px rgba(0, 0, 0, 0.28) !important;
   }
   body.awraad-modern-ui #awPalettePickerRow .aw-palette-chip.aw-chip-diamond::after {
     content: "◆";
@@ -5879,7 +6027,7 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
     font-size: 9px;
     line-height: 1;
     color: #FFFDF5;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.88);
     pointer-events: none;
   }
 }
