@@ -1,4 +1,4 @@
-const CACHE_NAME = "awraad-live-v328";
+const CACHE_NAME = "awraad-live-v329";
 const CORE_ASSETS = [
   "./",
   "./Asma_Un_Nabi.html",

@@ -5742,3 +5742,30 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   }
 }
 /* === AW_THEME_ACTIVE_HIGHLIGHT_V1_END === */
+
+/* === AW_DRAWER_BOTTOM_NAV_CLEARANCE_V1_START === */
+@media screen {
+  /* Guarantee Menu Drawer bottom items (Settings & Preferences) scroll cleanly ABOVE Android 3-button & gesture nav bars */
+  html body #awraadSideDrawer#awraadSideDrawer .drawer-body,
+  html body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-body {
+    padding-bottom: 18px !important;
+  }
+  html body #awraadSideDrawer#awraadSideDrawer .drawer-body::after,
+  html body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-body::after {
+    content: "" !important;
+    display: block !important;
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    height: max(80px, calc(32px + env(safe-area-inset-bottom, 0px)), calc(32px + var(--aw-android-nav-inset, 0px))) !important;
+    pointer-events: none !important;
+  }
+
+  /* Match bottom nav clearance on Shortcut Rail, Flyout, Bookmarks & Quick Search lists */
+  html body #awraadShortcutRail#awraadShortcutRail,
+  html body #awraadShortcutFlyout#awraadShortcutFlyout,
+  html body #bookmarksModal#bookmarksModal .ux-modal-body,
+  html body #quickSearchModal#quickSearchModal .ux-modal-body {
+    padding-bottom: max(76px, calc(28px + env(safe-area-inset-bottom, 0px)), calc(28px + var(--aw-android-nav-inset, 0px))) !important;
+  }
+}
+/* === AW_DRAWER_BOTTOM_NAV_CLEARANCE_V1_END === */
