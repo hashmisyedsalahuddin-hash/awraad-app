@@ -5671,19 +5671,19 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_WORLD_PALETTES_V1_END === */
 
-/* === AW_HOME_V5_START === */
+/* === AW_HOME_V6_START === */
 (function () {
   var MADINA_SRC = "./assets/madina-header.webp";
 
   var ICONS = {
-    intro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5A2.5 2.5 0 0 1 22 22V5.5z"/></svg>',
-    shajara: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 14c-3 0-5-2-5-4.5S9 5 12 3c3 2 5 4 5 6.5S15 14 12 14z"/><path d="M8 21h8"/><path d="M12 11l-3-2"/><path d="M12 10l3-2"/></svg>',
-    dalail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1"/><rect x="5" y="5" width="14" height="14" rx="1" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2.2"/></svg>',
-    bashair: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.8 2.2 2.5 4.2 2.5 6.5S13.5 13 12 13s-2.5-1.2-2.5-3.5S10.2 5.2 12 3z"/><path d="M12 21c-1.8-2.2-2.5-4.2-2.5-6.5S10.5 11 12 11s2.5 1.2 2.5 3.5S13.8 18.8 12 21z"/><path d="M3 12c2.2-1.8 4.2-2.5 6.5-2.5S13 10.5 13 12s-1.2 2.5-3.5 2.5S5.2 13.8 3 12z"/><path d="M21 12c-2.2 1.8-4.2 2.5-6.5 2.5S11 13.5 11 12s1.2-2.5 3.5-2.5S18.8 10.2 21 12z"/></svg>',
-    usboo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.4 6.4 0 0 0 10.5 10.5z"/><path d="M16.5 5.5l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z"/></svg>',
-    qaseeda: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 4.5C14 4.5 9.5 7.5 7 13l-2.5 6.5L11 17c5.5-2.5 8.5-7 8.5-12.5z"/><path d="M9.5 14.5L4.5 19.5"/><path d="M12 10.5l3 1"/></svg>',
-    tajweed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3z"/><path d="M9 8h7"/><path d="M9 12h5"/></svg>',
-    arch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-7c0-4 3.2-7.2 7-9.5 3.8 2.3 7 5.5 7 9.5v7"/><path d="M3 20h18"/><path d="M12 9v4"/></svg>'
+    intro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5A2.5 2.5 0 0 1 22 22V5.5z"/></svg>',
+    shajara: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 14c-3 0-5-2-5-4.5S9 5 12 3c3 2 5 4 5 6.5S15 14 12 14z"/><path d="M8 21h8"/></svg>',
+    dalail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1"/><rect x="5" y="5" width="14" height="14" rx="1" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2"/></svg>',
+    bashair: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.7 2.1 2.4 4 2.4 6.2S13.4 13 12 13s-2.4-1.2-2.4-3.8S10.3 5.1 12 3z"/><path d="M12 21c-1.7-2.1-2.4-4-2.4-6.2S10.6 11 12 11s2.4 1.2 2.4 3.8S13.7 18.9 12 21z"/><path d="M3 12c2.1-1.7 4-2.4 6.2-2.4S13 10.6 13 12s-1.2 2.4-3.8 2.4S5.1 13.7 3 12z"/><path d="M21 12c-2.1 1.7-4 2.4-6.2 2.4S11 13.4 11 12s1.2-2.4 3.8-2.4S18.9 10.3 21 12z"/></svg>',
+    usboo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.4 6.4 0 0 0 10.5 10.5z"/><path d="M16.5 5.5l.6 1.4 1.5.2-1.1 1 .3 1.5-1.3-.7-1.3.7.3-1.5-1.1-1 1.5-.2z"/></svg>',
+    qaseeda: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 4.5C14 4.5 9.5 7.5 7 13l-2.5 6.5L11 17c5.5-2.5 8.5-7 8.5-12.5z"/><path d="M9.5 14.5L4.5 19.5"/></svg>',
+    tajweed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3z"/><path d="M9 8h7"/><path d="M9 12h5"/></svg>',
+    arch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-7c0-4 3.2-7.2 7-9.5 3.8 2.3 7 5.5 7 9.5v7"/><path d="M3 20h18"/></svg>'
   };
 
   function pickIcon(card) {
@@ -5705,13 +5705,16 @@ function getSequencePaletteIndex(now) {
       if (cs.position !== 'fixed') return;
       var navH = Math.ceil(nav.getBoundingClientRect().height);
       var frame = document.querySelector('.continuous-frame');
-      if (!frame || navH < 44 || navH > 150) return;
-      var docTop = frame.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
-      if (docTop < navH + 2) {
-        var curMt = parseFloat(window.getComputedStyle(frame).marginTop) || 0;
-        frame.style.marginTop = Math.ceil(curMt + (navH + 4 - docTop)) + 'px';
-      }
+      if (!frame || navH < 50 || navH > 190) return;
+      frame.style.marginTop = (navH + 8) + 'px';
     } catch (e) {}
+  }
+
+  function cleanMalfoozTitle() {
+    var t = document.querySelector('#injected-daily-malfooz .daily-malfooz-title, .daily-malfooz-container .daily-malfooz-title');
+    if (t && /✨/.test(t.textContent || '')) {
+      t.textContent = (t.textContent || '').replace(/✨/g, '').trim();
+    }
   }
 
   function enhanceNavbar() {
@@ -5728,10 +5731,10 @@ function getSequencePaletteIndex(now) {
         '<div class="aw-nav-tasmiya no-tajweed" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>' +
         '<div class="aw-nav-silsila" dir="ltr">SILSILA-E-ALAVIYA-NOORIYA</div>' +
         '<svg class="aw-nav-ornament" viewBox="0 0 140 12" aria-hidden="true">' +
-          '<line x1="6" y1="6" x2="44" y2="6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>' +
+          '<line x1="6" y1="6" x2="44" y2="6" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>' +
           '<path d="M56 1.5 L57.4 4.6 L60.5 6 L57.4 7.4 L56 10.5 L54.6 7.4 L51.5 6 L54.6 4.6 Z" fill="currentColor"/>' +
           '<path d="M84 1.5 L85.4 4.6 L88.5 6 L85.4 7.4 L84 10.5 L82.6 7.4 L79.5 6 L82.6 4.6 Z" fill="currentColor"/>' +
-          '<line x1="96" y1="6" x2="134" y2="6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>' +
+          '<line x1="96" y1="6" x2="134" y2="6" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>' +
         '</svg>';
       var navLeft = nav.querySelector('.nav-left');
       if (navLeft && navLeft.parentNode === nav) navLeft.insertAdjacentElement('afterend', brand);
@@ -5763,13 +5766,16 @@ function getSequencePaletteIndex(now) {
   function enhanceNavCards() {
     var cards = document.querySelectorAll('.index-nav-grid > a.nav-card, .index-nav-grid > a.sub-nav-card, .shijra-grid > a.sub-nav-card, .shijra-grid > a.nav-card');
     cards.forEach(function (card) {
-      if (card.dataset.awCardV5 === '1') return;
-      card.dataset.awCardV5 = '1';
+      if (card.dataset.awCardV6 === '1') return;
+      card.dataset.awCardV6 = '1';
+
+      // Clear inline background-color on Tajweed card so all cards look uniform
+      if (card.style && card.style.backgroundColor) card.style.backgroundColor = '';
 
       var rawText = (card.textContent || '').trim();
       var isRtl = /[؀-ۿ]/.test(rawText);
       card.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
-      card.classList.add('aw-card-v5');
+      card.classList.add('aw-card-v6');
 
       var existing = Array.from(card.childNodes);
       var urduSub = null;
@@ -5793,32 +5799,37 @@ function getSequencePaletteIndex(now) {
       body.appendChild(main);
       if (urduSub) body.appendChild(urduSub);
 
-      var arrow = document.createElement('span');
-      arrow.className = 'aw-card-arrow';
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.innerHTML = isRtl
-        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12H8"/><path d="M11.5 8.5L8 12l3.5 3.5"/></svg>'
-        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h8"/><path d="M12.5 8.5L16 12l-3.5 3.5"/></svg>';
+      var chev = document.createElement('span');
+      chev.className = 'aw-card-chev';
+      chev.setAttribute('aria-hidden', 'true');
+      chev.innerHTML = isRtl
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5L9 12l5.5 5.5"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg>';
 
       card.appendChild(ic);
       card.appendChild(body);
-      card.appendChild(arrow);
+      card.appendChild(chev);
     });
   }
 
   function bootAll() {
     enhanceNavCards();
+    cleanMalfoozTitle();
     if (!enhanceNavbar()) {
       if (typeof MutationObserver !== 'undefined' && document.body) {
         var obs = new MutationObserver(function () {
+          cleanMalfoozTitle();
           if (enhanceNavbar()) obs.disconnect();
         });
         obs.observe(document.body, { childList: true, subtree: true });
         setTimeout(function () { obs.disconnect(); }, 5000);
       }
-      setTimeout(enhanceNavbar, 150);
-      setTimeout(enhanceNavbar, 600);
+      setTimeout(function () { cleanMalfoozTitle(); enhanceNavbar(); }, 180);
+      setTimeout(function () { cleanMalfoozTitle(); enhanceNavbar(); }, 650);
     }
+    window.addEventListener('resize', function () {
+      syncTopClearance(document.getElementById('injected-app-navbar'));
+    });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () {
         syncTopClearance(document.getElementById('injected-app-navbar'));
@@ -5832,4 +5843,4 @@ function getSequencePaletteIndex(now) {
     bootAll();
   }
 })();
-/* === AW_HOME_V5_END === */
+/* === AW_HOME_V6_END === */
