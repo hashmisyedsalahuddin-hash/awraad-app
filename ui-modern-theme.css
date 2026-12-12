@@ -6432,3 +6432,159 @@ html body #awraadSideDrawer .drawer-body > *:last-child {
   padding-bottom: 0 !important;
 }
 /* === AW_BOUNCE_V84_END === */
+
+/* === AW_EDGE_DOCK_V85_START === */
+/* ---------- 1. EDGE-TO-EDGE FULL-WIDTH DOCKBAR (6 COMPACT BUTTONS) ---------- */
+html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock#awraadBottomDock.awraad-bottom-dock,
+html.aw-android-nav-visible body.awraad-modern-ui #awraadBottomDock#awraadBottomDock#awraadBottomDock.awraad-bottom-dock {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  border-top: 1px solid var(--aw-border-gold, rgba(154, 108, 42, 0.42)) !important;
+  padding-top: 5px !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+  padding-bottom: calc(6px + max(var(--aw-android-nav-inset, 0px), env(safe-area-inset-bottom, 0px))) !important;
+  box-sizing: border-box !important;
+  gap: 2px !important;
+  justify-content: space-around !important;
+  z-index: 99995 !important;
+}
+html.aw-android-nav-visible body.awraad-modern-ui #awraadBottomDock#awraadBottomDock#awraadBottomDock.awraad-bottom-dock {
+  padding-bottom: calc(6px + max(var(--aw-android-nav-inset, 48px), env(safe-area-inset-bottom, 0px))) !important;
+}
+
+html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock#awraadBottomDock .awraad-dock-btn {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  padding: 4px 2px !important;
+  min-height: 44px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+}
+html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock#awraadBottomDock .awraad-dock-btn svg,
+html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock#awraadBottomDock .awraad-dock-btn .svg-ic {
+  width: 20px !important;
+  height: 20px !important;
+}
+html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock#awraadBottomDock .awraad-dock-btn span {
+  font-size: 9.5px !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+
+/* Light Mode Dockbar Text & Icon High Contrast Fix */
+html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadBottomDock#awraadBottomDock#awraadBottomDock .awraad-dock-btn,
+html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadBottomDock#awraadBottomDock#awraadBottomDock .awraad-dock-btn span {
+  color: #1F2421 !important;
+}
+html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadBottomDock#awraadBottomDock#awraadBottomDock .awraad-dock-btn svg,
+html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadBottomDock#awraadBottomDock#awraadBottomDock .awraad-dock-btn .svg-ic {
+  color: #7A4B1E !important;
+  stroke: #7A4B1E !important;
+}
+
+/* ---------- 2. ZERO EXTRA BOTTOM EMPTY SPACE (ALL PAGES + SIDE DRAWER) ---------- */
+html.awraad-modern-ui body.awraad-modern-ui,
+html.awraad-modern-ui.aw-android-nav-visible body.awraad-modern-ui,
+html.aw-android-nav-visible body.awraad-modern-ui {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+html.awraad-modern-ui body.awraad-modern-ui .continuous-frame,
+html.awraad-modern-ui.aw-android-nav-visible body.awraad-modern-ui .continuous-frame {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  min-height: 0 !important;
+}
+html.awraad-modern-ui body.awraad-modern-ui .continuous-inner,
+html.awraad-modern-ui.aw-android-nav-visible body.awraad-modern-ui .continuous-inner {
+  padding-bottom: var(--aw-exact-dock-pad, 64px) !important;
+  margin-bottom: 0 !important;
+  min-height: 0 !important;
+}
+html.awraad-modern-ui body.awraad-modern-ui .back-to-sub-index {
+  margin-top: 12px !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+html.awraad-modern-ui body.awraad-modern-ui .continuous-inner > *:last-child,
+html.awraad-modern-ui body.awraad-modern-ui .index-section.active > *:last-child,
+html.awraad-modern-ui body.awraad-modern-ui .qaseeda-bayt-card:last-of-type {
+  margin-bottom: 0 !important;
+}
+
+/* Beat double-ID Side Drawer ::after spacer (line 5747) with triple-ID specificity */
+html body #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-body,
+html.aw-android-nav-visible body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-body {
+  padding-bottom: var(--aw-exact-drawer-pad, 10px) !important;
+  margin-bottom: 0 !important;
+}
+html body #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-body::after,
+html body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-body::after {
+  display: none !important;
+  content: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+}
+html body #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-body > *:last-child {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Keep Auto-Scroll & Back-to-Top FABs cleanly parked just above Edge Dockbar without pushing page height */
+html body.awraad-modern-ui:not(.aw-tasbeeh-dock-open) #floatingReadingFabs.floating-reading-fab-group,
+html.aw-android-nav-visible body.awraad-modern-ui:not(.aw-tasbeeh-dock-open) #floatingReadingFabs.floating-reading-fab-group {
+  bottom: calc(var(--aw-dock-visible-h, 60px) + 10px) !important;
+}
+html body.awraad-modern-ui:not(.aw-tasbeeh-dock-open) #autoScrollBar.autoscroll-bar,
+html.aw-android-nav-visible body.awraad-modern-ui:not(.aw-tasbeeh-dock-open) #autoScrollBar.autoscroll-bar {
+  bottom: calc(var(--aw-dock-visible-h, 60px) + 8px) !important;
+}
+html.aw-as-bar-open body.awraad-modern-ui:not(.aw-tasbeeh-dock-open) #autoScrollBar.autoscroll-bar.show,
+html.aw-as-bar-open.aw-android-nav-visible body.awraad-modern-ui:not(.aw-tasbeeh-dock-open) #autoScrollBar.autoscroll-bar.show {
+  bottom: calc(max(var(--aw-android-nav-inset, 0px), env(safe-area-inset-bottom, 0px)) + 8px) !important;
+}
+
+/* ---------- 3. LIGHT MODE SIDE DRAWER PRAYER BAR READABILITY FIX ---------- */
+html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer .drawer-pt-sticky-bar {
+  background: rgba(0, 0, 0, 0.045) !important;
+}
+html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer .drawer-pt-title,
+html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer .drawer-pt-next-txt,
+html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-name,
+html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer .aw-drawer-pt-item {
+  color: #1D2421 !important;
+}
+html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer .drawer-pt-rem-txt,
+html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-time {
+  color: #7A4B1E !important;
+  font-weight: 700 !important;
+}
+html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide {
+  background: rgba(255, 255, 255, 0.56) !important;
+  border: 1px solid var(--aw-border-gold, rgba(154, 108, 42, 0.30)) !important;
+}
+html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now {
+  background: rgba(212, 175, 55, 0.24) !important;
+  border-color: rgba(154, 108, 42, 0.55) !important;
+}
+html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-name,
+html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-time {
+  color: #1D2421 !important;
+}
+/* === AW_EDGE_DOCK_V85_END === */

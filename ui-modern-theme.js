@@ -6248,3 +6248,184 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AW_BOUNCE_V84_END === */
+
+/* === AW_EDGE_DOCK_V85_START === */
+(function () {
+  var ICON_BACK = '<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>';
+  var ICON_EXIT = '<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
+
+  function isOnMainHomePage() {
+    var p = (window.location.pathname || '').toLowerCase();
+    var isIndex = (p === '' || p === '/' || p.endsWith('/index.html') || p === 'index.html');
+    if (!isIndex) return false;
+    var h = (window.location.hash || '').toLowerCase();
+    if (!h || h === '#' || h === '#main-menu' || h === '#top') return true;
+    var mm = document.getElementById('main-menu');
+    return Boolean(mm && mm.classList.contains('active'));
+  }
+
+  function syncTightEdgeMetrics() {
+    try {
+      var root = document.documentElement;
+      var navInset = parseFloat(window.getComputedStyle(root).getPropertyValue('--aw-android-nav-inset')) || 0;
+      if (navInset <= 0 && root.classList.contains('aw-android-nav-visible')) navInset = 48;
+      navInset = Math.max(0, Math.min(96, Math.round(navInset)));
+
+      // Exact Side Drawer padding: zero dead gap, just clears Android nav bar if visible
+      root.style.setProperty('--aw-exact-drawer-pad', (navInset + 8) + 'px');
+
+      // Exact Edge Dockbar height -> sets BOTH FAB offset and tight bottom clearance (+6px)
+      var dock = document.getElementById('awraadBottomDock');
+      if (dock) {
+        var r = dock.getBoundingClientRect();
+        if (r && r.height > 28) {
+          var dockH = Math.ceil(r.height);
+          root.style.setProperty('--aw-dock-visible-h', dockH + 'px');
+          root.style.setProperty('--aw-exact-dock-pad', (dockH + 6) + 'px');
+          return;
+        }
+      }
+      var fallbackH = navInset + 56;
+      root.style.setProperty('--aw-dock-visible-h', fallbackH + 'px');
+      root.style.setProperty('--aw-exact-dock-pad', (fallbackH + 6) + 'px');
+    } catch (e) {}
+  }
+
+  function updateDockBackExitLabel() {
+    var btn = document.getElementById('awDockBackExitBtn');
+    if (!btn) return;
+    var atHome = isOnMainHomePage();
+    var mode = atHome ? 'exit' : 'back';
+    if (btn.dataset.awMode === mode) return;
+    btn.dataset.awMode = mode;
+    btn.innerHTML = (atHome ? ICON_EXIT : ICON_BACK) + '<span>' + (atHome ? 'Exit' : 'Back') + '</span>';
+    btn.setAttribute('aria-label', atHome ? 'Exit App' : 'Go Back');
+    btn.setAttribute('title', atHome ? 'Exit App' : 'Go Back');
+  }
+
+  function triggerNativeExit() {
+    try {
+      if (window.AwraadNativeBridge && typeof window.AwraadNativeBridge.exitApp === 'function') {
+        window.AwraadNativeBridge.exitApp();
+        return;
+      }
+    } catch (e) {}
+    try {
+      var capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+      if (capApp && typeof capApp.exitApp === 'function') {
+        capApp.exitApp();
+        return;
+      }
+    } catch (e) {}
+    try { window.close(); } catch (e) {}
+  }
+
+  function handleDockBackOrExit() {
+    // 1. If a sub-section reading page has an explicit parent section link (.back-to-sub-index a)
+    //    and no modal/drawer is open, jump cleanly Sub-section -> Section -> Main Page
+    var hasOpenOverlay = Boolean(document.querySelector(
+      '#awraadSideDrawer.open, #awraadShortcutRail.open, #settingsModal.show, #prayerTimesModal.show, #eventsModal.show, #bookmarksModal.show, #quickSearchModal.show, #tasbeehModal.show, .ux-modal.show, .aw-dock-popup.open'
+    ));
+
+    if (!hasOpenOverlay && !isOnMainHomePage()) {
+      var p = (window.location.pathname || '').toLowerCase();
+      var isIndex = (p === '' || p === '/' || p.endsWith('/index.html') || p === 'index.html');
+
+      if (!isIndex) {
+        // Sub-section page (e.g. Qaseeda_e_Burda.html, Monday_Hizb1.html, Shajara_e_Alaviyya.html)
+        try { if (typeof window.awraadFlushReadingProgress === 'function') window.awraadFlushReadingProgress(); } catch (e) {}
+        var parentLink = document.querySelector('.back-to-sub-index a[href]');
+        var parentHref = parentLink ? (parentLink.getAttribute('href') || '').trim() : '';
+        if (parentHref) {
+          window.location.href = parentHref;
+          return;
+        }
+        window.location.href = './index.html#main-menu';
+        return;
+      }
+    }
+
+    // 2. Delegate to existing awraadHandleNativeBack (handles modals, drawer, #menu-* -> #main-menu, and double-tap Exit on Main Page)
+    if (typeof window.awraadHandleNativeBack === 'function') {
+      var res = window.awraadHandleNativeBack();
+      if (res === 'EXIT') {
+        triggerNativeExit();
+        return;
+      }
+      if (res === 'GO_HOME') {
+        window.location.replace('./index.html#main-menu');
+        return;
+      }
+      if (res === 'GO_BACK') {
+        if (window.history.length > 1) window.history.back();
+        else window.location.replace('./index.html#main-menu');
+        return;
+      }
+      setTimeout(updateDockBackExitLabel, 60);
+      return;
+    }
+
+    // 3. Safe fallback if awraadHandleNativeBack is unavailable
+    if (isOnMainHomePage()) {
+      triggerNativeExit();
+    } else {
+      window.location.replace('./index.html#main-menu');
+    }
+  }
+
+  function injectDockBackExitButton() {
+    var dock = document.getElementById('awraadBottomDock');
+    if (!dock) return false;
+    if (!document.getElementById('awDockBackExitBtn')) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'awDockBackExitBtn';
+      btn.className = 'awraad-dock-btn';
+      btn.setAttribute('data-dock-action', 'back-exit');
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        handleDockBackOrExit();
+      });
+      dock.appendChild(btn);
+    }
+    updateDockBackExitLabel();
+    syncTightEdgeMetrics();
+    return true;
+  }
+
+  function bootEdgeDockV85() {
+    if (!injectDockBackExitButton() && typeof MutationObserver !== 'undefined' && document.body) {
+      var obs = new MutationObserver(function () {
+        if (injectDockBackExitButton()) obs.disconnect();
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+      setTimeout(function () { obs.disconnect(); injectDockBackExitButton(); }, 4000);
+    }
+
+    // Also fix sticky vs fixed header marginTop so Qaseeda/reading pages have zero extra top gap
+    var nav = document.getElementById('injected-app-navbar');
+    var frame = document.querySelector('.continuous-frame');
+    if (nav && frame && window.getComputedStyle(nav).position === 'sticky') {
+      frame.style.marginTop = '';
+    }
+
+    setTimeout(function () { injectDockBackExitButton(); syncTightEdgeMetrics(); }, 250);
+    setTimeout(function () { updateDockBackExitLabel(); syncTightEdgeMetrics(); }, 850);
+
+    window.addEventListener('hashchange', function () {
+      updateDockBackExitLabel();
+      setTimeout(syncTightEdgeMetrics, 80);
+    });
+    window.addEventListener('popstate', updateDockBackExitLabel);
+    window.addEventListener('resize', syncTightEdgeMetrics);
+    window.addEventListener('orientationchange', function () { setTimeout(syncTightEdgeMetrics, 200); });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootEdgeDockV85);
+  } else {
+    bootEdgeDockV85();
+  }
+})();
+/* === AW_EDGE_DOCK_V85_END === */
