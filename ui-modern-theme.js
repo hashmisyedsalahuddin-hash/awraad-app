@@ -1629,6 +1629,30 @@ function getSequencePaletteIndex(now) {
         }
         /* === AW_ROYAL_EMERALD_ATTR_V1_END === */
         if (typeof window.awApplySmartContrast === 'function') window.awApplySmartContrast(palette, mode);
+        /* === AW_THEME_CLEAN_SWITCH_V814_START === */
+        try {
+            if (palette && palette.id) {
+                root.setAttribute("data-aw-palette", palette.id);
+                body.setAttribute("data-aw-palette", palette.id);
+            } else {
+                root.removeAttribute("data-aw-palette");
+                body.removeAttribute("data-aw-palette");
+            }
+            if (!hasCustomBg) {
+                body.style.removeProperty("background");
+                body.style.removeProperty("background-color");
+                var _bgL = document.querySelector(".awraad-bg-layer");
+                if (_bgL && _bgL.style) { _bgL.style.removeProperty("background"); _bgL.style.removeProperty("background-color"); }
+                if (tokens && tokens["--aw-bg-gradient"]) root.style.background = tokens["--aw-bg-gradient"];
+                var _snap = {};
+                try { _snap = JSON.parse(localStorage.getItem("awraad_instant_boot_v1") || "{}") || {}; } catch (e) { _snap = {}; }
+                _snap.id = (palette && palette.id) || "";
+                _snap.dark = (mode === "night");
+                _snap.tokens = Object.assign({}, tokens || {});
+                localStorage.setItem("awraad_instant_boot_v1", JSON.stringify(_snap));
+            }
+        } catch (e) {}
+        /* === AW_THEME_CLEAN_SWITCH_V814_END === */
 
         // Sync dark-mode class so Tajweed night colors stay bright & readable
         if (!hasCustomBg) {
