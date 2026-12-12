@@ -80,6 +80,52 @@ window.awApplySmartContrast=function(pal,mode){
     }
 
     var PALETTES = [
+        /* === AW_ROYAL_EMERALD_PALETTE_V1_START === */
+        {
+            id: 'royal-emerald-antique-gold',
+            name: 'Royal Emerald & Antique Gold',
+            swatchDay: '#EFEAE0',
+            swatchNight: '#051914',
+            day: {
+                '--aw-bg-gradient': 'linear-gradient(160deg, #F9F6EE 0%, #F1ECE0 52%, #E7E0D0 100%)',
+                '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 253, 246, 0.72) 0%, rgba(255, 253, 246, 0) 56%)',
+                '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(184, 155, 94, 0.12) 0%, transparent 52%)',
+                '--aw-surface-card': 'rgba(255, 252, 244, 0.88)',
+                '--aw-surface-modal': 'rgba(251, 248, 240, 0.97)',
+                '--aw-border-subtle': 'rgba(10, 38, 30, 0.14)',
+                '--aw-border-gold': 'rgba(184, 155, 94, 0.52)',
+                '--aw-text-primary': '#11251E',
+                '--aw-text-secondary': '#3E544C',
+                '--aw-text-muted': '#62756D',
+                '--aw-text-arabic': '#0A261E',
+                '--aw-accent-gold': '#B89B5E',
+                '--aw-pill-bg': 'rgba(10, 38, 30, 0.08)',
+                '--aw-control-bg': 'rgba(10, 38, 30, 0.055)',
+                '--aw-dock-bg': 'rgba(250, 247, 239, 0.95)',
+                '--aw-shadow-card': '0 6px 18px -10px rgba(5, 25, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.82)',
+                '--aw-gloss-opacity': '0.38'
+            },
+            night: {
+                '--aw-bg-gradient': 'radial-gradient(ellipse at 50% 0%, #0A261E 0%, #071F18 48%, #051914 100%)',
+                '--aw-bg-gloss': 'radial-gradient(ellipse at 50% 10%, rgba(200, 176, 114, 0.07) 0%, rgba(10, 38, 30, 0.04) 42%, transparent 70%)',
+                '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(184, 155, 94, 0.07) 0%, transparent 52%)',
+                '--aw-surface-card': 'linear-gradient(165deg, rgba(10, 38, 30, 0.88), rgba(8, 33, 26, 0.92))',
+                '--aw-surface-modal': 'linear-gradient(165deg, rgba(8, 33, 26, 0.98), rgba(5, 25, 20, 0.99))',
+                '--aw-border-subtle': 'rgba(159, 176, 166, 0.16)',
+                '--aw-border-gold': 'rgba(196, 170, 108, 0.55)',
+                '--aw-text-primary': '#F4EFE2',
+                '--aw-text-secondary': '#9FB0A6',
+                '--aw-text-muted': '#879B90',
+                '--aw-text-arabic': '#F4EFE2',
+                '--aw-accent-gold': '#C8B072',
+                '--aw-pill-bg': 'rgba(200, 176, 114, 0.13)',
+                '--aw-control-bg': 'rgba(200, 176, 114, 0.07)',
+                '--aw-dock-bg': 'rgba(8, 33, 26, 0.94)',
+                '--aw-shadow-card': '0 4px 14px -8px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(200, 176, 114, 0.08)',
+                '--aw-gloss-opacity': '0.32'
+            }
+        },
+        /* === AW_ROYAL_EMERALD_PALETTE_V1_END === */
         {
             id: 'imperial-emerald',
             name: 'Imperial Emerald & Ivory',
@@ -1541,6 +1587,18 @@ function getSequencePaletteIndex(now) {
             }
             _navOvUntil = 0;
         }
+        /* === AW_ROYAL_EMERALD_INIT_V1_START === */
+        try {
+            if (!localStorage.getItem("aw_royal_emerald_v88_init")) {
+                localStorage.setItem("aw_royal_emerald_v88_init", "1");
+                localStorage.removeItem("app_custom_bg");
+                localStorage.setItem(STORAGE_DYNAMIC, "false");
+                localStorage.setItem(STORAGE_MANUAL_PALETTE, "0");
+                localStorage.setItem(STORAGE_MANUAL_MODE, "night");
+                hasCustomBg = false;
+            }
+        } catch (e) {}
+        /* === AW_ROYAL_EMERALD_INIT_V1_END === */
         var dynamicOn = isDynamicEnabled() && !hasCustomBg;
 
         var paletteIdx;
@@ -1564,6 +1622,12 @@ function getSequencePaletteIndex(now) {
         Object.keys(tokens).forEach(function (k) {
             root.style.setProperty(k, tokens[k]);
         });
+        /* === AW_ROYAL_EMERALD_ATTR_V1_START === */
+        if (palette && palette.id) {
+            root.setAttribute("data-aw-palette", palette.id);
+            body.setAttribute("data-aw-palette", palette.id);
+        }
+        /* === AW_ROYAL_EMERALD_ATTR_V1_END === */
         if (typeof window.awApplySmartContrast === 'function') window.awApplySmartContrast(palette, mode);
 
         // Sync dark-mode class so Tajweed night colors stay bright & readable
