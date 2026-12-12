@@ -5671,3 +5671,101 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AW_WORLD_PALETTES_V1_END === */
+
+/* === AW_HEADER_DOCK_JS_V1_START === */
+(function () {
+  'use strict';
+  if (window.__AW_HEADER_DOCK_V1__) return;
+  window.__AW_HEADER_DOCK_V1__ = true;
+
+  function applyHeaderAndDock() {
+    // A. Top Navbar: remove Hijri & Search, add Tasmiya + Silsila-e-Alaviya-Nooriya + Right Madina image
+    var hdr = document.querySelector('header, .top-nav, .navbar, .app-header, #topNav, nav.sticky, nav');
+    if (hdr && !hdr.querySelector('.aw-top-brand')) {
+      hdr.classList.add('aw-hdr-bar');
+      var kids = hdr.querySelectorAll('*');
+      for (var i = 0; i < kids.length; i++) {
+        var el = kids[i];
+        var sig = ((el.id || '') + ' ' + (el.className || '') + ' ' + (el.getAttribute('onclick') || '') + ' ' + (el.getAttribute('aria-label') || '')).toLowerCase();
+        if (/hijri|search/.test(sig) && !/menu|drawer|hamburger/.test(sig)) {
+          el.classList.add('aw-hide-nav-el');
+        }
+      }
+      var brand = document.createElement('div');
+      brand.className = 'aw-top-brand';
+      brand.innerHTML = '<div class="aw-top-tasmiya">\u0628\u0650\u0633\u0652\u0645\u0650 \u0627\u0644\u0644\u0651\u064e\u0647\u0650 \u0627\u0644\u0631\u0651\u064e\u062d\u0652\u0645\u064e\u0670\u0646\u0650 \u0627\u0644\u0631\u0651\u064e\u062d\u0650\u064a\u0645\u0650</div><div class="aw-top-title">SILSILA-E-ALAVIYA-NOORIYA</div><div class="aw-top-flourish"></div>';
+      hdr.appendChild(brand);
+
+      if (false) {
+        var img = document.createElement('img');
+        img.className = 'aw-top-madina';
+        img.src = './assets/nav-madina.webp';
+        img.alt = '';
+        img.setAttribute('aria-hidden', 'true');
+        hdr.appendChild(img);
+      }
+    }
+
+    // B. Hide duplicate Awraad-e-Alaviya / Tasmiya / inline theme bar below navbar (keep Settings modal safe)
+    var home = document.querySelector('#homeScreen, #home-screen, #home, .home-screen, main') || document.body;
+    var dups = home.querySelectorAll('.hero-section, .home-hero, .app-hero, .tasmiya-box, .bismillah-header, .home-header, .theme-bar, .theme-selector-bar, [id*="hero" i], [id*="tasmiya" i]');
+    for (var d = 0; d < dups.length; d++) {
+      var dup = dups[d];
+      if (dup.closest('#settingsModal, .settings-modal, .daily-malfooz-container, header')) continue;
+      if (dup.querySelector('.daily-malfooz-container, .nav-card, .continue-reading-card')) continue;
+      dup.classList.add('aw-hide-hero-dup');
+    }
+
+    // C. Hide dockbar-duplicate nav cards from Home grid (Namaz/Prayer, Calendar/Urs, Tasbeeh, Settings)
+    var cards = home.querySelectorAll('.nav-card, .home-nav-card, .section-card, .menu-card');
+    var awraadCard = null;
+    for (var c = 0; c < cards.length; c++) {
+      var card = cards[c];
+      if (card.closest('.daily-malfooz-container')) continue;
+      var txt = ((card.id || '') + ' ' + (card.getAttribute('onclick') || '') + ' ' + (card.textContent || '')).toLowerCase();
+      if (/\bawraad\b|اوراد/.test(txt) && !awraadCard) awraadCard = card;
+      if (/(prayer\s*time|namaz\s*time|qibla|calendar|urs|tasbeeh|tasbih|settings)/.test(txt) && !/(dalail|bashair|usboo|shajara|qaseeda|awraad|muqad)/.test(txt)) {
+        card.classList.add('aw-hide-dock-dup');
+      }
+    }
+
+    // D. Add Awraad button to Bottom Dockbar (accessible from every section)
+    var dock = document.querySelector('.dockbar, .bottom-dock, .bottom-nav, #dockbar, #bottomNav, [class*="dock-bar"], [class*="dockbar"]');
+    if (dock && !dock.querySelector('[data-aw-dock-awraad="1"]')) {
+      var existingText = (dock.textContent || '').toLowerCase();
+      if (!/\bawraad\b/.test(existingText)) {
+        var sampleBtn = dock.querySelector('button, a, .dock-item, .nav-item');
+        if (sampleBtn) {
+          var awBtn = sampleBtn.cloneNode(true);
+          awBtn.setAttribute('data-aw-dock-awraad', '1');
+          awBtn.removeAttribute('id');
+          awBtn.classList.remove('active', 'is-active');
+          awBtn.removeAttribute('onclick');
+          var lbl = awBtn.querySelector('span, small, .label, .dock-label');
+          if (lbl) lbl.textContent = 'Awraad';
+          else awBtn.textContent = 'Awraad';
+          var svg = awBtn.querySelector('svg');
+          if (svg) {
+            svg.innerHTML = '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v15H4.5A2.5 2.5 0 0 0 2 20.5v-15zm20 0A2.5 2.5 0 0 0 19.5 3H13v15h6.5a2.5 2.5 0 0 1 2.5 2.5v-15z"/>';
+          }
+          awBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (awraadCard) { awraadCard.click(); return; }
+            var t = document.querySelector('[onclick*="awraad" i], [data-target*="awraad" i]');
+            if (t) t.click();
+          });
+          if (sampleBtn.nextSibling) dock.insertBefore(awBtn, sampleBtn.nextSibling);
+          else dock.appendChild(awBtn);
+          dock.classList.add('aw-dock-6');
+        }
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyHeaderAndDock, { once: true });
+  } else {
+    applyHeaderAndDock();
+  }
+})();
+/* === AW_HEADER_DOCK_JS_V1_END === */
