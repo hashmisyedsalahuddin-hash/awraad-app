@@ -6241,3 +6241,41 @@ html.dark-mode body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn:active {
   color: #F2D384 !important;
 }
 /* === AW_ROYAL_V8_END === */
+
+/* === AW_DOCK_FIX_V81_START === */
+/* Reactive Dockbar clearance: lifts above Android nav bar when visible, tight when auto-hidden */
+html body.awraad-modern-ui.aw-pg-index .continuous-inner {
+  padding-bottom: calc(86px + max(var(--aw-android-nav-inset, 0px), env(safe-area-inset-bottom, 0px))) !important;
+  margin-bottom: 0 !important;
+}
+html.aw-android-nav-visible body.awraad-modern-ui.aw-pg-index .continuous-inner {
+  padding-bottom: calc(86px + max(var(--aw-android-nav-inset, 48px), env(safe-area-inset-bottom, 0px))) !important;
+}
+
+html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock.awraad-bottom-dock {
+  position: fixed !important;
+  left: 10px !important;
+  right: 10px !important;
+  bottom: calc(max(var(--aw-android-nav-inset, 0px), env(safe-area-inset-bottom, 0px)) + 8px) !important;
+  width: auto !important;
+  max-width: 560px !important;
+  margin: 0 auto !important;
+  border-radius: 28px !important;
+  padding: 6px 10px !important;
+  z-index: 99995 !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+html.aw-android-nav-visible body.awraad-modern-ui #awraadBottomDock#awraadBottomDock.awraad-bottom-dock {
+  bottom: calc(max(var(--aw-android-nav-inset, 48px), env(safe-area-inset-bottom, 0px)) + 8px) !important;
+}
+html body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn {
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 2 !important;
+  min-height: 44px !important;
+  touch-action: manipulation !important;
+  cursor: pointer !important;
+}
+/* === AW_DOCK_FIX_V81_END === */

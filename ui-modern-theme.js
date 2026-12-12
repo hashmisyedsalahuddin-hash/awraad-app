@@ -5675,11 +5675,14 @@ function getSequencePaletteIndex(now) {
 (function () {
   var MADINA_SRC = "./assets/madina-header.webp";
 
-  // Ensure stale Android nav bar gap is cleared immediately on load
+  // One-time cleanup of stale '0' inset so Android native bridge restores true clearance
   try {
-    document.documentElement.style.setProperty('--aw-android-nav-inset', '0px');
-    document.documentElement.classList.remove('aw-android-nav-visible');
-    localStorage.setItem('aw_android_nav_inset', '0');
+    if (!localStorage.getItem('aw_v81_inset_reset')) {
+      if (localStorage.getItem('aw_android_nav_inset') === '0') {
+        localStorage.removeItem('aw_android_nav_inset');
+      }
+      localStorage.setItem('aw_v81_inset_reset', '1');
+    }
   } catch (e) {}
 
   var ICONS = {
