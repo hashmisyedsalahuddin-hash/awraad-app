@@ -1701,7 +1701,7 @@ function getSequencePaletteIndex(now) {
             var _st = awGetSunSwitchTimes();
             subEl.textContent = dynamicOn
                 ? ('Auto Dynamic • ' + (isNight ? ('Night (Maghrib ' + _st.maghribLabel + ' – Sunrise ' + _st.sunriseLabel + ')') : ('Light (Sunrise ' + _st.sunriseLabel + ' – Maghrib ' + _st.maghribLabel + ')')))
-                : ('Manual Theme • ' + (isNight ? 'Glossy Dark' : 'Light')); /* AWRAAD_BANNER_AUTO66_SUB_V1 */
+                : ('Manual Theme • ' + (isNight ? 'Velvet Dark' : 'Light')); /* AWRAAD_BANNER_AUTO66_SUB_V1 */
             if (!dynamicOn) {
                 var _ov = parseInt(localStorage.getItem(STORAGE_NAV_OVERRIDE_UNTIL) || '0', 10);
                 if (_ov > Date.now()) {
@@ -1804,7 +1804,7 @@ function getSequencePaletteIndex(now) {
         if (swDay) swDay.style.background = palette.swatchDay;
         if (swNight) swNight.style.background = palette.swatchNight;
         if (pName) pName.textContent = palette.name;
-        if (pSub) pSub.textContent = (mode === 'night' ? 'Glossy Dark Night' : 'Light Day') + ' • ' + (paletteIdx + 1) + ' / ' + PALETTES.length + ' Themes';
+        if (pSub) pSub.textContent = (mode === 'night' ? 'Velvet Dark Night' : 'Light Day') + ' • ' + (paletteIdx + 1) + ' / ' + PALETTES.length + ' Themes';
 
         var pref = dynamicOn ? 'auto' : (mode === 'day' ? 'light' : 'dark');
         ['awSegAuto', 'awSegLight', 'awSegDark'].forEach(function (id) {
@@ -2068,7 +2068,7 @@ function getSequencePaletteIndex(now) {
             } else {
                 (function(v){ localStorage.setItem(STORAGE_DYNAMIC, v); if (v === '1' || v === 'true' || v === 'on' || v === true) { syncSequenceToManual(localStorage.getItem(STORAGE_MANUAL_PALETTE)); } })('false');
                 localStorage.setItem(STORAGE_MANUAL_MODE, pref === 'light' ? 'day' : 'night');
-                showToast(pref === 'light' ? 'Manual Light Palette Active' : 'Manual Glossy Dark Active');
+                showToast(pref === 'light' ? 'Manual Light Palette Active' : 'Manual Velvet Dark Active');
             }
             if (typeof window.clearCustomColorsForDarkToggle === 'function') {
                 window.clearCustomColorsForDarkToggle();
@@ -3753,7 +3753,7 @@ function getSequencePaletteIndex(now) {
     ["Daily Dynamic Background ON (Sunrise / Maghrib)","Daily Dynamic Background ON (Sunrise / Maghrib)","Rozana Dynamic Background ON (Sunrise / Maghrib)","روزانہ ڈائنامک بیک گراؤنڈ آن (طلوع / مغرب)","ദൈനംദിന ഡൈനാമിക് പശ്ചാത്തലം ഓൺ (സൂര്യോദയം / മഗ്‌രിബ്)","दैनिक डायनामिक बैकग्राउंड ऑन (सूर्योदय / मग़रिब)"],
     ["Daily Dynamic Background OFF","Daily Dynamic Background OFF","Rozana Dynamic Background OFF","روزانہ ڈائنامک بیک گراؤنڈ بند","ദൈനംദിന ഡൈനാമിക് പശ്ചാത്തലം ഓഫ്","दैनिक डायनामिक बैकग्राउंड बंद"],
     ["Manual Light Palette Active","Manual Light Palette Active","Manual Light Theme Chalu hai","مینوئل لائٹ تھیم فعال ہے","മാനുവൽ ലൈറ്റ് തീം സജീവം","मैनुअल लाइट थीम चालू है"],
-    ["Manual Glossy Dark Active","Manual Glossy Dark Active","Manual Dark Theme Chalu hai","مینوئل ڈارک تھیم فعال ہے","മാനുവൽ ഡാർക്ക് തീം സജീവം","मैनुअल डार्क थीम चालू है"],
+    ["Manual Velvet Dark Active","Manual Velvet Dark Active","Manual Dark Theme Chalu hai","مینوئل ڈارک تھیم فعال ہے","മാനുവൽ ഡാർക്ക് തീം സജീവം","मैनुअल डार्क थीम चालू है"],
     ["Sacred Name Colors ON","Sacred Name Colors ON","Muqaddas Naamon ka Rang ON","مقدس اسماء کا رنگ آن","പവിത്ര നാമങ്ങളുടെ നിറം ഓൺ","पवित्र नामों का रंग ऑन"],
     ["Sacred Name Colors OFF","Sacred Name Colors OFF","Muqaddas Naamon ka Rang OFF","مقدس اسماء کا رنگ بند","പവിത്ര നാമങ്ങളുടെ നിറം ഓഫ്","पवित्र नामों का रंग बंद"],
 
@@ -3873,9 +3873,9 @@ function getSequencePaletteIndex(now) {
     }
 
     // 4. Manual Theme • Glossy Dark / Light
-    m = k.match(/^Manual Theme • (Glossy Dark|Light)$/);
+    m = k.match(/^Manual Theme • (Glossy Dark|Velvet Dark|Light)$/);
     if (m) {
-      var isDk = m[1] === 'Glossy Dark';
+      var isDk = m[1] !== 'Light';
       return ({
         en: k,
         roman: 'Manual Theme • ' + (isDk ? 'Dark Mode' : 'Light Mode'),
@@ -3926,9 +3926,9 @@ function getSequencePaletteIndex(now) {
     }
 
     // 8. (Glossy Dark Night|Light Day) • X / Y Themes
-    m = k.match(/^(Glossy Dark Night|Light Day) • (\d+) \/ (\d+) Themes$/);
+    m = k.match(/^(Glossy Dark Night|Velvet Dark Night|Light Day) • (\d+) \/ (\d+) Themes$/);
     if (m) {
-      var isN8 = m[1] === 'Glossy Dark Night';
+      var isN8 = m[1] !== 'Light Day';
       return ({
         en: k,
         roman: (isN8 ? 'Dark Night' : 'Light Day') + ' • ' + m[2] + ' / ' + m[3] + ' Themes',
@@ -6562,3 +6562,56 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AW_FIX_V87_END === */
+
+/* === AW_REMOVE_SEARCH_V818_START === */
+(function () {
+  var SEARCH_SEL = '#navSearchBtn, #openSearchBtn, #drawerSearchBtn, #quickSearchBtn, #openQuickSearchBtn, #railSearchBtn, #quickSearchModal, [data-action="search"], [data-trigger*="Search" i]';
+
+  function purgeSearchElements() {
+    try {
+      document.querySelectorAll(SEARCH_SEL).forEach(function (el) {
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      });
+      var items = document.querySelectorAll('#awraadSideDrawer .drawer-item, #awraadSideDrawer button, #awraadSideDrawer a, #awraadShortcutRail button, #awraadShortcutRail a');
+      for (var i = 0; i < items.length; i++) {
+        var el = items[i];
+        var id = (el.id || '').toLowerCase();
+        var title = ((el.getAttribute('title') || '') + ' ' + (el.getAttribute('aria-label') || '')).toLowerCase();
+        var txt = (el.textContent || '').trim().toLowerCase();
+        if (
+          id.indexOf('search') !== -1 ||
+          title.indexOf('search') !== -1 ||
+          txt === 'quick search' ||
+          txt === 'search' ||
+          txt.indexOf('quick search') !== -1 ||
+          txt.indexOf('فوری تلاش') !== -1 ||
+          txt.indexOf('तलाश') !== -1
+        ) {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function bootPurge() {
+    purgeSearchElements();
+    setTimeout(purgeSearchElements, 250);
+    setTimeout(purgeSearchElements, 900);
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      var t = null;
+      var obs = new MutationObserver(function () {
+        clearTimeout(t);
+        t = setTimeout(purgeSearchElements, 80);
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+      setTimeout(function () { obs.disconnect(); }, 6000);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootPurge);
+  } else {
+    bootPurge();
+  }
+})();
+/* === AW_REMOVE_SEARCH_V818_END === */

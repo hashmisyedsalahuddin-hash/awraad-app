@@ -7092,3 +7092,250 @@ html.dark-mode body.awraad-modern-ui #awraadSideDrawer .drawer-item-icon {
   border-color: rgba(214, 186, 114, 0.56) !important;
 }
 /* === AW_MATTE_UNIFIED_V817_END === */
+
+/* === AW_MATTE_MENUS_V818_START === */
+/* =========================================================================
+   V8.18: 100% MATTE VELVET MENUS, MODALS & SIDE DRAWER (ALL 56 DARK THEMES)
+   + Permanent Quick Search Removal (Light Mode 100% untouched)
+   ========================================================================= */
+
+/* 0. Permanently Hide Quick Search Triggers & Modal Everywhere */
+html body #navSearchBtn,
+html body #openSearchBtn,
+html body #drawerSearchBtn,
+html body #quickSearchBtn,
+html body #openQuickSearchBtn,
+html body #railSearchBtn,
+html body #quickSearchModal,
+html body [id*="quickSearch" i],
+html body [data-action="search"],
+html body [data-trigger*="Search" i],
+html body [data-trigger*="search" i] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* 1. ALL BOTTOM-SHEET MODAL BODIES & TASBEEH: Deep Matte Velvet + Subtle Lattice (Zero white inset shine) */
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .settings-card,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-card,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #eventsModal#eventsModal#eventsModal .events-card,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #awDockAwraadModal#awDockAwraadModal .aw-dock-popup-sheet,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui .ux-modal.show .ux-modal-card.ux-modal-card,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui .pt-submodal .pt-subcard.pt-subcard,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehContentBox.tasbeeh-content,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #tasbeehMinimized#tasbeehMinimized.tasbeeh-minimized {
+  background-color: #050507 !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2256%22%20height%3D%2256%22%20viewBox%3D%220%200%2056%2056%22%3E%3Cpath%20d%3D%22M28%200%20L56%2028%20L28%2056%20L0%2028%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23D6BA73%22%20stroke-opacity%3D%220.048%22%20stroke-width%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%222.2%22%20fill%3D%22none%22%20stroke%3D%22%23D6BA73%22%20stroke-opacity%3D%220.055%22%20stroke-width%3D%220.6%22%2F%3E%3C%2Fsvg%3E"),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.72) 100%),
+    var(--aw-bg-gradient) !important;
+  background-size: 56px 56px, 100% 100%, 100% 100% !important;
+  background-repeat: repeat, no-repeat, no-repeat !important;
+  border-color: rgba(214, 186, 114, 0.72) !important;
+  box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.72) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .settings-card,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-card,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #eventsModal#eventsModal#eventsModal .events-card,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awDockAwraadModal#awDockAwraadModal .aw-dock-popup-sheet,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui .ux-modal.show .ux-modal-card.ux-modal-card,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui .pt-submodal .pt-subcard.pt-subcard,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehContentBox.tasbeeh-content,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #tasbeehMinimized#tasbeehMinimized.tasbeeh-minimized {
+  background-color: #020D0A !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2256%22%20height%3D%2256%22%20viewBox%3D%220%200%2056%2056%22%3E%3Cpath%20d%3D%22M28%200%20L56%2028%20L28%2056%20L0%2028%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23D6BA73%22%20stroke-opacity%3D%220.048%22%20stroke-width%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%222.2%22%20fill%3D%22none%22%20stroke%3D%22%23D6BA73%22%20stroke-opacity%3D%220.055%22%20stroke-width%3D%220.6%22%2F%3E%3C%2Fsvg%3E"),
+    linear-gradient(180deg, #051B14 0%, #03120E 55%, #020B08 100%) !important;
+  background-size: 56px 56px, 100% 100% !important;
+  background-repeat: repeat, no-repeat !important;
+  border-color: rgba(214, 186, 114, 0.74) !important;
+  box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.78) !important;
+}
+
+/* 2. ALL MODAL HEADERS: Flat Matte Theme-Tinted Surface (kills bright diagonal --aw-modal-header-bg gloss) */
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .settings-header,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-header,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #eventsModal#eventsModal#eventsModal .events-header,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #awDockAwraadModal#awDockAwraadModal .aw-dock-popup-header,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui .ux-modal .ux-modal-header.ux-modal-header,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui .pt-submodal .pt-subhead.pt-subhead,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehDragHandle.tasbeeh-drag-handle {
+  background-color: #040406 !important;
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.46) 0%, rgba(0, 0, 0, 0.58) 100%),
+    linear-gradient(var(--aw-dock-bg, #121418), var(--aw-dock-bg, #121418)) !important;
+  border-bottom: 1.15px solid rgba(214, 186, 114, 0.68) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.42) !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .settings-header,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-header,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #eventsModal#eventsModal#eventsModal .events-header,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awDockAwraadModal#awDockAwraadModal .aw-dock-popup-header,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui .ux-modal .ux-modal-header.ux-modal-header,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui .pt-submodal .pt-subhead.pt-subhead,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehDragHandle.tasbeeh-drag-handle {
+  background-color: #020D0A !important;
+  background-image: linear-gradient(180deg, #051B14 0%, #03110D 100%) !important;
+  border-bottom: 1.15px solid rgba(214, 186, 114, 0.72) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.48) !important;
+}
+html.dark-mode body.awraad-modern-ui .settings-close-btn,
+html.dark-mode body.awraad-modern-ui .prayer-close-btn,
+html.dark-mode body.awraad-modern-ui .events-close-btn,
+html.dark-mode body.awraad-modern-ui .ux-modal-close-btn,
+html.dark-mode body.awraad-modern-ui .aw-dock-popup-close {
+  background: rgba(0, 0, 0, 0.36) !important;
+  border: 1px solid rgba(214, 186, 114, 0.52) !important;
+  color: #DEC580 !important;
+  box-shadow: none !important;
+}
+
+/* 3. SIDE DRAWER: Deep Matte Velvet + Lattice (Eliminates bright bottom-right purple gloss) */
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer.side-drawer {
+  background-color: #050507 !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2256%22%20height%3D%2256%22%20viewBox%3D%220%200%2056%2056%22%3E%3Cpath%20d%3D%22M28%200%20L56%2028%20L28%2056%20L0%2028%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23D6BA73%22%20stroke-opacity%3D%220.048%22%20stroke-width%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%222.2%22%20fill%3D%22none%22%20stroke%3D%22%23D6BA73%22%20stroke-opacity%3D%220.055%22%20stroke-width%3D%220.6%22%2F%3E%3C%2Fsvg%3E"),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.72) 100%),
+    var(--aw-bg-gradient) !important;
+  background-size: 56px 56px, 100% 100%, 100% 100% !important;
+  background-repeat: repeat, no-repeat, no-repeat !important;
+  border-right: 1.15px solid rgba(214, 186, 114, 0.72) !important;
+  box-shadow: 12px 0 38px rgba(0, 0, 0, 0.72) !important;
+}
+html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-header,
+html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-pt-sticky-bar {
+  background: rgba(0, 0, 0, 0.24) !important;
+  border-bottom: 1px solid rgba(214, 186, 114, 0.45) !important;
+  box-shadow: none !important;
+}
+html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-header::after,
+html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-pt-sticky-bar::after {
+  background: rgba(214, 186, 114, 0.42) !important;
+}
+html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-item-icon,
+html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer #closeDrawerBtn.drawer-close-btn {
+  background: rgba(0, 0, 0, 0.34) !important;
+  border: 1px solid rgba(214, 186, 114, 0.54) !important;
+  color: #DEC580 !important;
+  box-shadow: none !important;
+}
+html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-pt-status-pill.is-now,
+html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .aw-drawer-pt-item.is-now {
+  background: #D6BA73 !important;
+  color: #08100D !important;
+  box-shadow: none !important;
+}
+html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide {
+  background: rgba(0, 0, 0, 0.30) !important;
+  border: 1px solid rgba(214, 186, 114, 0.42) !important;
+}
+html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now {
+  background: linear-gradient(180deg, rgba(214, 186, 114, 0.24) 0%, rgba(168, 139, 73, 0.14) 100%) !important;
+  border-color: #DEC580 !important;
+  color: #F7F3E9 !important;
+}
+html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-badge {
+  background: #D6BA73 !important;
+  color: #08100D !important;
+}
+
+/* 4. SETTINGS INNER CARDS, PALETTE STRIP & MATTE ACTIVE PILLS (Zero glossy glow / top white edge) */
+html.dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .aw-settings-cat-card,
+html.dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .aw-palette-strip {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.40) 100%) !important;
+  border: 1px solid rgba(214, 186, 114, 0.42) !important;
+  box-shadow: none !important;
+}
+html.dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .aw-palette-strip::after {
+  display: none !important;
+  opacity: 0 !important;
+  background: none !important;
+}
+html.dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .aw-palette-status-pill {
+  background: rgba(214, 186, 114, 0.16) !important;
+  border: 1px solid rgba(214, 186, 114, 0.65) !important;
+  color: #DEC580 !important;
+  box-shadow: none !important;
+}
+html.dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .aw-seg-group .aw-seg-btn.active,
+html.dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .aw-lang-pills .aw-lang-pill.active,
+html.dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .yaad-apps-grid .yaad-app-chip.selected,
+html.dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .yaad-preview-btn.playing,
+html.dark-mode body.awraad-modern-ui #eventsModal#eventsModal#eventsModal .cal-day-cell.selected,
+html.dark-mode body.awraad-modern-ui #tasbeehModal#tasbeehModal#tasbeehModal .aw-tb-preset-btn.active {
+  background: linear-gradient(180deg, rgba(214, 186, 114, 0.24) 0%, rgba(168, 139, 73, 0.14) 100%) !important;
+  border: 1.2px solid #DEC580 !important;
+  color: #F7F3E9 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html.dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .awake-toggle input:checked + .awake-track {
+  background: linear-gradient(180deg, #B89B56 0%, #997E3F 100%) !important;
+  border-color: #E2CA88 !important;
+  box-shadow: none !important;
+}
+html.dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .aw-lang-pill:not(.active),
+html.dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .aw-seg-group,
+html.dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .aw-palette-picker-row {
+  background: rgba(0, 0, 0, 0.28) !important;
+  border-color: rgba(214, 186, 114, 0.34) !important;
+  box-shadow: none !important;
+}
+
+/* 5. PRAYER TIMES MODAL: Harmonized Matte Velvet Live Banner + Antique-Gold Active Row (Kills clashing green & neon yellow) */
+html.dark-mode body.awraad-modern-ui #prayerTimesModal#prayerTimesModal#prayerTimesModal #ptLiveStatusCard.aw-pt-live-banner {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.48) 100%) !important;
+  border: 1.15px solid rgba(214, 186, 114, 0.72) !important;
+  box-shadow: none !important;
+}
+html.dark-mode body.awraad-modern-ui #prayerTimesModal#prayerTimesModal#prayerTimesModal #ptLiveCurrentBadge.aw-pt-live-pill {
+  background: rgba(214, 186, 114, 0.16) !important;
+  border: 1px solid rgba(214, 186, 114, 0.65) !important;
+  color: #DEC580 !important;
+  box-shadow: none !important;
+}
+html.dark-mode body.awraad-modern-ui #prayerTimesModal#prayerTimesModal#prayerTimesModal #ptLiveNextLabel,
+html.dark-mode body.awraad-modern-ui #prayerTimesModal#prayerTimesModal#prayerTimesModal #ptLiveRemLabel {
+  color: #F7F3E9 !important;
+}
+html.dark-mode body.awraad-modern-ui #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-times-list .prayer-row,
+html.dark-mode body.awraad-modern-ui #prayerTimesModal#prayerTimesModal#prayerTimesModal .pt-settings-box {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.38) 100%) !important;
+  border: 1px solid rgba(214, 186, 114, 0.32) !important;
+  box-shadow: none !important;
+}
+html.dark-mode body.awraad-modern-ui #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-times-list .prayer-row.aw-pt-now {
+  background: linear-gradient(180deg, rgba(214, 186, 114, 0.24) 0%, rgba(168, 139, 73, 0.14) 100%) !important;
+  border: 1.25px solid #DEC580 !important;
+  box-shadow: none !important;
+}
+html.dark-mode body.awraad-modern-ui #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-times-list .prayer-row.aw-pt-now .prayer-name,
+html.dark-mode body.awraad-modern-ui #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-times-list .prayer-row.aw-pt-now .prayer-time-val {
+  color: #F7F3E9 !important;
+}
+html.dark-mode body.awraad-modern-ui #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-times-list .prayer-row.aw-pt-now .aw-pt-badge {
+  background: #D6BA73 !important;
+  color: #08100D !important;
+  box-shadow: none !important;
+}
+html.dark-mode body.awraad-modern-ui #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-time-val,
+html.dark-mode body.awraad-modern-ui #prayerTimesModal#prayerTimesModal#prayerTimesModal .pt-section-label {
+  color: #DEC580 !important;
+}
+
+/* 6. TASBEEH TAP RING & EVENTS ITEMS: Matte Velvet Finish */
+html.dark-mode body.awraad-modern-ui #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehContentBox.aw-ring-ready #tasbeehMainBtn.tasbeeh-btn-large {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.56) 100%) !important;
+  border: 1.5px solid rgba(214, 186, 114, 0.78) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55) !important;
+}
+html.dark-mode body.awraad-modern-ui #eventsModal#eventsModal#eventsModal .event-item,
+html.dark-mode body.awraad-modern-ui #awDockAwraadModal#awDockAwraadModal .aw-dock-awraad-item {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.38) 100%) !important;
+  border: 1px solid rgba(214, 186, 114, 0.36) !important;
+  box-shadow: none !important;
+}
+/* === AW_MATTE_MENUS_V818_END === */
