@@ -5907,8 +5907,12 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_ROYAL_V8_END === */
 
-/* === AW_BOUNCE_V83_START === */
+/* === AW_BOUNCE_V84_START === */
 (function () {
+  var SPRING_EASE = 'transform 420ms cubic-bezier(0.22, 1.18, 0.36, 1)';
+  var IGNORED_SEL = '#injected-app-navbar, #awraadBottomDock, #tasbeehModal, .floating-reading-fab-group, input[type="range"], select, textarea';
+  var INNER_SCROLL_SEL = '#awraadSideDrawer .drawer-body, .settings-body, .prayer-body, .events-body, .ux-modal-body, .aw-dock-popup-body, .aw-dock-awraad-list';
+
   function getNavInsetPx() {
     var root = document.documentElement;
     var val = parseFloat(window.getComputedStyle(root).getPropertyValue('--aw-android-nav-inset')) || 0;
@@ -5920,161 +5924,327 @@ function getSequencePaletteIndex(now) {
     try {
       var root = document.documentElement;
       var navInset = getNavInsetPx();
-      root.style.setProperty('--aw-exact-drawer-pad', (navInset + 14) + 'px');
 
+      // Exact Side Drawer bottom padding (check if drawer extends behind Android nav bar)
+      var drawer = document.getElementById('awraadSideDrawer');
+      var drawerPad = 12;
+      if (drawer) {
+        var dr = drawer.getBoundingClientRect();
+        if (!dr.height || dr.bottom >= window.innerHeight - 6) {
+          drawerPad = navInset + 10;
+        }
+      } else {
+        drawerPad = navInset + 10;
+      }
+      root.style.setProperty('--aw-exact-drawer-pad', drawerPad + 'px');
+
+      // Exact Page bottom clearance (just 10px above Floating Pill Dockbar)
       var dock = document.getElementById('awraadBottomDock');
       if (dock) {
         var r = dock.getBoundingClientRect();
         if (r && r.height > 24 && r.top > 120 && r.top < window.innerHeight) {
           var dockOccupy = Math.ceil(window.innerHeight - r.top);
-          root.style.setProperty('--aw-exact-dock-pad', (dockOccupy + 12) + 'px');
+          root.style.setProperty('--aw-exact-dock-pad', (dockOccupy + 10) + 'px');
           return;
         }
       }
-      root.style.setProperty('--aw-exact-dock-pad', (navInset + 76) + 'px');
+      root.style.setProperty('--aw-exact-dock-pad', (navInset + 72) + 'px');
     } catch (e) {}
   }
 
-  function attachElasticBounce(opts) {
-    var getTargets = opts.getTargets;
-    var isAtTop = opts.isAtTop;
-    var isAtBottom = opts.isAtBottom;
-    var listenerEl = opts.listenerEl;
-    var maxPull = opts.maxPull || 34;
-    if (!listenerEl || listenerEl.dataset.awBounceV83 === '1') return;
-    listenerEl.dataset.awBounceV83 = '1';
-
-    var startY = 0, startX = 0, pulling = false, offset = 0, resetTimer = null;
-
-    function applyOffset(px, animate) {
-      var targets = getTargets();
-      for (var i = 0; i < targets.length; i++) {
-        var el = targets[i];
-        if (!el) continue;
-        el.style.transition = animate ? 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
-        el.style.transform = px === 0 ? 'translate3d(0, 0, 0)' : ('translate3d(0, ' + px.toFixed(1) + 'px, 0)');
-      }
-      if (animate && px === 0) {
-        clearTimeout(resetTimer);
-        resetTimer = setTimeout(function () {
-          var cleanTargets = getTargets();
-          for (var j = 0; j < cleanTargets.length; j++) {
-            if (!cleanTargets[j]) continue;
-            cleanTargets[j].style.transition = '';
-            cleanTargets[j].style.transform = '';
-          }
-        }, 340);
-      }
-    }
-
-    listenerEl.addEventListener('touchstart', function (e) {
-      if (!e.touches || e.touches.length !== 1) return;
-      clearTimeout(resetTimer);
-      startY = e.touches[0].clientY;
-      startX = e.touches[0].clientX;
-      pulling = false;
-      offset = 0;
-    }, { passive: true });
-
-    listenerEl.addEventListener('touchmove', function (e) {
-      if (!e.touches || e.touches.length !== 1) return;
-      var dy = e.touches[0].clientY - startY;
-      var dx = e.touches[0].clientX - startX;
-      if (!pulling && Math.abs(dx) > Math.abs(dy)) return;
-
-      if (dy < -4 && isAtBottom()) {
-        pulling = true;
-        var raw = Math.abs(dy + 4);
-        offset = -Math.min(maxPull, raw * 0.34 / (1 + raw * 0.008));
-        applyOffset(offset, false);
-      } else if (dy > 4 && isAtTop()) {
-        pulling = true;
-        var rawTop = dy - 4;
-        offset = Math.min(maxPull * 0.85, rawTop * 0.32 / (1 + rawTop * 0.008));
-        applyOffset(offset, false);
-      } else if (pulling) {
-        offset = 0;
-        pulling = false;
-        applyOffset(0, true);
-      }
-    }, { passive: true });
-
-    function releaseBounce() {
-      if (!pulling && offset === 0) return;
-      pulling = false;
-      offset = 0;
-      applyOffset(0, true);
-    }
-
-    listenerEl.addEventListener('touchend', releaseBounce, { passive: true });
-    listenerEl.addEventListener('touchcancel', releaseBounce, { passive: true });
+  function isAutoScrolling() {
+    return document.documentElement.getAttribute('data-aw-scrolling') === '1';
   }
 
-  function initBounceAndClearance() {
+  function isOverlayOpen() {
+    return Boolean(document.querySelector(
+      '#awraadSideDrawer.open, #settingsModal.show, #prayerTimesModal.show, #eventsModal.show, #bookmarksModal.show, #quickSearchModal.show, #tasbeehModal.show, .ux-modal.show, .aw-dock-popup.open'
+    ));
+  }
+
+  function dampPull(rawDist, maxPx) {
+    if (rawDist <= 0) return 0;
+    return Math.min(maxPx, Math.pow(rawDist, 0.78) * 1.45);
+  }
+
+  function createAnimator(getTargets) {
+    var clearTimer = null;
+    var active = false;
+    return {
+      set: function (px, animate) {
+        clearTimeout(clearTimer);
+        var els = getTargets();
+        for (var i = 0; i < els.length; i++) {
+          var el = els[i];
+          if (!el || !el.style) continue;
+          el.style.transition = animate ? SPRING_EASE : 'none';
+          el.style.transform = px === 0 ? 'translate3d(0, 0, 0)' : ('translate3d(0, ' + px.toFixed(1) + 'px, 0)');
+        }
+        active = px !== 0;
+        if (animate && px === 0) {
+          clearTimer = setTimeout(function () {
+            var clean = getTargets();
+            for (var j = 0; j < clean.length; j++) {
+              if (!clean[j] || !clean[j].style) continue;
+              clean[j].style.transition = '';
+              clean[j].style.transform = '';
+            }
+          }, 440);
+        }
+      },
+      pulse: function (px) {
+        var self = this;
+        self.set(px, false);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { self.set(0, true); });
+        });
+      },
+      isActive: function () { return active; }
+    };
+  }
+
+  // A. Universal Page Elastic + Momentum Bounce (ALL pages: Home, Qaseeda, Dalail, Bashair, Shajara, Usboo, etc.)
+  function initDocumentBounce() {
+    if (document.documentElement.dataset.awDocBounceV84 === '1') return;
+    document.documentElement.dataset.awDocBounceV84 = '1';
+
+    function getDocFrame() {
+      var f = document.querySelector('.continuous-frame');
+      return f ? [f] : [];
+    }
+    var anim = createAnimator(getDocFrame);
+
+    function getDocMetrics() {
+      var se = document.scrollingElement || document.documentElement;
+      var top = Math.max(window.scrollY || 0, se.scrollTop || 0);
+      var vh = window.innerHeight || se.clientHeight || 600;
+      var sh = Math.max(se.scrollHeight || 0, document.body ? document.body.scrollHeight : 0);
+      return { top: top, vh: vh, sh: sh, atTop: top <= 2, atBottom: (top + vh) >= (sh - 4) };
+    }
+
+    var tracking = false, startX = 0, startY = 0, anchorY = null, pullDir = 0, lockedAxis = 0;
+    var touchActive = false;
+
+    document.addEventListener('touchstart', function (e) {
+      if (!e.touches || e.touches.length !== 1 || isAutoScrolling() || isOverlayOpen()) {
+        tracking = false;
+        return;
+      }
+      var t = e.target;
+      if (t && t.closest && (t.closest(IGNORED_SEL) || t.closest(INNER_SCROLL_SEL))) {
+        tracking = false;
+        return;
+      }
+      touchActive = true;
+      tracking = true;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      anchorY = null;
+      pullDir = 0;
+      lockedAxis = 0;
+    }, { passive: true });
+
+    document.addEventListener('touchmove', function (e) {
+      if (!tracking || !e.touches || e.touches.length !== 1 || isAutoScrolling()) return;
+      var cx = e.touches[0].clientX;
+      var cy = e.touches[0].clientY;
+      var totalDx = cx - startX;
+      var totalDy = cy - startY;
+
+      if (lockedAxis === 0 && (Math.abs(totalDx) > 6 || Math.abs(totalDy) > 6)) {
+        lockedAxis = Math.abs(totalDy) >= Math.abs(totalDx) ? 1 : 2;
+      }
+      if (lockedAxis === 2) return;
+
+      var m = getDocMetrics();
+      if (totalDy < -2 && m.atBottom) {
+        if (pullDir !== -1) { pullDir = -1; anchorY = cy; }
+        var distB = anchorY - cy;
+        if (distB > 0) anim.set(-dampPull(distB, 52), false);
+      } else if (totalDy > 2 && m.atTop) {
+        if (pullDir !== 1) { pullDir = 1; anchorY = cy; }
+        var distT = cy - anchorY;
+        if (distT > 0) anim.set(dampPull(distT, 44), false);
+      } else if (pullDir !== 0) {
+        pullDir = 0;
+        anchorY = null;
+        anim.set(0, true);
+      }
+    }, { passive: true });
+
+    function onDocEnd() {
+      touchActive = false;
+      tracking = false;
+      if (pullDir !== 0 || anim.isActive()) {
+        pullDir = 0;
+        anchorY = null;
+        anim.set(0, true);
+      }
+    }
+    document.addEventListener('touchend', onDocEnd, { passive: true });
+    document.addEventListener('touchcancel', onDocEnd, { passive: true });
+
+    // Momentum flick bounce when coasting into top/bottom edge after finger lift
+    var lastY = getDocMetrics().top;
+    var lastTs = performance.now();
+    var lastPulseTs = 0;
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking || isAutoScrolling() || isOverlayOpen()) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var now = performance.now();
+        var m = getDocMetrics();
+        var dt = Math.max(8, now - lastTs);
+        var vel = (m.top - lastY) / dt; // px per ms
+        lastY = m.top;
+        lastTs = now;
+        if (touchActive || anim.isActive() || (now - lastPulseTs) < 420) return;
+        if (m.atBottom && vel > 0.65) {
+          lastPulseTs = now;
+          anim.pulse(-Math.min(20, Math.round(vel * 10)));
+        } else if (m.atTop && vel < -0.65) {
+          lastPulseTs = now;
+          anim.pulse(Math.min(18, Math.round(Math.abs(vel) * 9)));
+        }
+      });
+    }, { passive: true });
+  }
+
+  // B. Inner Scroller Bounce (Side Drawer Menu + Settings / Prayer / Calendar / Bookmarks / Awraad Modals)
+  function bindInnerScroller(scroller) {
+    if (!scroller || scroller.dataset.awInnerBounceV84 === '1') return;
+    scroller.dataset.awInnerBounceV84 = '1';
+
+    function getItems() {
+      var list = [];
+      var ch = scroller.children;
+      for (var i = 0; i < ch.length; i++) {
+        var pos = window.getComputedStyle(ch[i]).position;
+        if (pos !== 'fixed' && pos !== 'sticky') list.push(ch[i]);
+      }
+      return list;
+    }
+    var anim = createAnimator(getItems);
+    var startX = 0, startY = 0, anchorY = null, pullDir = 0, lockedAxis = 0, touchActive = false;
+
+    scroller.addEventListener('touchstart', function (e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      if (e.target && e.target.closest && e.target.closest('input[type="range"]')) return;
+      touchActive = true;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      anchorY = null;
+      pullDir = 0;
+      lockedAxis = 0;
+    }, { passive: true });
+
+    scroller.addEventListener('touchmove', function (e) {
+      if (!touchActive || !e.touches || e.touches.length !== 1) return;
+      var cx = e.touches[0].clientX;
+      var cy = e.touches[0].clientY;
+      var dx = cx - startX;
+      var dy = cy - startY;
+      if (lockedAxis === 0 && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+        lockedAxis = Math.abs(dy) >= Math.abs(dx) ? 1 : 2;
+      }
+      if (lockedAxis === 2) return;
+
+      var atTop = scroller.scrollTop <= 2;
+      var atBottom = (scroller.scrollTop + scroller.clientHeight) >= (scroller.scrollHeight - 4);
+
+      if (dy < -2 && atBottom) {
+        if (pullDir !== -1) { pullDir = -1; anchorY = cy; }
+        var distB = anchorY - cy;
+        if (distB > 0) anim.set(-dampPull(distB, 42), false);
+      } else if (dy > 2 && atTop) {
+        if (pullDir !== 1) { pullDir = 1; anchorY = cy; }
+        var distT = cy - anchorY;
+        if (distT > 0) anim.set(dampPull(distT, 36), false);
+      } else if (pullDir !== 0) {
+        pullDir = 0;
+        anchorY = null;
+        anim.set(0, true);
+      }
+    }, { passive: true });
+
+    function onEnd() {
+      touchActive = false;
+      if (pullDir !== 0 || anim.isActive()) {
+        pullDir = 0;
+        anchorY = null;
+        anim.set(0, true);
+      }
+    }
+    scroller.addEventListener('touchend', onEnd, { passive: true });
+    scroller.addEventListener('touchcancel', onEnd, { passive: true });
+
+    var lastTop = scroller.scrollTop, lastTs = performance.now(), lastPulse = 0, raf = false;
+    scroller.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = true;
+      requestAnimationFrame(function () {
+        raf = false;
+        var now = performance.now();
+        var st = scroller.scrollTop;
+        var vel = (st - lastTop) / Math.max(8, now - lastTs);
+        lastTop = st;
+        lastTs = now;
+        if (touchActive || anim.isActive() || (now - lastPulse) < 420) return;
+        var atBottom = (st + scroller.clientHeight) >= (scroller.scrollHeight - 4);
+        var atTop = st <= 2;
+        if (atBottom && vel > 0.65) {
+          lastPulse = now;
+          anim.pulse(-Math.min(16, Math.round(vel * 8)));
+        } else if (atTop && vel < -0.65) {
+          lastPulse = now;
+          anim.pulse(Math.min(14, Math.round(Math.abs(vel) * 7)));
+        }
+      });
+    }, { passive: true });
+  }
+
+  function scanInnerScrollers() {
+    var nodes = document.querySelectorAll(INNER_SCROLL_SEL);
+    for (var i = 0; i < nodes.length; i++) bindInnerScroller(nodes[i]);
+  }
+
+  function bootBounceV84() {
     syncExactBottomPadding();
-    setTimeout(syncExactBottomPadding, 250);
-    setTimeout(syncExactBottomPadding, 900);
+    initDocumentBounce();
+    scanInnerScrollers();
 
-    // Main screen bounce-back on .continuous-frame
-    var frame = document.querySelector('.continuous-frame');
-    if (frame) {
-      attachElasticBounce({
-        listenerEl: frame,
-        maxPull: 36,
-        getTargets: function () { return [frame]; },
-        isAtTop: function () {
-          return (window.scrollY || window.pageYOffset || 0) <= 1;
-        },
-        isAtBottom: function () {
-          var scrollY = window.scrollY || window.pageYOffset || 0;
-          var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
-          return (window.innerHeight + scrollY) >= (docH - 3);
-        }
+    setTimeout(function () { syncExactBottomPadding(); scanInnerScrollers(); }, 250);
+    setTimeout(function () { syncExactBottomPadding(); scanInnerScrollers(); }, 900);
+
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      var mTimer = null;
+      var bodyObs = new MutationObserver(function () {
+        clearTimeout(mTimer);
+        mTimer = setTimeout(function () {
+          scanInnerScrollers();
+          syncExactBottomPadding();
+        }, 120);
       });
+      bodyObs.observe(document.body, { childList: true, subtree: true });
+
+      var rootTimer = null;
+      var rootObs = new MutationObserver(function () {
+        clearTimeout(rootTimer);
+        rootTimer = setTimeout(syncExactBottomPadding, 80);
+      });
+      rootObs.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style'] });
     }
 
-    // Side drawer bounce-back on #awraadSideDrawer .drawer-body
-    function bindDrawerBounce() {
-      var drawerBody = document.querySelector('#awraadSideDrawer .drawer-body');
-      if (!drawerBody) return false;
-      attachElasticBounce({
-        listenerEl: drawerBody,
-        maxPull: 30,
-        getTargets: function () { return Array.from(drawerBody.children); },
-        isAtTop: function () { return drawerBody.scrollTop <= 1; },
-        isAtBottom: function () {
-          return (drawerBody.scrollTop + drawerBody.clientHeight) >= (drawerBody.scrollHeight - 3);
-        }
-      });
-      return true;
-    }
-
-    if (!bindDrawerBounce() && typeof MutationObserver !== 'undefined' && document.body) {
-      var dObs = new MutationObserver(function () {
-        syncExactBottomPadding();
-        if (bindDrawerBounce()) dObs.disconnect();
-      });
-      dObs.observe(document.body, { childList: true, subtree: true });
-      setTimeout(function () { dObs.disconnect(); }, 5000);
-    }
-
-    // Watch root inset/class changes to keep bottom padding exact
-    if (typeof MutationObserver !== 'undefined') {
-      var rTimer = null;
-      var rObs = new MutationObserver(function () {
-        clearTimeout(rTimer);
-        rTimer = setTimeout(syncExactBottomPadding, 80);
-      });
-      rObs.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style'] });
-    }
     window.addEventListener('resize', syncExactBottomPadding);
     window.addEventListener('orientationchange', function () { setTimeout(syncExactBottomPadding, 200); });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initBounceAndClearance);
+    document.addEventListener('DOMContentLoaded', bootBounceV84);
   } else {
-    initBounceAndClearance();
+    bootBounceV84();
   }
 })();
-/* === AW_BOUNCE_V83_END === */
+/* === AW_BOUNCE_V84_END === */

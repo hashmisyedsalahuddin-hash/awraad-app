@@ -6372,3 +6372,63 @@ html.dark-mode body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn:active {
   color: var(--aw-accent-gold, #F2D384) !important;
 }
 /* === AW_DYNAMIC_BOUNCE_V83_END === */
+
+/* === AW_BOUNCE_V84_START === */
+/* Unlock vertical overscroll bounce across all pages, drawer & modals (override Tajweed_Style.css lock) */
+html,
+html body,
+html body.awraad-modern-ui,
+html body #awraadSideDrawer .drawer-body,
+html body .settings-body,
+html body .prayer-body,
+html body .events-body,
+html body .ux-modal-body,
+html body .aw-dock-popup-body,
+html body .aw-dock-awraad-list {
+  overscroll-behavior-y: auto !important;
+  overscroll-behavior-x: none !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+/* Remove stacked bottom empty space across ALL pages (Home + Qaseeda + Dalail + Bashair + Shajara + Usboo) */
+html.awraad-modern-ui body.awraad-modern-ui,
+html.aw-android-nav-visible body.awraad-modern-ui,
+html body.awraad-modern-ui {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+html.awraad-modern-ui body.awraad-modern-ui .continuous-frame,
+html.aw-android-nav-visible body.awraad-modern-ui .continuous-frame,
+html body.awraad-modern-ui .continuous-frame {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+html.awraad-modern-ui body.awraad-modern-ui .continuous-inner,
+html.aw-android-nav-visible body.awraad-modern-ui .continuous-inner,
+html body.awraad-modern-ui .continuous-inner {
+  padding-bottom: var(--aw-exact-dock-pad, 74px) !important;
+  margin-bottom: 0 !important;
+}
+html body.awraad-modern-ui .continuous-inner > *:last-child,
+html body.awraad-modern-ui .index-section.active > *:last-child,
+html body.awraad-modern-ui .section-group:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Side Drawer: strip hidden bottom spacers & keep exact tight clearance above Android nav bar */
+html body #awraadSideDrawer#awraadSideDrawer .drawer-body,
+html.aw-android-nav-visible body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-body {
+  padding-bottom: var(--aw-exact-drawer-pad, 12px) !important;
+  margin-bottom: 0 !important;
+}
+html body #awraadSideDrawer .drawer-body::after,
+html body.awraad-modern-ui #awraadSideDrawer .drawer-body::after {
+  display: none !important;
+  content: none !important;
+  height: 0 !important;
+}
+html body #awraadSideDrawer .drawer-body > *:last-child {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+/* === AW_BOUNCE_V84_END === */
