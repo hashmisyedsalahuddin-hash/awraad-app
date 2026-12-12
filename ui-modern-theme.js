@@ -1387,6 +1387,7 @@ window.__awDeduplicatePalettesV1 = function () {
 };
 /* === AW_DEDUP_HELPER_V1_END === */
 
+
     function hashStr(str) {
         var h = 2166136261;
         for (var i = 0; i < str.length; i++) {
@@ -5670,71 +5671,3 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AW_WORLD_PALETTES_V1_END === */
-
-/* === AW_NAV_CLEAN_V3_START === */
-(function () {
-  function enhanceAwraadNavbar() {
-    var nav = document.getElementById('injected-app-navbar');
-    if (!nav) return false;
-
-    if (!nav.querySelector('#awNavBrandCenter')) {
-      var brand = document.createElement('div');
-      brand.id = 'awNavBrandCenter';
-      brand.className = 'aw-nav-brand-center';
-      brand.setAttribute('dir', 'ltr');
-      brand.setAttribute('translate', 'no');
-      brand.innerHTML =
-        '<div class="aw-nav-tasmiya no-tajweed" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>' +
-        '<div class="aw-nav-silsila" dir="ltr">SILSILA-E-ALAVIYA-NOORIYA</div>' +
-        '<div class="aw-nav-flourish" aria-hidden="true"></div>';
-      var navLeft = nav.querySelector('.nav-left');
-      if (navLeft && navLeft.parentNode === nav) {
-        navLeft.insertAdjacentElement('afterend', brand);
-      } else {
-        nav.insertBefore(brand, nav.firstChild);
-      }
-    }
-
-    if (!nav.querySelector('#awNavMadinaSlot')) {
-      var slot = document.createElement('div');
-      slot.id = 'awNavMadinaSlot';
-      slot.className = 'aw-nav-madina-slot';
-      slot.setAttribute('aria-hidden', 'true');
-      var img = document.createElement('img');
-      img.className = 'aw-nav-madina-img';
-      img.src = './assets/madina-header.webp';
-      img.alt = 'Madina';
-      img.loading = 'eager';
-      img.decoding = 'async';
-      img.onerror = function () { slot.style.display = 'none'; };
-      slot.appendChild(img);
-      var navRight = nav.querySelector('.nav-right');
-      if (navRight) {
-        navRight.appendChild(slot);
-      } else {
-        nav.appendChild(slot);
-      }
-    }
-    return true;
-  }
-
-  function bootNavEnhancer() {
-    if (enhanceAwraadNavbar()) return;
-    if (typeof MutationObserver !== 'undefined' && document.body) {
-      var obs = new MutationObserver(function () {
-        if (enhanceAwraadNavbar()) obs.disconnect();
-      });
-      obs.observe(document.body, { childList: true, subtree: true });
-      setTimeout(function () { obs.disconnect(); }, 5000);
-    }
-    setTimeout(enhanceAwraadNavbar, 150);
-    setTimeout(enhanceAwraadNavbar, 600);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootNavEnhancer);
-  } else {
-    bootNavEnhancer();
-  }
-})();
-/* === AW_NAV_CLEAN_V3_END === */
