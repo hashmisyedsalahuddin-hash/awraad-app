@@ -2177,7 +2177,7 @@ jobs:
                       }
                       if (getBridge() != null && getBridge().getWebView() != null) {
                           WebView wv = getBridge().getWebView();
-                          wv.setOverScrollMode(View.OVER_SCROLL_NEVER);
+                          wv.setOverScrollMode(View.OVER_SCROLL_ALWAYS);
                       }
                   } catch (Exception ignored) {}
               }
