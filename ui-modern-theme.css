@@ -5763,3 +5763,147 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
   }
 }
 /* === AW_DRAWER_BOTTOM_NAV_CLEARANCE_V1_END === */
+
+/* === AW_HEADER_V4_START === */
+/* Top Navbar: 3-column grid (Left Menu | Center Tasmiya + Silsila + Ornament | Top-Right Madina) */
+html body #injected-app-navbar#injected-app-navbar.app-navbar,
+html body.awraad-modern-ui #injected-app-navbar#injected-app-navbar.app-navbar {
+  display: grid !important;
+  grid-template-columns: 44px minmax(0, 1fr) 48px !important;
+  align-items: center !important;
+  column-gap: 4px !important;
+  padding: 6px 8px !important;
+  min-height: 68px !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* Hide Hijri Date, Search, Bookmark & Mode buttons from Top Navbar */
+html body #injected-app-navbar #navHijriDate,
+html body #injected-app-navbar #navSearchBtn,
+html body #injected-app-navbar #navBookmarkBtn,
+html body #injected-app-navbar #darkModeToggleNav {
+  display: none !important;
+}
+
+html body #injected-app-navbar .nav-left {
+  grid-column: 1 !important;
+  justify-self: start !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+
+html body #injected-app-navbar #openDrawerBtn.nav-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 6px !important;
+  color: #7A4B1E !important;
+}
+html.dark-mode body #injected-app-navbar #openDrawerBtn.nav-btn,
+body.dark-mode #injected-app-navbar #openDrawerBtn.nav-btn {
+  color: #D8BE7A !important;
+}
+
+html body #injected-app-navbar #awNavBrandCenter.aw-nav-brand-center {
+  grid-column: 2 !important;
+  justify-self: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  line-height: 1.15 !important;
+  overflow: hidden !important;
+}
+
+html body #injected-app-navbar .aw-nav-tasmiya {
+  font-family: 'Amiri', 'Traditional Arabic', serif !important;
+  font-size: clamp(13.5px, 3.8vw, 18px) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: #8A5A1E !important;
+  white-space: nowrap !important;
+  letter-spacing: 0 !important;
+}
+
+html body #injected-app-navbar .aw-nav-silsila {
+  font-family: 'Cinzel', Georgia, 'Times New Roman', serif !important;
+  font-size: clamp(11px, 3.15vw, 17px) !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.03em !important;
+  text-transform: uppercase !important;
+  color: #162B22 !important;
+  white-space: nowrap !important;
+  margin-top: 1px !important;
+}
+
+html body #injected-app-navbar .aw-nav-ornament {
+  display: block !important;
+  width: 110px !important;
+  max-width: 72% !important;
+  height: 10px !important;
+  margin-top: 3px !important;
+  color: #9E7227 !important;
+}
+
+html.dark-mode body #injected-app-navbar .aw-nav-tasmiya,
+body.dark-mode #injected-app-navbar .aw-nav-tasmiya {
+  color: #E2C478 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.dark-mode body #injected-app-navbar .aw-nav-silsila,
+body.dark-mode #injected-app-navbar .aw-nav-silsila {
+  color: #F6F2E7 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.dark-mode body #injected-app-navbar .aw-nav-ornament,
+body.dark-mode #injected-app-navbar .aw-nav-ornament {
+  color: #C9A959 !important;
+}
+
+html body #injected-app-navbar .nav-right {
+  grid-column: 3 !important;
+  justify-self: end !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+}
+
+html body #injected-app-navbar .aw-nav-madina-slot {
+  height: 54px !important;
+  width: 46px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  overflow: hidden !important;
+}
+
+html body #injected-app-navbar .aw-nav-madina-img {
+  height: 54px !important;
+  width: auto !important;
+  max-width: 46px !important;
+  object-fit: contain !important;
+  display: block !important;
+  border-radius: 6px !important;
+  -webkit-mask-image: radial-gradient(ellipse 94% 96% at 50% 50%, #000 78%, transparent 100%) !important;
+  mask-image: radial-gradient(ellipse 94% 96% at 50% 50%, #000 78%, transparent 100%) !important;
+}
+
+/* Hide Awraad-e-Alaviya + Tasmiya Hero Box & Inline Theme Box below Navbar */
+html body .screen-header,
+html body.awraad-modern-ui .screen-header,
+html body #awraadThemeBanner,
+html body.awraad-modern-ui #awraadThemeBanner.awraad-theme-banner,
+html body .awraad-theme-banner {
+  display: none !important;
+}
+/* === AW_HEADER_V4_END === */

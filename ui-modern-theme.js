@@ -1387,7 +1387,6 @@ window.__awDeduplicatePalettesV1 = function () {
 };
 /* === AW_DEDUP_HELPER_V1_END === */
 
-
     function hashStr(str) {
         var h = 2166136261;
         for (var i = 0; i < str.length; i++) {
@@ -5671,3 +5670,93 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AW_WORLD_PALETTES_V1_END === */
+
+/* === AW_HEADER_V4_START === */
+(function () {
+  var MADINA_SRC = "./assets/madina-header.webp";
+
+  function syncTopClearance(nav) {
+    try {
+      if (!nav) return;
+      var cs = window.getComputedStyle(nav);
+      if (cs.position !== 'fixed') return;
+      var navH = Math.ceil(nav.getBoundingClientRect().height);
+      var frame = document.querySelector('.continuous-frame');
+      if (!frame || navH < 40 || navH > 150) return;
+      var docTop = frame.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+      if (docTop < navH + 4) {
+        var curMt = parseFloat(window.getComputedStyle(frame).marginTop) || 0;
+        frame.style.marginTop = Math.ceil(curMt + (navH + 6 - docTop)) + 'px';
+      }
+    } catch (e) {}
+  }
+
+  function applyAwraadHeaderV4() {
+    var nav = document.getElementById('injected-app-navbar');
+    if (!nav) return false;
+
+    if (!nav.querySelector('#awNavBrandCenter')) {
+      var brand = document.createElement('div');
+      brand.id = 'awNavBrandCenter';
+      brand.className = 'aw-nav-brand-center';
+      brand.setAttribute('dir', 'ltr');
+      brand.setAttribute('translate', 'no');
+      brand.innerHTML =
+        '<div class="aw-nav-tasmiya no-tajweed" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>' +
+        '<div class="aw-nav-silsila" dir="ltr">SILSILA-E-ALAVIYA-NOORIYA</div>' +
+        '<svg class="aw-nav-ornament" viewBox="0 0 140 12" aria-hidden="true">' +
+          '<line x1="6" y1="6" x2="44" y2="6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>' +
+          '<path d="M56 1.5 L57.4 4.6 L60.5 6 L57.4 7.4 L56 10.5 L54.6 7.4 L51.5 6 L54.6 4.6 Z" fill="currentColor"/>' +
+          '<path d="M84 1.5 L85.4 4.6 L88.5 6 L85.4 7.4 L84 10.5 L82.6 7.4 L79.5 6 L82.6 4.6 Z" fill="currentColor"/>' +
+          '<line x1="96" y1="6" x2="134" y2="6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>' +
+        '</svg>';
+      var navLeft = nav.querySelector('.nav-left');
+      if (navLeft && navLeft.parentNode === nav) {
+        navLeft.insertAdjacentElement('afterend', brand);
+      } else {
+        nav.insertBefore(brand, nav.firstChild);
+      }
+    }
+
+    if (!nav.querySelector('#awNavMadinaSlot')) {
+      var slot = document.createElement('div');
+      slot.id = 'awNavMadinaSlot';
+      slot.className = 'aw-nav-madina-slot';
+      slot.setAttribute('aria-hidden', 'true');
+      var img = document.createElement('img');
+      img.className = 'aw-nav-madina-img';
+      img.src = MADINA_SRC;
+      img.alt = 'Madina';
+      img.loading = 'eager';
+      img.decoding = 'async';
+      img.onerror = function () { slot.style.display = 'none'; };
+      slot.appendChild(img);
+      var navRight = nav.querySelector('.nav-right');
+      if (navRight) navRight.appendChild(slot);
+      else nav.appendChild(slot);
+    }
+
+    syncTopClearance(nav);
+    return true;
+  }
+
+  function boot() {
+    if (applyAwraadHeaderV4()) return;
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      var obs = new MutationObserver(function () {
+        if (applyAwraadHeaderV4()) obs.disconnect();
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+      setTimeout(function () { obs.disconnect(); }, 5000);
+    }
+    setTimeout(applyAwraadHeaderV4, 150);
+    setTimeout(applyAwraadHeaderV4, 600);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+/* === AW_HEADER_V4_END === */
