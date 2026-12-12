@@ -2002,6 +2002,7 @@ jobs:
               @Override
               public void onCreate(Bundle savedInstanceState) {
                   registerPlugin(TasbeehOverlayPlugin.class);
+                  registerPlugin(AwraadExitPlugin.class);
                   super.onCreate(savedInstanceState);
                   applyFullscreenAndNoBounce();
                   setupNavBarInsetBridge();
@@ -2014,7 +2015,7 @@ jobs:
               private final class AwraadDockJsBridge {
                   @android.webkit.JavascriptInterface
                   public void exitApp() {
-                      runOnUiThread(() -> finish());
+                      runOnUiThread(() -> { try { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) finishAndRemoveTask(); else finishAffinity(); } catch (Exception e) { finish(); } });
                   }
                   @android.webkit.JavascriptInterface
                   public void triggerBack() {
@@ -2028,6 +2029,27 @@ jobs:
                       getBridge().getWebView().addJavascriptInterface(new AwraadDockJsBridge(), "AwraadNativeBridge");
                       dockBridgeAttached = true;
                   } catch (Exception ignored) {}
+              }
+              @com.getcapacitor.annotation.CapacitorPlugin(name = "AwraadExit")
+              public static class AwraadExitPlugin extends com.getcapacitor.Plugin {
+                  @com.getcapacitor.PluginMethod
+                  public void exitApp(com.getcapacitor.PluginCall call) {
+                      call.resolve();
+                      final android.app.Activity act = getActivity();
+                      if (act != null) {
+                          act.runOnUiThread(() -> {
+                              try {
+                                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                                      act.finishAndRemoveTask();
+                                  } else {
+                                      act.finishAffinity();
+                                  }
+                              } catch (Exception e) {
+                                  act.finish();
+                              }
+                          });
+                      }
+                  }
               }
               private void setupNativeBackExitHandler() {
                   getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -2199,7 +2221,7 @@ jobs:
                       }
                       if (getBridge() != null && getBridge().getWebView() != null) {
                           WebView wv = getBridge().getWebView();
-                          wv.setOverScrollMode(View.OVER_SCROLL_ALWAYS);
+                          wv.setOverScrollMode(View.OVER_SCROLL_NEVER);
                       }
                   } catch (Exception ignored) {}
               }
