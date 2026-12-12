@@ -5911,7 +5911,7 @@ function getSequencePaletteIndex(now) {
 (function () {
   var CALM_EASE = 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)';
   var IGNORED_SEL = '#injected-app-navbar, #awraadBottomDock, #tasbeehModal, .floating-reading-fab-group, input[type="range"], select, textarea';
-  var INNER_SCROLL_SEL = '#awraadSideDrawer .drawer-body, .settings-body, .prayer-body, .events-body, .ux-modal-body, .aw-dock-popup-body, .aw-dock-awraad-list';
+  var INNER_SCROLL_SEL = '#awraadSideDrawer .drawer-body, .prayer-body, .events-body, .ux-modal-body, .aw-dock-popup-body, .aw-dock-awraad-list';
 
   var ICON_BACK = '<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>';
   var ICON_EXIT = '<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
@@ -6352,3 +6352,125 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AW_FIX_V86_END === */
+
+/* === AW_FIX_V87_START === */
+(function () {
+  var lastTrimmedEl = null;
+
+  function findLastVisibleContentBlock() {
+    var root = document.querySelector('.index-section.active') || document.querySelector('.continuous-inner');
+    if (!root) return null;
+    var cur = root;
+    for (var depth = 0; depth < 4; depth++) {
+      var kids = cur.children;
+      var lastVis = null;
+      for (var i = kids.length - 1; i >= 0; i--) {
+        var el = kids[i];
+        if (!el || el.nodeType !== 1) continue;
+        if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+        var cs = window.getComputedStyle(el);
+        if (!cs || cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed' || cs.position === 'absolute') continue;
+        var r = el.getBoundingClientRect();
+        if (r && r.height > 1) { lastVis = el; break; }
+      }
+      if (!lastVis) break;
+      if (lastVis.classList && (lastVis.classList.contains('index-nav-grid') || lastVis.classList.contains('shijra-grid') || lastVis.classList.contains('section-group'))) {
+        cur = lastVis;
+        continue;
+      }
+      return lastVis;
+    }
+    return cur === root ? null : cur;
+  }
+
+  function enforceZeroExtraBottomGap() {
+    try {
+      var root = document.documentElement;
+      var body = document.body;
+      var dock = document.getElementById('awraadBottomDock');
+      var dockH = 56;
+      if (dock) {
+        var dr = dock.getBoundingClientRect();
+        if (dr && dr.height > 28 && dr.height < 160) {
+          dockH = Math.ceil(dr.height);
+        }
+      }
+      var exactPad = dockH + 10;
+      root.style.setProperty('--aw-dock-visible-h', dockH + 'px');
+      root.style.setProperty('--aw-exact-dock-pad', exactPad + 'px');
+
+      // Override any inline/runtime-injected bottom padding on html, body & .continuous-frame
+      root.style.setProperty('padding-bottom', '0px', 'important');
+      if (body) {
+        body.style.setProperty('padding-bottom', '0px', 'important');
+        body.style.setProperty('margin-bottom', '0px', 'important');
+      }
+      var frame = document.querySelector('.continuous-frame');
+      if (frame) {
+        frame.style.setProperty('padding-bottom', '0px', 'important');
+        frame.style.setProperty('margin-bottom', '0px', 'important');
+      }
+      var inner = document.querySelector('.continuous-inner');
+      if (inner) {
+        inner.style.setProperty('padding-bottom', exactPad + 'px', 'important');
+        inner.style.setProperty('margin-bottom', '0px', 'important');
+      }
+
+      // Remove dangling margin-bottom on the final visible card/block
+      if (lastTrimmedEl && lastTrimmedEl.style) {
+        lastTrimmedEl.style.removeProperty('margin-bottom');
+      }
+      var lastEl = findLastVisibleContentBlock();
+      if (lastEl && lastEl.style) {
+        lastEl.style.setProperty('margin-bottom', '0px', 'important');
+        lastTrimmedEl = lastEl;
+      }
+    } catch (e) {}
+  }
+
+  function bootV87() {
+    enforceZeroExtraBottomGap();
+    setTimeout(enforceZeroExtraBottomGap, 180);
+    setTimeout(enforceZeroExtraBottomGap, 650);
+    setTimeout(enforceZeroExtraBottomGap, 1400);
+
+    // Watch Dockbar height changes live (e.g. when Android nav bar auto-hides after load)
+    var dock = document.getElementById('awraadBottomDock');
+    if (dock && typeof ResizeObserver !== 'undefined') {
+      var ro = new ResizeObserver(function () { enforceZeroExtraBottomGap(); });
+      ro.observe(dock);
+    }
+
+    // Watch <html> class/style changes (nav inset updates)
+    if (typeof MutationObserver !== 'undefined') {
+      var t = null;
+      var rootObs = new MutationObserver(function () {
+        clearTimeout(t);
+        t = setTimeout(enforceZeroExtraBottomGap, 60);
+      });
+      rootObs.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style'] });
+
+      // Watch section switches inside .continuous-inner
+      var inner = document.querySelector('.continuous-inner');
+      if (inner) {
+        var sTimer = null;
+        var secObs = new MutationObserver(function () {
+          clearTimeout(sTimer);
+          sTimer = setTimeout(enforceZeroExtraBottomGap, 80);
+        });
+        secObs.observe(inner, { attributes: true, subtree: true, attributeFilter: ['class', 'style'] });
+      }
+    }
+
+    window.addEventListener('hashchange', function () { setTimeout(enforceZeroExtraBottomGap, 60); });
+    window.addEventListener('resize', enforceZeroExtraBottomGap);
+    window.addEventListener('orientationchange', function () { setTimeout(enforceZeroExtraBottomGap, 200); });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootV87);
+  } else {
+    bootV87();
+  }
+})();
+/* === AW_FIX_V87_END === */

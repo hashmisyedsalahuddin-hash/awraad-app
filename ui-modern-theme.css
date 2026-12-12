@@ -6580,3 +6580,73 @@ html.awraad-modern-ui body.awraad-modern-ui .shijra-grid {
   padding-bottom: 0 !important;
 }
 /* === AW_FIX_V86_END === */
+
+/* === AW_FIX_V87_START === */
+/* 1. Fix Settings scroll getting stuck at Palettes (remove nested scroll trap so .settings-body scrolls smoothly) */
+html body.awraad-modern-ui #settingsModal#settingsModal #awPalettePickerRow.aw-palette-picker-row,
+html body.awraad-modern-ui #settingsModal#settingsModal .aw-palette-list,
+html body.awraad-modern-ui #settingsModal#settingsModal .aw-palette-grid,
+html body.awraad-modern-ui #settingsModal#settingsModal .aw-palette-chips,
+html body.awraad-modern-ui #settingsModal#settingsModal [class*="palette-grid"],
+html body.awraad-modern-ui #settingsModal#settingsModal [class*="palette-list"] {
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  overflow-y: visible !important;
+  overflow-x: visible !important;
+  overscroll-behavior: auto !important;
+  contain: none !important;
+  touch-action: pan-y !important;
+}
+html body.awraad-modern-ui #settingsModal#settingsModal .settings-body {
+  display: block !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-y: contain !important;
+  touch-action: pan-y !important;
+}
+html body.awraad-modern-ui #settingsModal#settingsModal .aw-settings-cat-card {
+  contain: none !important;
+}
+
+/* 2. Zero extra empty space at bottom across ALL pages (Home, Sub-menus, Bashair, Dalail, Qaseeda, Shajara) */
+html,
+html.awraad-modern-ui,
+html body.awraad-modern-ui,
+html.awraad-modern-ui body.awraad-modern-ui,
+html.aw-android-nav-visible body.awraad-modern-ui,
+html.awraad-modern-ui.aw-android-nav-visible body.awraad-modern-ui {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  min-height: 0 !important;
+}
+html body.awraad-modern-ui .continuous-frame,
+html.awraad-modern-ui body.awraad-modern-ui .continuous-frame,
+html.aw-android-nav-visible body.awraad-modern-ui .continuous-frame {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  min-height: 0 !important;
+}
+html body.awraad-modern-ui .continuous-inner,
+html.awraad-modern-ui body.awraad-modern-ui .continuous-inner,
+html.aw-android-nav-visible body.awraad-modern-ui .continuous-inner {
+  padding-bottom: var(--aw-exact-dock-pad, 64px) !important;
+  margin-bottom: 0 !important;
+  min-height: 0 !important;
+}
+html body.awraad-modern-ui .index-section,
+html body.awraad-modern-ui .index-section.active,
+html body.awraad-modern-ui .index-nav-grid,
+html body.awraad-modern-ui .shijra-grid {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  min-height: 0 !important;
+}
+html body.awraad-modern-ui .continuous-inner > .dua-entry:last-of-type,
+html body.awraad-modern-ui .index-section.active > .dua-entry:last-of-type,
+html body.awraad-modern-ui .section-group:last-of-type,
+html body.awraad-modern-ui .section-group:last-of-type > .dua-entry:last-of-type {
+  margin-bottom: 0 !important;
+}
+/* === AW_FIX_V87_END === */
