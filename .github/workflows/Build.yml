@@ -2134,10 +2134,10 @@ jobs:
                       if (getBridge() == null || getBridge().getWebView() == null) return;
                       final WebView wv = getBridge().getWebView();
                       final String js = "(function(){try{"
-                          + "var px='" + navDp + "px';"
+                          + "var px='0px';"
                           + "document.documentElement.style.setProperty('--aw-android-nav-inset',px);"
-                          + "document.documentElement.classList.add('aw-android-nav-visible');"
-                          + "try{localStorage.setItem('aw_android_nav_inset','" + navDp + "');}catch(e){}"
+                          + "document.documentElement.classList.remove('aw-android-nav-visible');"
+                          + "try{localStorage.setItem('aw_android_nav_inset','0');}catch(e){}"
                           + "}catch(e){}})();";
                       wv.post(() -> wv.evaluateJavascript(js, null));
                   } catch (Exception ignored) {}
@@ -2150,7 +2150,7 @@ jobs:
                       getWindow().addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
                       getWindow().setStatusBarColor(Color.TRANSPARENT);
                       // Translucent dark tint (~35% opacity) so App Switch, Home & Back buttons stay clearly visible & easy to tap
-                      getWindow().setNavigationBarColor(Color.argb(88, 6, 20, 16));
+                      getWindow().setNavigationBarColor(Color.TRANSPARENT);
                       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                           getWindow().setNavigationBarContrastEnforced(false);
                       }
@@ -2162,8 +2162,7 @@ jobs:
                       WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
                       if (controller != null) {
                           controller.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-                          controller.hide(WindowInsetsCompat.Type.statusBars());
-                          controller.show(WindowInsetsCompat.Type.navigationBars());
+                          controller.hide(WindowInsetsCompat.Type.statusBars() | WindowInsetsCompat.Type.navigationBars());
                           controller.setAppearanceLightNavigationBars(false);
                       }
                       if (Build.VERSION.SDK_INT < 30) {
@@ -2172,6 +2171,8 @@ jobs:
                               | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                               | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                               | View.SYSTEM_UI_FLAG_FULLSCREEN
+                              | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                              | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
                           );
                       }
                       if (getBridge() != null && getBridge().getWebView() != null) {
