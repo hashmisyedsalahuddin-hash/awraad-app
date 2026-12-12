@@ -5764,32 +5764,48 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
 }
 /* === AW_DRAWER_BOTTOM_NAV_CLEARANCE_V1_END === */
 
-/* === AW_HOME_V6_START === */
-/* ---------- 1. CAMERA-SAFE SEAMLESS TOP HEADER ---------- */
+/* === AW_ROYAL_V7_START === */
+/* ---------- 1. ROYAL EMERALD VELVET CANVAS (DARK MODE) ---------- */
+html.dark-mode body.aw-pg-index:not(.custom-bg-active),
+body.dark-mode.aw-pg-index:not(.custom-bg-active) {
+  background: radial-gradient(ellipse at 50% 0%, #0A3024 0%, #051E16 48%, #02120D 100%) !important;
+}
+html.dark-mode body.aw-pg-index:not(.custom-bg-active) .awraad-bg-layer,
+body.dark-mode.aw-pg-index:not(.custom-bg-active) .awraad-bg-layer {
+  background: radial-gradient(ellipse at 50% 0%, #0A3024 0%, #051E16 48%, #02120D 100%) !important;
+}
+html.dark-mode body.aw-pg-index:not(.custom-bg-active) .awraad-bg-gloss,
+body.dark-mode.aw-pg-index:not(.custom-bg-active) .awraad-bg-gloss {
+  background: radial-gradient(circle at 50% 14%, rgba(212, 175, 55, 0.08) 0%, transparent 56%) !important;
+}
+
+/* ---------- 2. FRONT-CAMERA SAFE SEAMLESS TOP HEADER ---------- */
 html body #injected-app-navbar#injected-app-navbar.app-navbar,
 html body.awraad-modern-ui #injected-app-navbar#injected-app-navbar.app-navbar {
   display: grid !important;
-  grid-template-columns: 40px minmax(0, 1fr) 44px !important;
+  grid-template-columns: 40px minmax(0, 1fr) 48px !important;
+  grid-template-rows: auto auto !important;
   align-items: center !important;
-  column-gap: 6px !important;
-  padding-top: max(calc(env(safe-area-inset-top, 0px) + 10px), calc(var(--aw-iqlab-top, 0px) + 10px), 36px) !important;
+  column-gap: 4px !important;
+  row-gap: 4px !important;
+  padding-top: max(calc(env(safe-area-inset-top, 0px) + 12px), calc(var(--aw-iqlab-top, 0px) + 12px), 42px) !important;
   padding-right: 12px !important;
-  padding-bottom: 10px !important;
+  padding-bottom: 4px !important;
   padding-left: 12px !important;
   min-height: 0 !important;
   height: auto !important;
   box-sizing: border-box !important;
-  background: rgba(250, 248, 243, 0.78) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  backdrop-filter: blur(14px) !important;
-  border-bottom: 1px solid rgba(154, 108, 42, 0.12) !important;
+  background: linear-gradient(180deg, rgba(250, 247, 239, 0.96) 0%, rgba(250, 247, 239, 0.88) 100%) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: none !important;
   box-shadow: none !important;
 }
 html.dark-mode body #injected-app-navbar#injected-app-navbar.app-navbar,
 html.dark-mode body.awraad-modern-ui #injected-app-navbar#injected-app-navbar.app-navbar,
 body.dark-mode #injected-app-navbar#injected-app-navbar.app-navbar {
-  background: rgba(4, 18, 14, 0.56) !important;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.12) !important;
+  background: linear-gradient(180deg, rgba(3, 21, 15, 0.96) 0%, rgba(5, 29, 22, 0.88) 100%) !important;
+  border-bottom: none !important;
   box-shadow: none !important;
 }
 
@@ -5803,6 +5819,7 @@ html body #injected-app-navbar #darkModeToggleNav {
 
 html body #injected-app-navbar .nav-left {
   grid-column: 1 !important;
+  grid-row: 1 !important;
   justify-self: start !important;
   display: flex !important;
   align-items: center !important;
@@ -5814,15 +5831,16 @@ html body #injected-app-navbar #openDrawerBtn.nav-btn {
   width: 36px !important;
   height: 36px !important;
   padding: 5px !important;
-  color: #7A4B1E !important;
+  color: #8A5A1E !important;
 }
 html.dark-mode body #injected-app-navbar #openDrawerBtn.nav-btn,
 body.dark-mode #injected-app-navbar #openDrawerBtn.nav-btn {
-  color: #D8BE7A !important;
+  color: #C9AF72 !important;
 }
 
 html body #injected-app-navbar #awNavBrandCenter.aw-nav-brand-center {
   grid-column: 2 !important;
+  grid-row: 1 !important;
   justify-self: center !important;
   width: 100% !important;
   min-width: 0 !important;
@@ -5832,80 +5850,93 @@ html body #injected-app-navbar #awNavBrandCenter.aw-nav-brand-center {
   justify-content: center !important;
   text-align: center !important;
   overflow: visible !important;
-  padding: 2px 2px 0 !important;
+  padding: 0 2px !important;
 }
 html body #injected-app-navbar .aw-nav-tasmiya {
   font-family: 'Amiri', 'Traditional Arabic', serif !important;
-  font-size: clamp(13px, 3.5vw, 16px) !important;
+  font-size: clamp(14px, 3.8vw, 18px) !important;
   font-weight: 700 !important;
   line-height: 1.55 !important;
-  margin-bottom: 3px !important;
+  margin-bottom: 2px !important;
   color: #8A5A1E !important;
   white-space: nowrap !important;
   letter-spacing: 0 !important;
 }
 html body #injected-app-navbar .aw-nav-silsila {
   font-family: 'Cinzel', Georgia, 'Times New Roman', serif !important;
-  font-size: clamp(11px, 2.95vw, 15px) !important;
+  font-size: clamp(11px, 3.05vw, 15.5px) !important;
   font-weight: 600 !important;
-  line-height: 1.15 !important;
-  letter-spacing: 0.045em !important;
+  line-height: 1.18 !important;
+  letter-spacing: 0.04em !important;
   text-transform: uppercase !important;
-  color: #132A21 !important;
+  color: #162E24 !important;
   white-space: nowrap !important;
-  margin-top: 1px !important;
 }
-html body #injected-app-navbar .aw-nav-ornament {
+html body #injected-app-navbar .aw-nav-scroll-orn {
   display: block !important;
-  width: 104px !important;
-  max-width: 68% !important;
-  height: 9px !important;
-  margin-top: 5px !important;
+  width: 96px !important;
+  height: 8px !important;
+  margin-top: 3px !important;
   color: #9E7227 !important;
   opacity: 0.85 !important;
 }
 html.dark-mode body #injected-app-navbar .aw-nav-tasmiya,
 body.dark-mode #injected-app-navbar .aw-nav-tasmiya {
-  color: #DFC178 !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+  color: #D9C38C !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
 }
 html.dark-mode body #injected-app-navbar .aw-nav-silsila,
 body.dark-mode #injected-app-navbar .aw-nav-silsila {
-  color: #F6F2E7 !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+  color: #DFC98E !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
 }
-html.dark-mode body #injected-app-navbar .aw-nav-ornament,
-body.dark-mode #injected-app-navbar .aw-nav-ornament {
-  color: #C9A959 !important;
+html.dark-mode body #injected-app-navbar .aw-nav-scroll-orn,
+body.dark-mode #injected-app-navbar .aw-nav-scroll-orn {
+  color: #B89A54 !important;
 }
 
 html body #injected-app-navbar .nav-right {
   grid-column: 3 !important;
+  grid-row: 1 !important;
   justify-self: end !important;
   display: flex !important;
   align-items: center !important;
   justify-content: flex-end !important;
 }
 html body #injected-app-navbar .aw-nav-madina-slot {
-  height: 48px !important;
-  width: 40px !important;
+  height: 52px !important;
+  width: 44px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: flex-end !important;
   overflow: hidden !important;
 }
 html body #injected-app-navbar .aw-nav-madina-img {
-  height: 48px !important;
+  height: 52px !important;
   width: auto !important;
-  max-width: 40px !important;
+  max-width: 44px !important;
   object-fit: contain !important;
   display: block !important;
-  border-radius: 5px !important;
-  -webkit-mask-image: radial-gradient(ellipse 86% 90% at 50% 50%, #000 68%, transparent 100%) !important;
-  mask-image: radial-gradient(ellipse 86% 90% at 50% 50%, #000 68%, transparent 100%) !important;
+  border-radius: 6px !important;
+  -webkit-mask-image: radial-gradient(ellipse 90% 93% at 50% 50%, #000 72%, transparent 100%) !important;
+  mask-image: radial-gradient(ellipse 90% 93% at 50% 50%, #000 72%, transparent 100%) !important;
 }
 
-/* ---------- 2. HIDE REDUNDANT BOXES ---------- */
+/* Signature Gold Diamond Header Divider (─── ◆ ───) */
+html body #injected-app-navbar .aw-nav-diamond-div {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  width: 100% !important;
+  height: 12px !important;
+  display: block !important;
+  color: #A67B2E !important;
+}
+html.dark-mode body #injected-app-navbar .aw-nav-diamond-div,
+body.dark-mode #injected-app-navbar .aw-nav-diamond-div {
+  color: #C9A959 !important;
+}
+
+/* ---------- 3. HIDE REDUNDANT HERO, THEME BOX, BOOKMARK & EXTRA HOME HEADING ---------- */
 html body .screen-header,
 html body.awraad-modern-ui .screen-header,
 html body #awraadThemeBanner,
@@ -5917,141 +5948,181 @@ html body.aw-pg-index #main-menu > .section-heading {
   display: none !important;
 }
 
-/* ---------- 3. REFINED, LIGHTWEIGHT MALFOOZAT CARD ---------- */
+/* ---------- 4. ORNATE ROYAL MALFOOZAT BOX ---------- */
 html body #injected-daily-malfooz.daily-malfooz-container,
 html body.awraad-modern-ui #injected-daily-malfooz.daily-malfooz-container {
-  padding: 12px 15px !important;
-  margin: 4px auto 14px !important;
-  border-radius: 14px !important;
-  border: 1px solid rgba(154, 108, 42, 0.24) !important;
-  background: rgba(255, 255, 255, 0.72) !important;
-  box-shadow: 0 4px 14px -10px rgba(0, 0, 0, 0.14) !important;
+  position: relative !important;
+  padding: 13px 16px 14px !important;
+  margin: 4px auto 11px !important;
+  border-radius: 13px !important;
+  border: 1px solid rgba(154, 108, 42, 0.45) !important;
+  background: linear-gradient(180deg, rgba(255, 253, 247, 0.94) 0%, rgba(248, 243, 230, 0.94) 100%) !important;
+  box-shadow: 0 4px 16px -8px rgba(10, 40, 30, 0.16), inset 0 0 0 3px rgba(255, 253, 247, 0.8), inset 0 0 0 4px rgba(154, 108, 42, 0.22) !important;
+  overflow: hidden !important;
 }
 html.dark-mode body #injected-daily-malfooz.daily-malfooz-container,
 html.dark-mode body.awraad-modern-ui #injected-daily-malfooz.daily-malfooz-container,
 body.dark-mode #injected-daily-malfooz.daily-malfooz-container {
-  background: rgba(0, 0, 0, 0.22) !important;
-  border: 1px solid rgba(212, 175, 55, 0.26) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  background: linear-gradient(180deg, rgba(8, 39, 29, 0.92) 0%, rgba(4, 24, 18, 0.96) 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.56) !important;
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.65), inset 0 0 0 3px rgba(5, 28, 21, 0.9), inset 0 0 0 4px rgba(212, 175, 55, 0.24) !important;
+}
+.aw-mf-corners {
+  position: absolute !important;
+  inset: 4px !important;
+  width: calc(100% - 8px) !important;
+  height: calc(100% - 8px) !important;
+  pointer-events: none !important;
+  color: rgba(154, 108, 42, 0.55) !important;
+}
+html.dark-mode .aw-mf-corners,
+body.dark-mode .aw-mf-corners {
+  color: rgba(212, 175, 55, 0.58) !important;
 }
 html body #injected-daily-malfooz .daily-malfooz-title,
 html body.awraad-modern-ui #injected-daily-malfooz .daily-malfooz-title {
-  background: transparent !important;
-  border: none !important;
-  border-bottom: 1px solid rgba(154, 108, 42, 0.14) !important;
-  box-shadow: none !important;
-  padding: 0 0 6px 0 !important;
-  margin: 0 0 8px 0 !important;
-  font-size: clamp(14px, 3.6vw, 16.5px) !important;
-  line-height: 1.35 !important;
-  color: #8A5A1E !important;
-  letter-spacing: 0 !important;
-}
-html.dark-mode body #injected-daily-malfooz .daily-malfooz-title,
-body.dark-mode #injected-daily-malfooz .daily-malfooz-title {
-  border-bottom-color: rgba(212, 175, 55, 0.16) !important;
-  color: #DFC178 !important;
-}
-html body #injected-daily-malfooz .daily-malfooz-text,
-html body.awraad-modern-ui #injected-daily-malfooz .daily-malfooz-text {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
   padding: 0 !important;
+  margin: 0 0 7px 0 !important;
+  font-size: clamp(14.5px, 3.8vw, 17px) !important;
+  line-height: 1.35 !important;
+  color: #8A5A1E !important;
+}
+html.dark-mode body #injected-daily-malfooz .daily-malfooz-title,
+body.dark-mode #injected-daily-malfooz .daily-malfooz-title {
+  color: #DFC37A !important;
+}
+html body #injected-daily-malfooz .daily-malfooz-title::before,
+html body #injected-daily-malfooz .daily-malfooz-title::after {
+  content: "" !important;
+  flex: 0 0 28px !important;
+  height: 1px !important;
+  background: linear-gradient(90deg, transparent, currentColor) !important;
+  opacity: 0.7 !important;
+}
+html body #injected-daily-malfooz .daily-malfooz-title::after {
+  background: linear-gradient(270deg, transparent, currentColor) !important;
+}
+html body #injected-daily-malfooz .daily-malfooz-text,
+html body.awraad-modern-ui #injected-daily-malfooz .daily-malfooz-text {
+  position: relative !important;
+  z-index: 1 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 4px !important;
   margin: 0 !important;
-  font-size: clamp(15px, 3.9vw, 17.5px) !important;
-  line-height: 1.75 !important;
+  font-size: clamp(15.5px, 4.1vw, 18.5px) !important;
+  line-height: 1.72 !important;
   text-align: center !important;
 }
+html.dark-mode body #injected-daily-malfooz .daily-malfooz-text,
+body.dark-mode #injected-daily-malfooz .daily-malfooz-text {
+  color: #F7F4EC !important;
+}
 
-/* ---------- 4. AIRY, MINIMAL 1-COLUMN NAV LIST (NO CLUNKY BOXES) ---------- */
+/* Harmonize Continue Reading Card if visible */
+html.dark-mode body [id*="continue" i]:not(button):not(a):not(span),
+html.dark-mode body [class*="continue-reading" i] {
+  background: linear-gradient(180deg, rgba(10, 46, 35, 0.92) 0%, rgba(5, 29, 22, 0.96) 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.58) !important;
+  border-radius: 13px !important;
+}
+
+/* ---------- 5. SLEEK 1-COLUMN NAV CARDS (BARE GOLD ICON + EXACT NAMES + THIN CIRCLE ARROW) ---------- */
 html body.aw-pg-index .continuous-inner {
-  padding-bottom: 92px !important;
+  padding-bottom: 102px !important;
 }
 html body .index-nav-grid,
 html body .shijra-grid {
   display: grid !important;
   grid-template-columns: 1fr !important;
-  gap: 8px !important;
+  gap: 7px !important;
   margin-top: 8px !important;
-  margin-bottom: 20px !important;
+  margin-bottom: 18px !important;
 }
 
-html body a.nav-card.aw-card-v6,
-html body a.sub-nav-card.aw-card-v6,
-html body.awraad-modern-ui a.nav-card.aw-card-v6,
-html body.awraad-modern-ui a.sub-nav-card.aw-card-v6 {
+html body a.nav-card.aw-card-v7,
+html body a.sub-nav-card.aw-card-v7,
+html body.awraad-modern-ui a.nav-card.aw-card-v7,
+html body.awraad-modern-ui a.sub-nav-card.aw-card-v7 {
   grid-column: 1 / -1 !important;
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 12px !important;
+  gap: 11px !important;
   width: 100% !important;
-  min-height: 54px !important;
-  padding: 9px 13px !important;
+  min-height: 48px !important;
+  padding: 7px 13px !important;
   margin: 0 !important;
   box-sizing: border-box !important;
-  border-radius: 12px !important;
-  background: rgba(255, 255, 255, 0.72) !important;
-  border: 1px solid rgba(154, 108, 42, 0.2) !important;
-  box-shadow: 0 2px 8px -6px rgba(0, 0, 0, 0.12) !important;
+  border-radius: 11px !important;
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.92) 0%, rgba(247, 242, 230, 0.92) 100%) !important;
+  border: 1px solid rgba(154, 108, 42, 0.36) !important;
+  box-shadow: 0 3px 10px -8px rgba(10, 40, 30, 0.16) !important;
   text-align: right !important;
   transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease !important;
 }
-html body a.nav-card.aw-card-v6[dir="ltr"],
-html body a.sub-nav-card.aw-card-v6[dir="ltr"] {
+html body a.nav-card.aw-card-v7[dir="ltr"],
+html body a.sub-nav-card.aw-card-v7[dir="ltr"] {
   text-align: left !important;
 }
-html.dark-mode body a.nav-card.aw-card-v6,
-html.dark-mode body a.sub-nav-card.aw-card-v6,
-body.dark-mode a.nav-card.aw-card-v6,
-body.dark-mode a.sub-nav-card.aw-card-v6 {
-  background: rgba(0, 0, 0, 0.20) !important;
-  border: 1px solid rgba(212, 175, 55, 0.20) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+html.dark-mode body a.nav-card.aw-card-v7,
+html.dark-mode body a.sub-nav-card.aw-card-v7,
+body.dark-mode a.nav-card.aw-card-v7,
+body.dark-mode a.sub-nav-card.aw-card-v7 {
+  background: linear-gradient(180deg, rgba(9, 43, 33, 0.9) 0%, rgba(4, 26, 20, 0.95) 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.44) !important;
+  box-shadow: 0 4px 14px -9px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(242, 211, 132, 0.08) !important;
 }
-html body a.nav-card.aw-card-v6:active,
-html body a.sub-nav-card.aw-card-v6:active {
+html body a.nav-card.aw-card-v7:active,
+html body a.sub-nav-card.aw-card-v7:active {
   transform: scale(0.988) !important;
 }
-html.dark-mode body a.nav-card.aw-card-v6:hover,
-html.dark-mode body a.sub-nav-card.aw-card-v6:hover,
-body.dark-mode a.nav-card.aw-card-v6:hover,
-body.dark-mode a.sub-nav-card.aw-card-v6:hover {
-  background: rgba(255, 255, 255, 0.06) !important;
-  border-color: rgba(212, 175, 55, 0.42) !important;
+html.dark-mode body a.nav-card.aw-card-v7:hover,
+html.dark-mode body a.sub-nav-card.aw-card-v7:hover,
+body.dark-mode a.nav-card.aw-card-v7:hover,
+body.dark-mode a.sub-nav-card.aw-card-v7:hover {
+  background: linear-gradient(180deg, rgba(13, 55, 42, 0.95) 0%, rgba(6, 33, 25, 0.98) 100%) !important;
+  border-color: rgba(235, 198, 104, 0.72) !important;
   transform: none !important;
 }
-html:not(.dark-mode) body:not(.dark-mode) a.nav-card.aw-card-v6:hover,
-html:not(.dark-mode) body:not(.dark-mode) a.sub-nav-card.aw-card-v6:hover {
-  background: rgba(255, 255, 255, 0.92) !important;
-  border-color: rgba(154, 108, 42, 0.42) !important;
+html:not(.dark-mode) body:not(.dark-mode) a.nav-card.aw-card-v7:hover,
+html:not(.dark-mode) body:not(.dark-mode) a.sub-nav-card.aw-card-v7:hover {
+  background: #FAF5E8 !important;
+  border-color: rgba(154, 108, 42, 0.65) !important;
   color: #132A21 !important;
   transform: none !important;
 }
 
+/* Bare Antique-Gold Icon (NO box/circle around icon — matches reference image) */
 .aw-card-ic {
-  flex: 0 0 34px !important;
-  width: 34px !important;
-  height: 34px !important;
-  border-radius: 10px !important;
+  flex: 0 0 24px !important;
+  width: 24px !important;
+  height: 24px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  border: 1px solid rgba(154, 108, 42, 0.22) !important;
-  background: rgba(154, 108, 42, 0.07) !important;
+  background: transparent !important;
+  border: none !important;
   color: #8A5A1E !important;
 }
 html.dark-mode .aw-card-ic,
 body.dark-mode .aw-card-ic {
-  border-color: rgba(212, 175, 55, 0.24) !important;
-  background: rgba(212, 175, 55, 0.08) !important;
-  color: #DFC178 !important;
+  color: #D4B568 !important;
 }
 .aw-card-ic svg {
-  width: 17px !important;
-  height: 17px !important;
+  width: 21px !important;
+  height: 21px !important;
   display: block !important;
 }
 
@@ -6062,54 +6133,82 @@ body.dark-mode .aw-card-ic {
   flex-direction: column !important;
   align-items: flex-start !important;
   justify-content: center !important;
-  gap: 2px !important;
+  gap: 1px !important;
 }
 .aw-card-main {
   display: block !important;
-  font-size: clamp(16.5px, 4.3vw, 18.5px) !important;
+  font-size: clamp(16px, 4.2vw, 18px) !important;
   font-weight: 700 !important;
-  line-height: 1.38 !important;
+  line-height: 1.32 !important;
   color: #132A21 !important;
 }
 html.dark-mode .aw-card-main,
 body.dark-mode .aw-card-main {
-  color: #F4EFE4 !important;
+  color: #F6F2E7 !important;
 }
-html body a.nav-card.aw-card-v6 .urdu-sub,
-html body a.sub-nav-card.aw-card-v6 .urdu-sub {
+html body a.nav-card.aw-card-v7 .urdu-sub,
+html body a.sub-nav-card.aw-card-v7 .urdu-sub {
   display: block !important;
   margin: 0 !important;
-  font-size: clamp(12px, 3.1vw, 13px) !important;
+  font-size: clamp(11px, 2.9vw, 12.5px) !important;
   font-weight: 400 !important;
-  line-height: 1.4 !important;
+  line-height: 1.35 !important;
   color: #665B47 !important;
 }
-html.dark-mode body a.nav-card.aw-card-v6 .urdu-sub,
-html.dark-mode body a.sub-nav-card.aw-card-v6 .urdu-sub,
-body.dark-mode a.nav-card.aw-card-v6 .urdu-sub,
-body.dark-mode a.sub-nav-card.aw-card-v6 .urdu-sub {
-  color: rgba(226, 214, 188, 0.68) !important;
+html.dark-mode body a.nav-card.aw-card-v7 .urdu-sub,
+html.dark-mode body a.sub-nav-card.aw-card-v7 .urdu-sub,
+body.dark-mode a.nav-card.aw-card-v7 .urdu-sub,
+body.dark-mode a.sub-nav-card.aw-card-v7 .urdu-sub {
+  color: rgba(224, 211, 180, 0.7) !important;
 }
 
-/* Slim minimal chevron instead of clunky circle arrow */
-.aw-card-chev {
-  flex: 0 0 18px !important;
-  width: 18px !important;
-  height: 18px !important;
+/* Slim Gold Circular Edge Arrow */
+.aw-card-arrow {
+  flex: 0 0 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
+  border: 1px solid rgba(154, 108, 42, 0.5) !important;
   color: #8A5A1E !important;
-  opacity: 0.6 !important;
 }
-html.dark-mode .aw-card-chev,
-body.dark-mode .aw-card-chev {
-  color: #DFC178 !important;
-  opacity: 0.65 !important;
+html.dark-mode .aw-card-arrow,
+body.dark-mode .aw-card-arrow {
+  border-color: rgba(212, 175, 55, 0.58) !important;
+  color: #D9BC72 !important;
 }
-.aw-card-chev svg {
-  width: 16px !important;
-  height: 16px !important;
+.aw-card-arrow svg {
+  width: 13px !important;
+  height: 13px !important;
   display: block !important;
 }
-/* === AW_HOME_V6_END === */
+
+/* ---------- 6. FLOATING PILL ROYAL DOCKBAR (EXISTING 5 BUTTONS INTACT) ---------- */
+html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock.awraad-bottom-dock {
+  left: 10px !important;
+  right: 10px !important;
+  width: auto !important;
+  max-width: 560px !important;
+  margin: 0 auto 8px !important;
+  border-radius: 28px !important;
+  padding: 6px 10px !important;
+  border: 1px solid rgba(154, 108, 42, 0.36) !important;
+  background: rgba(252, 249, 242, 0.94) !important;
+  box-shadow: 0 8px 24px -8px rgba(10, 35, 26, 0.22) !important;
+}
+html.dark-mode body.awraad-modern-ui #awraadBottomDock#awraadBottomDock.awraad-bottom-dock,
+body.dark-mode.awraad-modern-ui #awraadBottomDock#awraadBottomDock.awraad-bottom-dock {
+  background: linear-gradient(180deg, rgba(9, 43, 33, 0.94) 0%, rgba(4, 24, 18, 0.97) 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.46) !important;
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(242, 211, 132, 0.14) !important;
+}
+html.dark-mode body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn {
+  color: #C7B482 !important;
+}
+html.dark-mode body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn.active,
+html.dark-mode body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn:active {
+  color: #F2D384 !important;
+}
+/* === AW_ROYAL_V7_END === */
