@@ -5631,7 +5631,7 @@ function getSequencePaletteIndex(now) {
       return {
         grad: isNight ? FALLBACK_DARK_GRAD : FALLBACK_LIGHT_GRAD,
         border: 'rgba(242, 211, 132, 0.78)',
-        shadow: '0 4px 14px rgba(11, 59, 46, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24)',
+        shadow: 'none',
         text: '#FFFFFF',
         icon: '#F2D384'
       };
@@ -5656,7 +5656,7 @@ function getSequencePaletteIndex(now) {
 
     var glowRgb = parseHex(stop2) || rgb;
     var glowAlpha = isNight ? 0.42 : 0.30;
-    var shadow = '0 4px 14px rgba(' + glowRgb[0] + ', ' + glowRgb[1] + ', ' + glowRgb[2] + ', ' + glowAlpha + '), inset 0 1px 0 rgba(255, 255, 255, ' + (isNight ? '0.28' : '0.22') + ')';
+    var shadow = 'none';
 
     return {
       grad: 'linear-gradient(135deg, ' + stop1 + ' 0%, ' + stop2 + ' 100%)',
