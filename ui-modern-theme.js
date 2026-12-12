@@ -85,7 +85,7 @@ window.awApplySmartContrast=function(pal,mode){
             id: 'royal-emerald-antique-gold',
             name: 'Royal Emerald & Antique Gold',
             swatchDay: '#EFEAE0',
-            swatchNight: '#051914',
+            swatchNight: '#03120E',
             day: {
                 '--aw-bg-gradient': 'linear-gradient(160deg, #F9F6EE 0%, #F1ECE0 52%, #E7E0D0 100%)',
                 '--aw-bg-gloss': 'radial-gradient(circle at 20% 8%, rgba(255, 253, 246, 0.72) 0%, rgba(255, 253, 246, 0) 56%)',
@@ -93,7 +93,7 @@ window.awApplySmartContrast=function(pal,mode){
                 '--aw-surface-card': 'rgba(255, 252, 244, 0.88)',
                 '--aw-surface-modal': 'rgba(251, 248, 240, 0.97)',
                 '--aw-border-subtle': 'rgba(10, 38, 30, 0.14)',
-                '--aw-border-gold': 'rgba(184, 155, 94, 0.52)',
+                '--aw-border-gold': 'rgba(184, 155, 94, 0.56)',
                 '--aw-text-primary': '#11251E',
                 '--aw-text-secondary': '#3E544C',
                 '--aw-text-muted': '#62756D',
@@ -106,27 +106,27 @@ window.awApplySmartContrast=function(pal,mode){
                 '--aw-gloss-opacity': '0.38'
             },
             night: {
-                '--aw-bg-gradient': 'radial-gradient(ellipse at 50% 0%, #0A261E 0%, #071F18 48%, #051914 100%)',
-                '--aw-bg-gloss': 'radial-gradient(ellipse at 50% 10%, rgba(200, 176, 114, 0.07) 0%, rgba(10, 38, 30, 0.04) 42%, transparent 70%)',
-                '--aw-bg-gloss-secondary': 'radial-gradient(circle at 86% 88%, rgba(184, 155, 94, 0.07) 0%, transparent 52%)',
-                '--aw-surface-card': 'linear-gradient(165deg, rgba(10, 38, 30, 0.88), rgba(8, 33, 26, 0.92))',
-                '--aw-surface-modal': 'linear-gradient(165deg, rgba(8, 33, 26, 0.98), rgba(5, 25, 20, 0.99))',
-                '--aw-border-subtle': 'rgba(159, 176, 166, 0.16)',
-                '--aw-border-gold': 'rgba(196, 170, 108, 0.55)',
-                '--aw-text-primary': '#F4EFE2',
-                '--aw-text-secondary': '#9FB0A6',
-                '--aw-text-muted': '#879B90',
-                '--aw-text-arabic': '#F4EFE2',
-                '--aw-accent-gold': '#C8B072',
-                '--aw-pill-bg': 'rgba(200, 176, 114, 0.13)',
-                '--aw-control-bg': 'rgba(200, 176, 114, 0.07)',
-                '--aw-dock-bg': 'rgba(8, 33, 26, 0.94)',
-                '--aw-shadow-card': '0 4px 14px -8px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(200, 176, 114, 0.08)',
-                '--aw-gloss-opacity': '0.32'
+                '--aw-bg-gradient': 'radial-gradient(ellipse at 22% 18%, rgba(15, 58, 45, 0.42) 0%, transparent 52%), radial-gradient(ellipse at 82% 72%, rgba(12, 49, 38, 0.36) 0%, transparent 54%), linear-gradient(175deg, #041510 0%, #03110D 48%, #020C09 100%)',
+                '--aw-bg-gloss': 'radial-gradient(ellipse at 50% 0%, rgba(214, 186, 114, 0.06) 0%, rgba(12, 52, 40, 0.08) 38%, transparent 68%)',
+                '--aw-bg-gloss-secondary': 'radial-gradient(circle at 84% 88%, rgba(200, 172, 102, 0.06) 0%, transparent 52%)',
+                '--aw-surface-card': 'linear-gradient(155deg, rgba(8, 31, 24, 0.82) 0%, rgba(4, 18, 14, 0.94) 100%)',
+                '--aw-surface-modal': 'linear-gradient(165deg, rgba(6, 26, 20, 0.98) 0%, rgba(3, 14, 11, 0.99) 100%)',
+                '--aw-border-subtle': 'rgba(214, 186, 114, 0.22)',
+                '--aw-border-gold': 'rgba(214, 186, 114, 0.74)',
+                '--aw-text-primary': '#F7F3E9',
+                '--aw-text-secondary': '#B6AA8A',
+                '--aw-text-muted': '#8E9D94',
+                '--aw-text-arabic': '#F7F3E9',
+                '--aw-accent-gold': '#D6BA73',
+                '--aw-pill-bg': 'rgba(214, 186, 114, 0.14)',
+                '--aw-control-bg': 'rgba(8, 34, 26, 0.76)',
+                '--aw-dock-bg': 'rgba(4, 18, 14, 0.97)',
+                '--aw-shadow-card': '0 8px 22px -12px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(235, 212, 148, 0.14)',
+                '--aw-gloss-opacity': '0.24'
             }
         },
         /* === AW_ROYAL_EMERALD_PALETTE_V1_END === */
-        {
+{
             id: 'imperial-emerald',
             name: 'Imperial Emerald & Ivory',
             swatchDay: '#E7EFE5',

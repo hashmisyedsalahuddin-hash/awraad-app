@@ -6650,96 +6650,6 @@ html body.awraad-modern-ui .section-group:last-of-type > .dua-entry:last-of-type
   margin-bottom: 0 !important;
 }
 /* === AW_FIX_V87_END === */
-
-/* === AW_ROYAL_EMERALD_PALETTE_V1_START === */
-/* Scoped exclusively to Royal Emerald & Antique Gold (Dark) — zero impact on other 55 palettes */
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui:not(.custom-bg-active) {
-  background: radial-gradient(ellipse at 50% 0%, #0A261E 0%, #071F18 48%, #051914 100%) !important;
-  --aw-text-arabic: #F4EFE2 !important;
-  --aw-accent-gold: #C8B072 !important;
-  --aw-border-gold: rgba(196, 170, 108, 0.55) !important;
-}
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui:not(.custom-bg-active) .awraad-bg-layer {
-  background: radial-gradient(ellipse at 50% 0%, #0A261E 0%, #071F18 48%, #051914 100%) !important;
-}
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui:not(.custom-bg-active) .awraad-gloss-layer,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui:not(.custom-bg-active) .awraad-bg-gloss {
-  opacity: 0.28 !important;
-}
-
-/* Header & Divider: Deep matte emerald + muted antique gold (#C8B072) */
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-app-navbar#injected-app-navbar.app-navbar {
-  background: linear-gradient(180deg, rgba(5, 25, 20, 0.97) 0%, rgba(8, 33, 26, 0.92) 100%) !important;
-}
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-app-navbar .aw-nav-tasmiya,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-app-navbar .aw-nav-silsila,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-app-navbar .aw-nav-scroll-orn,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-app-navbar .aw-nav-diamond-div,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-app-navbar #openDrawerBtn.nav-btn {
-  color: #C8B072 !important;
-}
-
-/* Deep Pine Surfaces (#08211A) + 1px Antique Gold Hairline Border + Calm Matte Depth */
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-daily-malfooz.daily-malfooz-container,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body a.nav-card.aw-card-v8,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body a.sub-nav-card.aw-card-v8,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .continue-reading-card,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui:not(.custom-bg-active) .dua-entry,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui:not(.custom-bg-active) .section-heading {
-  background: linear-gradient(180deg, rgba(10, 38, 30, 0.88) 0%, rgba(8, 33, 26, 0.94) 100%) !important;
-  border: 1px solid rgba(196, 170, 108, 0.55) !important;
-  box-shadow: 0 3px 12px -8px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(200, 176, 114, 0.08) !important;
-}
-
-/* Warm Ivory (#F4EFE2) Headings, Muted Sage-Gold (#9FB0A6) Subtitles & Antique Gold (#C8B072) Icons */
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-daily-malfooz .daily-malfooz-title,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .aw-mf-corners,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .aw-card-ic,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .aw-card-arrow {
-  color: #C8B072 !important;
-  border-color: rgba(196, 170, 108, 0.52) !important;
-}
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-daily-malfooz .daily-malfooz-text,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .aw-card-main {
-  color: #F4EFE2 !important;
-}
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body a.nav-card.aw-card-v8 .urdu-sub,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body a.sub-nav-card.aw-card-v8 .urdu-sub {
-  color: #9FB0A6 !important;
-}
-
-/* Edge Dockbar & Side Drawer: Exact Deep Forest Velvet + Antique Gold */
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadBottomDock#awraadBottomDock#awraadBottomDock.awraad-bottom-dock {
-  background: linear-gradient(180deg, rgba(8, 33, 26, 0.96) 0%, rgba(5, 25, 20, 0.98) 100%) !important;
-  border-top: 1px solid rgba(196, 170, 108, 0.55) !important;
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.45) !important;
-}
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn svg,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn .svg-ic {
-  color: #C8B072 !important;
-  stroke: #C8B072 !important;
-}
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn span {
-  color: #9FB0A6 !important;
-}
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer.side-drawer {
-  background: linear-gradient(180deg, #0A261E 0%, #071F18 52%, #051914 100%) !important;
-  border-right: 1px solid rgba(196, 170, 108, 0.55) !important;
-}
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadSideDrawer .drawer-brand-en,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadSideDrawer .drawer-item-label {
-  color: #F4EFE2 !important;
-}
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadSideDrawer .drawer-brand-ar,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadSideDrawer .drawer-hijri-date,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadSideDrawer .drawer-group-label,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadSideDrawer .drawer-item-icon {
-  color: #C8B072 !important;
-  border-color: rgba(196, 170, 108, 0.42) !important;
-}
-/* === AW_ROYAL_EMERALD_PALETTE_V1_END === */
-
 /* === AW_SETTINGS_SCROLL_V89_START === */
 /* Single-Scroller Flex Sheet for Settings: pinned header + 100% smooth .settings-body scroll */
 html body #settingsModal#settingsModal#settingsModal .settings-card,
@@ -6787,3 +6697,159 @@ html body #prayerTimesModal#prayerTimesModal .prayer-body {
   overscroll-behavior-y: auto !important;
 }
 /* === AW_SETTINGS_SCROLL_V89_END === */
+
+/* === AW_ROYAL_EMERALD_PALETTE_V1_START === */
+/* Scoped exclusively to Royal Emerald & Antique Gold (Dark) — Reference Luxury Depth */
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui:not(.custom-bg-active) {
+  background:
+    radial-gradient(ellipse at 18% 16%, rgba(16, 62, 48, 0.44) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 68%, rgba(13, 52, 40, 0.36) 0%, transparent 52%),
+    linear-gradient(175deg, #041510 0%, #03110D 48%, #020C09 100%) !important;
+  --aw-text-arabic: #F7F3E9 !important;
+  --aw-accent-gold: #D6BA73 !important;
+  --aw-border-gold: rgba(214, 186, 114, 0.74) !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui:not(.custom-bg-active) .awraad-bg-layer {
+  background-color: #020D0A !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2256%22%20height%3D%2256%22%20viewBox%3D%220%200%2056%2056%22%3E%3Cpath%20d%3D%22M28%200%20L56%2028%20L28%2056%20L0%2028%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23C8B072%22%20stroke-opacity%3D%220.045%22%20stroke-width%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%222.2%22%20fill%3D%22none%22%20stroke%3D%22%23C8B072%22%20stroke-opacity%3D%220.05%22%20stroke-width%3D%220.6%22%2F%3E%3C%2Fsvg%3E"),
+    radial-gradient(ellipse at 18% 16%, rgba(16, 62, 48, 0.44) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 68%, rgba(13, 52, 40, 0.36) 0%, transparent 52%),
+    linear-gradient(175deg, #041510 0%, #03110D 48%, #020C09 100%) !important;
+  background-size: 56px 56px, 100% 100%, 100% 100%, 100% 100% !important;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui:not(.custom-bg-active) .awraad-gloss-layer,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui:not(.custom-bg-active) .awraad-bg-gloss {
+  opacity: 0.18 !important;
+}
+
+/* Header: Obsidian-emerald backdrop + Pure Warm-White Title + Champagne-Gold Tasmiya & Ornaments */
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-app-navbar#injected-app-navbar.app-navbar {
+  background: linear-gradient(180deg, rgba(3, 16, 12, 0.98) 0%, rgba(4, 21, 16, 0.92) 100%) !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-app-navbar .aw-nav-tasmiya {
+  color: #DEC580 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65) !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-app-navbar .aw-nav-silsila {
+  color: #F7F3E9 !important;
+  letter-spacing: 0.045em !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65) !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-app-navbar .aw-nav-scroll-orn,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-app-navbar .aw-nav-diamond-div,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-app-navbar #openDrawerBtn.nav-btn {
+  color: #D6BA73 !important;
+  opacity: 0.95 !important;
+}
+
+/* Cards: Deep Obsidian-Pine Surface + Crisp Luminous 1.15px Gold Hairline Border */
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-daily-malfooz.daily-malfooz-container,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body a.nav-card.aw-card-v8,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body a.sub-nav-card.aw-card-v8,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .continue-reading-card,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui:not(.custom-bg-active) .dua-entry,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui:not(.custom-bg-active) .section-heading {
+  background: linear-gradient(155deg, rgba(9, 34, 26, 0.78) 0%, rgba(4, 18, 14, 0.94) 100%) !important;
+  border: 1.15px solid rgba(214, 186, 114, 0.74) !important;
+  box-shadow: 0 8px 22px -12px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(235, 212, 148, 0.14) !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body a.nav-card.aw-card-v8:active,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body a.sub-nav-card.aw-card-v8:active {
+  background: linear-gradient(155deg, rgba(13, 46, 36, 0.88) 0%, rgba(6, 25, 19, 0.96) 100%) !important;
+  border-color: #E7CF8D !important;
+}
+
+/* Circular Gold Icon Medallions & Crisp Gold Arrows (Reference Signature Detail) */
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .aw-card-ic {
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 35% 30%, rgba(16, 56, 44, 0.9) 0%, rgba(5, 22, 17, 0.96) 100%) !important;
+  border: 1px solid rgba(214, 186, 114, 0.74) !important;
+  box-shadow: inset 0 0 10px rgba(214, 186, 114, 0.12), 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+  color: #DEC580 !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .aw-card-ic svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .aw-card-arrow {
+  flex: 0 0 30px !important;
+  width: 30px !important;
+  height: 30px !important;
+  background: rgba(5, 22, 17, 0.88) !important;
+  border: 1px solid rgba(214, 186, 114, 0.76) !important;
+  color: #DEC580 !important;
+}
+
+/* Typography Hierarchy: Warm Ivory Titles + Muted Champagne-Sage Subtitles */
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-daily-malfooz .daily-malfooz-title,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .aw-mf-corners {
+  color: #DEC580 !important;
+  opacity: 0.9 !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body #injected-daily-malfooz .daily-malfooz-text,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .aw-card-main {
+  color: #F7F3E9 !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body a.nav-card.aw-card-v8 .urdu-sub,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body a.sub-nav-card.aw-card-v8 .urdu-sub {
+  color: #B4A789 !important;
+}
+
+/* Harmonize Continue Reading Card (Replace bright mint-green accents with Antique Gold) */
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .continue-reading-card .cr-eyebrow,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .continue-reading-card [class*="label" i],
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .continue-reading-card [class*="eyebrow" i],
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .continue-reading-card [class*="kicker" i],
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .continue-reading-card [class*="badge" i] {
+  color: #D6BA73 !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .continue-reading-card [class*="progress-fill" i],
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .continue-reading-card [class*="bar-fill" i],
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .continue-reading-card [id*="ProgressFill" i] {
+  background: linear-gradient(90deg, #A88B49 0%, #E2CA88 100%) !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body .continue-reading-card [class*="play" i] {
+  background: radial-gradient(circle at 35% 30%, rgba(16, 56, 44, 0.92), rgba(5, 22, 17, 0.98)) !important;
+  border: 1.15px solid rgba(214, 186, 114, 0.78) !important;
+  color: #F7F3E9 !important;
+}
+
+/* Edge Dockbar & Side Drawer: Exact Obsidian Velvet Emerald + Luminous Gold */
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadBottomDock#awraadBottomDock#awraadBottomDock.awraad-bottom-dock {
+  background: linear-gradient(180deg, rgba(5, 22, 17, 0.98) 0%, rgba(2, 13, 10, 0.99) 100%) !important;
+  border-top: 1.15px solid rgba(214, 186, 114, 0.72) !important;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.65) !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn svg,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn .svg-ic {
+  color: #D6BA73 !important;
+  stroke: #D6BA73 !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn span {
+  color: #CFC6B2 !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer.side-drawer {
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2256%22%20height%3D%2256%22%20viewBox%3D%220%200%2056%2056%22%3E%3Cpath%20d%3D%22M28%200%20L56%2028%20L28%2056%20L0%2028%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23C8B072%22%20stroke-opacity%3D%220.045%22%20stroke-width%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%222.2%22%20fill%3D%22none%22%20stroke%3D%22%23C8B072%22%20stroke-opacity%3D%220.05%22%20stroke-width%3D%220.6%22%2F%3E%3C%2Fsvg%3E"),
+    linear-gradient(180deg, #051B14 0%, #03130E 52%, #020C09 100%) !important;
+  background-size: 56px 56px, 100% 100% !important;
+  border-right: 1.15px solid rgba(214, 186, 114, 0.72) !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadSideDrawer .drawer-brand-en,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadSideDrawer .drawer-item-label {
+  color: #F7F3E9 !important;
+}
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadSideDrawer .drawer-brand-ar,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadSideDrawer .drawer-hijri-date,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadSideDrawer .drawer-group-label,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadSideDrawer .drawer-item-icon {
+  color: #DEC580 !important;
+  border-color: rgba(214, 186, 114, 0.56) !important;
+}
+/* === AW_ROYAL_EMERALD_PALETTE_V1_END === */
