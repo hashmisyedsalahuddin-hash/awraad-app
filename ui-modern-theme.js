@@ -1718,7 +1718,7 @@ function getSequencePaletteIndex(now) {
             bgLyr.className = 'awraad-bg-layer print-none';
             document.body.insertBefore(bgLyr, document.body.firstChild);
         }
-        if (false && !document.querySelector('.awraad-gloss-layer')) {
+        if (!document.querySelector('.awraad-gloss-layer')) {
             var gloss = document.createElement('div');
             gloss.className = 'awraad-gloss-layer print-none';
             var shine = document.createElement('div');
@@ -6616,11 +6616,11 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_REMOVE_SEARCH_V818_END === */
 
-/* === AW_OPTICAL_MATTE_ENGINE_V821_START === */
+/* === AW_NORMAL_OPTICAL_V822_START === */
 (function () {
   'use strict';
-  if (window.__AW_OPTICAL_MATTE_V821__) return;
-  window.__AW_OPTICAL_MATTE_V821__ = true;
+  if (window.__AW_NORMAL_OPTICAL_V822__) return;
+  window.__AW_NORMAL_OPTICAL_V822__ = true;
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
@@ -6664,7 +6664,7 @@ function getSequencePaletteIndex(now) {
     return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
   }
 
-  // Pure neutral luminance tuning (zero sepia shift, preserves exact pastel/jewel hue)
+  // Neutral luminance tuning: preserves true theme hue with zero sepia shift
   function tuneToLum(rgb, targetL) {
     var curL = relLum(rgb);
     if (Math.abs(curL - targetL) < 0.003) return rgb.slice();
@@ -6681,9 +6681,9 @@ function getSequencePaletteIndex(now) {
       for (var j = 0; j < 14; j++) {
         var mid2 = (lo + hi) * 0.5;
         var cand2 = [
-          Math.round(rgb[0] + (240 - rgb[0]) * mid2),
-          Math.round(rgb[1] + (240 - rgb[1]) * mid2),
-          Math.round(rgb[2] + (240 - rgb[2]) * mid2)
+          Math.round(rgb[0] + (244 - rgb[0]) * mid2),
+          Math.round(rgb[1] + (244 - rgb[1]) * mid2),
+          Math.round(rgb[2] + (244 - rgb[2]) * mid2)
         ];
         best = cand2;
         if (relLum(cand2) < targetL) lo = mid2; else hi = mid2;
@@ -6698,11 +6698,29 @@ function getSequencePaletteIndex(now) {
     }).join('').toUpperCase();
   }
 
-  function removeGlossNodes() {
+  function toRgba(rgb, alpha) {
+    return 'rgba(' + clamp(Math.round(rgb[0]), 0, 255) + ', ' +
+      clamp(Math.round(rgb[1]), 0, 255) + ', ' +
+      clamp(Math.round(rgb[2]), 0, 255) + ', ' + alpha + ')';
+  }
+
+  function ensureAmbientLayers() {
     try {
-      document.querySelectorAll('.awraad-gloss-layer, .awraad-shine-sweep, .awraad-bg-gloss').forEach(function (el) {
-        if (el && el.parentNode) el.parentNode.removeChild(el);
-      });
+      if (!document.body || localStorage.getItem('app_custom_bg')) return;
+      var bg = document.querySelector('.awraad-bg-layer');
+      if (!document.querySelector('.awraad-gloss-layer')) {
+        var g = document.createElement('div');
+        g.className = 'awraad-gloss-layer print-none';
+        if (bg && bg.parentNode) bg.parentNode.insertBefore(g, bg.nextSibling);
+        else document.body.insertBefore(g, document.body.firstChild);
+      }
+      if (!document.querySelector('.awraad-shine-sweep')) {
+        var s = document.createElement('div');
+        s.className = 'awraad-shine-sweep print-none';
+        var gl = document.querySelector('.awraad-gloss-layer');
+        if (gl && gl.parentNode) gl.parentNode.insertBefore(s, gl.nextSibling);
+        else document.body.insertBefore(s, document.body.firstChild);
+      }
     } catch (e) {}
   }
 
@@ -6718,14 +6736,14 @@ function getSequencePaletteIndex(now) {
     } catch (e) {}
   }
 
-  function calibrateOpticalTokens(pal, mode) {
+  function calibrateNormalOptical(pal, mode) {
     try {
-      removeGlossNodes();
+      ensureAmbientLayers();
       if (localStorage.getItem('app_custom_bg')) return;
       var root = document.documentElement;
       var isNight = (mode === 'night') ? true : (mode === 'day' ? false : root.classList.contains('dark-mode'));
       var gradStr = '';
-      var fallbackRgb = isNight ? [14, 24, 28] : [238, 236, 230];
+      var fallbackRgb = isNight ? [16, 28, 32] : [238, 236, 232];
 
       if (pal && pal[isNight ? 'night' : 'day'] && pal[isNight ? 'night' : 'day']['--aw-bg-gradient']) {
         gradStr = pal[isNight ? 'night' : 'day']['--aw-bg-gradient'];
@@ -6742,36 +6760,43 @@ function getSequencePaletteIndex(now) {
       var cal = {};
 
       if (!isNight) {
-        // LIGHT MODE: Canvas L <= 0.66, Card L in [0.66, 0.74] (well below 0.82 glare cap), 0% sepia
-        var k = rawL > 0.66 ? clamp(Math.pow(0.66 / rawL, 1 / 2.2), 0.82, 1.0) : 1.0;
+        // LIGHT MODE NORMAL RANGE: Canvas L <= 0.70, Card L in [0.70, 0.77], subtle satin gloss
+        var k = rawL > 0.70 ? clamp(Math.pow(0.70 / rawL, 1 / 2.2), 0.85, 1.0) : 1.0;
         var effCanvasL = rawL * Math.pow(k, 2.2);
-        var cardL = clamp(effCanvasL + 0.075, 0.66, 0.74);
-        var cardHoverL = clamp(cardL - 0.04, 0.61, 0.70);
-        var barL = clamp(effCanvasL - 0.045, 0.50, 0.62);
-        var modalL = clamp(effCanvasL + 0.015, 0.56, 0.68);
-        var ctrlL = clamp(effCanvasL - 0.02, 0.53, 0.64);
+        var cardL = clamp(effCanvasL + 0.065, 0.70, 0.77);
+        var cardHoverL = clamp(cardL - 0.035, 0.65, 0.73);
+        var barL = clamp(effCanvasL - 0.04, 0.56, 0.66);
+        var modalL = clamp(effCanvasL + 0.02, 0.62, 0.72);
+        var fabRgb = tuneToLum(baseRgb, barL);
 
-        cal['--aw-cal-light-bg-filter'] = 'brightness(' + k.toFixed(3) + ') saturate(0.95)';
+        cal['--aw-cal-light-bg-filter'] = 'brightness(' + k.toFixed(3) + ') saturate(0.96)';
         cal['--aw-cal-light-card'] = toHex(tuneToLum(baseRgb, cardL));
         cal['--aw-cal-light-card-hover'] = toHex(tuneToLum(baseRgb, cardHoverL));
-        cal['--aw-cal-light-bar'] = toHex(tuneToLum(baseRgb, barL));
+        cal['--aw-cal-light-bar'] = toHex(fabRgb);
+        cal['--aw-cal-light-fab'] = toRgba(fabRgb, 0.90);
         cal['--aw-cal-light-modal'] = toHex(tuneToLum(baseRgb, modalL));
-        cal['--aw-cal-light-control'] = toHex(tuneToLum(baseRgb, ctrlL));
+        cal['--aw-cal-gloss-1'] = 'radial-gradient(ellipse at 20% 8%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 56%)';
+        cal['--aw-cal-gloss-2'] = 'radial-gradient(circle at 86% 88%, rgba(168, 139, 73, 0.09) 0%, transparent 52%)';
+        cal['--aw-cal-gloss-op'] = '0.42';
       } else {
-        // DARK MODE: Obsidian Velvet Canvas L ~ 0.0135 (no pitch-black crush, no bright wash)
-        var dkTarget = 0.0135;
+        // DARK MODE NORMAL RANGE: Canvas L ~ 0.018 (rich velvet hue), Card L ~ 0.0125, subtle satin gloss
+        var dkTarget = 0.018;
         var dk = rawL > dkTarget
-          ? clamp(Math.pow(dkTarget / rawL, 1 / 2.2), 0.54, 0.90)
-          : clamp(Math.pow(dkTarget / rawL, 1 / 2.2), 0.85, 1.00);
-        cal['--aw-cal-dark-bg-filter'] = 'brightness(' + dk.toFixed(3) + ') saturate(1.12) contrast(1.04)';
-        cal['--aw-cal-dark-bar'] = toHex(tuneToLum(baseRgb, 0.0095));
-        cal['--aw-cal-dark-modal'] = toHex(tuneToLum(baseRgb, 0.0115));
-        cal['--aw-cal-dark-card'] = toHex(tuneToLum(baseRgb, 0.0080));
-      }
+          ? clamp(Math.pow(dkTarget / rawL, 1 / 2.2), 0.62, 0.94)
+          : clamp(Math.pow(dkTarget / rawL, 1 / 2.2), 0.90, 1.00);
+        var barRgb = tuneToLum(baseRgb, 0.0135);
+        var glowRgb = tuneToLum(baseRgb, 0.14);
 
-      cal['--aw-bg-gloss'] = 'none';
-      cal['--aw-bg-gloss-secondary'] = 'none';
-      cal['--aw-gloss-opacity'] = '0';
+        cal['--aw-cal-dark-bg-filter'] = 'brightness(' + dk.toFixed(3) + ') saturate(1.10) contrast(1.03)';
+        cal['--aw-cal-dark-card'] = toHex(tuneToLum(baseRgb, 0.0125));
+        cal['--aw-cal-dark-card-active'] = toHex(tuneToLum(baseRgb, 0.021));
+        cal['--aw-cal-dark-bar'] = toHex(barRgb);
+        cal['--aw-cal-dark-fab'] = toRgba(barRgb, 0.88);
+        cal['--aw-cal-dark-modal'] = toHex(tuneToLum(baseRgb, 0.0155));
+        cal['--aw-cal-gloss-1'] = 'radial-gradient(ellipse at 22% 8%, ' + toRgba(glowRgb, 0.22) + ' 0%, transparent 58%)';
+        cal['--aw-cal-gloss-2'] = 'radial-gradient(circle at 86% 86%, rgba(214, 186, 114, 0.09) 0%, transparent 54%)';
+        cal['--aw-cal-gloss-op'] = '0.40';
+      }
 
       Object.keys(cal).forEach(function (key) {
         root.style.setProperty(key, cal[key]);
@@ -6783,28 +6808,28 @@ function getSequencePaletteIndex(now) {
   }
 
   var prevContrast = window.awApplySmartContrast;
-  if (typeof prevContrast === 'function' && !prevContrast.__awOpticalV821Wrapped) {
+  if (typeof prevContrast === 'function' && !prevContrast.__awNormalV822Wrapped) {
     window.awApplySmartContrast = function (pal, mode) {
       var res = prevContrast.apply(this, arguments);
-      calibrateOpticalTokens(pal, mode);
+      calibrateNormalOptical(pal, mode);
       return res;
     };
-    window.awApplySmartContrast.__awOpticalV821Wrapped = true;
+    window.awApplySmartContrast.__awNormalV822Wrapped = true;
   }
 
-  function bootCalibrate() {
-    removeGlossNodes();
+  function bootNormal() {
+    ensureAmbientLayers();
     if (typeof window.awApplyModernPaletteNow === 'function') {
       try { window.awApplyModernPaletteNow(); } catch (e) {}
     } else {
-      calibrateOpticalTokens(null, document.documentElement.classList.contains('dark-mode') ? 'night' : 'day');
+      calibrateNormalOptical(null, document.documentElement.classList.contains('dark-mode') ? 'night' : 'day');
     }
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { setTimeout(bootCalibrate, 0); });
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(bootNormal, 0); });
   } else {
-    bootCalibrate();
+    bootNormal();
   }
 })();
-/* === AW_OPTICAL_MATTE_ENGINE_V821_END === */
+/* === AW_NORMAL_OPTICAL_V822_END === */
