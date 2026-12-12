@@ -1387,7 +1387,6 @@ window.__awDeduplicatePalettesV1 = function () {
 };
 /* === AW_DEDUP_HELPER_V1_END === */
 
-
     function hashStr(str) {
         var h = 2166136261;
         for (var i = 0; i < str.length; i++) {
@@ -5671,3 +5670,79 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AW_WORLD_PALETTES_V1_END === */
+
+/* === AW_UI_V2_START === */
+(()=>{
+  const IMG="assets/madina-header.webp";
+  const KEEP_RE=/(dalail|bashair|usboo|shajara|qaseeda|awraad|muqad|دلائل|بشائر|اسبوع|شجرہ|قصیدہ|اوراد|مقدمہ)/i;
+  const DUP_RE=/(prayer|namaz|salah|نماز|calendar|urs|کیلنڈر|اعراس|tasbeeh|tasbih|counter|تسبیح|settings|ترتیبات|qibla|قبلہ)/i;
+  let awCard=null;
+  function run(){
+    const dock=document.querySelector('[id*="dock" i],[class*="dock" i],.bottom-nav,#bottomNav,.floating-nav,.tab-bar');
+    const hdr=Array.from(document.querySelectorAll('header,nav,.top-nav,.navbar,.app-header,#topNav,#header')).find(el=>el!==dock&&!(dock&&dock.contains(el))&&el.getBoundingClientRect().top<100);
+    if(hdr){
+      hdr.classList.add('aw-top-hdr');
+      hdr.querySelectorAll('[id*="hijri" i],[class*="hijri" i],[id*="search" i],[class*="search" i],[aria-label*="search" i]').forEach(e=>e.classList.add('aw-el-hide'));
+      hdr.querySelectorAll('h1,h2,.brand,.app-title,.nav-title,[id*="title" i]').forEach(e=>{if(!e.closest('.aw-brand-stack'))e.classList.add('aw-el-hide');});
+      if(!hdr.querySelector('.aw-brand-stack')){
+        const b=document.createElement('div');
+        b.className='aw-brand-stack';
+        b.innerHTML='<div class="aw-tasmiya" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="aw-silsila" dir="ltr">SILSILA-E-ALAVIYA-NOORIYA</div><div class="aw-flourish" aria-hidden="true"></div>';
+        hdr.appendChild(b);
+      }
+      if(IMG&&!hdr.querySelector('.aw-madina-wrap')){
+        const w=document.createElement('div');
+        w.className='aw-madina-wrap';
+        w.innerHTML='<img class="aw-madina-img" src="'+IMG+'" alt="Madina">';
+        w.firstChild.onerror=()=>{w.style.display='none';};
+        hdr.appendChild(w);
+      }
+    }
+    document.querySelectorAll('section,div').forEach(el=>{
+      if(el===hdr||el===dock||(hdr&&hdr.contains(el))||(dock&&dock.contains(el)))return;
+      if(el.closest('[id*="setting" i],[class*="setting" i],[class*="modal" i],[class*="drawer" i],[id*="malfooz" i],[class*="malfooz" i]'))return;
+      if(el.querySelector('.nav-card,.menu-card,.section-card,[id*="malfooz" i],[class*="malfooz" i],[id*="continue" i],[class*="continue" i],[id*="setting" i]'))return;
+      const meta=(el.id||'')+' '+(typeof el.className==='string'?el.className:'');
+      const txt=(el.textContent||'').trim();
+      if(/(^|[s_-])(hero|tasmi|bismillah|theme-?bar|theme-?pill|theme-?strip|home-?hero)/i.test(meta)||(txt.length>0&&txt.length<160&&/(awraad[s-]*e[s-]*alaviya|بِسْمِ اللَّهِ الرَّحْمَ|بسم الله الرحمن)/i.test(txt))){
+        el.classList.add('aw-el-hide');
+      }
+    });
+    document.querySelectorAll('[id*="malfooz" i],[class*="malfooz" i]').forEach(e=>e.classList.add('aw-malfooz-card'));
+    document.querySelectorAll('[id*="continue" i],[class*="continue" i]').forEach(e=>e.classList.add('aw-continue-bar'));
+    document.querySelectorAll('.nav-grid,.cards-grid,.menu-grid,.home-grid,[class*="nav-grid" i],[class*="card-grid" i]').forEach(g=>g.classList.add('aw-single-col'));
+    const cards=Array.from(document.querySelectorAll('.nav-card,.menu-card,.section-card,.home-card,.card-item'));
+    cards.forEach(c=>{
+      if(c.parentElement)c.parentElement.classList.add('aw-single-col');
+      c.classList.add('aw-nav-row');
+      const sig=(c.textContent||'')+' '+(c.id||'')+' '+(c.getAttribute('onclick')||'')+' '+(c.dataset.section||'');
+      if(!awCard&&/(awraad|اوراد)/i.test(sig)&&!/alaviya/i.test(sig)) awCard=c;
+      const inUtility=c.closest('[id*="calendar" i],[id*="prayer" i],[id*="namaz" i],[id*="setting" i],[id*="tasbeeh" i]');
+      if(!inUtility&&DUP_RE.test(sig)&&!KEEP_RE.test(sig)) c.classList.add('aw-el-hide');
+    });
+    if(!awCard) awCard=document.querySelector('[onclick*="awraad" i],[data-section*="awraad" i],[data-page*="awraad" i]');
+    if(dock){
+      dock.classList.add('aw-dock-6');
+      const kids=Array.from(dock.children).filter(c=>c.matches('button,a,.dock-item,.nav-item,.dock-btn'));
+      if(!dock.querySelector('#awDockAwraadBtn')&&!kids.some(k=>/awraad|اوراد/i.test(k.textContent||k.id||''))){
+        const btn=document.createElement('button');
+        btn.type='button';
+        btn.id='awDockAwraadBtn';
+        if(kids[0]) btn.className=kids[0].className.replace(/active/g,'').trim();
+        btn.innerHTML='<svg class="aw-dock-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5A2.5 2.5 0 0 1 22 22V5.5z"/></svg><span class="aw-dock-lbl">Awraad</span>';
+        btn.addEventListener('click',()=>{
+          document.querySelectorAll('.drawer.open,.sidebar.open').forEach(d=>d.classList.remove('open'));
+          const t=awCard||document.querySelector('[onclick*="awraad" i],[data-section*="awraad" i]');
+          if(t) t.click();
+          Array.from(dock.children).forEach(x=>x.classList.remove('active'));
+          btn.classList.add('active');
+        });
+        if(kids[0]) kids[0].insertAdjacentElement('afterend',btn); else dock.appendChild(btn);
+        dock.addEventListener('click',e=>{if(!btn.contains(e.target))btn.classList.remove('active');});
+      }
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>{run();setTimeout(run,350);});
+  else {run();setTimeout(run,350);}
+})();
+/* === AW_UI_V2_END === */
