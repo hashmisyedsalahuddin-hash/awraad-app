@@ -5906,3 +5906,175 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AW_ROYAL_V8_END === */
+
+/* === AW_BOUNCE_V83_START === */
+(function () {
+  function getNavInsetPx() {
+    var root = document.documentElement;
+    var val = parseFloat(window.getComputedStyle(root).getPropertyValue('--aw-android-nav-inset')) || 0;
+    if (val <= 0 && root.classList.contains('aw-android-nav-visible')) val = 48;
+    return Math.max(0, Math.min(96, Math.round(val)));
+  }
+
+  function syncExactBottomPadding() {
+    try {
+      var root = document.documentElement;
+      var navInset = getNavInsetPx();
+      root.style.setProperty('--aw-exact-drawer-pad', (navInset + 14) + 'px');
+
+      var dock = document.getElementById('awraadBottomDock');
+      if (dock) {
+        var r = dock.getBoundingClientRect();
+        if (r && r.height > 24 && r.top > 120 && r.top < window.innerHeight) {
+          var dockOccupy = Math.ceil(window.innerHeight - r.top);
+          root.style.setProperty('--aw-exact-dock-pad', (dockOccupy + 12) + 'px');
+          return;
+        }
+      }
+      root.style.setProperty('--aw-exact-dock-pad', (navInset + 76) + 'px');
+    } catch (e) {}
+  }
+
+  function attachElasticBounce(opts) {
+    var getTargets = opts.getTargets;
+    var isAtTop = opts.isAtTop;
+    var isAtBottom = opts.isAtBottom;
+    var listenerEl = opts.listenerEl;
+    var maxPull = opts.maxPull || 34;
+    if (!listenerEl || listenerEl.dataset.awBounceV83 === '1') return;
+    listenerEl.dataset.awBounceV83 = '1';
+
+    var startY = 0, startX = 0, pulling = false, offset = 0, resetTimer = null;
+
+    function applyOffset(px, animate) {
+      var targets = getTargets();
+      for (var i = 0; i < targets.length; i++) {
+        var el = targets[i];
+        if (!el) continue;
+        el.style.transition = animate ? 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+        el.style.transform = px === 0 ? 'translate3d(0, 0, 0)' : ('translate3d(0, ' + px.toFixed(1) + 'px, 0)');
+      }
+      if (animate && px === 0) {
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          var cleanTargets = getTargets();
+          for (var j = 0; j < cleanTargets.length; j++) {
+            if (!cleanTargets[j]) continue;
+            cleanTargets[j].style.transition = '';
+            cleanTargets[j].style.transform = '';
+          }
+        }, 340);
+      }
+    }
+
+    listenerEl.addEventListener('touchstart', function (e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      clearTimeout(resetTimer);
+      startY = e.touches[0].clientY;
+      startX = e.touches[0].clientX;
+      pulling = false;
+      offset = 0;
+    }, { passive: true });
+
+    listenerEl.addEventListener('touchmove', function (e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      var dy = e.touches[0].clientY - startY;
+      var dx = e.touches[0].clientX - startX;
+      if (!pulling && Math.abs(dx) > Math.abs(dy)) return;
+
+      if (dy < -4 && isAtBottom()) {
+        pulling = true;
+        var raw = Math.abs(dy + 4);
+        offset = -Math.min(maxPull, raw * 0.34 / (1 + raw * 0.008));
+        applyOffset(offset, false);
+      } else if (dy > 4 && isAtTop()) {
+        pulling = true;
+        var rawTop = dy - 4;
+        offset = Math.min(maxPull * 0.85, rawTop * 0.32 / (1 + rawTop * 0.008));
+        applyOffset(offset, false);
+      } else if (pulling) {
+        offset = 0;
+        pulling = false;
+        applyOffset(0, true);
+      }
+    }, { passive: true });
+
+    function releaseBounce() {
+      if (!pulling && offset === 0) return;
+      pulling = false;
+      offset = 0;
+      applyOffset(0, true);
+    }
+
+    listenerEl.addEventListener('touchend', releaseBounce, { passive: true });
+    listenerEl.addEventListener('touchcancel', releaseBounce, { passive: true });
+  }
+
+  function initBounceAndClearance() {
+    syncExactBottomPadding();
+    setTimeout(syncExactBottomPadding, 250);
+    setTimeout(syncExactBottomPadding, 900);
+
+    // Main screen bounce-back on .continuous-frame
+    var frame = document.querySelector('.continuous-frame');
+    if (frame) {
+      attachElasticBounce({
+        listenerEl: frame,
+        maxPull: 36,
+        getTargets: function () { return [frame]; },
+        isAtTop: function () {
+          return (window.scrollY || window.pageYOffset || 0) <= 1;
+        },
+        isAtBottom: function () {
+          var scrollY = window.scrollY || window.pageYOffset || 0;
+          var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+          return (window.innerHeight + scrollY) >= (docH - 3);
+        }
+      });
+    }
+
+    // Side drawer bounce-back on #awraadSideDrawer .drawer-body
+    function bindDrawerBounce() {
+      var drawerBody = document.querySelector('#awraadSideDrawer .drawer-body');
+      if (!drawerBody) return false;
+      attachElasticBounce({
+        listenerEl: drawerBody,
+        maxPull: 30,
+        getTargets: function () { return Array.from(drawerBody.children); },
+        isAtTop: function () { return drawerBody.scrollTop <= 1; },
+        isAtBottom: function () {
+          return (drawerBody.scrollTop + drawerBody.clientHeight) >= (drawerBody.scrollHeight - 3);
+        }
+      });
+      return true;
+    }
+
+    if (!bindDrawerBounce() && typeof MutationObserver !== 'undefined' && document.body) {
+      var dObs = new MutationObserver(function () {
+        syncExactBottomPadding();
+        if (bindDrawerBounce()) dObs.disconnect();
+      });
+      dObs.observe(document.body, { childList: true, subtree: true });
+      setTimeout(function () { dObs.disconnect(); }, 5000);
+    }
+
+    // Watch root inset/class changes to keep bottom padding exact
+    if (typeof MutationObserver !== 'undefined') {
+      var rTimer = null;
+      var rObs = new MutationObserver(function () {
+        clearTimeout(rTimer);
+        rTimer = setTimeout(syncExactBottomPadding, 80);
+      });
+      rObs.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style'] });
+    }
+    window.addEventListener('resize', syncExactBottomPadding);
+    window.addEventListener('orientationchange', function () { setTimeout(syncExactBottomPadding, 200); });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBounceAndClearance);
+  } else {
+    initBounceAndClearance();
+  }
+})();
+/* === AW_BOUNCE_V83_END === */
