@@ -2134,10 +2134,10 @@ jobs:
                       if (getBridge() == null || getBridge().getWebView() == null) return;
                       final WebView wv = getBridge().getWebView();
                       final String js = "(function(){try{"
-                          + "var px='0px';"
+                          + "var px='" + navDp + "px';"
                           + "document.documentElement.style.setProperty('--aw-android-nav-inset',px);"
-                          + "document.documentElement.classList.remove('aw-android-nav-visible');"
-                          + "try{localStorage.setItem('aw_android_nav_inset','0');}catch(e){}"
+                          + "document.documentElement.classList.toggle('aw-android-nav-visible'," + (navDp > 0 ? "true" : "false") + ");"
+                          + "try{localStorage.setItem('aw_android_nav_inset','" + navDp + "');}catch(e){}"
                           + "}catch(e){}})();";
                       wv.post(() -> wv.evaluateJavascript(js, null));
                   } catch (Exception ignored) {}
