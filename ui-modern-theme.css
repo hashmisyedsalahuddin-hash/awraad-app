@@ -7044,3 +7044,70 @@ html.dark-mode body.awraad-modern-ui #awraadSideDrawer .drawer-item-icon {
   border-color: rgba(214, 186, 114, 0.56) !important;
 }
 /* === AW_LUXURY_ALL_DARK_V815_END === */
+
+/* === AW_MATTE_READING_V816_START === */
+/* =========================================================================
+   V8.16: UNIFORM MATTE VELVET READING CARDS + 100% OPAQUE NAVBAR & DOCKBAR
+   Fixes bright glossy .dua-entry mismatch & faint text bleed behind bars
+   ========================================================================= */
+
+/* 1. Override --aw-surface-card & --aw-shadow-card on body so NO earlier rule can paint glossy cards */
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui:not(.custom-bg-active) {
+  --aw-surface-card: linear-gradient(180deg, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.42) 100%) !important;
+  --aw-shadow-card: 0 6px 18px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(214, 186, 114, 0.06) !important;
+}
+
+/* 2. Triple-specificity Matte Velvet Cards across ALL reading pages (beats all earlier .dua-entry rules) */
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .dua-entry.dua-entry.dua-entry,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .continuous-frame .continuous-inner .dua-entry.dua-entry.dua-entry,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .durood-repeat-box.durood-repeat-box.durood-repeat-box,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .qaseeda-bayt-card.qaseeda-bayt-card.qaseeda-bayt-card,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .malfooz-card.malfooz-card.malfooz-card,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .bashair-urdu-block.bashair-urdu-block.bashair-urdu-block,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .section-heading.section-heading.section-heading,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .title-box.title-box.title-box {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.42) 100%) !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.15px solid rgba(214, 186, 114, 0.72) !important;
+  box-shadow: 0 6px 18px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(214, 186, 114, 0.06) !important;
+}
+
+/* Same high-specificity guarantee for Royal Emerald & Antique Gold reading cards */
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .dua-entry.dua-entry.dua-entry,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .continuous-frame .continuous-inner .dua-entry.dua-entry.dua-entry,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .durood-repeat-box.durood-repeat-box.durood-repeat-box,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .qaseeda-bayt-card.qaseeda-bayt-card.qaseeda-bayt-card,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .malfooz-card.malfooz-card.malfooz-card,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .bashair-urdu-block.bashair-urdu-block.bashair-urdu-block,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .section-heading.section-heading.section-heading {
+  background: linear-gradient(155deg, rgba(9, 34, 26, 0.84) 0%, rgba(4, 18, 14, 0.95) 100%) !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.15px solid rgba(214, 186, 114, 0.74) !important;
+  box-shadow: 0 8px 22px -12px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(235, 212, 148, 0.14) !important;
+}
+
+/* 3. 100% Opaque Matte Top Navbar, Bottom Dockbar & Qaseeda Sticky Chorus (zero scrolled text bleed-through) */
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #injected-app-navbar#injected-app-navbar#injected-app-navbar.app-navbar,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #awraadBottomDock#awraadBottomDock#awraadBottomDock.awraad-bottom-dock,
+html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #burdaStickyChorus.qaseeda-sticky-chorus {
+  background-color: #050507 !important;
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.46) 0%, rgba(0, 0, 0, 0.56) 100%),
+    linear-gradient(var(--aw-dock-bg, #121418), var(--aw-dock-bg, #121418)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #injected-app-navbar#injected-app-navbar#injected-app-navbar.app-navbar,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #awraadBottomDock#awraadBottomDock#awraadBottomDock.awraad-bottom-dock,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui #burdaStickyChorus.qaseeda-sticky-chorus {
+  background-color: #020D0A !important;
+  background-image: linear-gradient(180deg, #041913 0%, #020E0B 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* === AW_MATTE_READING_V816_END === */
