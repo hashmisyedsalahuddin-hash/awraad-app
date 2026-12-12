@@ -6373,66 +6373,6 @@ html.dark-mode body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn:active {
 }
 /* === AW_DYNAMIC_BOUNCE_V83_END === */
 
-/* === AW_BOUNCE_V84_START === */
-/* Unlock vertical overscroll bounce across all pages, drawer & modals (override Tajweed_Style.css lock) */
-html,
-html body,
-html body.awraad-modern-ui,
-html body #awraadSideDrawer .drawer-body,
-html body .settings-body,
-html body .prayer-body,
-html body .events-body,
-html body .ux-modal-body,
-html body .aw-dock-popup-body,
-html body .aw-dock-awraad-list {
-  overscroll-behavior-y: auto !important;
-  overscroll-behavior-x: none !important;
-  -webkit-overflow-scrolling: touch !important;
-}
-
-/* Remove stacked bottom empty space across ALL pages (Home + Qaseeda + Dalail + Bashair + Shajara + Usboo) */
-html.awraad-modern-ui body.awraad-modern-ui,
-html.aw-android-nav-visible body.awraad-modern-ui,
-html body.awraad-modern-ui {
-  padding-bottom: 0 !important;
-  margin-bottom: 0 !important;
-}
-html.awraad-modern-ui body.awraad-modern-ui .continuous-frame,
-html.aw-android-nav-visible body.awraad-modern-ui .continuous-frame,
-html body.awraad-modern-ui .continuous-frame {
-  padding-bottom: 0 !important;
-  margin-bottom: 0 !important;
-}
-html.awraad-modern-ui body.awraad-modern-ui .continuous-inner,
-html.aw-android-nav-visible body.awraad-modern-ui .continuous-inner,
-html body.awraad-modern-ui .continuous-inner {
-  padding-bottom: var(--aw-exact-dock-pad, 74px) !important;
-  margin-bottom: 0 !important;
-}
-html body.awraad-modern-ui .continuous-inner > *:last-child,
-html body.awraad-modern-ui .index-section.active > *:last-child,
-html body.awraad-modern-ui .section-group:last-child {
-  margin-bottom: 0 !important;
-}
-
-/* Side Drawer: strip hidden bottom spacers & keep exact tight clearance above Android nav bar */
-html body #awraadSideDrawer#awraadSideDrawer .drawer-body,
-html.aw-android-nav-visible body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-body {
-  padding-bottom: var(--aw-exact-drawer-pad, 12px) !important;
-  margin-bottom: 0 !important;
-}
-html body #awraadSideDrawer .drawer-body::after,
-html body.awraad-modern-ui #awraadSideDrawer .drawer-body::after {
-  display: none !important;
-  content: none !important;
-  height: 0 !important;
-}
-html body #awraadSideDrawer .drawer-body > *:last-child {
-  margin-bottom: 0 !important;
-  padding-bottom: 0 !important;
-}
-/* === AW_BOUNCE_V84_END === */
-
 /* === AW_EDGE_DOCK_V85_START === */
 /* ---------- 1. EDGE-TO-EDGE FULL-WIDTH DOCKBAR (6 COMPACT BUTTONS) ---------- */
 html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock#awraadBottomDock.awraad-bottom-dock,
@@ -6588,3 +6528,55 @@ html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer .dr
   color: #1D2421 !important;
 }
 /* === AW_EDGE_DOCK_V85_END === */
+
+/* === AW_FIX_V86_START === */
+/* 1. Lock viewport overscroll so Top Navbar & Bottom Dockbar NEVER bounce or stretch */
+html,
+html body,
+html body.awraad-modern-ui {
+  overscroll-behavior: none !important;
+  overscroll-behavior-y: none !important;
+  overscroll-behavior-x: none !important;
+}
+html body #awraadSideDrawer .drawer-body,
+html body .settings-body,
+html body .prayer-body,
+html body .events-body,
+html body .ux-modal-body,
+html body .aw-dock-popup-body,
+html body .aw-dock-awraad-list {
+  overscroll-behavior-y: contain !important;
+  overscroll-behavior-x: none !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+/* 2. Pin Top Navbar rock-solid (never moves when page content bounces) */
+html body #injected-app-navbar#injected-app-navbar#injected-app-navbar.app-navbar,
+html body.awraad-modern-ui #injected-app-navbar#injected-app-navbar#injected-app-navbar.app-navbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 99990 !important;
+  transform: none !important;
+}
+
+/* 3. Tight bottom clearance on all pages (no leftover gap above Edge Dockbar) */
+html.awraad-modern-ui body.awraad-modern-ui .continuous-frame,
+html.awraad-modern-ui.aw-android-nav-visible body.awraad-modern-ui .continuous-frame {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  transform: none !important;
+}
+html.awraad-modern-ui body.awraad-modern-ui .continuous-inner,
+html.awraad-modern-ui.aw-android-nav-visible body.awraad-modern-ui .continuous-inner {
+  padding-bottom: var(--aw-exact-dock-pad, 62px) !important;
+  margin-bottom: 0 !important;
+}
+html.awraad-modern-ui body.awraad-modern-ui .index-nav-grid,
+html.awraad-modern-ui body.awraad-modern-ui .shijra-grid {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+/* === AW_FIX_V86_END === */

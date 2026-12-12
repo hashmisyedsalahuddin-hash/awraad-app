@@ -5907,12 +5907,30 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_ROYAL_V8_END === */
 
-/* === AW_BOUNCE_V84_START === */
+/* === AW_FIX_V86_START === */
 (function () {
-  var SPRING_EASE = 'transform 420ms cubic-bezier(0.22, 1.18, 0.36, 1)';
+  var CALM_EASE = 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)';
   var IGNORED_SEL = '#injected-app-navbar, #awraadBottomDock, #tasbeehModal, .floating-reading-fab-group, input[type="range"], select, textarea';
   var INNER_SCROLL_SEL = '#awraadSideDrawer .drawer-body, .settings-body, .prayer-body, .events-body, .ux-modal-body, .aw-dock-popup-body, .aw-dock-awraad-list';
 
+  var ICON_BACK = '<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>';
+  var ICON_EXIT = '<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
+
+  /* ---------- A. ACCURATE MAIN SCREEN DETECTION (DOM-FIRST, NEVER MISSES) ---------- */
+  function isOnMainHomePage() {
+    var mm = document.getElementById('main-menu');
+    if (mm) {
+      var cs = window.getComputedStyle(mm);
+      if (cs && cs.display !== 'none' && cs.visibility !== 'hidden') {
+        var r = mm.getBoundingClientRect();
+        if (r && r.height > 30) return true;
+      }
+      return false;
+    }
+    return false;
+  }
+
+  /* ---------- B. EXACT TOP & BOTTOM CLEARANCE SYNC ---------- */
   function getNavInsetPx() {
     var root = document.documentElement;
     var val = parseFloat(window.getComputedStyle(root).getPropertyValue('--aw-android-nav-inset')) || 0;
@@ -5920,377 +5938,43 @@ function getSequencePaletteIndex(now) {
     return Math.max(0, Math.min(96, Math.round(val)));
   }
 
-  function syncExactBottomPadding() {
+  function syncFixedHeaderOffset() {
     try {
-      var root = document.documentElement;
-      var navInset = getNavInsetPx();
-
-      // Exact Side Drawer bottom padding (check if drawer extends behind Android nav bar)
-      var drawer = document.getElementById('awraadSideDrawer');
-      var drawerPad = 12;
-      if (drawer) {
-        var dr = drawer.getBoundingClientRect();
-        if (!dr.height || dr.bottom >= window.innerHeight - 6) {
-          drawerPad = navInset + 10;
-        }
-      } else {
-        drawerPad = navInset + 10;
+      var nav = document.getElementById('injected-app-navbar');
+      var frame = document.querySelector('.continuous-frame');
+      if (!nav || !frame) return;
+      var h = Math.ceil(nav.getBoundingClientRect().height);
+      if (h >= 50 && h <= 240) {
+        frame.style.marginTop = h + 'px';
       }
-      root.style.setProperty('--aw-exact-drawer-pad', drawerPad + 'px');
-
-      // Exact Page bottom clearance (just 10px above Floating Pill Dockbar)
-      var dock = document.getElementById('awraadBottomDock');
-      if (dock) {
-        var r = dock.getBoundingClientRect();
-        if (r && r.height > 24 && r.top > 120 && r.top < window.innerHeight) {
-          var dockOccupy = Math.ceil(window.innerHeight - r.top);
-          root.style.setProperty('--aw-exact-dock-pad', (dockOccupy + 10) + 'px');
-          return;
-        }
-      }
-      root.style.setProperty('--aw-exact-dock-pad', (navInset + 72) + 'px');
     } catch (e) {}
-  }
-
-  function isAutoScrolling() {
-    return document.documentElement.getAttribute('data-aw-scrolling') === '1';
-  }
-
-  function isOverlayOpen() {
-    return Boolean(document.querySelector(
-      '#awraadSideDrawer.open, #settingsModal.show, #prayerTimesModal.show, #eventsModal.show, #bookmarksModal.show, #quickSearchModal.show, #tasbeehModal.show, .ux-modal.show, .aw-dock-popup.open'
-    ));
-  }
-
-  function dampPull(rawDist, maxPx) {
-    if (rawDist <= 0) return 0;
-    return Math.min(maxPx, Math.pow(rawDist, 0.78) * 1.45);
-  }
-
-  function createAnimator(getTargets) {
-    var clearTimer = null;
-    var active = false;
-    return {
-      set: function (px, animate) {
-        clearTimeout(clearTimer);
-        var els = getTargets();
-        for (var i = 0; i < els.length; i++) {
-          var el = els[i];
-          if (!el || !el.style) continue;
-          el.style.transition = animate ? SPRING_EASE : 'none';
-          el.style.transform = px === 0 ? 'translate3d(0, 0, 0)' : ('translate3d(0, ' + px.toFixed(1) + 'px, 0)');
-        }
-        active = px !== 0;
-        if (animate && px === 0) {
-          clearTimer = setTimeout(function () {
-            var clean = getTargets();
-            for (var j = 0; j < clean.length; j++) {
-              if (!clean[j] || !clean[j].style) continue;
-              clean[j].style.transition = '';
-              clean[j].style.transform = '';
-            }
-          }, 440);
-        }
-      },
-      pulse: function (px) {
-        var self = this;
-        self.set(px, false);
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () { self.set(0, true); });
-        });
-      },
-      isActive: function () { return active; }
-    };
-  }
-
-  // A. Universal Page Elastic + Momentum Bounce (ALL pages: Home, Qaseeda, Dalail, Bashair, Shajara, Usboo, etc.)
-  function initDocumentBounce() {
-    if (document.documentElement.dataset.awDocBounceV84 === '1') return;
-    document.documentElement.dataset.awDocBounceV84 = '1';
-
-    function getDocFrame() {
-      var f = document.querySelector('.continuous-frame');
-      return f ? [f] : [];
-    }
-    var anim = createAnimator(getDocFrame);
-
-    function getDocMetrics() {
-      var se = document.scrollingElement || document.documentElement;
-      var top = Math.max(window.scrollY || 0, se.scrollTop || 0);
-      var vh = window.innerHeight || se.clientHeight || 600;
-      var sh = Math.max(se.scrollHeight || 0, document.body ? document.body.scrollHeight : 0);
-      return { top: top, vh: vh, sh: sh, atTop: top <= 2, atBottom: (top + vh) >= (sh - 4) };
-    }
-
-    var tracking = false, startX = 0, startY = 0, anchorY = null, pullDir = 0, lockedAxis = 0;
-    var touchActive = false;
-
-    document.addEventListener('touchstart', function (e) {
-      if (!e.touches || e.touches.length !== 1 || isAutoScrolling() || isOverlayOpen()) {
-        tracking = false;
-        return;
-      }
-      var t = e.target;
-      if (t && t.closest && (t.closest(IGNORED_SEL) || t.closest(INNER_SCROLL_SEL))) {
-        tracking = false;
-        return;
-      }
-      touchActive = true;
-      tracking = true;
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      anchorY = null;
-      pullDir = 0;
-      lockedAxis = 0;
-    }, { passive: true });
-
-    document.addEventListener('touchmove', function (e) {
-      if (!tracking || !e.touches || e.touches.length !== 1 || isAutoScrolling()) return;
-      var cx = e.touches[0].clientX;
-      var cy = e.touches[0].clientY;
-      var totalDx = cx - startX;
-      var totalDy = cy - startY;
-
-      if (lockedAxis === 0 && (Math.abs(totalDx) > 6 || Math.abs(totalDy) > 6)) {
-        lockedAxis = Math.abs(totalDy) >= Math.abs(totalDx) ? 1 : 2;
-      }
-      if (lockedAxis === 2) return;
-
-      var m = getDocMetrics();
-      if (totalDy < -2 && m.atBottom) {
-        if (pullDir !== -1) { pullDir = -1; anchorY = cy; }
-        var distB = anchorY - cy;
-        if (distB > 0) anim.set(-dampPull(distB, 52), false);
-      } else if (totalDy > 2 && m.atTop) {
-        if (pullDir !== 1) { pullDir = 1; anchorY = cy; }
-        var distT = cy - anchorY;
-        if (distT > 0) anim.set(dampPull(distT, 44), false);
-      } else if (pullDir !== 0) {
-        pullDir = 0;
-        anchorY = null;
-        anim.set(0, true);
-      }
-    }, { passive: true });
-
-    function onDocEnd() {
-      touchActive = false;
-      tracking = false;
-      if (pullDir !== 0 || anim.isActive()) {
-        pullDir = 0;
-        anchorY = null;
-        anim.set(0, true);
-      }
-    }
-    document.addEventListener('touchend', onDocEnd, { passive: true });
-    document.addEventListener('touchcancel', onDocEnd, { passive: true });
-
-    // Momentum flick bounce when coasting into top/bottom edge after finger lift
-    var lastY = getDocMetrics().top;
-    var lastTs = performance.now();
-    var lastPulseTs = 0;
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (ticking || isAutoScrolling() || isOverlayOpen()) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        ticking = false;
-        var now = performance.now();
-        var m = getDocMetrics();
-        var dt = Math.max(8, now - lastTs);
-        var vel = (m.top - lastY) / dt; // px per ms
-        lastY = m.top;
-        lastTs = now;
-        if (touchActive || anim.isActive() || (now - lastPulseTs) < 420) return;
-        if (m.atBottom && vel > 0.65) {
-          lastPulseTs = now;
-          anim.pulse(-Math.min(20, Math.round(vel * 10)));
-        } else if (m.atTop && vel < -0.65) {
-          lastPulseTs = now;
-          anim.pulse(Math.min(18, Math.round(Math.abs(vel) * 9)));
-        }
-      });
-    }, { passive: true });
-  }
-
-  // B. Inner Scroller Bounce (Side Drawer Menu + Settings / Prayer / Calendar / Bookmarks / Awraad Modals)
-  function bindInnerScroller(scroller) {
-    if (!scroller || scroller.dataset.awInnerBounceV84 === '1') return;
-    scroller.dataset.awInnerBounceV84 = '1';
-
-    function getItems() {
-      var list = [];
-      var ch = scroller.children;
-      for (var i = 0; i < ch.length; i++) {
-        var pos = window.getComputedStyle(ch[i]).position;
-        if (pos !== 'fixed' && pos !== 'sticky') list.push(ch[i]);
-      }
-      return list;
-    }
-    var anim = createAnimator(getItems);
-    var startX = 0, startY = 0, anchorY = null, pullDir = 0, lockedAxis = 0, touchActive = false;
-
-    scroller.addEventListener('touchstart', function (e) {
-      if (!e.touches || e.touches.length !== 1) return;
-      if (e.target && e.target.closest && e.target.closest('input[type="range"]')) return;
-      touchActive = true;
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      anchorY = null;
-      pullDir = 0;
-      lockedAxis = 0;
-    }, { passive: true });
-
-    scroller.addEventListener('touchmove', function (e) {
-      if (!touchActive || !e.touches || e.touches.length !== 1) return;
-      var cx = e.touches[0].clientX;
-      var cy = e.touches[0].clientY;
-      var dx = cx - startX;
-      var dy = cy - startY;
-      if (lockedAxis === 0 && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
-        lockedAxis = Math.abs(dy) >= Math.abs(dx) ? 1 : 2;
-      }
-      if (lockedAxis === 2) return;
-
-      var atTop = scroller.scrollTop <= 2;
-      var atBottom = (scroller.scrollTop + scroller.clientHeight) >= (scroller.scrollHeight - 4);
-
-      if (dy < -2 && atBottom) {
-        if (pullDir !== -1) { pullDir = -1; anchorY = cy; }
-        var distB = anchorY - cy;
-        if (distB > 0) anim.set(-dampPull(distB, 42), false);
-      } else if (dy > 2 && atTop) {
-        if (pullDir !== 1) { pullDir = 1; anchorY = cy; }
-        var distT = cy - anchorY;
-        if (distT > 0) anim.set(dampPull(distT, 36), false);
-      } else if (pullDir !== 0) {
-        pullDir = 0;
-        anchorY = null;
-        anim.set(0, true);
-      }
-    }, { passive: true });
-
-    function onEnd() {
-      touchActive = false;
-      if (pullDir !== 0 || anim.isActive()) {
-        pullDir = 0;
-        anchorY = null;
-        anim.set(0, true);
-      }
-    }
-    scroller.addEventListener('touchend', onEnd, { passive: true });
-    scroller.addEventListener('touchcancel', onEnd, { passive: true });
-
-    var lastTop = scroller.scrollTop, lastTs = performance.now(), lastPulse = 0, raf = false;
-    scroller.addEventListener('scroll', function () {
-      if (raf) return;
-      raf = true;
-      requestAnimationFrame(function () {
-        raf = false;
-        var now = performance.now();
-        var st = scroller.scrollTop;
-        var vel = (st - lastTop) / Math.max(8, now - lastTs);
-        lastTop = st;
-        lastTs = now;
-        if (touchActive || anim.isActive() || (now - lastPulse) < 420) return;
-        var atBottom = (st + scroller.clientHeight) >= (scroller.scrollHeight - 4);
-        var atTop = st <= 2;
-        if (atBottom && vel > 0.65) {
-          lastPulse = now;
-          anim.pulse(-Math.min(16, Math.round(vel * 8)));
-        } else if (atTop && vel < -0.65) {
-          lastPulse = now;
-          anim.pulse(Math.min(14, Math.round(Math.abs(vel) * 7)));
-        }
-      });
-    }, { passive: true });
-  }
-
-  function scanInnerScrollers() {
-    var nodes = document.querySelectorAll(INNER_SCROLL_SEL);
-    for (var i = 0; i < nodes.length; i++) bindInnerScroller(nodes[i]);
-  }
-
-  function bootBounceV84() {
-    syncExactBottomPadding();
-    initDocumentBounce();
-    scanInnerScrollers();
-
-    setTimeout(function () { syncExactBottomPadding(); scanInnerScrollers(); }, 250);
-    setTimeout(function () { syncExactBottomPadding(); scanInnerScrollers(); }, 900);
-
-    if (typeof MutationObserver !== 'undefined' && document.body) {
-      var mTimer = null;
-      var bodyObs = new MutationObserver(function () {
-        clearTimeout(mTimer);
-        mTimer = setTimeout(function () {
-          scanInnerScrollers();
-          syncExactBottomPadding();
-        }, 120);
-      });
-      bodyObs.observe(document.body, { childList: true, subtree: true });
-
-      var rootTimer = null;
-      var rootObs = new MutationObserver(function () {
-        clearTimeout(rootTimer);
-        rootTimer = setTimeout(syncExactBottomPadding, 80);
-      });
-      rootObs.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style'] });
-    }
-
-    window.addEventListener('resize', syncExactBottomPadding);
-    window.addEventListener('orientationchange', function () { setTimeout(syncExactBottomPadding, 200); });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootBounceV84);
-  } else {
-    bootBounceV84();
-  }
-})();
-/* === AW_BOUNCE_V84_END === */
-
-/* === AW_EDGE_DOCK_V85_START === */
-(function () {
-  var ICON_BACK = '<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>';
-  var ICON_EXIT = '<svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
-
-  function isOnMainHomePage() {
-    var p = (window.location.pathname || '').toLowerCase();
-    var isIndex = (p === '' || p === '/' || p.endsWith('/index.html') || p === 'index.html');
-    if (!isIndex) return false;
-    var h = (window.location.hash || '').toLowerCase();
-    if (!h || h === '#' || h === '#main-menu' || h === '#top') return true;
-    var mm = document.getElementById('main-menu');
-    return Boolean(mm && mm.classList.contains('active'));
   }
 
   function syncTightEdgeMetrics() {
     try {
       var root = document.documentElement;
-      var navInset = parseFloat(window.getComputedStyle(root).getPropertyValue('--aw-android-nav-inset')) || 0;
-      if (navInset <= 0 && root.classList.contains('aw-android-nav-visible')) navInset = 48;
-      navInset = Math.max(0, Math.min(96, Math.round(navInset)));
-
-      // Exact Side Drawer padding: zero dead gap, just clears Android nav bar if visible
+      var navInset = getNavInsetPx();
       root.style.setProperty('--aw-exact-drawer-pad', (navInset + 8) + 'px');
 
-      // Exact Edge Dockbar height -> sets BOTH FAB offset and tight bottom clearance (+6px)
       var dock = document.getElementById('awraadBottomDock');
       if (dock) {
         var r = dock.getBoundingClientRect();
         if (r && r.height > 28) {
           var dockH = Math.ceil(r.height);
           root.style.setProperty('--aw-dock-visible-h', dockH + 'px');
-          root.style.setProperty('--aw-exact-dock-pad', (dockH + 6) + 'px');
+          root.style.setProperty('--aw-exact-dock-pad', (dockH + 8) + 'px');
+          syncFixedHeaderOffset();
           return;
         }
       }
       var fallbackH = navInset + 56;
       root.style.setProperty('--aw-dock-visible-h', fallbackH + 'px');
-      root.style.setProperty('--aw-exact-dock-pad', (fallbackH + 6) + 'px');
+      root.style.setProperty('--aw-exact-dock-pad', (fallbackH + 8) + 'px');
+      syncFixedHeaderOffset();
     } catch (e) {}
   }
 
+  /* ---------- C. DOCKBAR BACK / EXIT BUTTON ---------- */
   function updateDockBackExitLabel() {
     var btn = document.getElementById('awDockBackExitBtn');
     if (!btn) return;
@@ -6303,74 +5987,100 @@ function getSequencePaletteIndex(now) {
     btn.setAttribute('title', atHome ? 'Exit App' : 'Go Back');
   }
 
+  function showSubtleExitHint(msg) {
+    try {
+      var el = document.getElementById('awDockExitHint');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'awDockExitHint';
+        el.style.cssText = 'position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:100090;background:rgba(12,24,20,0.92);color:#F6F2E7;padding:8px 14px;border-radius:18px;font-size:12.5px;white-space:nowrap;border:1px solid rgba(212,175,55,0.45);box-shadow:0 6px 18px rgba(0,0,0,0.35);pointer-events:none;transition:opacity 0.25s ease;';
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.style.opacity = '1';
+      clearTimeout(el._t);
+      el._t = setTimeout(function () { el.style.opacity = '0'; }, 2400);
+    } catch (e) {}
+  }
+
   function triggerNativeExit() {
+    try {
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AwraadExit &&
+          typeof window.Capacitor.Plugins.AwraadExit.exitApp === 'function') {
+        window.Capacitor.Plugins.AwraadExit.exitApp();
+        return true;
+      }
+    } catch (e) {}
     try {
       if (window.AwraadNativeBridge && typeof window.AwraadNativeBridge.exitApp === 'function') {
         window.AwraadNativeBridge.exitApp();
-        return;
+        return true;
       }
     } catch (e) {}
     try {
-      var capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
-      if (capApp && typeof capApp.exitApp === 'function') {
-        capApp.exitApp();
-        return;
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App &&
+          typeof window.Capacitor.Plugins.App.exitApp === 'function') {
+        window.Capacitor.Plugins.App.exitApp();
+        return true;
       }
     } catch (e) {}
     try { window.close(); } catch (e) {}
+    showSubtleExitHint('Exit ke liye naya APK install karein');
+    return false;
   }
 
   function handleDockBackOrExit() {
-    // 1. If a sub-section reading page has an explicit parent section link (.back-to-sub-index a)
-    //    and no modal/drawer is open, jump cleanly Sub-section -> Section -> Main Page
-    var hasOpenOverlay = Boolean(document.querySelector(
-      '#awraadSideDrawer.open, #awraadShortcutRail.open, #settingsModal.show, #prayerTimesModal.show, #eventsModal.show, #bookmarksModal.show, #quickSearchModal.show, #tasbeehModal.show, .ux-modal.show, .aw-dock-popup.open'
-    ));
-
-    if (!hasOpenOverlay && !isOnMainHomePage()) {
-      var p = (window.location.pathname || '').toLowerCase();
-      var isIndex = (p === '' || p === '/' || p.endsWith('/index.html') || p === 'index.html');
-
-      if (!isIndex) {
-        // Sub-section page (e.g. Qaseeda_e_Burda.html, Monday_Hizb1.html, Shajara_e_Alaviyya.html)
-        try { if (typeof window.awraadFlushReadingProgress === 'function') window.awraadFlushReadingProgress(); } catch (e) {}
-        var parentLink = document.querySelector('.back-to-sub-index a[href]');
-        var parentHref = parentLink ? (parentLink.getAttribute('href') || '').trim() : '';
-        if (parentHref) {
-          window.location.href = parentHref;
-          return;
-        }
-        window.location.href = './index.html#main-menu';
-        return;
-      }
+    // 1. Close any open overlay/drawer/modal first
+    var sideDrawer = document.getElementById('awraadSideDrawer');
+    if (sideDrawer && sideDrawer.classList.contains('open')) {
+      if (typeof window.awraadCloseDrawer === 'function') window.awraadCloseDrawer();
+      else sideDrawer.classList.remove('open');
+      return;
     }
-
-    // 2. Delegate to existing awraadHandleNativeBack (handles modals, drawer, #menu-* -> #main-menu, and double-tap Exit on Main Page)
-    if (typeof window.awraadHandleNativeBack === 'function') {
-      var res = window.awraadHandleNativeBack();
-      if (res === 'EXIT') {
-        triggerNativeExit();
-        return;
-      }
-      if (res === 'GO_HOME') {
-        window.location.replace('./index.html#main-menu');
-        return;
-      }
-      if (res === 'GO_BACK') {
-        if (window.history.length > 1) window.history.back();
-        else window.location.replace('./index.html#main-menu');
-        return;
-      }
+    var openOverlay = document.querySelector(
+      '#awraadShortcutRail.open, #settingsModal.show, #prayerTimesModal.show, #eventsModal.show, #bookmarksModal.show, #quickSearchModal.show, #tasbeehModal.show, .ux-modal.show, .aw-dock-popup.open'
+    );
+    if (openOverlay && typeof window.awraadHandleNativeBack === 'function') {
+      window.awraadHandleNativeBack();
       setTimeout(updateDockBackExitLabel, 60);
       return;
     }
 
-    // 3. Safe fallback if awraadHandleNativeBack is unavailable
+    // 2. Main Home Screen -> Direct Exit
     if (isOnMainHomePage()) {
       triggerNativeExit();
-    } else {
-      window.location.replace('./index.html#main-menu');
+      return;
     }
+
+    // 3. Dedicated reading page (no #main-menu in DOM) -> Parent section link (.back-to-sub-index a)
+    if (!document.getElementById('main-menu')) {
+      try { if (typeof window.awraadFlushReadingProgress === 'function') window.awraadFlushReadingProgress(); } catch (e) {}
+      var parentLink = document.querySelector('.back-to-sub-index a[href]');
+      var parentHref = parentLink ? (parentLink.getAttribute('href') || '').trim() : '';
+      if (parentHref) {
+        window.location.href = parentHref;
+        return;
+      }
+      window.location.href = './index.html#main-menu';
+      return;
+    }
+
+    // 4. Section sub-menu inside index.html -> Return cleanly to Main Home Screen
+    try { if (typeof window.awraadFlushReadingProgress === 'function') window.awraadFlushReadingProgress(); } catch (e) {}
+    try {
+      history.replaceState(null, '', window.location.pathname + '#main-menu');
+      if (typeof window.showActiveSection === 'function') {
+        window.showActiveSection();
+      } else {
+        window.location.hash = '#main-menu';
+      }
+    } catch (e) {
+      window.location.hash = '#main-menu';
+    }
+    setTimeout(function () {
+      updateDockBackExitLabel();
+      syncTightEdgeMetrics();
+    }, 60);
   }
 
   function injectDockBackExitButton() {
@@ -6394,38 +6104,251 @@ function getSequencePaletteIndex(now) {
     return true;
   }
 
-  function bootEdgeDockV85() {
-    if (!injectDockBackExitButton() && typeof MutationObserver !== 'undefined' && document.body) {
-      var obs = new MutationObserver(function () {
-        if (injectDockBackExitButton()) obs.disconnect();
+  /* ---------- D. CALM, NON-SHAKY CONTENT-ONLY BOUNCE (NAVBAR & DOCK STAY 100% STILL) ---------- */
+  function isAutoScrolling() {
+    return document.documentElement.getAttribute('data-aw-scrolling') === '1';
+  }
+
+  function isOverlayOpen() {
+    return Boolean(document.querySelector(
+      '#awraadSideDrawer.open, #settingsModal.show, #prayerTimesModal.show, #eventsModal.show, #bookmarksModal.show, #quickSearchModal.show, #tasbeehModal.show, .ux-modal.show, .aw-dock-popup.open'
+    ));
+  }
+
+  function dampPull(rawDist, maxPx) {
+    if (rawDist <= 0) return 0;
+    return Math.min(maxPx, Math.pow(rawDist, 0.72) * 1.15);
+  }
+
+  function createCalmAnimator(getTargets) {
+    var clearTimer = null;
+    var active = false;
+    return {
+      set: function (px, animate) {
+        clearTimeout(clearTimer);
+        var els = getTargets();
+        for (var i = 0; i < els.length; i++) {
+          var el = els[i];
+          if (!el || !el.style) continue;
+          el.style.transition = animate ? CALM_EASE : 'none';
+          el.style.transform = px === 0 ? 'translate3d(0, 0, 0)' : ('translate3d(0, ' + px.toFixed(1) + 'px, 0)');
+        }
+        active = px !== 0;
+        if (animate && px === 0) {
+          clearTimer = setTimeout(function () {
+            var clean = getTargets();
+            for (var j = 0; j < clean.length; j++) {
+              if (!clean[j] || !clean[j].style) continue;
+              clean[j].style.transition = '';
+              clean[j].style.transform = '';
+            }
+          }, 280);
+        }
+      },
+      isActive: function () { return active; }
+    };
+  }
+
+  function initCalmContentBounce() {
+    if (document.documentElement.dataset.awCalmBounceV86 === '1') return;
+    document.documentElement.dataset.awCalmBounceV86 = '1';
+
+    // Bounce ONLY .continuous-inner (NEVER navbar, NEVER dockbar, NEVER .continuous-frame)
+    var anim = createCalmAnimator(function () {
+      var inner = document.querySelector('.continuous-inner');
+      return inner ? [inner] : [];
+    });
+
+    function getMetrics() {
+      var se = document.scrollingElement || document.documentElement;
+      var top = Math.max(window.scrollY || 0, se.scrollTop || 0);
+      var vh = window.innerHeight || se.clientHeight || 600;
+      var sh = Math.max(se.scrollHeight || 0, document.body ? document.body.scrollHeight : 0);
+      return { atTop: top <= 2, atBottom: (top + vh) >= (sh - 4) };
+    }
+
+    var tracking = false, startX = 0, startY = 0, anchorY = null, pullDir = 0, lockedAxis = 0;
+
+    document.addEventListener('touchstart', function (e) {
+      if (!e.touches || e.touches.length !== 1 || isAutoScrolling() || isOverlayOpen()) {
+        tracking = false;
+        return;
+      }
+      var t = e.target;
+      if (t && t.closest && (t.closest(IGNORED_SEL) || t.closest(INNER_SCROLL_SEL))) {
+        tracking = false;
+        return;
+      }
+      tracking = true;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      anchorY = null;
+      pullDir = 0;
+      lockedAxis = 0;
+    }, { passive: true });
+
+    document.addEventListener('touchmove', function (e) {
+      if (!tracking || !e.touches || e.touches.length !== 1 || isAutoScrolling()) return;
+      var cx = e.touches[0].clientX;
+      var cy = e.touches[0].clientY;
+      var dx = cx - startX;
+      var dy = cy - startY;
+
+      if (lockedAxis === 0 && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+        lockedAxis = Math.abs(dy) >= Math.abs(dx) ? 1 : 2;
+      }
+      if (lockedAxis !== 1) return;
+
+      var m = getMetrics();
+      if (dy < -8 && m.atBottom) {
+        if (pullDir !== -1) { pullDir = -1; anchorY = cy; }
+        var distB = anchorY - cy;
+        if (distB > 0) anim.set(-dampPull(distB, 26), false);
+      } else if (dy > 8 && m.atTop) {
+        if (pullDir !== 1) { pullDir = 1; anchorY = cy; }
+        var distT = cy - anchorY;
+        if (distT > 0) anim.set(dampPull(distT, 22), false);
+      } else if (pullDir !== 0) {
+        pullDir = 0;
+        anchorY = null;
+        anim.set(0, true);
+      }
+    }, { passive: true });
+
+    function onEnd() {
+      tracking = false;
+      if (pullDir !== 0 || anim.isActive()) {
+        pullDir = 0;
+        anchorY = null;
+        anim.set(0, true);
+      }
+    }
+    document.addEventListener('touchend', onEnd, { passive: true });
+    document.addEventListener('touchcancel', onEnd, { passive: true });
+  }
+
+  function bindInnerCalmBounce(scroller) {
+    if (!scroller || scroller.dataset.awInnerBounceV86 === '1') return;
+    scroller.dataset.awInnerBounceV86 = '1';
+
+    var anim = createCalmAnimator(function () {
+      var list = [];
+      var ch = scroller.children;
+      for (var i = 0; i < ch.length; i++) {
+        var pos = window.getComputedStyle(ch[i]).position;
+        if (pos !== 'fixed' && pos !== 'sticky') list.push(ch[i]);
+      }
+      return list;
+    });
+
+    var active = false, startX = 0, startY = 0, anchorY = null, pullDir = 0, lockedAxis = 0;
+
+    scroller.addEventListener('touchstart', function (e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      if (e.target && e.target.closest && e.target.closest('input[type="range"]')) return;
+      active = true;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      anchorY = null;
+      pullDir = 0;
+      lockedAxis = 0;
+    }, { passive: true });
+
+    scroller.addEventListener('touchmove', function (e) {
+      if (!active || !e.touches || e.touches.length !== 1) return;
+      var cx = e.touches[0].clientX;
+      var cy = e.touches[0].clientY;
+      var dx = cx - startX;
+      var dy = cy - startY;
+      if (lockedAxis === 0 && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+        lockedAxis = Math.abs(dy) >= Math.abs(dx) ? 1 : 2;
+      }
+      if (lockedAxis !== 1) return;
+
+      var atTop = scroller.scrollTop <= 2;
+      var atBottom = (scroller.scrollTop + scroller.clientHeight) >= (scroller.scrollHeight - 4);
+      if (dy < -8 && atBottom) {
+        if (pullDir !== -1) { pullDir = -1; anchorY = cy; }
+        var distB = anchorY - cy;
+        if (distB > 0) anim.set(-dampPull(distB, 24), false);
+      } else if (dy > 8 && atTop) {
+        if (pullDir !== 1) { pullDir = 1; anchorY = cy; }
+        var distT = cy - anchorY;
+        if (distT > 0) anim.set(dampPull(distT, 20), false);
+      } else if (pullDir !== 0) {
+        pullDir = 0;
+        anchorY = null;
+        anim.set(0, true);
+      }
+    }, { passive: true });
+
+    function onEnd() {
+      active = false;
+      if (pullDir !== 0 || anim.isActive()) {
+        pullDir = 0;
+        anchorY = null;
+        anim.set(0, true);
+      }
+    }
+    scroller.addEventListener('touchend', onEnd, { passive: true });
+    scroller.addEventListener('touchcancel', onEnd, { passive: true });
+  }
+
+  function scanInnerScrollers() {
+    var nodes = document.querySelectorAll(INNER_SCROLL_SEL);
+    for (var i = 0; i < nodes.length; i++) bindInnerCalmBounce(nodes[i]);
+  }
+
+  function bootV86() {
+    injectDockBackExitButton();
+    syncTightEdgeMetrics();
+    initCalmContentBounce();
+    scanInnerScrollers();
+
+    // Watch #main-menu visibility so Exit <-> Back switches immediately
+    var mm = document.getElementById('main-menu');
+    if (mm && typeof MutationObserver !== 'undefined') {
+      var mmObs = new MutationObserver(function () {
+        updateDockBackExitLabel();
+        syncTightEdgeMetrics();
       });
-      obs.observe(document.body, { childList: true, subtree: true });
-      setTimeout(function () { obs.disconnect(); injectDockBackExitButton(); }, 4000);
+      mmObs.observe(mm, { attributes: true, attributeFilter: ['class', 'style'] });
     }
 
-    // Also fix sticky vs fixed header marginTop so Qaseeda/reading pages have zero extra top gap
-    var nav = document.getElementById('injected-app-navbar');
-    var frame = document.querySelector('.continuous-frame');
-    if (nav && frame && window.getComputedStyle(nav).position === 'sticky') {
-      frame.style.marginTop = '';
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      var bTimer = null;
+      var bodyObs = new MutationObserver(function () {
+        clearTimeout(bTimer);
+        bTimer = setTimeout(function () {
+          injectDockBackExitButton();
+          scanInnerScrollers();
+          updateDockBackExitLabel();
+          syncTightEdgeMetrics();
+        }, 120);
+      });
+      bodyObs.observe(document.body, { childList: true, subtree: true });
     }
 
-    setTimeout(function () { injectDockBackExitButton(); syncTightEdgeMetrics(); }, 250);
+    setTimeout(function () { injectDockBackExitButton(); updateDockBackExitLabel(); syncTightEdgeMetrics(); }, 250);
     setTimeout(function () { updateDockBackExitLabel(); syncTightEdgeMetrics(); }, 850);
 
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncTightEdgeMetrics);
+    }
     window.addEventListener('hashchange', function () {
-      updateDockBackExitLabel();
-      setTimeout(syncTightEdgeMetrics, 80);
+      setTimeout(function () { updateDockBackExitLabel(); syncTightEdgeMetrics(); }, 50);
     });
-    window.addEventListener('popstate', updateDockBackExitLabel);
+    window.addEventListener('popstate', function () {
+      setTimeout(updateDockBackExitLabel, 50);
+    });
     window.addEventListener('resize', syncTightEdgeMetrics);
     window.addEventListener('orientationchange', function () { setTimeout(syncTightEdgeMetrics, 200); });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootEdgeDockV85);
+    document.addEventListener('DOMContentLoaded', bootV86);
   } else {
-    bootEdgeDockV85();
+    bootV86();
   }
 })();
-/* === AW_EDGE_DOCK_V85_END === */
+/* === AW_FIX_V86_END === */
