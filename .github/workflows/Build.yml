@@ -2006,8 +2006,29 @@ jobs:
                   applyFullscreenAndNoBounce();
                   setupNavBarInsetBridge();
                   setupNativeBackExitHandler();
+                  attachDockNativeBridge();
               }
           
+              private boolean dockBridgeAttached = false;
+
+              private final class AwraadDockJsBridge {
+                  @android.webkit.JavascriptInterface
+                  public void exitApp() {
+                      runOnUiThread(() -> finish());
+                  }
+                  @android.webkit.JavascriptInterface
+                  public void triggerBack() {
+                      runOnUiThread(() -> getOnBackPressedDispatcher().onBackPressed());
+                  }
+              }
+
+              private void attachDockNativeBridge() {
+                  try {
+                      if (dockBridgeAttached || getBridge() == null || getBridge().getWebView() == null) return;
+                      getBridge().getWebView().addJavascriptInterface(new AwraadDockJsBridge(), "AwraadNativeBridge");
+                      dockBridgeAttached = true;
+                  } catch (Exception ignored) {}
+              }
               private void setupNativeBackExitHandler() {
                   getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
                       @Override
@@ -2088,6 +2109,7 @@ jobs:
                   applyFullscreenAndNoBounce();
                   pushNavInsetToWebView(lastNavInsetDp);
                   ensureTvWebViewFocus();
+                  attachDockNativeBridge();
               }
           
               private void ensureTvWebViewFocus() {
