@@ -12585,6 +12585,7 @@
         '#awraadShortcutRail, ' +
         '#eventsModal .events-body, ' +
         '#prayerTimesModal .prayer-card, ' +
+        '#settingsModal .settings-body, ' +
         '#settingsModal .settings-card, ' +
         '.pt-submodal .pt-checklist, ' +
         '.palette-modal .palette-shades, ' +

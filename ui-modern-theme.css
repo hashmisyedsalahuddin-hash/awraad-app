@@ -6739,3 +6739,51 @@ html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-
   border-color: rgba(196, 170, 108, 0.42) !important;
 }
 /* === AW_ROYAL_EMERALD_PALETTE_V1_END === */
+
+/* === AW_SETTINGS_SCROLL_V89_START === */
+/* Single-Scroller Flex Sheet for Settings: pinned header + 100% smooth .settings-body scroll */
+html body #settingsModal#settingsModal#settingsModal .settings-card,
+html body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .settings-card {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 89vh !important;
+  max-height: 89dvh !important;
+  overflow: hidden !important;
+  contain: none !important;
+}
+html body #settingsModal#settingsModal#settingsModal .settings-header,
+html body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .settings-header {
+  flex: 0 0 auto !important;
+  position: relative !important;
+  top: auto !important;
+}
+html body #settingsModal#settingsModal#settingsModal .settings-body,
+html body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .settings-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  display: block !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-y: contain !important;
+  overscroll-behavior-x: none !important;
+  touch-action: pan-y !important;
+  padding: 14px 14px calc(26px + max(var(--aw-android-nav-inset, 0px), env(safe-area-inset-bottom, 0px))) 14px !important;
+}
+html body #settingsModal#settingsModal#settingsModal #awPalettePickerRow.aw-palette-picker-row,
+html body.awraad-modern-ui #settingsModal#settingsModal#settingsModal #awPalettePickerRow.aw-palette-picker-row {
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+  contain: none !important;
+  touch-action: pan-y !important;
+}
+
+/* Also ensure .prayer-body never traps touch scroll meant for .prayer-card */
+html body #prayerTimesModal#prayerTimesModal .prayer-body {
+  overscroll-behavior-y: auto !important;
+}
+/* === AW_SETTINGS_SCROLL_V89_END === */
