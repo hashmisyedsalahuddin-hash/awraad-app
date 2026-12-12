@@ -5671,9 +5671,32 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_WORLD_PALETTES_V1_END === */
 
-/* === AW_HEADER_V4_START === */
+/* === AW_HOME_V5_START === */
 (function () {
   var MADINA_SRC = "./assets/madina-header.webp";
+
+  var ICONS = {
+    intro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5A2.5 2.5 0 0 1 22 22V5.5z"/></svg>',
+    shajara: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 14c-3 0-5-2-5-4.5S9 5 12 3c3 2 5 4 5 6.5S15 14 12 14z"/><path d="M8 21h8"/><path d="M12 11l-3-2"/><path d="M12 10l3-2"/></svg>',
+    dalail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1"/><rect x="5" y="5" width="14" height="14" rx="1" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2.2"/></svg>',
+    bashair: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.8 2.2 2.5 4.2 2.5 6.5S13.5 13 12 13s-2.5-1.2-2.5-3.5S10.2 5.2 12 3z"/><path d="M12 21c-1.8-2.2-2.5-4.2-2.5-6.5S10.5 11 12 11s2.5 1.2 2.5 3.5S13.8 18.8 12 21z"/><path d="M3 12c2.2-1.8 4.2-2.5 6.5-2.5S13 10.5 13 12s-1.2 2.5-3.5 2.5S5.2 13.8 3 12z"/><path d="M21 12c-2.2 1.8-4.2 2.5-6.5 2.5S11 13.5 11 12s1.2-2.5 3.5-2.5S18.8 10.2 21 12z"/></svg>',
+    usboo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.4 6.4 0 0 0 10.5 10.5z"/><path d="M16.5 5.5l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z"/></svg>',
+    qaseeda: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 4.5C14 4.5 9.5 7.5 7 13l-2.5 6.5L11 17c5.5-2.5 8.5-7 8.5-12.5z"/><path d="M9.5 14.5L4.5 19.5"/><path d="M12 10.5l3 1"/></svg>',
+    tajweed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3z"/><path d="M9 8h7"/><path d="M9 12h5"/></svg>',
+    arch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-7c0-4 3.2-7.2 7-9.5 3.8 2.3 7 5.5 7 9.5v7"/><path d="M3 20h18"/><path d="M12 9v4"/></svg>'
+  };
+
+  function pickIcon(card) {
+    var sig = ((card.getAttribute('href') || '') + ' ' + (card.textContent || '')).toLowerCase();
+    if (/menu-intro|muqad|tareeqa|malfooz/.test(sig)) return ICONS.intro;
+    if (/shij|shaj/.test(sig)) return ICONS.shajara;
+    if (/dalail|hizb/.test(sig)) return ICONS.dalail;
+    if (/bashair/.test(sig)) return ICONS.bashair;
+    if (/usboo|daily/.test(sig)) return ICONS.usboo;
+    if (/qaseed/.test(sig)) return ICONS.qaseeda;
+    if (/tajweed/.test(sig)) return ICONS.tajweed;
+    return ICONS.arch;
+  }
 
   function syncTopClearance(nav) {
     try {
@@ -5682,16 +5705,16 @@ function getSequencePaletteIndex(now) {
       if (cs.position !== 'fixed') return;
       var navH = Math.ceil(nav.getBoundingClientRect().height);
       var frame = document.querySelector('.continuous-frame');
-      if (!frame || navH < 40 || navH > 150) return;
+      if (!frame || navH < 44 || navH > 150) return;
       var docTop = frame.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
-      if (docTop < navH + 4) {
+      if (docTop < navH + 2) {
         var curMt = parseFloat(window.getComputedStyle(frame).marginTop) || 0;
-        frame.style.marginTop = Math.ceil(curMt + (navH + 6 - docTop)) + 'px';
+        frame.style.marginTop = Math.ceil(curMt + (navH + 4 - docTop)) + 'px';
       }
     } catch (e) {}
   }
 
-  function applyAwraadHeaderV4() {
+  function enhanceNavbar() {
     var nav = document.getElementById('injected-app-navbar');
     if (!nav) return false;
 
@@ -5711,11 +5734,8 @@ function getSequencePaletteIndex(now) {
           '<line x1="96" y1="6" x2="134" y2="6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>' +
         '</svg>';
       var navLeft = nav.querySelector('.nav-left');
-      if (navLeft && navLeft.parentNode === nav) {
-        navLeft.insertAdjacentElement('afterend', brand);
-      } else {
-        nav.insertBefore(brand, nav.firstChild);
-      }
+      if (navLeft && navLeft.parentNode === nav) navLeft.insertAdjacentElement('afterend', brand);
+      else nav.insertBefore(brand, nav.firstChild);
     }
 
     if (!nav.querySelector('#awNavMadinaSlot')) {
@@ -5740,23 +5760,76 @@ function getSequencePaletteIndex(now) {
     return true;
   }
 
-  function boot() {
-    if (applyAwraadHeaderV4()) return;
-    if (typeof MutationObserver !== 'undefined' && document.body) {
-      var obs = new MutationObserver(function () {
-        if (applyAwraadHeaderV4()) obs.disconnect();
+  function enhanceNavCards() {
+    var cards = document.querySelectorAll('.index-nav-grid > a.nav-card, .index-nav-grid > a.sub-nav-card, .shijra-grid > a.sub-nav-card, .shijra-grid > a.nav-card');
+    cards.forEach(function (card) {
+      if (card.dataset.awCardV5 === '1') return;
+      card.dataset.awCardV5 = '1';
+
+      var rawText = (card.textContent || '').trim();
+      var isRtl = /[؀-ۿ]/.test(rawText);
+      card.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+      card.classList.add('aw-card-v5');
+
+      var existing = Array.from(card.childNodes);
+      var urduSub = null;
+      var mainNodes = [];
+      existing.forEach(function (n) {
+        if (n.nodeType === 1 && n.classList && n.classList.contains('urdu-sub')) urduSub = n;
+        else mainNodes.push(n);
       });
-      obs.observe(document.body, { childList: true, subtree: true });
-      setTimeout(function () { obs.disconnect(); }, 5000);
+
+      var ic = document.createElement('span');
+      ic.className = 'aw-card-ic';
+      ic.setAttribute('aria-hidden', 'true');
+      ic.innerHTML = pickIcon(card);
+
+      var body = document.createElement('span');
+      body.className = 'aw-card-body';
+
+      var main = document.createElement('span');
+      main.className = 'aw-card-main';
+      mainNodes.forEach(function (n) { main.appendChild(n); });
+      body.appendChild(main);
+      if (urduSub) body.appendChild(urduSub);
+
+      var arrow = document.createElement('span');
+      arrow.className = 'aw-card-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.innerHTML = isRtl
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12H8"/><path d="M11.5 8.5L8 12l3.5 3.5"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h8"/><path d="M12.5 8.5L16 12l-3.5 3.5"/></svg>';
+
+      card.appendChild(ic);
+      card.appendChild(body);
+      card.appendChild(arrow);
+    });
+  }
+
+  function bootAll() {
+    enhanceNavCards();
+    if (!enhanceNavbar()) {
+      if (typeof MutationObserver !== 'undefined' && document.body) {
+        var obs = new MutationObserver(function () {
+          if (enhanceNavbar()) obs.disconnect();
+        });
+        obs.observe(document.body, { childList: true, subtree: true });
+        setTimeout(function () { obs.disconnect(); }, 5000);
+      }
+      setTimeout(enhanceNavbar, 150);
+      setTimeout(enhanceNavbar, 600);
     }
-    setTimeout(applyAwraadHeaderV4, 150);
-    setTimeout(applyAwraadHeaderV4, 600);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        syncTopClearance(document.getElementById('injected-app-navbar'));
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
+    document.addEventListener('DOMContentLoaded', bootAll);
   } else {
-    boot();
+    bootAll();
   }
 })();
-/* === AW_HEADER_V4_END === */
+/* === AW_HOME_V5_END === */
