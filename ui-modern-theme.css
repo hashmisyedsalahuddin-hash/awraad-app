@@ -5764,8 +5764,8 @@ body.dark-mode .qaseeda-ref-note { color: #ff8a80; }
 }
 /* === AW_DRAWER_BOTTOM_NAV_CLEARANCE_V1_END === */
 
-/* === AW_ROYAL_V7_START === */
-/* ---------- 1. ROYAL EMERALD VELVET CANVAS (DARK MODE) ---------- */
+/* === AW_ROYAL_V8_START === */
+/* ---------- 1. ROYAL EMERALD CANVAS (DARK MODE) ---------- */
 html.dark-mode body.aw-pg-index:not(.custom-bg-active),
 body.dark-mode.aw-pg-index:not(.custom-bg-active) {
   background: radial-gradient(ellipse at 50% 0%, #0A3024 0%, #051E16 48%, #02120D 100%) !important;
@@ -5779,23 +5779,23 @@ body.dark-mode.aw-pg-index:not(.custom-bg-active) .awraad-bg-gloss {
   background: radial-gradient(circle at 50% 14%, rgba(212, 175, 55, 0.08) 0%, transparent 56%) !important;
 }
 
-/* ---------- 2. FRONT-CAMERA SAFE SEAMLESS TOP HEADER ---------- */
+/* ---------- 2. FRONT-CAMERA SAFE ROYAL HEADER (BIGGER FONTS + BIGGER MADINA) ---------- */
 html body #injected-app-navbar#injected-app-navbar.app-navbar,
 html body.awraad-modern-ui #injected-app-navbar#injected-app-navbar.app-navbar {
   display: grid !important;
-  grid-template-columns: 40px minmax(0, 1fr) 48px !important;
+  grid-template-columns: 34px minmax(0, 1fr) 62px !important;
   grid-template-rows: auto auto !important;
   align-items: center !important;
   column-gap: 4px !important;
   row-gap: 4px !important;
-  padding-top: max(calc(env(safe-area-inset-top, 0px) + 12px), calc(var(--aw-iqlab-top, 0px) + 12px), 42px) !important;
-  padding-right: 12px !important;
+  padding-top: max(calc(env(safe-area-inset-top, 0px) + 12px), calc(var(--aw-iqlab-top, 0px) + 12px), 40px) !important;
+  padding-right: 8px !important;
   padding-bottom: 4px !important;
-  padding-left: 12px !important;
+  padding-left: 8px !important;
   min-height: 0 !important;
   height: auto !important;
   box-sizing: border-box !important;
-  background: linear-gradient(180deg, rgba(250, 247, 239, 0.96) 0%, rgba(250, 247, 239, 0.88) 100%) !important;
+  background: linear-gradient(180deg, rgba(250, 247, 239, 0.96) 0%, rgba(250, 247, 239, 0.9) 100%) !important;
   -webkit-backdrop-filter: blur(12px) !important;
   backdrop-filter: blur(12px) !important;
   border-bottom: none !important;
@@ -5804,12 +5804,11 @@ html body.awraad-modern-ui #injected-app-navbar#injected-app-navbar.app-navbar {
 html.dark-mode body #injected-app-navbar#injected-app-navbar.app-navbar,
 html.dark-mode body.awraad-modern-ui #injected-app-navbar#injected-app-navbar.app-navbar,
 body.dark-mode #injected-app-navbar#injected-app-navbar.app-navbar {
-  background: linear-gradient(180deg, rgba(3, 21, 15, 0.96) 0%, rgba(5, 29, 22, 0.88) 100%) !important;
+  background: linear-gradient(180deg, rgba(3, 21, 15, 0.96) 0%, rgba(5, 29, 22, 0.9) 100%) !important;
   border-bottom: none !important;
   box-shadow: none !important;
 }
 
-/* Hide Hijri Date, Search, Bookmark & Mode buttons from Top Navbar */
 html body #injected-app-navbar #navHijriDate,
 html body #injected-app-navbar #navSearchBtn,
 html body #injected-app-navbar #navBookmarkBtn,
@@ -5828,9 +5827,9 @@ html body #injected-app-navbar #openDrawerBtn.nav-btn {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  width: 36px !important;
+  width: 34px !important;
   height: 36px !important;
-  padding: 5px !important;
+  padding: 3px !important;
   color: #8A5A1E !important;
 }
 html.dark-mode body #injected-app-navbar #openDrawerBtn.nav-btn,
@@ -5850,51 +5849,52 @@ html body #injected-app-navbar #awNavBrandCenter.aw-nav-brand-center {
   justify-content: center !important;
   text-align: center !important;
   overflow: visible !important;
-  padding: 0 2px !important;
+  padding: 0 !important;
 }
 html body #injected-app-navbar .aw-nav-tasmiya {
   font-family: 'Amiri', 'Traditional Arabic', serif !important;
-  font-size: clamp(14px, 3.8vw, 18px) !important;
+  font-size: clamp(20px, 5.5vw, 26px) !important;
   font-weight: 700 !important;
-  line-height: 1.55 !important;
-  margin-bottom: 2px !important;
+  line-height: 1.48 !important;
+  margin-bottom: 3px !important;
   color: #8A5A1E !important;
   white-space: nowrap !important;
   letter-spacing: 0 !important;
 }
 html body #injected-app-navbar .aw-nav-silsila {
   font-family: 'Cinzel', Georgia, 'Times New Roman', serif !important;
-  font-size: clamp(11px, 3.05vw, 15.5px) !important;
-  font-weight: 600 !important;
-  line-height: 1.18 !important;
-  letter-spacing: 0.04em !important;
+  font-size: clamp(13.5px, 3.85vw, 19px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.015em !important;
   text-transform: uppercase !important;
   color: #162E24 !important;
   white-space: nowrap !important;
 }
 html body #injected-app-navbar .aw-nav-scroll-orn {
   display: block !important;
-  width: 96px !important;
-  height: 8px !important;
-  margin-top: 3px !important;
+  width: 108px !important;
+  height: 9px !important;
+  margin-top: 4px !important;
   color: #9E7227 !important;
-  opacity: 0.85 !important;
+  opacity: 0.88 !important;
 }
 html.dark-mode body #injected-app-navbar .aw-nav-tasmiya,
 body.dark-mode #injected-app-navbar .aw-nav-tasmiya {
-  color: #D9C38C !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+  color: #E2CB8E !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
 }
 html.dark-mode body #injected-app-navbar .aw-nav-silsila,
 body.dark-mode #injected-app-navbar .aw-nav-silsila {
-  color: #DFC98E !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+  color: #E8D39B !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55) !important;
 }
 html.dark-mode body #injected-app-navbar .aw-nav-scroll-orn,
 body.dark-mode #injected-app-navbar .aw-nav-scroll-orn {
-  color: #B89A54 !important;
+  color: #C4A55B !important;
 }
 
+/* Larger, Clearer Madina Image */
 html body #injected-app-navbar .nav-right {
   grid-column: 3 !important;
   grid-row: 1 !important;
@@ -5904,25 +5904,26 @@ html body #injected-app-navbar .nav-right {
   justify-content: flex-end !important;
 }
 html body #injected-app-navbar .aw-nav-madina-slot {
-  height: 52px !important;
-  width: 44px !important;
+  height: 74px !important;
+  width: 60px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: flex-end !important;
-  overflow: hidden !important;
+  overflow: visible !important;
 }
 html body #injected-app-navbar .aw-nav-madina-img {
-  height: 52px !important;
+  height: 74px !important;
   width: auto !important;
-  max-width: 44px !important;
+  max-width: 60px !important;
   object-fit: contain !important;
   display: block !important;
-  border-radius: 6px !important;
-  -webkit-mask-image: radial-gradient(ellipse 90% 93% at 50% 50%, #000 72%, transparent 100%) !important;
-  mask-image: radial-gradient(ellipse 90% 93% at 50% 50%, #000 72%, transparent 100%) !important;
+  border-radius: 7px !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45)) !important;
 }
 
-/* Signature Gold Diamond Header Divider (─── ◆ ───) */
+/* Signature Gold Diamond Header Divider */
 html body #injected-app-navbar .aw-nav-diamond-div {
   grid-column: 1 / -1 !important;
   grid-row: 2 !important;
@@ -5952,8 +5953,8 @@ html body.aw-pg-index #main-menu > .section-heading {
 html body #injected-daily-malfooz.daily-malfooz-container,
 html body.awraad-modern-ui #injected-daily-malfooz.daily-malfooz-container {
   position: relative !important;
-  padding: 13px 16px 14px !important;
-  margin: 4px auto 11px !important;
+  padding: 14px 16px 15px !important;
+  margin: 4px auto 12px !important;
   border-radius: 13px !important;
   border: 1px solid rgba(154, 108, 42, 0.45) !important;
   background: linear-gradient(180deg, rgba(255, 253, 247, 0.94) 0%, rgba(248, 243, 230, 0.94) 100%) !important;
@@ -5992,8 +5993,8 @@ html body.awraad-modern-ui #injected-daily-malfooz .daily-malfooz-title {
   box-shadow: none !important;
   padding: 0 !important;
   margin: 0 0 7px 0 !important;
-  font-size: clamp(14.5px, 3.8vw, 17px) !important;
-  line-height: 1.35 !important;
+  font-size: clamp(15px, 4vw, 18px) !important;
+  line-height: 1.4 !important;
   color: #8A5A1E !important;
 }
 html.dark-mode body #injected-daily-malfooz .daily-malfooz-title,
@@ -6020,8 +6021,8 @@ html body.awraad-modern-ui #injected-daily-malfooz .daily-malfooz-text {
   box-shadow: none !important;
   padding: 0 4px !important;
   margin: 0 !important;
-  font-size: clamp(15.5px, 4.1vw, 18.5px) !important;
-  line-height: 1.72 !important;
+  font-size: clamp(16px, 4.2vw, 19px) !important;
+  line-height: 1.78 !important;
   text-align: center !important;
 }
 html.dark-mode body #injected-daily-malfooz .daily-malfooz-text,
@@ -6029,7 +6030,7 @@ body.dark-mode #injected-daily-malfooz .daily-malfooz-text {
   color: #F7F4EC !important;
 }
 
-/* Harmonize Continue Reading Card if visible */
+/* Harmonize Continue Reading Card */
 html.dark-mode body [id*="continue" i]:not(button):not(a):not(span),
 html.dark-mode body [class*="continue-reading" i] {
   background: linear-gradient(180deg, rgba(10, 46, 35, 0.92) 0%, rgba(5, 29, 22, 0.96) 100%) !important;
@@ -6037,78 +6038,74 @@ html.dark-mode body [class*="continue-reading" i] {
   border-radius: 13px !important;
 }
 
-/* ---------- 5. SLEEK 1-COLUMN NAV CARDS (BARE GOLD ICON + EXACT NAMES + THIN CIRCLE ARROW) ---------- */
-html body.aw-pg-index .continuous-inner {
-  padding-bottom: 102px !important;
-}
+/* ---------- 5. TALLER, AIRY 1-COLUMN NAV CARDS (ZERO CLUMSINESS) ---------- */
 html body .index-nav-grid,
 html body .shijra-grid {
   display: grid !important;
   grid-template-columns: 1fr !important;
-  gap: 7px !important;
-  margin-top: 8px !important;
-  margin-bottom: 18px !important;
+  gap: 11px !important;
+  margin-top: 10px !important;
+  margin-bottom: 0 !important;
 }
 
-html body a.nav-card.aw-card-v7,
-html body a.sub-nav-card.aw-card-v7,
-html body.awraad-modern-ui a.nav-card.aw-card-v7,
-html body.awraad-modern-ui a.sub-nav-card.aw-card-v7 {
+html body a.nav-card.aw-card-v8,
+html body a.sub-nav-card.aw-card-v8,
+html body.awraad-modern-ui a.nav-card.aw-card-v8,
+html body.awraad-modern-ui a.sub-nav-card.aw-card-v8 {
   grid-column: 1 / -1 !important;
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 11px !important;
+  gap: 13px !important;
   width: 100% !important;
-  min-height: 48px !important;
-  padding: 7px 13px !important;
+  min-height: 74px !important;
+  padding: 13px 15px !important;
   margin: 0 !important;
   box-sizing: border-box !important;
-  border-radius: 11px !important;
-  background: linear-gradient(180deg, rgba(255, 253, 248, 0.92) 0%, rgba(247, 242, 230, 0.92) 100%) !important;
+  border-radius: 13px !important;
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.93) 0%, rgba(247, 242, 230, 0.93) 100%) !important;
   border: 1px solid rgba(154, 108, 42, 0.36) !important;
-  box-shadow: 0 3px 10px -8px rgba(10, 40, 30, 0.16) !important;
+  box-shadow: 0 3px 12px -8px rgba(10, 40, 30, 0.16) !important;
   text-align: right !important;
   transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease !important;
 }
-html body a.nav-card.aw-card-v7[dir="ltr"],
-html body a.sub-nav-card.aw-card-v7[dir="ltr"] {
+html body a.nav-card.aw-card-v8[dir="ltr"],
+html body a.sub-nav-card.aw-card-v8[dir="ltr"] {
   text-align: left !important;
 }
-html.dark-mode body a.nav-card.aw-card-v7,
-html.dark-mode body a.sub-nav-card.aw-card-v7,
-body.dark-mode a.nav-card.aw-card-v7,
-body.dark-mode a.sub-nav-card.aw-card-v7 {
+html.dark-mode body a.nav-card.aw-card-v8,
+html.dark-mode body a.sub-nav-card.aw-card-v8,
+body.dark-mode a.nav-card.aw-card-v8,
+body.dark-mode a.sub-nav-card.aw-card-v8 {
   background: linear-gradient(180deg, rgba(9, 43, 33, 0.9) 0%, rgba(4, 26, 20, 0.95) 100%) !important;
   border: 1px solid rgba(212, 175, 55, 0.44) !important;
-  box-shadow: 0 4px 14px -9px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(242, 211, 132, 0.08) !important;
+  box-shadow: 0 5px 16px -10px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(242, 211, 132, 0.08) !important;
 }
-html body a.nav-card.aw-card-v7:active,
-html body a.sub-nav-card.aw-card-v7:active {
+html body a.nav-card.aw-card-v8:active,
+html body a.sub-nav-card.aw-card-v8:active {
   transform: scale(0.988) !important;
 }
-html.dark-mode body a.nav-card.aw-card-v7:hover,
-html.dark-mode body a.sub-nav-card.aw-card-v7:hover,
-body.dark-mode a.nav-card.aw-card-v7:hover,
-body.dark-mode a.sub-nav-card.aw-card-v7:hover {
+html.dark-mode body a.nav-card.aw-card-v8:hover,
+html.dark-mode body a.sub-nav-card.aw-card-v8:hover,
+body.dark-mode a.nav-card.aw-card-v8:hover,
+body.dark-mode a.sub-nav-card.aw-card-v8:hover {
   background: linear-gradient(180deg, rgba(13, 55, 42, 0.95) 0%, rgba(6, 33, 25, 0.98) 100%) !important;
   border-color: rgba(235, 198, 104, 0.72) !important;
   transform: none !important;
 }
-html:not(.dark-mode) body:not(.dark-mode) a.nav-card.aw-card-v7:hover,
-html:not(.dark-mode) body:not(.dark-mode) a.sub-nav-card.aw-card-v7:hover {
+html:not(.dark-mode) body:not(.dark-mode) a.nav-card.aw-card-v8:hover,
+html:not(.dark-mode) body:not(.dark-mode) a.sub-nav-card.aw-card-v8:hover {
   background: #FAF5E8 !important;
   border-color: rgba(154, 108, 42, 0.65) !important;
   color: #132A21 !important;
   transform: none !important;
 }
 
-/* Bare Antique-Gold Icon (NO box/circle around icon — matches reference image) */
 .aw-card-ic {
-  flex: 0 0 24px !important;
-  width: 24px !important;
-  height: 24px !important;
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  height: 28px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -6121,8 +6118,8 @@ body.dark-mode .aw-card-ic {
   color: #D4B568 !important;
 }
 .aw-card-ic svg {
-  width: 21px !important;
-  height: 21px !important;
+  width: 24px !important;
+  height: 24px !important;
   display: block !important;
 }
 
@@ -6133,40 +6130,39 @@ body.dark-mode .aw-card-ic {
   flex-direction: column !important;
   align-items: flex-start !important;
   justify-content: center !important;
-  gap: 1px !important;
+  gap: 5px !important;
 }
 .aw-card-main {
   display: block !important;
-  font-size: clamp(16px, 4.2vw, 18px) !important;
+  font-size: clamp(18px, 4.7vw, 21px) !important;
   font-weight: 700 !important;
-  line-height: 1.32 !important;
+  line-height: 1.52 !important;
   color: #132A21 !important;
 }
 html.dark-mode .aw-card-main,
 body.dark-mode .aw-card-main {
   color: #F6F2E7 !important;
 }
-html body a.nav-card.aw-card-v7 .urdu-sub,
-html body a.sub-nav-card.aw-card-v7 .urdu-sub {
+html body a.nav-card.aw-card-v8 .urdu-sub,
+html body a.sub-nav-card.aw-card-v8 .urdu-sub {
   display: block !important;
   margin: 0 !important;
-  font-size: clamp(11px, 2.9vw, 12.5px) !important;
+  font-size: clamp(12.5px, 3.3vw, 14px) !important;
   font-weight: 400 !important;
-  line-height: 1.35 !important;
+  line-height: 1.5 !important;
   color: #665B47 !important;
 }
-html.dark-mode body a.nav-card.aw-card-v7 .urdu-sub,
-html.dark-mode body a.sub-nav-card.aw-card-v7 .urdu-sub,
-body.dark-mode a.nav-card.aw-card-v7 .urdu-sub,
-body.dark-mode a.sub-nav-card.aw-card-v7 .urdu-sub {
-  color: rgba(224, 211, 180, 0.7) !important;
+html.dark-mode body a.nav-card.aw-card-v8 .urdu-sub,
+html.dark-mode body a.sub-nav-card.aw-card-v8 .urdu-sub,
+body.dark-mode a.nav-card.aw-card-v8 .urdu-sub,
+body.dark-mode a.sub-nav-card.aw-card-v8 .urdu-sub {
+  color: rgba(224, 211, 180, 0.74) !important;
 }
 
-/* Slim Gold Circular Edge Arrow */
 .aw-card-arrow {
-  flex: 0 0 24px !important;
-  width: 24px !important;
-  height: 24px !important;
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  height: 28px !important;
   border-radius: 50% !important;
   display: flex !important;
   align-items: center !important;
@@ -6180,18 +6176,50 @@ body.dark-mode .aw-card-arrow {
   color: #D9BC72 !important;
 }
 .aw-card-arrow svg {
-  width: 13px !important;
-  height: 13px !important;
+  width: 15px !important;
+  height: 15px !important;
   display: block !important;
 }
 
-/* ---------- 6. FLOATING PILL ROYAL DOCKBAR (EXISTING 5 BUTTONS INTACT) ---------- */
-html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock.awraad-bottom-dock {
+/* ---------- 6. ZERO EXTRA END-SCROLL BOTTOM GAP (NAV CARDS + SIDE MENU + FLOATING DOCK) ---------- */
+html body.awraad-modern-ui.aw-pg-index {
+  padding-bottom: 0 !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+}
+html body.awraad-modern-ui.aw-pg-index .continuous-frame {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+html body.awraad-modern-ui.aw-pg-index .continuous-inner {
+  padding-bottom: 82px !important;
+  margin-bottom: 0 !important;
+}
+
+/* Side Drawer Menu: full viewport height & zero awkward dead gap at bottom */
+html body #awraadSideDrawer.side-drawer,
+html body.awraad-modern-ui #awraadSideDrawer.side-drawer {
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  padding-bottom: 0 !important;
+}
+html body #awraadSideDrawer .drawer-body,
+html body.awraad-modern-ui #awraadSideDrawer .drawer-body {
+  padding-bottom: 18px !important;
+  margin-bottom: 0 !important;
+}
+
+/* Floating Pill Dockbar (tight to bottom since Android nav buttons auto-hide) */
+html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock.awraad-bottom-dock,
+html.aw-android-nav-visible body.awraad-modern-ui #awraadBottomDock#awraadBottomDock.awraad-bottom-dock {
   left: 10px !important;
   right: 10px !important;
+  bottom: 8px !important;
   width: auto !important;
   max-width: 560px !important;
-  margin: 0 auto 8px !important;
+  margin: 0 auto !important;
   border-radius: 28px !important;
   padding: 6px 10px !important;
   border: 1px solid rgba(154, 108, 42, 0.36) !important;
@@ -6199,6 +6227,7 @@ html body.awraad-modern-ui #awraadBottomDock#awraadBottomDock.awraad-bottom-dock
   box-shadow: 0 8px 24px -8px rgba(10, 35, 26, 0.22) !important;
 }
 html.dark-mode body.awraad-modern-ui #awraadBottomDock#awraadBottomDock.awraad-bottom-dock,
+html.dark-mode.aw-android-nav-visible body.awraad-modern-ui #awraadBottomDock#awraadBottomDock.awraad-bottom-dock,
 body.dark-mode.awraad-modern-ui #awraadBottomDock#awraadBottomDock.awraad-bottom-dock {
   background: linear-gradient(180deg, rgba(9, 43, 33, 0.94) 0%, rgba(4, 24, 18, 0.97) 100%) !important;
   border: 1px solid rgba(212, 175, 55, 0.46) !important;
@@ -6211,4 +6240,4 @@ html.dark-mode body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn.active,
 html.dark-mode body.awraad-modern-ui #awraadBottomDock .awraad-dock-btn:active {
   color: #F2D384 !important;
 }
-/* === AW_ROYAL_V7_END === */
+/* === AW_ROYAL_V8_END === */

@@ -5671,9 +5671,16 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_WORLD_PALETTES_V1_END === */
 
-/* === AW_ROYAL_V7_START === */
+/* === AW_ROYAL_V8_START === */
 (function () {
   var MADINA_SRC = "./assets/madina-header.webp";
+
+  // Ensure stale Android nav bar gap is cleared immediately on load
+  try {
+    document.documentElement.style.setProperty('--aw-android-nav-inset', '0px');
+    document.documentElement.classList.remove('aw-android-nav-visible');
+    localStorage.setItem('aw_android_nav_inset', '0');
+  } catch (e) {}
 
   var ICONS = {
     intro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v11a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3V6a2 2 0 0 1 1-2z"/><path d="M8 8h7"/><path d="M8 12h7"/><path d="M8 16h4"/></svg>',
@@ -5698,6 +5705,23 @@ function getSequencePaletteIndex(now) {
     return ICONS.arch;
   }
 
+  function fitHeaderTitle() {
+    try {
+      var box = document.getElementById('awNavBrandCenter');
+      if (!box) return;
+      var titleEl = box.querySelector('.aw-nav-silsila');
+      if (!titleEl) return;
+      var avail = Math.floor(box.getBoundingClientRect().width) - 2;
+      if (avail < 120) return;
+      var sz = 19;
+      titleEl.style.setProperty('font-size', sz + 'px', 'important');
+      while (sz > 11.5 && titleEl.scrollWidth > avail) {
+        sz -= 0.5;
+        titleEl.style.setProperty('font-size', sz + 'px', 'important');
+      }
+    } catch (e) {}
+  }
+
   function syncTopClearance(nav) {
     try {
       if (!nav) return;
@@ -5705,7 +5729,7 @@ function getSequencePaletteIndex(now) {
       if (cs.position !== 'fixed') return;
       var navH = Math.ceil(nav.getBoundingClientRect().height);
       var frame = document.querySelector('.continuous-frame');
-      if (!frame || navH < 54 || navH > 210) return;
+      if (!frame || navH < 54 || navH > 230) return;
       frame.style.marginTop = (navH + 6) + 'px';
     } catch (e) {}
   }
@@ -5792,6 +5816,7 @@ function getSequencePaletteIndex(now) {
       nav.appendChild(divSvg);
     }
 
+    fitHeaderTitle();
     syncTopClearance(nav);
     return true;
   }
@@ -5799,15 +5824,15 @@ function getSequencePaletteIndex(now) {
   function enhanceNavCards() {
     var cards = document.querySelectorAll('.index-nav-grid > a.nav-card, .index-nav-grid > a.sub-nav-card, .shijra-grid > a.sub-nav-card, .shijra-grid > a.nav-card');
     cards.forEach(function (card) {
-      if (card.dataset.awCardV7 === '1') return;
-      card.dataset.awCardV7 = '1';
+      if (card.dataset.awCardV8 === '1') return;
+      card.dataset.awCardV8 = '1';
 
       if (card.style && card.style.backgroundColor) card.style.backgroundColor = '';
 
       var rawText = (card.textContent || '').trim();
       var isRtl = /[؀-ۿ]/.test(rawText);
       card.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
-      card.classList.add('aw-card-v7');
+      card.classList.add('aw-card-v8');
 
       var existing = Array.from(card.childNodes);
       var urduSub = null;
@@ -5860,10 +5885,12 @@ function getSequencePaletteIndex(now) {
       setTimeout(function () { decorateMalfoozCard(); enhanceNavbar(); }, 650);
     }
     window.addEventListener('resize', function () {
+      fitHeaderTitle();
       syncTopClearance(document.getElementById('injected-app-navbar'));
     });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () {
+        fitHeaderTitle();
         syncTopClearance(document.getElementById('injected-app-navbar'));
       });
     }
@@ -5875,4 +5902,4 @@ function getSequencePaletteIndex(now) {
     bootAll();
   }
 })();
-/* === AW_ROYAL_V7_END === */
+/* === AW_ROYAL_V8_END === */
