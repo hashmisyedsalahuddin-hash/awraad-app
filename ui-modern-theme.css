@@ -8632,3 +8632,16 @@ html:not(.dark-mode) body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-m
   filter: drop-shadow(0 1.5px 3.5px rgba(38, 24, 8, 0.44)) !important;
 }
 /* === AW_MADINA_LIGHT_FIX_V833_END === */
+
+/* === AW_MADINA_WIDE_V835_START === */
+/* V8.35: Wider, clearer HD Madina arch (minarets & green dome prominently visible, zero stretch) */
+html body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina {
+  left: auto !important;
+  right: 1.2% !important;
+  top: 2% !important;
+  width: 16.5% !important;
+  height: 75% !important;
+  object-fit: contain !important;
+  object-position: right center !important;
+}
+/* === AW_MADINA_WIDE_V835_END === */
