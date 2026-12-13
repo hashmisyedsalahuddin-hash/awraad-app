@@ -7464,7 +7464,7 @@
     }
 })();
 // ==========================================
-// PART 15: FULL-SCREEN ROYAL EMERALD LAUNCH SPLASH SCREEN (v8.39)
+// PART 15: FULL-SCREEN ADAPTIVE ROYAL EMERALD LAUNCH SPLASH (v8.40)
 // ==========================================
 (function() {
     const SPLASH_DURATION_MS = 10000;
@@ -7473,17 +7473,7 @@
     function removePendingCover() {
         document.documentElement.classList.remove('awraad-splash-pending');
         const st = document.getElementById('awraad-splash-preload-style');
-        if (st) st.remove();
-    }
-
-    function resolveSplashImgUrl() {
-        try {
-            const lnk = document.querySelector('link[rel="preload"][href*="splash-screen"]');
-            if (lnk && lnk.href) return lnk.href;
-            const sc = document.querySelector('script[src*="Tajweed_rules.js"], script[src*="ui-modern-theme.js"]');
-            if (sc && sc.src) return new URL('assets/splash-screen.webp?v=839', sc.src).href;
-        } catch (e) {}
-        return './assets/splash-screen.webp?v=839';
+        if (st && st.parentNode) st.parentNode.removeChild(st);
     }
 
     function showLaunchSplash() {
@@ -7502,31 +7492,17 @@
 
         const splash = document.createElement('div');
         splash.id = 'awraadSplashScreen';
-        splash.className = 'aw-royal-splash-v839 print-none';
+        splash.className = 'aw-royal-splash-v840 print-none';
         splash.setAttribute('role', 'presentation');
         splash.setAttribute('aria-label', 'Awraad e Alaviya Nooriya');
-
-        const img = document.createElement('img');
-        img.id = 'awraadSplashImg';
-        img.className = 'aw-splash-full-img';
-        img.src = resolveSplashImgUrl();
-        img.alt = 'Awraad e Alaviya Nooriya — Powered By Silsila e Alaviya Nooriya';
-        img.loading = 'eager';
-        img.decoding = 'sync';
-        splash.appendChild(img);
 
         document.documentElement.classList.add('awraad-splash-open');
         document.body.classList.add('awraad-splash-open');
         document.body.appendChild(splash);
 
-        let coverCleared = false;
-        function clearCoverOnce() {
-            if (coverCleared) return;
-            coverCleared = true;
-            requestAnimationFrame(() => {
-                requestAnimationFrame(removePendingCover);
-            });
-        }
+        requestAnimationFrame(() => {
+            requestAnimationFrame(removePendingCover);
+        });
 
         let dismissed = false;
         let holdTimer = null;
@@ -7534,22 +7510,16 @@
             if (dismissed) return;
             dismissed = true;
             clearTimeout(holdTimer);
-            clearCoverOnce();
+            removePendingCover();
             splash.classList.add('splash-hide');
             document.documentElement.classList.remove('awraad-splash-open');
             document.body.classList.remove('awraad-splash-open');
             setTimeout(() => {
                 if (splash.parentNode) splash.parentNode.removeChild(splash);
-            }, 480);
+            }, 460);
         }
 
-        // Tap anywhere to skip immediately if desired
         splash.addEventListener('click', dismissSplash, { passive: true });
-        img.addEventListener('load', clearCoverOnce, { once: true });
-        img.addEventListener('error', dismissSplash, { once: true });
-        if (img.complete && img.naturalWidth > 0) clearCoverOnce();
-        setTimeout(clearCoverOnce, 750);
-
         holdTimer = setTimeout(dismissSplash, SPLASH_DURATION_MS);
     }
 

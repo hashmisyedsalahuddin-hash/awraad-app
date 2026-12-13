@@ -329,7 +329,7 @@
 })();
 /* === AW_FONT_LOCKED_MARKS_BOOT_V1_END === */
 
-/* === AW_ROYAL_SPLASH_BOOT_V839_START === */
+/* === AW_ROYAL_SPLASH_BOOT_V840_START === */
 (function () {
   try {
     var root = document.documentElement;
@@ -338,17 +338,9 @@
       return;
     }
     root.classList.add('awraad-splash-pending');
-    var cssTxt = '@media screen{html.awraad-splash-pending::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#062216 0%,#062216 45%,#071e16 100%) !important;z-index:2147483646;pointer-events:auto;}}';
-    var sp = document.getElementById('awraad-splash-preload-style');
-    if (sp) {
-      sp.textContent = cssTxt;
-    } else if (document.head || root) {
-      sp = document.createElement('style');
-      sp.id = 'awraad-splash-preload-style';
-      sp.textContent = cssTxt;
-      (document.head || root).appendChild(sp);
-    }
+    var oldPre = document.getElementById('awraad-splash-preload-style');
+    if (oldPre && oldPre.parentNode) oldPre.parentNode.removeChild(oldPre);
     setTimeout(function () { root.classList.remove('awraad-splash-pending'); }, 11000);
   } catch (e) {}
 })();
-/* === AW_ROYAL_SPLASH_BOOT_V839_END === */
+/* === AW_ROYAL_SPLASH_BOOT_V840_END === */

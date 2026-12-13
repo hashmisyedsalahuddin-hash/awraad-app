@@ -8646,68 +8646,66 @@ html body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina {
 }
 /* === AW_MADINA_WIDE_V835_END === */
 
-/* === AW_ROYAL_SPLASH_V839_START === */
-/* V8.39: Single Unified Royal Emerald Splash Screen (Zero White Flash, Zero App Flash) */
+/* === AW_ROYAL_SPLASH_V840_START === */
+/* V8.40: Edge-to-Edge Full-Screen Adaptive Splash Fallback (Sub-Pages) */
 @media screen {
-  html.awraad-splash-pending::before {
-    background: linear-gradient(180deg, #062216 0%, #062216 45%, #071e16 100%) !important;
-  }
-
   html.awraad-splash-open,
   html.awraad-splash-open body {
     overflow: hidden !important;
   }
 
-  html body #awraadSplashScreen#awraadSplashScreen.aw-royal-splash-v839 {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    width: 100vw !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    margin: 0 !important;
-    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px) !important;
-    box-sizing: border-box !important;
-    border: none !important;
-    border-radius: 0 !important;
-    background: linear-gradient(180deg, #062216 0%, #062216 45%, #071e16 100%) !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    z-index: 2147483645 !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease !important;
-    user-select: none !important;
-    -webkit-user-select: none !important;
-    touch-action: manipulation !important;
+  html.awraad-splash-pending::before,
+  html body #awraadSplashScreen.aw-royal-splash-v840 {
+    content: "";
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    background-color: #0a281a;
+    background-image:
+      url("./assets/splash-top.webp?v=840"),
+      url("./assets/splash-bot.webp?v=840"),
+      url("./assets/splash-mid.webp?v=840"),
+      url("./assets/splash-rail.webp?v=840");
+    background-position:
+      center top,
+      center bottom,
+      center 47%,
+      center center;
+    background-size:
+      100% auto,
+      100% auto,
+      100% auto,
+      100% 100%;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
   }
 
-  html body #awraadSplashScreen#awraadSplashScreen.aw-royal-splash-v839.splash-hide {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
+  html body #awraadSplashScreen.aw-royal-splash-v840 {
+    z-index: 2147483645;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
   }
 
-  html body #awraadSplashScreen.aw-royal-splash-v839 .aw-splash-full-img {
-    width: 100% !important;
-    height: 100% !important;
-    max-width: 100% !important;
-    max-height: 100% !important;
-    object-fit: contain !important;
-    object-position: center center !important;
-    display: block !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: none !important;
+  html body #awraadSplashScreen.aw-royal-splash-v840.splash-hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  @media (min-aspect-ratio: 9/16) {
+    html.awraad-splash-pending::before,
+    html body #awraadSplashScreen.aw-royal-splash-v840 {
+      background-size:
+        auto 17.5%,
+        auto 16.5%,
+        auto 62.5%,
+        calc(100dvh * 0.5625) 100%;
+    }
   }
 }
-/* === AW_ROYAL_SPLASH_V839_END === */
+/* === AW_ROYAL_SPLASH_V840_END === */
