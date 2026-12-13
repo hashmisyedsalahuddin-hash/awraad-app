@@ -7314,10 +7314,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.40",
-  "revision": 540,
+  "version": "v8.42",
+  "revision": 541,
   "updatedAt": "13 Dec 2026",
-  "sourceHash": "8e4cee41d8e7455a",
+  "sourceHash": "f60d3252f13804bb",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7387,11 +7387,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.42: unify Original Theme & Splash Royal Emerald + Navbar Gold/Bronze colors & native full-screen 10s Android launch splash",
     "v8.40: audited exact full-screen adaptive Royal Emerald Splash (zero white CSS, zero blank green screen)",
     "v8.39: single unified Royal Emerald Splash (clean HD artwork, zero white screen, zero app flash)",
     "v8.38: fix blank white splash screen (subdir GitHub Pages path detection, legacy white splash purge & reload support)",
-    "v8.37: apply Royal Emerald Calligraphic Splash Screen with zero-flash emerald boot & seamless framing",
-    "v8.36: fix Shaiyim Iqlab ي shaping, Haa-e-Zameer+Wasl, Yarmaloon tashdeed & Madd-e-Muttasil across app"
+    "v8.37: apply Royal Emerald Calligraphic Splash Screen with zero-flash emerald boot & seamless framing"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */

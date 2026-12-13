@@ -8709,3 +8709,39 @@ html body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina {
   }
 }
 /* === AW_ROYAL_SPLASH_V840_END === */
+
+/* === AW_THEME_NAV_SYNC_V842_START === */
+/* V8.42: Original App Theme (Royal Emerald) matched to Splash Emerald (#052316/#0d2b1c) & Navbar Gold/Bronze (#d9c28f / #684514) */
+:root[data-aw-palette="royal-emerald-antique-gold"].dark-mode,
+html.dark-mode[data-aw-palette="royal-emerald-antique-gold"],
+body.dark-mode[data-aw-palette="royal-emerald-antique-gold"] {
+  --aw-bg-gradient: linear-gradient(160deg, #052316 0%, #0d2b1c 52%, #071e16 100%) !important;
+  --aw-accent-gold: #d9c28f !important;
+  --aw-border-gold: #d9c28f !important;
+  --aw-text-arabic: #e5d4a8 !important;
+  --aw-text-primary: #e5d4a8 !important;
+}
+
+:root[data-aw-palette="royal-emerald-antique-gold"]:not(.dark-mode),
+html:not(.dark-mode)[data-aw-palette="royal-emerald-antique-gold"],
+body:not(.dark-mode)[data-aw-palette="royal-emerald-antique-gold"] {
+  --aw-accent-gold: #684514 !important;
+  --aw-border-gold: #8c652c !important;
+  --aw-text-primary: #3b280c !important;
+  --aw-text-secondary: #684514 !important;
+}
+
+html.dark-mode[data-aw-palette="royal-emerald-antique-gold"] body.awraad-modern-ui .section-heading,
+html.dark-mode[data-aw-palette="royal-emerald-antique-gold"] body.awraad-modern-ui .title-main,
+html.dark-mode[data-aw-palette="royal-emerald-antique-gold"] body.awraad-modern-ui .ayat-sym,
+html.dark-mode[data-aw-palette="royal-emerald-antique-gold"] body.awraad-modern-ui .ayah-bracket {
+  color: #d9c28f !important;
+}
+
+html:not(.dark-mode)[data-aw-palette="royal-emerald-antique-gold"] body.awraad-modern-ui .section-heading,
+html:not(.dark-mode)[data-aw-palette="royal-emerald-antique-gold"] body.awraad-modern-ui .title-main,
+html:not(.dark-mode)[data-aw-palette="royal-emerald-antique-gold"] body.awraad-modern-ui .ayat-sym,
+html:not(.dark-mode)[data-aw-palette="royal-emerald-antique-gold"] body.awraad-modern-ui .ayah-bracket {
+  color: #684514 !important;
+}
+/* === AW_THEME_NAV_SYNC_V842_END === */
