@@ -5778,7 +5778,7 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_ROYAL_V8_START === */
 (function () {
-  var MADINA_SRC = "./assets/madina-header.webp";
+  var MADINA_SRC = "./assets/madina-header.webp?v=827";
 
   // One-time cleanup of stale '0' inset so Android native bridge restores true clearance
   try {
@@ -5876,12 +5876,7 @@ function getSequencePaletteIndex(now) {
       brand.setAttribute('translate', 'no');
       brand.innerHTML =
         '<div class="aw-nav-tasmiya no-tajweed" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>' +
-        '<div class="aw-nav-silsila" dir="ltr">SILSILA-E-ALAVIYA-NOORIYA</div>' +
-        '<svg class="aw-nav-scroll-orn" viewBox="0 0 120 10" aria-hidden="true">' +
-          '<line x1="6" y1="5" x2="44" y2="5" stroke="currentColor" stroke-width="0.9" opacity="0.7"/>' +
-          '<path d="M48 5 C51 2, 54 2, 57 5 C59 7, 61 7, 63 5 C66 2, 69 2, 72 5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>' +
-          '<line x1="76" y1="5" x2="114" y2="5" stroke="currentColor" stroke-width="0.9" opacity="0.7"/>' +
-        '</svg>';
+        '<div class="aw-nav-silsila" dir="ltr">SILSILA-E-ALAVIYA-NOORIYA</div>';
       var navLeft = nav.querySelector('.nav-left');
       if (navLeft && navLeft.parentNode === nav) navLeft.insertAdjacentElement('afterend', brand);
       else nav.insertBefore(brand, nav.firstChild);
@@ -5909,18 +5904,30 @@ function getSequencePaletteIndex(now) {
       var divSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       divSvg.setAttribute('id', 'awNavDiamondDiv');
       divSvg.setAttribute('class', 'aw-nav-diamond-div');
-      divSvg.setAttribute('viewBox', '0 0 360 14');
-      divSvg.setAttribute('preserveAspectRatio', 'none');
+      divSvg.setAttribute('viewBox', '0 0 360 16');
+      divSvg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
       divSvg.setAttribute('aria-hidden', 'true');
       divSvg.innerHTML =
         '<defs>' +
-          '<linearGradient id="awGoldL" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="currentColor" stop-opacity="0"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.85"/></linearGradient>' +
-          '<linearGradient id="awGoldR" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="currentColor" stop-opacity="0.85"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></linearGradient>' +
+          '<linearGradient id="awGoldL827" x1="0%" y1="0%" x2="100%" y2="0%">' +
+            '<stop offset="0%" stop-color="currentColor" stop-opacity="0"/>' +
+            '<stop offset="35%" stop-color="currentColor" stop-opacity="0.45"/>' +
+            '<stop offset="100%" stop-color="currentColor" stop-opacity="0.92"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="awGoldR827" x1="0%" y1="0%" x2="100%" y2="0%">' +
+            '<stop offset="0%" stop-color="currentColor" stop-opacity="0.92"/>' +
+            '<stop offset="65%" stop-color="currentColor" stop-opacity="0.45"/>' +
+            '<stop offset="100%" stop-color="currentColor" stop-opacity="0"/>' +
+          '</linearGradient>' +
         '</defs>' +
-        '<line x1="8" y1="7" x2="164" y2="7" stroke="url(#awGoldL)" stroke-width="1.2"/>' +
-        '<line x1="196" y1="7" x2="352" y2="7" stroke="url(#awGoldR)" stroke-width="1.2"/>' +
-        '<polygon points="180,1.5 188,7 180,12.5 172,7" fill="none" stroke="currentColor" stroke-width="1.15"/>' +
-        '<polygon points="180,4 184,7 180,10 176,7" fill="currentColor"/>';
+        '<line x1="12" y1="8" x2="152" y2="8" stroke="url(#awGoldL827)" stroke-width="1.25" stroke-linecap="round"/>' +
+        '<line x1="208" y1="8" x2="348" y2="8" stroke="url(#awGoldR827)" stroke-width="1.25" stroke-linecap="round"/>' +
+        '<circle cx="156" cy="8" r="1.4" fill="currentColor" opacity="0.88"/>' +
+        '<polygon points="164,5.5 167.5,8 164,10.5 160.5,8" fill="currentColor" opacity="0.78"/>' +
+        '<polygon points="180,1.6 189.5,8 180,14.4 170.5,8" fill="none" stroke="currentColor" stroke-width="1.25"/>' +
+        '<polygon points="180,4.2 185.2,8 180,11.8 174.8,8" fill="currentColor" opacity="0.95"/>' +
+        '<polygon points="196,5.5 199.5,8 196,10.5 192.5,8" fill="currentColor" opacity="0.78"/>' +
+        '<circle cx="204" cy="8" r="1.4" fill="currentColor" opacity="0.88"/>';
       nav.appendChild(divSvg);
     }
 
@@ -7242,10 +7249,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.25",
-  "revision": 526,
+  "version": "v8.27",
+  "revision": 527,
   "updatedAt": "13 Dec 2026",
-  "sourceHash": "2402ab119b475225",
+  "sourceHash": "5dfe9bc24fc5cc3e",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7315,11 +7322,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.27: HD transparent Madina arch (theme-blending, green Gumbad), unified faceted-diamond Navbar & Drawer dividers",
     "v8.25: conditional Main Screen Tajweed card (ON-only) & auto-updating About App features + version engine",
     "Nav v8.24: Guidance & References section (Tajweed & Muqaddima), Settings & Preferences, About App (version & features) & Share App (GitHub + Play Store slot)",
     "Nav v8.23: 7-section ordered Menu Drawer (Dalail..Muqaddima), clean 1-6 Main Screen & relevant sections (?v=823)",
-    "Theme v8.22: normal-range glare, satin gloss, lightweight backdrop-blur & soft shine across all 98 Light & Dark themes (?v=822)",
-    "Theme v8.21: calculated per-palette WCAG luminance calibration (zero glare/gloss/blur/shine across all 98 Light & Dark themes) & ?v=821"
+    "Theme v8.22: normal-range glare, satin gloss, lightweight backdrop-blur & soft shine across all 98 Light & Dark themes (?v=822)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
