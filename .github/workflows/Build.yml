@@ -167,7 +167,7 @@ jobs:
             "scope": "./",
             "display": "standalone",
             "orientation": "portrait",
-            "background_color": "#0a281a",
+            "background_color": "#052316",
             "theme_color": "#0c3b2e",
             "icons": [
               {
@@ -199,7 +199,7 @@ jobs:
                   if (head) {
                     var sp = document.createElement('style');
                     sp.id = 'awraad-splash-preload-style';
-                    sp.textContent = '@media screen{html.awraad-splash-pending::before{content:"";position:fixed;inset:0;background-color:#0a281a;z-index:2147483646;pointer-events:auto;}}';
+                    sp.textContent = '@media screen{html.awraad-splash-pending::before{content:"";position:fixed;inset:0;background-color:#052316;z-index:2147483646;pointer-events:auto;}}';
                     head.appendChild(sp);
                   }
                   setTimeout(function() { root.classList.remove('awraad-splash-pending'); }, 11000);
@@ -354,7 +354,12 @@ jobs:
             html = html.replace(/[ \t]*<script[^>]+theme-preload\.js[^>]*><\/script>\r?\n?/gi, "");
             const preloadTag = "  <script src=\"" + prefix + "theme-preload.js?v=" + buildNum + "\"></script>";
             if (/<head\b[^>]*>/i.test(html)) {
-              html = html.replace(/(<head\b[^>]*>)/i, "$1\n" + buildMeta + "\n" + preloadTag);
+              if (html.includes("<!-- AW_SPLASH_INSTANT_V840_END -->")) {
+                html = html.replace(/(<head\b[^>]*>)/i, "$1\n" + buildMeta);
+                html = html.replace("<!-- AW_SPLASH_INSTANT_V840_END -->", "<!-- AW_SPLASH_INSTANT_V840_END -->\n" + preloadTag);
+              } else {
+                html = html.replace(/(<head\b[^>]*>)/i, "$1\n" + buildMeta + "\n" + preloadTag);
+              }
             } else {
               html = buildMeta + "\n" + preloadTag + "\n" + html;
             }
@@ -399,8 +404,8 @@ jobs:
           if (fs.existsSync("capacitor.config.json")) {
             const cfg = JSON.parse(fs.readFileSync("capacitor.config.json", "utf8"));
             delete cfg.bundledWebRuntime;
-            cfg.backgroundColor = "#0a281a";
-            cfg.android = { ...(cfg.android || {}), backgroundColor: "#0a281a" };
+            cfg.backgroundColor = "#052316";
+            cfg.android = { ...(cfg.android || {}), backgroundColor: "#052316" };
             cfg.server = {
               ...(cfg.server || {}),
               url: url,
@@ -492,8 +497,8 @@ jobs:
               <style name="AppTheme.NoActionBarLaunch" parent="Theme.AppCompat.Light.NoActionBar">
                   <item name="android:windowBackground">@drawable/launch_splash</item>
                   <item name="android:windowFullscreen">true</item>
-                  <item name="android:statusBarColor">#0a281a</item>
-                  <item name="android:navigationBarColor">#0a281a</item>
+                  <item name="android:statusBarColor">#052316</item>
+                  <item name="android:navigationBarColor">#052316</item>
               </style>
           </resources>
           EOF
@@ -505,13 +510,13 @@ jobs:
           <resources>
               <style name="AppTheme.NoActionBarLaunch" parent="Theme.AppCompat.Light.NoActionBar">
                   <item name="android:windowBackground">@drawable/launch_splash</item>
-                  <item name="android:windowSplashScreenBackground">#0a281a</item>
-                  <item name="android:windowSplashScreenIconBackgroundColor">#0a281a</item>
+                  <item name="android:windowSplashScreenBackground">#052316</item>
+                  <item name="android:windowSplashScreenIconBackgroundColor">#052316</item>
                   <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_transparent</item>
                   <item name="android:windowSplashScreenAnimationDuration">0</item>
                   <item name="android:windowFullscreen">true</item>
-                  <item name="android:statusBarColor">#0a281a</item>
-                  <item name="android:navigationBarColor">#0a281a</item>
+                  <item name="android:statusBarColor">#052316</item>
+                  <item name="android:navigationBarColor">#052316</item>
                   <item name="android:windowLightStatusBar">false</item>
                   <item name="android:windowLightNavigationBar">false</item>
               </style>
@@ -4220,6 +4225,145 @@ jobs:
           restore-keys: |
 
             ${{ runner.os }}-gradle-
+
+      # === AW_NATIVE_SPLASH_STEP_V844_START ===
+      - name: Install Native 0ms 10-Second Full-Screen Splash Overlay
+        run: |
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          for LAYER in top mid bot rail; do
+            if [ -f "www/assets/splash-${LAYER}.webp" ]; then
+              convert "www/assets/splash-${LAYER}.webp" -strip "android/app/src/main/res/drawable-nodpi/splash_native_${LAYER}.png"
+            fi
+          done
+
+          cat << 'NAT_SPLASH_EOF' > /tmp/install_native_splash.js
+          const fs = require("fs");
+          const path = require("path");
+          let appId = "com.awraad.nooriya";
+          try {
+            const cfg = JSON.parse(fs.readFileSync("capacitor.config.json", "utf8"));
+            if (cfg && cfg.appId) appId = cfg.appId;
+          } catch (e) {}
+          const mainActPath = path.join("android/app/src/main/java", ...appId.split("."), "MainActivity.java");
+          if (!fs.existsSync(mainActPath)) {
+            console.error("❌ MainActivity.java not found at:", mainActPath);
+            process.exit(1);
+          }
+          let java = fs.readFileSync(mainActPath, "utf8");
+          if (!java.includes("installNativeFullScreenSplash")) {
+            if (java.includes("attachDockNativeBridge();")) {
+              java = java.replace("attachDockNativeBridge();", "attachDockNativeBridge();\n        installNativeFullScreenSplash();");
+            } else {
+              const onCreateRe = /super\.onCreate\s*\(\s*savedInstanceState\s*\)\s*;/;
+              if (!onCreateRe.test(java)) { console.error("❌ onCreate anchor missing"); process.exit(1); }
+              java = java.replace(onCreateRe, "      - name: Compile Android APK\n        installNativeFullScreenSplash();");
+            }
+            const methodCode = [
+              "",
+              "    private void installNativeFullScreenSplash() {",
+              "        try {",
+              "            android.webkit.WebView wv = (getBridge() != null) ? getBridge().getWebView() : null;",
+              "            if (wv != null) {",
+              "                try {",
+              "                    String ua = wv.getSettings().getUserAgentString();",
+              "                    if (ua != null && !ua.contains(\"AwraadNativeSplashV1\")) {",
+              "                        wv.getSettings().setUserAgentString(ua + \" AwraadNativeSplashV1\");",
+              "                    }",
+              "                } catch (Exception ignored) {}",
+              "                try {",
+              "                    wv.addJavascriptInterface(new Object() {",
+              "                        @android.webkit.JavascriptInterface",
+              "                        public boolean isActive() { return true; }",
+              "                    }, \"AwraadNativeSplash\");",
+              "                } catch (Exception ignored) {}",
+              "            }",
+              "            final android.view.ViewGroup root = (android.view.ViewGroup) findViewById(android.R.id.content);",
+              "            if (root == null) return;",
+              "            int idRail = getResources().getIdentifier(\"splash_native_rail\", \"drawable\", getPackageName());",
+              "            int idTop  = getResources().getIdentifier(\"splash_native_top\",  \"drawable\", getPackageName());",
+              "            int idMid  = getResources().getIdentifier(\"splash_native_mid\",  \"drawable\", getPackageName());",
+              "            int idBot  = getResources().getIdentifier(\"splash_native_bot\",  \"drawable\", getPackageName());",
+              "            if (idRail == 0 || idTop == 0 || idMid == 0 || idBot == 0) return;",
+              "            final android.widget.FrameLayout overlay = new android.widget.FrameLayout(this);",
+              "            overlay.setBackgroundColor(android.graphics.Color.parseColor(\"#052316\"));",
+              "            overlay.setClickable(true);",
+              "            overlay.setFocusable(true);",
+              "            overlay.setFitsSystemWindows(false);",
+              "            overlay.setElevation(9999f);",
+              "            android.util.DisplayMetrics dm = getResources().getDisplayMetrics();",
+              "            boolean isWide = dm.widthPixels > (int) (dm.heightPixels * 0.60f);",
+              "            int stageW = isWide ? (int) (dm.heightPixels * 0.5625f) : android.view.ViewGroup.LayoutParams.MATCH_PARENT;",
+              "            android.widget.FrameLayout stage = new android.widget.FrameLayout(this);",
+              "            android.widget.FrameLayout.LayoutParams stageLp = new android.widget.FrameLayout.LayoutParams(",
+              "                stageW, android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.Gravity.CENTER",
+              "            );",
+              "            android.widget.ImageView ivRail = new android.widget.ImageView(this);",
+              "            ivRail.setImageResource(idRail);",
+              "            ivRail.setScaleType(android.widget.ImageView.ScaleType.FIT_XY);",
+              "            stage.addView(ivRail, new android.widget.FrameLayout.LayoutParams(",
+              "                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT",
+              "            ));",
+              "            android.widget.ImageView ivMid = new android.widget.ImageView(this);",
+              "            ivMid.setImageResource(idMid);",
+              "            ivMid.setAdjustViewBounds(true);",
+              "            ivMid.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);",
+              "            stage.addView(ivMid, new android.widget.FrameLayout.LayoutParams(",
+              "                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.CENTER",
+              "            ));",
+              "            android.widget.ImageView ivTop = new android.widget.ImageView(this);",
+              "            ivTop.setImageResource(idTop);",
+              "            ivTop.setAdjustViewBounds(true);",
+              "            ivTop.setScaleType(android.widget.ImageView.ScaleType.FIT_START);",
+              "            stage.addView(ivTop, new android.widget.FrameLayout.LayoutParams(",
+              "                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.TOP",
+              "            ));",
+              "            android.widget.ImageView ivBot = new android.widget.ImageView(this);",
+              "            ivBot.setImageResource(idBot);",
+              "            ivBot.setAdjustViewBounds(true);",
+              "            ivBot.setScaleType(android.widget.ImageView.ScaleType.FIT_END);",
+              "            stage.addView(ivBot, new android.widget.FrameLayout.LayoutParams(",
+              "                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.BOTTOM",
+              "            ));",
+              "            overlay.addView(stage, stageLp);",
+              "            root.addView(overlay, new android.widget.FrameLayout.LayoutParams(",
+              "                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT",
+              "            ));",
+              "            final boolean[] dismissed = new boolean[] { false };",
+              "            final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());",
+              "            final Runnable dismissTask = new Runnable() {",
+              "                @Override",
+              "                public void run() {",
+              "                    if (dismissed[0]) return;",
+              "                    dismissed[0] = true;",
+              "                    overlay.animate().alpha(0f).setDuration(420L).withEndAction(new Runnable() {",
+              "                        @Override",
+              "                        public void run() {",
+              "                            try { root.removeView(overlay); } catch (Exception ignored) {}",
+              "                        }",
+              "                    }).start();",
+              "                }",
+              "            };",
+              "            overlay.setOnClickListener(new android.view.View.OnClickListener() {",
+              "                @Override",
+              "                public void onClick(android.view.View v) {",
+              "                    h.removeCallbacks(dismissTask);",
+              "                    dismissTask.run();",
+              "                }",
+              "            });",
+              "            h.postDelayed(dismissTask, 10000L);",
+              "        } catch (Exception ignored) {}",
+              "    }",
+              ""
+            ].join("\n");
+            const lastBrace = java.lastIndexOf("}");
+            if (lastBrace === -1) { console.error("❌ Invalid MainActivity.java"); process.exit(1); }
+            java = java.slice(0, lastBrace) + methodCode + java.slice(lastBrace);
+            fs.writeFileSync(mainActPath, java, "utf8");
+            console.log("✅ Native 0ms 10-second 4-layer splash injected into", mainActPath);
+          }
+          NAT_SPLASH_EOF
+          node /tmp/install_native_splash.js
+      # === AW_NATIVE_SPLASH_STEP_V844_END ===
 
       - name: Compile Android APK
         env:
