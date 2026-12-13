@@ -3613,6 +3613,11 @@ function getSequencePaletteIndex(now) {
     ["3x Allah audio on start & finish","3x Allah audio on start & finish","Shuru aur khatam par 3 baar Allah ki awaaz","شروع اور اختتام پر 3 مرتبہ اللہ کی آواز","തുടക്കത്തിലും അവസാനത്തിലും 3 തവണ അല്ലാഹു ശബ്ദം","शुरू और अंत में 3 बार अल्लाह की आवाज़"],
     ["Tap to Count","Tap to Count","Gin-ne ke liye Tap karein","گننے کے لیے ٹیپ کریں","എണ്ണാൻ ടാപ്പ് ചെയ്യുക","गिनने के लिए टैप करें"],
     ["Tajweed Color Guide","Tajweed Color Guide","Tajweed Color Guide","تجوید رنگ رہنمائی","തജ്‌വീദ് നിറങ്ങളുടെ വഴികാട്ടി","तजवीद रंग मार्गदर्शिका"],
+    ["Guidance & References","Guidance & References","Rehnumai aur Muqaddimaat","رہنمائی و مقدمات","മാർഗ്ഗനിർദ്ദേശവും മുഖവുരയും","मार्गदर्शन व भूमिका"],
+    ["Settings & Preferences","Settings & Preferences","Settings aur Preferences","سیٹنگز اور ترجیحات","സെറ്റിംഗ്സും മുൻഗണനകളും","सेटिंग्स और प्राथमिकताएं"],
+    ["About App","About App","App ke Baare Mein","ایپ کے بارے میں","ആപ്പിനെക്കുറിച്ച്","ऐप के बारे में"],
+    ["About App & Features","About App & Features","About App aur Features","ایپ کا تعارف اور خصوصیات","ആപ്പും സവിശേഷതകളും","ऐप और विशेषताएं"],
+    ["Share App","Share App","App Share Karein","ایپ شیئر کریں","ആപ്പ് പങ്കിടുക","ऐप शेयर करें"],
     ["Awraad & Sections","Awraad & Sections","Awraad aur Sections","اوراد و ابواب","ഔറാദും വിഭാഗങ്ങളും","औराद और अनुभाग"],
     ["Dalail-ul-Khairat","Dalail-ul-Khairat","Dalail-ul-Khairat","دلائل الخیرات","ദലാഇലുൽ ഖൈറാത്ത്","दलाइल-उल-ख़ैरात"],
     ["Bashair-ul-Khairat","Bashair-ul-Khairat","Bashair-ul-Khairat","بشائر الخیرات","ബഷാഇറുൽ ഖൈറാത്ത്","बशाइर-उल-ख़ैरात"],
@@ -6845,3 +6850,289 @@ function getSequencePaletteIndex(now) {
   }
 })();
 /* === AW_NORMAL_OPTICAL_V822_END === */
+
+/* === AW_ABOUT_SHARE_V824_START === */
+(function () {
+  'use strict';
+  if (window.__AW_ABOUT_SHARE_V824__) return;
+  window.__AW_ABOUT_SHARE_V824__ = true;
+
+  // App Links & Version (Play Store .aab upload hone ke baad PLAY_STORE_URL mein link paste karein)
+  var APP_VERSION = 'v1.0.0 (Build 8.24)';
+  var GITHUB_APP_URL = 'https://tinyurl.com/awraadalaviya';
+  var PLAY_STORE_URL = '';
+
+  var FEATURES = [
+    {
+      title: 'Complete Awraad & Durood Collection',
+      desc: 'Dalail-ul-Khairat (Daily Awraad, Duas, Asma-ul-Husna, Asma-un-Nabi ﷺ, 8 Ahzaab), Bashair-ul-Khairat, Usboo-e-Shareef (7-day wazaif), Shajara-e-Shareef & Maamoolat, Qaseeda-e-Burda Shareef, Qaseeda-e-Ghousia, aur Muqaddima / Fazail / Ihtiyatein.'
+    },
+    {
+      title: 'Color-Coded Tajweed Engine',
+      desc: 'Automated Tajweed color highlighting (Madd, Ghunnah, Ikhfa, Idgham, Iqlab, Qalqalah, Raa Tafkheem/Tarqeeq, Noon Qutni) with a dedicated Tajweed Color Guide and instant ON/OFF toggle.'
+    },
+    {
+      title: '98 Light & Dark Themes (Optical Satin Engine)',
+      desc: '98 curated Light & Dark themes with Auto Sunrise/Maghrib switching, Daily Dynamic Background rotation, custom background/text picker, and glare-free eye-comfort luminance calibration.'
+    },
+    {
+      title: 'Prayer Times & Makrooh Alerts',
+      desc: 'Accurate daily Prayer Times (Fajr, Sunrise, Ishraaq & Chasht, Dahwa-e-Kubra, Zuhr, Asr, Makrooh Time, Maghrib, Isha) with Hanafi/Shafi Asr, Calculation Methods, Precautions, and live countdown banner.'
+    },
+    {
+      title: 'Hijri Calendar & Shajara Urs Alerts',
+      desc: 'Hijri & Gregorian calendar with manual Hijri date adjustment stepper and Shajara Mashaykheen Urs reminders.'
+    },
+    {
+      title: 'Smart Tasbeeh Counter & Muraqaba Timer',
+      desc: 'Manual & Auto Tasbeeh Counter with custom target, sound/vibration alerts, floating minimized counter pill, and Muraqaba / Tasawwur-e-Shaikh timer.'
+    },
+    {
+      title: 'Auto-Scroll Reader & Reading Aids',
+      desc: 'Hands-free Auto-Scroll bar with speed controls, Smart Repeat auto-pause, Bookmarks & Favorites, Continue Reading resume bar, and Arabic/Urdu font size, line-height & brightness sliders.'
+    },
+    {
+      title: 'Daily Malfoozat, Live Majlis & 5 Languages',
+      desc: 'Daily Malfooz-e-Shaikh on Home Screen, Live Majlis (Google Meet) link, Home Screen Widget (Daily Hizb & Bashair), and full UI support in English, Roman English, Urdu, Malayalam & Hindi.'
+    },
+    {
+      title: 'Offline-Ready, Print Friendly & Privacy First',
+      desc: 'Full offline reading support across Android APK and Web PWA, clean print layout, zero intrusive tracking, and built-in Privacy Policy access.'
+    }
+  ];
+
+  function notify(msg) {
+    if (typeof window.showToast === 'function') {
+      try { window.showToast(msg); return; } catch (e) {}
+    }
+    var t = document.getElementById('awraadThemeToast') || document.getElementById('uxToast');
+    if (t) {
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 2200);
+    }
+  }
+
+  function closeDrawerIfOpen() {
+    var closeBtn = document.getElementById('closeDrawerBtn');
+    var drawer = document.getElementById('awraadSideDrawer');
+    if (drawer && (drawer.classList.contains('open') || drawer.classList.contains('show'))) {
+      if (closeBtn) {
+        try { closeBtn.click(); } catch (e) {}
+      } else {
+        drawer.classList.remove('open', 'show');
+        var bd = document.getElementById('awraadDrawerBackdrop');
+        if (bd) bd.classList.remove('open', 'show');
+      }
+    }
+  }
+
+  function copyText(str, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(str).then(function () {
+        notify(okMsg || 'Link copied!');
+      }).catch(function () { fallbackCopy(str, okMsg); });
+    } else {
+      fallbackCopy(str, okMsg);
+    }
+  }
+
+  function fallbackCopy(str, okMsg) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = str;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      notify(okMsg || 'Link copied!');
+    } catch (e) {
+      notify('Copy failed');
+    }
+  }
+
+  function buildShareMessage() {
+    var lines = [
+      'Awraad e Alaviya Nooriya (' + APP_VERSION + ')',
+      'Dalail-ul-Khairat, Bashair-ul-Khairat, Usboo-e-Shareef, Shajara-e-Shareef, Qaseeda, Tajweed Color Guide, Prayer Times & Tasbeeh Counter.'
+    ];
+    if (PLAY_STORE_URL) lines.push('Google Play Store: ' + PLAY_STORE_URL);
+    lines.push('GitHub / Web & APK Link: ' + GITHUB_APP_URL);
+    return lines.join('\n\n');
+  }
+
+  function triggerNativeShare(title, text, url) {
+    if (navigator.share) {
+      navigator.share({ title: title, text: text, url: url }).catch(function () {});
+    } else {
+      copyText(text + (url && text.indexOf(url) === -1 ? '\n' + url : ''), 'Share message copied to clipboard!');
+    }
+  }
+
+  function closeModal(id) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.classList.remove('show');
+    m.setAttribute('aria-hidden', 'true');
+  }
+
+  function ensureModals() {
+    if (!document.body) return;
+
+    if (!document.getElementById('awAboutAppModal')) {
+      var featHtml = FEATURES.map(function (f, i) {
+        return '<div class="aw-about-feat-card">' +
+          '<span class="aw-about-feat-num">' + (i + 1) + '</span>' +
+          '<div><div class="aw-about-feat-title">' + f.title + '</div>' +
+          '<div class="aw-about-feat-desc">' + f.desc + '</div></div>' +
+        '</div>';
+      }).join('');
+
+      var aboutWrap = document.createElement('div');
+      aboutWrap.id = 'awAboutAppModal';
+      aboutWrap.className = 'ux-modal print-none';
+      aboutWrap.setAttribute('aria-hidden', 'true');
+      aboutWrap.innerHTML =
+        '<div class="ux-modal-card" role="dialog" aria-modal="true" aria-label="About App">' +
+          '<div class="ux-modal-header">' +
+            '<span>About App &amp; Features</span>' +
+            '<button type="button" class="ux-modal-close-btn" data-aw-close="awAboutAppModal" aria-label="Close">&times;</button>' +
+          '</div>' +
+          '<div class="ux-modal-body">' +
+            '<div class="aw-about-hero">' +
+              '<img class="aw-about-logo" src="./icon-192.png" alt="Awraad Logo" onerror="this.style.display=\'none\'">' +
+              '<div>' +
+                '<div class="aw-about-title-en">Awraad e Alaviya Nooriya</div>' +
+                '<div class="aw-about-title-ar" dir="rtl">أَوْرَادُ الْعَلَوِيَّةِ النُّوْرِيَّةِ</div>' +
+                '<div class="aw-about-meta-row">' +
+                  '<span class="aw-about-badge">Version ' + APP_VERSION + '</span>' +
+                  '<span class="aw-about-badge">Offline &amp; Web App</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="aw-about-sec-label">Complete Features &amp; Details</div>' +
+            '<div class="aw-about-feat-list">' + featHtml + '</div>' +
+            '<div class="aw-about-sec-label">Links &amp; Resources</div>' +
+            '<div class="aw-about-footer-links">' +
+              '<button type="button" class="aw-share-btn primary" id="awAboutToShareBtn">Share App</button>' +
+              '<a class="aw-share-btn" href="' + GITHUB_APP_URL + '" target="_blank" rel="noopener">GitHub / Web Link</a>' +
+              '<a class="aw-share-btn" href="./privacy.html">Privacy Policy</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(aboutWrap);
+    }
+
+    if (!document.getElementById('awShareAppModal')) {
+      var psSection = PLAY_STORE_URL
+        ? '<div class="aw-share-card">' +
+            '<div class="aw-share-card-head">' +
+              '<span class="aw-share-card-title">Google Play Store</span>' +
+              '<span class="aw-about-badge">Official App</span>' +
+            '</div>' +
+            '<div class="aw-share-url-box">' + PLAY_STORE_URL + '</div>' +
+            '<div class="aw-share-btn-row">' +
+              '<a class="aw-share-btn primary" href="' + PLAY_STORE_URL + '" target="_blank" rel="noopener">Open Play Store</a>' +
+              '<button type="button" class="aw-share-btn" id="awCopyPlayBtn">Copy Link</button>' +
+            '</div>' +
+          '</div>'
+        : '<div class="aw-share-card">' +
+            '<div class="aw-share-card-head">' +
+              '<span class="aw-share-card-title">Google Play Store</span>' +
+              '<span class="aw-about-badge">Coming Soon</span>' +
+            '</div>' +
+            '<div class="aw-about-feat-desc">Play Store par .aab publish hone ke baad official Google Play Store link yahan add kar diya jayega.</div>' +
+          '</div>';
+
+      var shareWrap = document.createElement('div');
+      shareWrap.id = 'awShareAppModal';
+      shareWrap.className = 'ux-modal print-none';
+      shareWrap.setAttribute('aria-hidden', 'true');
+      shareWrap.innerHTML =
+        '<div class="ux-modal-card" role="dialog" aria-modal="true" aria-label="Share App">' +
+          '<div class="ux-modal-header">' +
+            '<span>Share App</span>' +
+            '<button type="button" class="ux-modal-close-btn" data-aw-close="awShareAppModal" aria-label="Close">&times;</button>' +
+          '</div>' +
+          '<div class="ux-modal-body">' +
+            '<div class="aw-share-card">' +
+              '<div class="aw-share-card-head">' +
+                '<span class="aw-share-card-title">GitHub / Direct App Link</span>' +
+                '<span class="aw-about-badge">' + APP_VERSION + '</span>' +
+              '</div>' +
+              '<div class="aw-about-feat-desc">Doston aur ahbaab ke saath Awraad e Alaviya Nooriya share karein (Web App &amp; Android APK):</div>' +
+              '<div class="aw-share-url-box">' + GITHUB_APP_URL + '</div>' +
+              '<div class="aw-share-btn-row">' +
+                '<button type="button" class="aw-share-btn primary" id="awNativeShareBtn">Share Now</button>' +
+                '<button type="button" class="aw-share-btn" id="awCopyGithubBtn">Copy Link</button>' +
+                '<a class="aw-share-btn" href="' + GITHUB_APP_URL + '" target="_blank" rel="noopener">Open Link</a>' +
+              '</div>' +
+            '</div>' +
+            psSection +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(shareWrap);
+    }
+  }
+
+  function openModal(id) {
+    ensureModals();
+    closeDrawerIfOpen();
+    closeModal(id === 'awAboutAppModal' ? 'awShareAppModal' : 'awAboutAppModal');
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.classList.add('show');
+    m.setAttribute('aria-hidden', 'false');
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    if (t.closest('#openAboutAppBtn')) {
+      e.preventDefault();
+      openModal('awAboutAppModal');
+      return;
+    }
+    if (t.closest('#openShareAppBtn') || t.closest('#awAboutToShareBtn')) {
+      e.preventDefault();
+      openModal('awShareAppModal');
+      return;
+    }
+    var closeBtn = t.closest('[data-aw-close]');
+    if (closeBtn) {
+      e.preventDefault();
+      closeModal(closeBtn.getAttribute('data-aw-close'));
+      return;
+    }
+    if (t.id === 'awAboutAppModal' || t.id === 'awShareAppModal') {
+      closeModal(t.id);
+      return;
+    }
+    if (t.closest('#awNativeShareBtn')) {
+      e.preventDefault();
+      triggerNativeShare('Awraad e Alaviya Nooriya', buildShareMessage(), PLAY_STORE_URL || GITHUB_APP_URL);
+      return;
+    }
+    if (t.closest('#awCopyGithubBtn')) {
+      e.preventDefault();
+      copyText(GITHUB_APP_URL, 'GitHub link copied!');
+      return;
+    }
+    if (t.closest('#awCopyPlayBtn') && PLAY_STORE_URL) {
+      e.preventDefault();
+      copyText(PLAY_STORE_URL, 'Play Store link copied!');
+      return;
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeModal('awAboutAppModal');
+      closeModal('awShareAppModal');
+    }
+  });
+})();
+/* === AW_ABOUT_SHARE_V824_END === */

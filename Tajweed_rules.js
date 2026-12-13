@@ -2740,8 +2740,11 @@
                     <a href="./Qaseeda_e_Ghousia.html" class="drawer-close-on-click">Qaseeda e Ghousia</a>
                 </div>
 
+                <hr class="drawer-divider">
+                <div class="drawer-group-label">Guidance &amp; References</div>
+
                 <a href="./Tajweed_Explanation.html" class="drawer-item drawer-close-on-click">
-                    <span class="drawer-item-icon">${I.book}</span>
+                    <span class="drawer-item-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".7" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".7" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".7" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".7" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"/></svg></span>
                     <span class="drawer-item-label">Tajweed Color Guide</span>
                 </a>
 
@@ -2784,10 +2787,21 @@
                 </a>
 
                 <hr class="drawer-divider">
-                <div class="drawer-group-label">Preferences</div>
+                <div class="drawer-group-label">Settings &amp; Preferences</div>
                 <a href="#" id="openSettingsBtn" class="drawer-item">
                     <span class="drawer-item-icon">${I.settings}</span>
                     <span class="drawer-item-label">Display &amp; Font Settings</span>
+                </a>
+
+                <hr class="drawer-divider">
+                <div class="drawer-group-label">About App</div>
+                <a href="#" id="openAboutAppBtn" class="drawer-item">
+                    <span class="drawer-item-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+                    <span class="drawer-item-label">About App &amp; Features</span>
+                </a>
+                <a href="#" id="openShareAppBtn" class="drawer-item">
+                    <span class="drawer-item-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>
+                    <span class="drawer-item-label">Share App</span>
                 </a>
             </div>
         </aside>

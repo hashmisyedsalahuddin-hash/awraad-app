@@ -8076,3 +8076,286 @@ html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #settingsModal#settin
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18) !important;
 }
 /* === AW_NORMAL_OPTICAL_V822_END === */
+
+/* === AW_ABOUT_SHARE_MODALS_V824_START === */
+/* =========================================================================
+   V8.24: ABOUT APP (VERSION + COMPLETE FEATURES) & SHARE APP MODALS
+   Harmonized with v8.22 Normal-Range Satin Optical Tokens (Dark & Light)
+   ========================================================================= */
+#awAboutAppModal.ux-modal,
+#awShareAppModal.ux-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 100025 !important;
+  display: none !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  background: rgba(3, 10, 12, 0.62) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+#awAboutAppModal.ux-modal.show,
+#awShareAppModal.ux-modal.show {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#awAboutAppModal .ux-modal-card,
+#awShareAppModal .ux-modal-card {
+  width: 100% !important;
+  max-width: 560px !important;
+  max-height: 86vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  border-radius: 26px 26px 0 0 !important;
+  border-bottom: none !important;
+}
+#awAboutAppModal .ux-modal-header,
+#awShareAppModal .ux-modal-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 15px 18px !important;
+  flex-shrink: 0 !important;
+  font-weight: 700 !important;
+  font-size: 17px !important;
+}
+#awAboutAppModal .ux-modal-close-btn,
+#awShareAppModal .ux-modal-close-btn {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+}
+#awAboutAppModal .ux-modal-body,
+#awShareAppModal .ux-modal-body {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding: 16px 16px calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  text-align: left !important;
+}
+
+/* About Hero Banner */
+.aw-about-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1.1px solid var(--aw-border-gold, rgba(168, 139, 73, 0.52));
+}
+html.dark-mode .aw-about-hero {
+  background: var(--aw-cal-dark-card, #14171C);
+}
+html:not(.dark-mode) .aw-about-hero {
+  background: var(--aw-cal-light-card, #EAE7E0);
+}
+.aw-about-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  border: 1.2px solid var(--aw-border-gold, #D6BA73);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.aw-about-title-en {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--aw-text-primary, #1E2227);
+  line-height: 1.25;
+}
+.aw-about-title-ar {
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-size: 17px;
+  color: var(--aw-accent-gold, #8A6628);
+  margin-top: 2px;
+}
+html.dark-mode .aw-about-title-ar {
+  color: #DEC580;
+}
+.aw-about-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+.aw-about-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--aw-border-gold, rgba(168, 139, 73, 0.56));
+  color: var(--aw-text-primary, #1E2227);
+  background: rgba(168, 139, 73, 0.14);
+}
+html.dark-mode .aw-about-badge {
+  color: #DEC580;
+  background: rgba(214, 186, 114, 0.14);
+}
+
+.aw-about-sec-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aw-accent-gold, #7D5B22);
+  margin: 4px 2px -4px;
+}
+html.dark-mode .aw-about-sec-label {
+  color: #DEC580;
+}
+
+/* Feature Cards List */
+.aw-about-feat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.aw-about-feat-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 13px;
+  border-radius: 14px;
+  border: 1px solid var(--aw-border-subtle, rgba(168, 139, 73, 0.30));
+}
+html.dark-mode .aw-about-feat-card {
+  background: var(--aw-cal-dark-card, #14171C);
+}
+html:not(.dark-mode) .aw-about-feat-card {
+  background: var(--aw-cal-light-card, #EAE7E0);
+}
+.aw-about-feat-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--aw-border-gold, rgba(168, 139, 73, 0.65));
+  color: var(--aw-accent-gold, #7D5B22);
+  background: rgba(168, 139, 73, 0.12);
+  margin-top: 1px;
+}
+html.dark-mode .aw-about-feat-num {
+  color: #DEC580;
+  background: rgba(214, 186, 114, 0.12);
+}
+.aw-about-feat-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--aw-text-primary, #1E2227);
+  margin-bottom: 3px;
+}
+.aw-about-feat-desc {
+  font-size: 12.8px;
+  line-height: 1.5;
+  color: var(--aw-text-secondary, #484E56);
+}
+html.dark-mode .aw-about-feat-desc {
+  color: #C9C1B0;
+}
+
+/* Action & Share Cards */
+.aw-share-card {
+  padding: 14px;
+  border-radius: 15px;
+  border: 1.1px solid var(--aw-border-gold, rgba(168, 139, 73, 0.50));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+html.dark-mode .aw-share-card {
+  background: var(--aw-cal-dark-card, #14171C);
+}
+html:not(.dark-mode) .aw-share-card {
+  background: var(--aw-cal-light-card, #EAE7E0);
+}
+.aw-share-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.aw-share-card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--aw-text-primary, #1E2227);
+}
+.aw-share-url-box {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px dashed var(--aw-border-gold, rgba(168, 139, 73, 0.52));
+  color: var(--aw-text-primary, #1E2227);
+  word-break: break-all;
+  background: rgba(0, 0, 0, 0.05);
+}
+html.dark-mode .aw-share-url-box {
+  background: rgba(0, 0, 0, 0.28);
+  color: #DEC580;
+}
+.aw-share-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.aw-share-btn {
+  flex: 1 1 120px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 13px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none !important;
+  cursor: pointer;
+  border: 1.15px solid var(--aw-border-gold, rgba(168, 139, 73, 0.65));
+  color: var(--aw-text-primary, #1E2227);
+  background: rgba(168, 139, 73, 0.14);
+}
+.aw-share-btn.primary {
+  background: #8A6628;
+  border-color: #6E4F1B;
+  color: #FFFDF8 !important;
+}
+html.dark-mode .aw-share-btn {
+  color: #F2EDE2;
+  background: rgba(214, 186, 114, 0.14);
+}
+html.dark-mode .aw-share-btn.primary {
+  background: #C6A85E;
+  border-color: #E5CD8B;
+  color: #0A110E !important;
+}
+.aw-share-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.aw-about-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+/* === AW_ABOUT_SHARE_MODALS_V824_END === */
