@@ -7542,12 +7542,80 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_NAV_AND_CARDS_V843_END === */
 
+/* === AW_MAIN_CARDS_IMG_V845_START === */
+(function () {
+  'use strict';
+  if (window.__AW_MAIN_CARDS_IMG_V845__) return;
+  window.__AW_MAIN_CARDS_IMG_V845__ = true;
+
+  var CARD_MAP = [
+    { re: /#menu-dalail$/i,            num: 1, alt: 'Dalail-ul-Khairat' },
+    { re: /Bashair_ul_Khairaat.html/i, num: 2, alt: 'Salaat-u-Bashair-il-Khairat' },
+    { re: /Usboo_e_Shareef.html/i,    num: 3, alt: 'Awraad-e-Usboo-e-Shareef' },
+    { re: /#menu-shijara$/i,           num: 4, alt: 'Shajara-e-Alaviyya' },
+    { re: /#menu-qaseeda$/i,           num: 5, alt: 'Al-Qasaaid-ush-Shareefah' },
+    { re: /Tajweed_Explanation.html/i, num: 6, alt: 'Tajweed Color Guide' }
+  ];
+
+  function mountMainImgCardsV845() {
+    var grid = document.querySelector('#main-menu .index-nav-grid');
+    if (!grid) return false;
+
+    var cards = grid.querySelectorAll(':scope > a.nav-card');
+    cards.forEach(function (card) {
+      if (card.dataset.awMainImgV845 === '1') return;
+      var href = card.getAttribute('href') || '';
+      var match = null;
+      for (var i = 0; i < CARD_MAP.length; i++) {
+        if (CARD_MAP[i].re.test(href)) { match = CARD_MAP[i]; break; }
+      }
+      if (!match && card.id === 'mainTajweedNavCard') match = CARD_MAP[5];
+      if (!match) return;
+
+      card.dataset.awMainImgV845 = '1';
+      card.classList.add('aw-main-img-card-v845');
+      if (!card.getAttribute('aria-label')) card.setAttribute('aria-label', match.alt);
+
+      var dImg = document.createElement('img');
+      dImg.className = 'aw-mc-img aw-mc-dark';
+      dImg.src = './assets/main-card-' + match.num + '-dark.webp?v=845';
+      dImg.alt = match.alt;
+      dImg.loading = 'eager';
+      dImg.decoding = 'sync';
+
+      var lImg = document.createElement('img');
+      lImg.className = 'aw-mc-img aw-mc-light';
+      lImg.src = './assets/main-card-' + match.num + '-light.webp?v=845';
+      lImg.alt = match.alt;
+      lImg.loading = 'eager';
+      lImg.decoding = 'sync';
+
+      card.appendChild(dImg);
+      card.appendChild(lImg);
+    });
+    return true;
+  }
+
+  function bootMainImgCardsV845() {
+    mountMainImgCardsV845();
+    setTimeout(mountMainImgCardsV845, 180);
+    setTimeout(mountMainImgCardsV845, 650);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootMainImgCardsV845);
+  } else {
+    bootMainImgCardsV845();
+  }
+})();
+/* === AW_MAIN_CARDS_IMG_V845_END === */
+
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.44",
-  "revision": 543,
+  "version": "v8.45",
+  "revision": 544,
   "updatedAt": "13 Dec 2026",
-  "sourceHash": "255959d57c3bf8ac",
+  "sourceHash": "a06bf8f02380fd4a",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7617,11 +7685,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.45: exact sliced calligraphic Main Index nav cards (6 Dark Emerald Gold + 6 Light Ivory Bronze transparent notched cards)",
     "v8.44: audited fix for splash freeze (MutationObserver loop), theme-preload order & native 0ms 10s full-screen splash overlay",
     "v8.43: upgrade Navbar (3-line calligraphic + Madina arch + diamond divider) & all 54 Nav Cards with notched double borders, thematic Islamic artwork & numbered badges",
     "v8.42: unify Original Theme & Splash Royal Emerald + Navbar Gold/Bronze colors & native full-screen 10s Android launch splash",
-    "v8.40: audited exact full-screen adaptive Royal Emerald Splash (zero white CSS, zero blank green screen)",
-    "v8.39: single unified Royal Emerald Splash (clean HD artwork, zero white screen, zero app flash)"
+    "v8.40: audited exact full-screen adaptive Royal Emerald Splash (zero white CSS, zero blank green screen)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */

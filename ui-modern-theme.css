@@ -9051,3 +9051,92 @@ html:not(.dark-mode)[data-aw-palette="royal-emerald-antique-gold"] body.awraad-m
   }
 }
 /* === AW_NAV_AND_CARDS_V843_END === */
+
+/* === AW_MAIN_CARDS_IMG_V845_START === */
+/* V8.45: Exact Sliced Calligraphic Image Cards for Main Index (#main-menu) — Dark & Light Auto-Adaptive */
+@media screen {
+  html body #main-menu .index-nav-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    margin-top: 8px !important;
+  }
+
+  html body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v845,
+  html body.awraad-modern-ui #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v845,
+  html.dark-mode body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v845,
+  html:not(.dark-mode) body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v845 {
+    grid-column: 1 / -1 !important;
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 620px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    line-height: 0 !important;
+    font-size: 0 !important;
+    border: none !important;
+    border-width: 0 !important;
+    border-image: none !important;
+    border-image-source: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: visible !important;
+    transition: transform 0.13s ease !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  html body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v845[hidden] {
+    display: none !important;
+  }
+
+  html body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v845:hover {
+    transform: translateY(-1px) !important;
+    background: transparent !important;
+    border-image-source: none !important;
+  }
+
+  html body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v845:active {
+    transform: scale(0.985) !important;
+  }
+
+  html body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v845 > *:not(.aw-mc-img) {
+    display: none !important;
+  }
+
+  html body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v845 .aw-mc-img {
+    width: 100% !important;
+    height: auto !important;
+    display: none !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+  }
+
+  html.dark-mode body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v845 .aw-mc-dark {
+    display: block !important;
+  }
+
+  html:not(.dark-mode) body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v845 .aw-mc-light {
+    display: block !important;
+  }
+
+  @media (min-width: 768px) {
+    html body #main-menu .index-nav-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 12px !important;
+    }
+    html body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v845 {
+      grid-column: auto !important;
+      max-width: none !important;
+    }
+  }
+}
+/* === AW_MAIN_CARDS_IMG_V845_END === */
