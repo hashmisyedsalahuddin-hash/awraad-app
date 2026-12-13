@@ -437,13 +437,43 @@ jobs:
           </shape>
           EOF
 
-          cat << 'EOF' > android/app/src/main/res/drawable/launch_splash.xml
+          mkdir -p android/app/src/main/res/drawable-nodpi
+          if [ -f "www/assets/splash-rail.webp" ] && [ -f "www/assets/splash-mid.webp" ] && [ -f "www/assets/splash-top.webp" ] && [ -f "www/assets/splash-bot.webp" ]; then
+            convert \
+              \( www/assets/splash-rail.webp -resize 1080x2400! \) \
+              \( www/assets/splash-mid.webp -resize 1080x1200! \) -geometry +0+564 -compose Over -composite \
+              \( www/assets/splash-top.webp -resize 1080x336! \) -geometry +0+0 -compose Over -composite \
+              \( www/assets/splash-bot.webp -resize 1080x317! \) -geometry +0+2083 -compose Over -composite \
+              -strip android/app/src/main/res/drawable-nodpi/launch_splash_art.png
+          elif [ -f "www/assets/splash-screen.webp" ]; then
+            convert www/assets/splash-screen.webp -resize 1080x2400^ -gravity center -extent 1080x2400 -strip android/app/src/main/res/drawable-nodpi/launch_splash_art.png
+          fi
+
+          if [ -s "android/app/src/main/res/drawable-nodpi/launch_splash_art.png" ]; then
+            cat << 'EOF' > android/app/src/main/res/drawable/launch_splash.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+              <item>
+                  <shape android:shape="rectangle">
+                      <solid android:color="#052316" />
+                  </shape>
+              </item>
+              <item>
+                  <bitmap
+                      android:src="@drawable/launch_splash_art"
+                      android:gravity="fill" />
+              </item>
+          </layer-list>
+          EOF
+          else
+            cat << 'EOF' > android/app/src/main/res/drawable/launch_splash.xml
           <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android"
               android:shape="rectangle">
-              <solid android:color="#0a281a" />
+              <solid android:color="#052316" />
           </shape>
           EOF
+          fi
 
           mkdir -p android/app/src/main/res/values android/app/src/main/res/values-night
           cat << 'EOF' > android/app/src/main/res/values/styles.xml
