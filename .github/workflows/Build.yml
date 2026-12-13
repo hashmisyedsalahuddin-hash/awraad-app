@@ -167,7 +167,7 @@ jobs:
             "scope": "./",
             "display": "standalone",
             "orientation": "portrait",
-            "background_color": "#f6f8f4",
+            "background_color": "#062216",
             "theme_color": "#0c3b2e",
             "icons": [
               {
@@ -199,7 +199,7 @@ jobs:
                   if (head) {
                     var sp = document.createElement('style');
                     sp.id = 'awraad-splash-preload-style';
-                    sp.textContent = '@media screen{html.awraad-splash-pending::before{content:"";position:fixed;inset:0;background:#f6f8f4 !important;z-index:2147483646;pointer-events:auto;}}';
+                    sp.textContent = '@media screen{html.awraad-splash-pending::before{content:"";position:fixed;inset:0;background:#062216 !important;z-index:2147483646;pointer-events:auto;}}';
                     head.appendChild(sp);
                   }
                   setTimeout(function() { root.classList.remove('awraad-splash-pending'); }, 11000);
@@ -399,8 +399,8 @@ jobs:
           if (fs.existsSync("capacitor.config.json")) {
             const cfg = JSON.parse(fs.readFileSync("capacitor.config.json", "utf8"));
             delete cfg.bundledWebRuntime;
-            cfg.backgroundColor = "#f6f8f4";
-            cfg.android = { ...(cfg.android || {}), backgroundColor: "#f6f8f4" };
+            cfg.backgroundColor = "#062216";
+            cfg.android = { ...(cfg.android || {}), backgroundColor: "#062216" };
             cfg.server = {
               ...(cfg.server || {}),
               url: url,
@@ -441,7 +441,7 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android"
               android:shape="rectangle">
-              <solid android:color="#f6f8f4" />
+              <solid android:color="#062216" />
           </shape>
           EOF
 
@@ -462,8 +462,8 @@ jobs:
               <style name="AppTheme.NoActionBarLaunch" parent="Theme.AppCompat.Light.NoActionBar">
                   <item name="android:windowBackground">@drawable/launch_splash</item>
                   <item name="android:windowFullscreen">true</item>
-                  <item name="android:statusBarColor">#f6f8f4</item>
-                  <item name="android:navigationBarColor">#f6f8f4</item>
+                  <item name="android:statusBarColor">#062216</item>
+                  <item name="android:navigationBarColor">#062216</item>
               </style>
           </resources>
           EOF
@@ -475,15 +475,15 @@ jobs:
           <resources>
               <style name="AppTheme.NoActionBarLaunch" parent="Theme.AppCompat.Light.NoActionBar">
                   <item name="android:windowBackground">@drawable/launch_splash</item>
-                  <item name="android:windowSplashScreenBackground">#f6f8f4</item>
-                  <item name="android:windowSplashScreenIconBackgroundColor">#f6f8f4</item>
+                  <item name="android:windowSplashScreenBackground">#062216</item>
+                  <item name="android:windowSplashScreenIconBackgroundColor">#062216</item>
                   <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_transparent</item>
                   <item name="android:windowSplashScreenAnimationDuration">0</item>
                   <item name="android:windowFullscreen">true</item>
-                  <item name="android:statusBarColor">#f6f8f4</item>
-                  <item name="android:navigationBarColor">#f6f8f4</item>
-                  <item name="android:windowLightStatusBar">true</item>
-                  <item name="android:windowLightNavigationBar">true</item>
+                  <item name="android:statusBarColor">#062216</item>
+                  <item name="android:navigationBarColor">#062216</item>
+                  <item name="android:windowLightStatusBar">false</item>
+                  <item name="android:windowLightNavigationBar">false</item>
               </style>
           </resources>
           EOF
