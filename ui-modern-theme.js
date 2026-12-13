@@ -7314,10 +7314,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.35",
-  "revision": 535,
+  "version": "v8.36",
+  "revision": 536,
   "updatedAt": "13 Dec 2026",
-  "sourceHash": "6ede28e5146f2110",
+  "sourceHash": "653428a56005ebae",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7387,11 +7387,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.36: fix Shaiyim Iqlab ي shaping, Haa-e-Zameer+Wasl, Yarmaloon tashdeed & Madd-e-Muttasil across app",
     "v8.35: widen HD Madina arch in Navbar for clearer minarets & green dome",
     "v8.34: true transparent Madina arch cutout (zero outer green box, blends cleanly across all 98 Light & Dark themes)",
     "v8.34: true transparent Madina arch cutout (zero outer green box, blends cleanly across all 98 Light & Dark themes)",
-    "v8.33: hole-free solid HD Madina arch silhouette + high-contrast Light theme Madina (vivid green Gumbad)",
-    "v8.32: pixel-exact transparent prototype navbar banner (Dark gold & Light bronze) + HD green-Gumbad Madina"
+    "v8.33: hole-free solid HD Madina arch silhouette + high-contrast Light theme Madina (vivid green Gumbad)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */

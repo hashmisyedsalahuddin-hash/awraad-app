@@ -3465,7 +3465,7 @@
                         var prevChunk = fullStr.slice(Math.max(0, offset - 8), offset).replace(/<[^>]+>/g, '').replace(/[\u064B-\u065F\u0670\u200C\u200D]/g, '');
                         var prevBase = prevChunk.length ? prevChunk.charAt(prevChunk.length - 1) : '';
                         var joinBefore = /[\u0626\u0628\u062A-\u062E\u0633-\u063A\u0641-\u0647\u064A\u06CC\u06A9]/.test(prevBase);
-                        var zwjPre = joinBefore ? '\u200D' : '';
+                        var _p1First = cleanP1.replace(/[\u064B-\u065F\u0670\u200C\u200D]/g, '').charAt(0); var zwjPre = (joinBefore && _p1First && _p1First !== '\u0621') ? '\u200D' : '';
 
                         var afterChar = fullStr.charAt(offset + match.length);
                         var joinAfter = /[\u0622-\u064A\u06CC\u06A9]/.test(afterChar);
@@ -3478,7 +3478,7 @@
                         var prevChunkE = fullStr.slice(Math.max(0, offset - 8), offset).replace(/<[^>]+>/g, '').replace(/[\u064B-\u065F\u0670\u200C\u200D]/g, '');
                         var prevBaseE = prevChunkE.length ? prevChunkE.charAt(prevChunkE.length - 1) : '';
                         var joinBeforeE = /[\u0626\u0628\u062A-\u062E\u0633-\u063A\u0641-\u0647\u064A\u06CC\u06A9]/.test(prevBaseE);
-                        var zwjPreE = joinBeforeE ? '\u200D' : '';
+                        var _p1FirstE = cleanP1.replace(/[\u064B-\u065F\u0670\u200C\u200D]/g, '').charAt(0); var zwjPreE = (joinBeforeE && _p1FirstE && _p1FirstE !== '\u0621') ? '\u200D' : '';
 
                         var afterCharE = fullStr.charAt(offset + match.length);
                         var joinAfterE = /[\u0622-\u064A\u06CC\u06A9]/.test(afterCharE);
@@ -3708,7 +3708,7 @@
                         var prevChunk = fullStr.slice(Math.max(0, offset - 8), offset).replace(/<[^>]+>/g, "").replace(/[\u064B-\u065F\u0670\u200C\u200D]/g, "");
                         var prevBase = prevChunk.length ? prevChunk.charAt(prevChunk.length - 1) : "";
                         var joinBefore = /[\u0626\u0628\u062A-\u062E\u0633-\u063A\u0641-\u0647\u064A\u06CC\u06A9]/.test(prevBase);
-                        var zwjPre = joinBefore ? "\u200D" : "";
+                        var _p1First = cleanP1.replace(/[\u064B-\u065F\u0670\u200C\u200D]/g, '').charAt(0); var zwjPre = (joinBefore && _p1First && _p1First !== '\u0621') ? '\u200D' : '';
                         var afterChar = fullStr.charAt(offset + match.length);
                         var joinAfter = /[\u0622-\u064A\u06CC\u06A9]/.test(afterChar);
                         var zwjPost = joinAfter ? "\u200D" : "";
