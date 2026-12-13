@@ -2666,11 +2666,54 @@
                 </a>
 
                 <hr class="drawer-divider">
-                <div class="drawer-group-label">Shajara &amp; Awraad</div>
+                <div class="drawer-group-label">Awraad &amp; Sections</div>
+
+                <button type="button" class="drawer-submenu-toggle" data-target="submenu-dalail">
+                    <span class="drawer-item-icon">${I.book}</span>
+                    <span class="drawer-item-label">Dalail-ul-Khairat</span>
+                    <span class="drawer-chevron">${I.chevronDown}</span>
+                </button>
+                <div id="submenu-dalail" class="drawer-submenu">
+                    <a href="./Daily.html" class="drawer-close-on-click">Daily Awraad</a>
+                    <a href="./Dua_Iftitah.html" class="drawer-close-on-click">Dua e Iftitah</a>
+                    <a href="./Dua_Bada_Dalail-ul-Khairaat.html" class="drawer-close-on-click">Dua e Bada Dalail</a>
+                    <a href="./Tareeqa_Faatiha.html" class="drawer-close-on-click">Tareeqa e Faatiha</a>
+                    <a href="./Asma_ul_Husna.html" class="drawer-close-on-click">Asma ul Husna</a>
+                    <a href="./Asma_Un_Nabi.html" class="drawer-close-on-click">Asma un Nabi ﷺ</a>
+                    <a href="./Monday_Hizb1.html" class="drawer-close-on-click">Hizb 1 — Monday</a>
+                    <a href="./Tuesday_Hizb_Locked.html" class="drawer-close-on-click">Hizb 2 — Tuesday</a>
+                    <a href="./Wednesday_Hizb_Locked.html" class="drawer-close-on-click">Hizb 3 — Wednesday</a>
+                    <a href="./Thursday_Hizb_Locked.html" class="drawer-close-on-click">Hizb 4 — Thursday</a>
+                    <a href="./Friday_Hizb_Locked.html" class="drawer-close-on-click">Hizb 5 — Friday</a>
+                    <a href="./Saturday_Hizb_Locked.html" class="drawer-close-on-click">Hizb 6 — Saturday</a>
+                    <a href="./Sunday_Hizb_Locked.html" class="drawer-close-on-click">Hizb 7 — Sunday</a>
+                    <a href="./Monday_Hizb8.html" class="drawer-close-on-click">Hizb 8 — Monday</a>
+                    <a href="./Dua_Yuqrau_Aqeeb_Alaviyya.html" class="drawer-close-on-click">Dua e Aqeeb Alaviya</a>
+                </div>
+
+                <a href="./Bashair_ul_Khairaat.html#bashair-salaat" class="drawer-item drawer-close-on-click">
+                    <span class="drawer-item-icon">${I.star}</span>
+                    <span class="drawer-item-label">Bashair-ul-Khairat</span>
+                </a>
+
+                <button type="button" class="drawer-submenu-toggle" data-target="submenu-usboo">
+                    <span class="drawer-item-icon">${I.calendar}</span>
+                    <span class="drawer-item-label">Usboo-e-Shareef</span>
+                    <span class="drawer-chevron">${I.chevronDown}</span>
+                </button>
+                <div id="submenu-usboo" class="drawer-submenu">
+                    <a href="./Usboo_e_Shareef.html#day-sunday" class="drawer-close-on-click">Sunday — Yaum ul Ahad</a>
+                    <a href="./Usboo_e_Shareef.html#day-monday" class="drawer-close-on-click">Monday — Yaum ul Isnain</a>
+                    <a href="./Usboo_e_Shareef.html#day-tuesday" class="drawer-close-on-click">Tuesday — Yaum us Sulasa</a>
+                    <a href="./Usboo_e_Shareef.html#day-wednesday" class="drawer-close-on-click">Wednesday — Yaum ul Arbia</a>
+                    <a href="./Usboo_e_Shareef.html#day-thursday" class="drawer-close-on-click">Thursday — Yaum ul Khamees</a>
+                    <a href="./Usboo_e_Shareef.html#day-friday" class="drawer-close-on-click">Friday — Yaum ul Jumuah</a>
+                    <a href="./Usboo_e_Shareef.html#day-saturday" class="drawer-close-on-click">Saturday — Yaum us Sabt</a>
+                </div>
 
                 <button type="button" class="drawer-submenu-toggle" data-target="submenu-shajara">
                     <span class="drawer-item-icon">${I.scroll}</span>
-                    <span class="drawer-item-label">Shajara e Shareef</span>
+                    <span class="drawer-item-label">Shajara-e-Shareef</span>
                     <span class="drawer-chevron">${I.chevronDown}</span>
                 </button>
                 <div id="submenu-shajara" class="drawer-submenu">
@@ -2678,18 +2721,13 @@
                     <a href="${shajaraBase}#chishtiyya" class="drawer-close-on-click">Silsila e Chishtiya</a>
                     <a href="${shajaraBase}#akbariya" class="drawer-close-on-click">Silsila e Akbariya</a>
                     <a href="${shajaraBase}#asnaad" class="drawer-close-on-click">Asnad e Dalail-ul-Khairat</a>
-                </div>
-
-                <button type="button" class="drawer-submenu-toggle" data-target="submenu-awraad">
-                    <span class="drawer-item-icon">${I.book}</span>
-                    <span class="drawer-item-label">Awraad o Wazaef</span>
-                    <span class="drawer-chevron">${I.chevronDown}</span>
-                </button>
-                <div id="submenu-awraad" class="drawer-submenu">
-                    <a href="${shajaraBase}#rozana" class="drawer-close-on-click">Rozana</a>
-                    <a href="${shajaraBase}#fajr-maghrib" class="drawer-close-on-click">Fajr / Maghrib</a>
                     <a href="${shajaraBase}#har-namaz" class="drawer-close-on-click">Har Namaaz</a>
+                    <a href="${shajaraBase}#fajr-maghrib" class="drawer-close-on-click">Fajr / Maghrib</a>
+                    <a href="${shajaraBase}#rozana" class="drawer-close-on-click">Rozana</a>
                     <a href="${shajaraBase}#haftawari" class="drawer-close-on-click">Haftwaar</a>
+                    <a href="${shajaraBase}#irshadaat" class="drawer-close-on-click">Irshadaat baraye Mureed</a>
+                    <a href="${shajaraBase}#khidmat" class="drawer-close-on-click">Hidayaat e Murshid</a>
+                    <a href="${shajaraBase}#salaam" class="drawer-close-on-click">Salaam</a>
                 </div>
 
                 <button type="button" class="drawer-submenu-toggle" data-target="submenu-qaseeda">
@@ -2700,6 +2738,25 @@
                 <div id="submenu-qaseeda" class="drawer-submenu">
                     <a href="./Qaseeda_e_Burda.html" class="drawer-close-on-click">Qaseeda e Burda Shareef</a>
                     <a href="./Qaseeda_e_Ghousia.html" class="drawer-close-on-click">Qaseeda e Ghousia</a>
+                </div>
+
+                <a href="./Tajweed_Explanation.html" class="drawer-item drawer-close-on-click">
+                    <span class="drawer-item-icon">${I.book}</span>
+                    <span class="drawer-item-label">Tajweed Color Guide</span>
+                </a>
+
+                <button type="button" class="drawer-submenu-toggle" data-target="submenu-muqaddima">
+                    <span class="drawer-item-icon">${I.scroll}</span>
+                    <span class="drawer-item-label">Muqaddima</span>
+                    <span class="drawer-chevron">${I.chevronDown}</span>
+                </button>
+                <div id="submenu-muqaddima" class="drawer-submenu">
+                    <a href="./index.html#menu-intro" class="drawer-close-on-click">Muqaddima e Awraad (Ibtidaee Kalimaat)</a>
+                    <a href="./index.html#dalail-intro" class="drawer-close-on-click">Muqaddima Dalail-ul-Khairat</a>
+                    <a href="./Bashair_ul_Khairaat.html#bashair-fazael" class="drawer-close-on-click">Fazail Bashair-ul-Khairat</a>
+                    <a href="./Bashair_ul_Khairaat.html#bashair-ehtiyat" class="drawer-close-on-click">Bashair-ul-Khairat ki Ihtiyatein</a>
+                    <a href="${shajaraBase}#main-intro" class="drawer-close-on-click">Shajara — Ibtidaee Kalimaat</a>
+                    <a href="${shajaraBase}#fazeelat-tareeqa" class="drawer-close-on-click">Shajara — Tareeqa aur Fazeelat</a>
                 </div>
 
                 <hr class="drawer-divider">
