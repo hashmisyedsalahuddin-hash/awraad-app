@@ -329,32 +329,26 @@
 })();
 /* === AW_FONT_LOCKED_MARKS_BOOT_V1_END === */
 
-/* === AW_SPLASH_BOOT_V838_START === */
+/* === AW_ROYAL_SPLASH_BOOT_V839_START === */
 (function () {
   try {
-    var p = (window.location.pathname || '').toLowerCase();
-    var isSubPage = /(hizb|bashair|usboo|shajara|qaseeda|daily|dua_|tareeqa|asma_|tajweed_explanation|malfoozaat|privacy)/i.test(p);
-    var isHome = !isSubPage && (!p || p.endsWith('/') || /\/index\.html?$/i.test(p) || p === 'index.html' || !/\.html?$/i.test(p));
-    if (!isHome) return;
-
-    var navType = '';
-    try {
-      var ne = performance.getEntriesByType && performance.getEntriesByType('navigation');
-      if (ne && ne[0]) navType = ne[0].type || '';
-    } catch (e) {}
-    if (navType === 'back_forward') return;
-
-    var ref = (document.referrer || '').toLowerCase();
-    var fromSub = ref && /(hizb|bashair|usboo|shajara|qaseeda|daily|dua_|tareeqa|asma_|tajweed_explanation|malfoozaat|privacy)/i.test(ref);
-    var shown = false;
-    try { shown = sessionStorage.getItem('aw_splash_shown_v838') === '1'; } catch (e) {}
-
-    if (navType === 'reload' || (!fromSub && !shown)) {
-      document.documentElement.classList.add('aw-splash-active-v838');
-      setTimeout(function () {
-        document.documentElement.classList.remove('aw-splash-active-v838');
-      }, 3600);
+    var root = document.documentElement;
+    if (sessionStorage.getItem('awraad_splash_shown')) {
+      root.classList.remove('awraad-splash-pending');
+      return;
     }
+    root.classList.add('awraad-splash-pending');
+    var cssTxt = '@media screen{html.awraad-splash-pending::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#062216 0%,#062216 45%,#071e16 100%) !important;z-index:2147483646;pointer-events:auto;}}';
+    var sp = document.getElementById('awraad-splash-preload-style');
+    if (sp) {
+      sp.textContent = cssTxt;
+    } else if (document.head || root) {
+      sp = document.createElement('style');
+      sp.id = 'awraad-splash-preload-style';
+      sp.textContent = cssTxt;
+      (document.head || root).appendChild(sp);
+    }
+    setTimeout(function () { root.classList.remove('awraad-splash-pending'); }, 11000);
   } catch (e) {}
 })();
-/* === AW_SPLASH_BOOT_V838_END === */
+/* === AW_ROYAL_SPLASH_BOOT_V839_END === */

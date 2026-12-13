@@ -7312,168 +7312,12 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_NAVBAR_IMG_EXACT_V832_END === */
 
-/* === AW_SPLASH_V838_START === */
-(function () {
-  'use strict';
-  if (window.__AW_SPLASH_V838__) return;
-  window.__AW_SPLASH_V838__ = true;
-
-  var LEGACY_IDS = ["awraad-splash-preload-style","awraadSplashScreen","awraadSplashLogo"];
-  var root = document.documentElement;
-
-  function purgeLegacySplash() {
-    try {
-      for (var i = 0; i < LEGACY_IDS.length; i++) {
-        var el = document.getElementById(LEGACY_IDS[i]);
-        if (el && el.id !== 'awFullSplashV838') {
-          el.style.setProperty('display', 'none', 'important');
-          el.style.setProperty('visibility', 'hidden', 'important');
-          el.style.setProperty('opacity', '0', 'important');
-        }
-      }
-      if (document.body) {
-        var children = document.body.children;
-        for (var j = 0; j < children.length; j++) {
-          var ch = children[j];
-          if (!ch || ch.id === 'awFullSplashV838' || ch.classList.contains('continuous-frame')) continue;
-          var idCls = ((ch.id || '') + ' ' + (ch.className || '')).toLowerCase();
-          var txt = (ch.textContent || '');
-          if (/(splash|preloader|launch-?screen)/.test(idCls) || (/powered\s+by/i.test(txt) && /silsila/i.test(txt) && txt.length < 320)) {
-            ch.style.setProperty('display', 'none', 'important');
-            ch.style.setProperty('visibility', 'hidden', 'important');
-            ch.style.setProperty('opacity', '0', 'important');
-          }
-        }
-      }
-    } catch (e) {}
-  }
-
-  function isHomePage() {
-    var p = (window.location.pathname || '').toLowerCase();
-    if (/(hizb|bashair|usboo|shajara|qaseeda|daily|dua_|tareeqa|asma_|tajweed_explanation|malfoozaat|privacy)/i.test(p)) {
-      return false;
-    }
-    return (
-      !p ||
-      p.endsWith('/') ||
-      /\/index\.html?$/i.test(p) ||
-      p === 'index.html' ||
-      !/\.html?$/i.test(p) ||
-      !!document.getElementById('main-menu')
-    );
-  }
-
-  function shouldShowSplash() {
-    if (!isHomePage()) return false;
-    var navType = '';
-    try {
-      var ne = performance.getEntriesByType && performance.getEntriesByType('navigation');
-      if (ne && ne[0]) navType = ne[0].type || '';
-    } catch (e) {}
-    if (navType === 'reload') return true;
-    if (navType === 'back_forward') return false;
-    var ref = (document.referrer || '').toLowerCase();
-    if (ref && /(hizb|bashair|usboo|shajara|qaseeda|daily|dua_|tareeqa|asma_|tajweed_explanation|malfoozaat|privacy)/i.test(ref)) {
-      return false;
-    }
-    try {
-      if (sessionStorage.getItem('aw_splash_shown_v838') === '1') return false;
-    } catch (e) {}
-    return true;
-  }
-
-  function resolveSplashImgUrl() {
-    try {
-      var lnk = document.querySelector('link[rel="preload"][href*="splash-screen"]');
-      if (lnk && lnk.href) return lnk.href;
-      var sc = document.querySelector('script[src*="ui-modern-theme.js"]');
-      if (sc && sc.src) return new URL('assets/splash-screen.webp?v=838', sc.src).href;
-    } catch (e) {}
-    return './assets/splash-screen.webp?v=838';
-  }
-
-  function releaseBootLock() {
-    root.classList.remove('aw-splash-active-v838');
-    root.classList.remove('aw-splash-active-v837');
-  }
-
-  if (!shouldShowSplash()) {
-    releaseBootLock();
-    if (document.body) purgeLegacySplash();
-    else document.addEventListener('DOMContentLoaded', purgeLegacySplash, { once: true });
-    return;
-  }
-
-  try { sessionStorage.setItem('aw_splash_shown_v838', '1'); } catch (e) {}
-  root.classList.add('aw-splash-active-v838');
-
-  var dismissed = false;
-  var holdTimer = null;
-  var maxTimer = null;
-
-  function mountSplash() {
-    purgeLegacySplash();
-    if (dismissed || document.getElementById('awFullSplashV838')) return;
-    var host = document.body || document.documentElement;
-    if (!host) return;
-
-    var el = document.createElement('div');
-    el.id = 'awFullSplashV838';
-    el.className = 'aw-splash-v838 print-none';
-    el.setAttribute('role', 'presentation');
-    el.setAttribute('aria-label', 'Awraad e Alaviya Nooriya');
-
-    var img = document.createElement('img');
-    img.className = 'aw-splash-img-v838';
-    img.src = resolveSplashImgUrl();
-    img.alt = 'Awraad e Alaviya Nooriya — Powered By Silsila e Alaviya Nooriya';
-    img.loading = 'eager';
-    img.decoding = 'sync';
-
-    function dismissNow() {
-      if (dismissed) return;
-      dismissed = true;
-      clearTimeout(holdTimer);
-      clearTimeout(maxTimer);
-      purgeLegacySplash();
-      el.classList.add('aw-splash-leaving-v838');
-      releaseBootLock();
-      setTimeout(function () {
-        if (el && el.parentNode) el.parentNode.removeChild(el);
-      }, 460);
-    }
-
-    el.addEventListener('click', dismissNow, { passive: true });
-    img.addEventListener('load', function () {
-      clearTimeout(holdTimer);
-      holdTimer = setTimeout(dismissNow, 1800);
-    });
-    img.addEventListener('error', dismissNow);
-
-    el.appendChild(img);
-    host.appendChild(el);
-
-    if (img.complete && img.naturalWidth > 0) {
-      clearTimeout(holdTimer);
-      holdTimer = setTimeout(dismissNow, 1800);
-    }
-    maxTimer = setTimeout(dismissNow, 3400);
-  }
-
-  if (document.body) {
-    mountSplash();
-  } else {
-    document.addEventListener('DOMContentLoaded', mountSplash, { once: true });
-  }
-})();
-/* === AW_SPLASH_V838_END === */
-
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.38",
-  "revision": 538,
+  "version": "v8.39",
+  "revision": 539,
   "updatedAt": "13 Dec 2026",
-  "sourceHash": "6ace54f0f1dfa297",
+  "sourceHash": "ca1c629c2f92bfd2",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7543,11 +7387,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.39: single unified Royal Emerald Splash (clean HD artwork, zero white screen, zero app flash)",
     "v8.38: fix blank white splash screen (subdir GitHub Pages path detection, legacy white splash purge & reload support)",
     "v8.37: apply Royal Emerald Calligraphic Splash Screen with zero-flash emerald boot & seamless framing",
     "v8.36: fix Shaiyim Iqlab ي shaping, Haa-e-Zameer+Wasl, Yarmaloon tashdeed & Madd-e-Muttasil across app",
-    "v8.35: widen HD Madina arch in Navbar for clearer minarets & green dome",
-    "v8.34: true transparent Madina arch cutout (zero outer green box, blends cleanly across all 98 Light & Dark themes)"
+    "v8.35: widen HD Madina arch in Navbar for clearer minarets & green dome"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
