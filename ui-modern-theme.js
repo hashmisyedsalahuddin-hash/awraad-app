@@ -5778,7 +5778,7 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_ROYAL_V8_START === */
 (function () {
-  var MADINA_SRC = "./assets/madina-header.webp?v=827";
+  var MADINA_SRC = "./assets/madina-header.webp?v=828";
 
   // One-time cleanup of stale '0' inset so Android native bridge restores true clearance
   try {
@@ -7247,12 +7247,153 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_ABOUT_SHARE_V825_END === */
 
+/* === AW_NAVBAR_PROTOTYPE_V828_START === */
+(function () {
+  'use strict';
+  if (window.__AW_NAVBAR_PROTOTYPE_V828__) return;
+  window.__AW_NAVBAR_PROTOTYPE_V828__ = true;
+
+  var THREE_PIN_SVG =
+    '<svg class="aw-3pin-ic" viewBox="0 0 24 18" width="23" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
+      '<line x1="2" y1="3" x2="22" y2="3"/>' +
+      '<line x1="2" y1="9" x2="22" y2="9"/>' +
+      '<line x1="2" y1="15" x2="22" y2="15"/>' +
+    '</svg>';
+
+  var FILIGREE_SVG =
+    '<svg id="awNavFiligreeV828" class="aw-nav-filigree-v828" viewBox="0 0 220 18" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="awFilL828" x1="0%" y1="0%" x2="100%" y2="0%">' +
+          '<stop offset="0%" stop-color="currentColor" stop-opacity="0"/>' +
+          '<stop offset="45%" stop-color="currentColor" stop-opacity="0.45"/>' +
+          '<stop offset="100%" stop-color="currentColor" stop-opacity="0.9"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="awFilR828" x1="0%" y1="0%" x2="100%" y2="0%">' +
+          '<stop offset="0%" stop-color="currentColor" stop-opacity="0.9"/>' +
+          '<stop offset="55%" stop-color="currentColor" stop-opacity="0.45"/>' +
+          '<stop offset="100%" stop-color="currentColor" stop-opacity="0"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<line x1="8" y1="9" x2="72" y2="9" stroke="url(#awFilL828)" stroke-width="0.9" stroke-linecap="round"/>' +
+      '<line x1="148" y1="9" x2="212" y2="9" stroke="url(#awFilR828)" stroke-width="0.9" stroke-linecap="round"/>' +
+      '<circle cx="75" cy="9" r="1.15" fill="currentColor" opacity="0.82"/>' +
+      '<circle cx="145" cy="9" r="1.15" fill="currentColor" opacity="0.82"/>' +
+      '<path d="M 77 9 C 82 9, 84 3.4, 91 4.4 C 96.5 5.2, 98.5 12.6, 104.5 10.6 C 107 9.7, 108.5 7.4, 110 5.4" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>' +
+      '<path d="M 83 9.8 C 87 13.8, 94 13.6, 98.5 10.2" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.8"/>' +
+      '<path d="M 143 9 C 138 9, 136 3.4, 129 4.4 C 123.5 5.2, 121.5 12.6, 115.5 10.6 C 113 9.7, 111.5 7.4, 110 5.4" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>' +
+      '<path d="M 137 9.8 C 133 13.8, 126 13.6, 121.5 10.2" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.8"/>' +
+      '<circle cx="101.2" cy="5.8" r="0.9" fill="currentColor" opacity="0.72"/>' +
+      '<circle cx="118.8" cy="5.8" r="0.9" fill="currentColor" opacity="0.72"/>' +
+      '<polygon points="110,3.2 113.5,9 110,14.8 106.5,9" fill="currentColor" opacity="0.94"/>' +
+    '</svg>';
+
+  var DIAMOND_CREST_SVG =
+    '<svg class="aw-nd-crest-svg" viewBox="0 0 116 24" width="116" height="24" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+      '<defs>' +
+        '<radialGradient id="awDiaGlow828" cx="50%" cy="50%" r="50%">' +
+          '<stop offset="0%" stop-color="currentColor" stop-opacity="0.34"/>' +
+          '<stop offset="65%" stop-color="currentColor" stop-opacity="0.10"/>' +
+          '<stop offset="100%" stop-color="currentColor" stop-opacity="0"/>' +
+        '</radialGradient>' +
+      '</defs>' +
+      '<circle class="aw-nd-glow" cx="58" cy="12" r="11.5" fill="url(#awDiaGlow828)"/>' +
+      '<path d="M 6 12 L 22 8.8 L 19 12 L 22 15.2 Z" fill="currentColor" opacity="0.52"/>' +
+      '<circle cx="26.5" cy="12" r="1.25" fill="currentColor" opacity="0.88"/>' +
+      '<polyline points="38.5,5.5 31.5,12 38.5,18.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.80"/>' +
+      '<polygon points="58,2 71.5,12 58,22 44.5,12" fill="none" stroke="currentColor" stroke-width="1.35"/>' +
+      '<polygon points="58,5.2 67,12 58,18.8 49,12" fill="currentColor" opacity="0.92"/>' +
+      '<polygon points="58,5.2 58,12 49,12" fill="#FFF8E1" opacity="0.45"/>' +
+      '<polygon points="58,12 67,12 58,18.8" fill="#000000" opacity="0.20"/>' +
+      '<polyline points="77.5,5.5 84.5,12 77.5,18.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.80"/>' +
+      '<circle cx="89.5" cy="12" r="1.25" fill="currentColor" opacity="0.88"/>' +
+      '<path d="M 110 12 L 94 8.8 L 97 12 L 94 15.2 Z" fill="currentColor" opacity="0.52"/>' +
+    '</svg>';
+
+  function upgradePrototypeNavbar() {
+    var nav = document.getElementById('injected-app-navbar');
+    if (!nav) return false;
+
+    // 1. Crisp 3-Pin Menu Icon
+    var btn = document.getElementById('openDrawerBtn');
+    if (btn && !btn.querySelector('.aw-3pin-ic')) {
+      btn.innerHTML = THREE_PIN_SVG;
+    }
+
+    // 2. Center Brand: Tasmiya + Silsila + Symmetrical Filigree Scroll
+    var brand = nav.querySelector('#awNavBrandCenter');
+    if (brand) {
+      var oldOrn = brand.querySelector('.aw-nav-scroll-orn');
+      if (oldOrn && oldOrn.parentNode) oldOrn.parentNode.removeChild(oldOrn);
+
+      var silsila = brand.querySelector('.aw-nav-silsila');
+      if (silsila && !brand.querySelector('#awNavFiligreeV828')) {
+        silsila.insertAdjacentHTML('afterend', FILIGREE_SVG);
+      }
+    }
+
+    // 3. Ensure HD Madina img has ?v=828 cache-buster
+    var madinaImg = nav.querySelector('.aw-nav-madina-img');
+    if (madinaImg && madinaImg.src && madinaImg.src.indexOf('v=828') === -1) {
+      madinaImg.src = './assets/madina-header.webp?v=828';
+    }
+
+    // 4. Replace Bottom Divider with Exact Double-Line + Undistorted Faceted Diamond Crest
+    var existingDiv = nav.querySelector('#awNavDiamondDiv');
+    if (!existingDiv || !existingDiv.classList.contains('aw-nav-diamond-v828')) {
+      var bar = document.createElement('div');
+      bar.id = 'awNavDiamondDiv';
+      bar.className = 'aw-nav-diamond-div aw-nav-diamond-v828';
+      bar.setAttribute('aria-hidden', 'true');
+      bar.innerHTML =
+        '<span class="aw-nd-wing aw-nd-left"><i class="aw-nd-l1"></i><i class="aw-nd-l2"></i></span>' +
+        DIAMOND_CREST_SVG +
+        '<span class="aw-nd-wing aw-nd-right"><i class="aw-nd-l1"></i><i class="aw-nd-l2"></i></span>';
+
+      if (existingDiv && existingDiv.parentNode) {
+        existingDiv.parentNode.replaceChild(bar, existingDiv);
+      } else {
+        nav.appendChild(bar);
+      }
+    }
+
+    // Re-sync top clearance cleanly
+    try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+    return true;
+  }
+
+  function bootProtoNavbar() {
+    if (upgradePrototypeNavbar()) {
+      setTimeout(upgradePrototypeNavbar, 220);
+      return;
+    }
+    var tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      if (upgradePrototypeNavbar() || tries > 40) clearInterval(iv);
+    }, 100);
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      var obs = new MutationObserver(function () {
+        if (upgradePrototypeNavbar()) obs.disconnect();
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+      setTimeout(function () { obs.disconnect(); }, 5000);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootProtoNavbar);
+  } else {
+    bootProtoNavbar();
+  }
+})();
+/* === AW_NAVBAR_PROTOTYPE_V828_END === */
+
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.27",
-  "revision": 527,
+  "version": "v8.28",
+  "revision": 528,
   "updatedAt": "13 Dec 2026",
-  "sourceHash": "5dfe9bc24fc5cc3e",
+  "sourceHash": "577f8fccd229268f",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7322,11 +7463,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.28: exact prototype navbar (3-pin, antique-gold tasmiya & Silsila, ornate filigree, HD transparent Madina & double-line faceted diamond crest)",
     "v8.27: HD transparent Madina arch (theme-blending, green Gumbad), unified faceted-diamond Navbar & Drawer dividers",
     "v8.25: conditional Main Screen Tajweed card (ON-only) & auto-updating About App features + version engine",
     "Nav v8.24: Guidance & References section (Tajweed & Muqaddima), Settings & Preferences, About App (version & features) & Share App (GitHub + Play Store slot)",
-    "Nav v8.23: 7-section ordered Menu Drawer (Dalail..Muqaddima), clean 1-6 Main Screen & relevant sections (?v=823)",
-    "Theme v8.22: normal-range glare, satin gloss, lightweight backdrop-blur & soft shine across all 98 Light & Dark themes (?v=822)"
+    "Nav v8.23: 7-section ordered Menu Drawer (Dalail..Muqaddima), clean 1-6 Main Screen & relevant sections (?v=823)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */

@@ -8513,3 +8513,201 @@ html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer hr.drawe
   opacity: 0.90 !important;
 }
 /* === AW_NAV_MADINA_DIAMOND_V827_END === */
+
+/* === AW_NAVBAR_PROTOTYPE_V828_START === */
+/* =========================================================================
+   V8.28: EXACT PROTOTYPE NAVBAR (3-PIN, TASMIYA, SILSILA, FILIGREE,
+          HD TRANSPARENT MADINA ARCH & DOUBLE-LINE FACETED DIAMOND CREST)
+   Works cleanly across ALL 98 Light & Dark themes
+   ========================================================================= */
+
+/* 1. Balanced 3-Column Header Grid */
+html body #injected-app-navbar#injected-app-navbar#injected-app-navbar.app-navbar,
+html body.awraad-modern-ui #injected-app-navbar#injected-app-navbar#injected-app-navbar.app-navbar {
+  display: grid !important;
+  grid-template-columns: 38px minmax(0, 1fr) 62px !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  column-gap: 4px !important;
+  row-gap: 4px !important;
+  padding-left: 12px !important;
+  padding-right: 10px !important;
+  padding-bottom: 6px !important;
+}
+
+/* 2. Crisp 3-Pin Hamburger Icon (Left) */
+html body #injected-app-navbar#injected-app-navbar #openDrawerBtn.nav-btn {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html body #injected-app-navbar #openDrawerBtn.nav-btn svg {
+  pointer-events: none !important;
+  display: block !important;
+}
+html.dark-mode body #injected-app-navbar#injected-app-navbar #openDrawerBtn.nav-btn {
+  color: #D8BF82 !important;
+}
+html:not(.dark-mode) body #injected-app-navbar#injected-app-navbar #openDrawerBtn.nav-btn {
+  color: #74511B !important;
+}
+
+/* 3. Center Brand Block: Tasmiya + Silsila Naam + Ornate Filigree */
+html body #injected-app-navbar#injected-app-navbar #awNavBrandCenter.aw-nav-brand-center {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  text-align: center !important;
+  min-width: 0 !important;
+}
+html body #injected-app-navbar#injected-app-navbar .aw-nav-tasmiya {
+  font-family: 'Amiri', 'Traditional Arabic', serif !important;
+  font-size: clamp(18.5px, 4.95vw, 23.5px) !important;
+  font-weight: 700 !important;
+  line-height: 1.38 !important;
+  margin: 0 0 2px 0 !important;
+  white-space: nowrap !important;
+}
+html.dark-mode body #injected-app-navbar#injected-app-navbar .aw-nav-tasmiya {
+  color: #DFC78B !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65) !important;
+}
+html:not(.dark-mode) body #injected-app-navbar#injected-app-navbar .aw-nav-tasmiya {
+  color: #6B4817 !important;
+  text-shadow: none !important;
+}
+
+html body #injected-app-navbar#injected-app-navbar .aw-nav-silsila {
+  font-family: 'Cinzel', Georgia, 'Times New Roman', serif !important;
+  font-size: clamp(12.2px, 3.55vw, 17.5px) !important;
+  font-weight: 700 !important;
+  line-height: 1.18 !important;
+  letter-spacing: 0.042em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+}
+html.dark-mode body #injected-app-navbar#injected-app-navbar .aw-nav-silsila {
+  color: #DEC689 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65) !important;
+}
+html:not(.dark-mode) body #injected-app-navbar#injected-app-navbar .aw-nav-silsila {
+  color: #5E3F13 !important;
+  text-shadow: none !important;
+}
+
+/* Ornate Symmetrical Filigree Scroll under Silsila Name */
+html body #injected-app-navbar .aw-nav-filigree-v828 {
+  display: block !important;
+  width: min(88%, 198px) !important;
+  height: 14px !important;
+  margin: 3px auto 0 !important;
+  overflow: visible !important;
+}
+html.dark-mode body #injected-app-navbar .aw-nav-filigree-v828 {
+  color: #CCA95F !important;
+  opacity: 0.94 !important;
+}
+html:not(.dark-mode) body #injected-app-navbar .aw-nav-filigree-v828 {
+  color: #846024 !important;
+  opacity: 0.92 !important;
+}
+
+/* 4. Right Side: HD Transparent Madina Arch (Un-shrunk, Blends into all Themes, Green Gumbad Intact) */
+html body #injected-app-navbar#injected-app-navbar .aw-nav-madina-slot {
+  height: 70px !important;
+  width: 60px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  overflow: visible !important;
+}
+html body #injected-app-navbar#injected-app-navbar .aw-nav-madina-img {
+  height: 70px !important;
+  width: auto !important;
+  max-width: 60px !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.30)) !important;
+}
+html.dark-mode body #injected-app-navbar#injected-app-navbar .aw-nav-madina-img {
+  filter: drop-shadow(0 2px 7px rgba(0, 0, 0, 0.58)) !important;
+}
+
+/* 5. Bottom Full-Width Double-Line Faceted Diamond Crest */
+html body #injected-app-navbar#injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v828 {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  width: 100% !important;
+  height: 20px !important;
+  margin: 0 !important;
+  padding: 0 2px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  overflow: visible !important;
+}
+html.dark-mode body #injected-app-navbar#injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v828 {
+  color: #DEC580 !important;
+}
+html:not(.dark-mode) body #injected-app-navbar#injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v828 {
+  color: #846024 !important;
+}
+html body #injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v828 .aw-nd-wing {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  min-width: 16px !important;
+}
+html body #injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v828 .aw-nd-l1,
+html body #injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v828 .aw-nd-l2 {
+  display: block !important;
+  height: 1px !important;
+  width: 100% !important;
+  font-style: normal !important;
+}
+html body #injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v828 .aw-nd-left .aw-nd-l1 {
+  background: linear-gradient(90deg, transparent 0%, currentColor 100%) !important;
+  opacity: 0.85 !important;
+}
+html body #injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v828 .aw-nd-left .aw-nd-l2 {
+  background: linear-gradient(90deg, transparent 14%, currentColor 100%) !important;
+  opacity: 0.48 !important;
+}
+html body #injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v828 .aw-nd-right .aw-nd-l1 {
+  background: linear-gradient(270deg, transparent 0%, currentColor 100%) !important;
+  opacity: 0.85 !important;
+}
+html body #injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v828 .aw-nd-right .aw-nd-l2 {
+  background: linear-gradient(270deg, transparent 14%, currentColor 100%) !important;
+  opacity: 0.48 !important;
+}
+html body #injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v828 .aw-nd-crest-svg {
+  flex: 0 0 112px !important;
+  width: 112px !important;
+  height: 22px !important;
+  display: block !important;
+  overflow: visible !important;
+  margin: 0 -4px !important;
+}
+html:not(.dark-mode) body #injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v828 .aw-nd-glow {
+  opacity: 0.30 !important;
+}
+/* === AW_NAVBAR_PROTOTYPE_V828_END === */
