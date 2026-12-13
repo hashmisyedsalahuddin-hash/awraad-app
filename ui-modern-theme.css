@@ -8646,43 +8646,48 @@ html body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina {
 }
 /* === AW_MADINA_WIDE_V835_END === */
 
-/* === AW_SPLASH_V837_START === */
-/* V8.37: Royal Emerald Calligraphic Full-Screen Splash Screen */
-html body #awraad-splash-preload-style:not(#awFullSplashV837),
-html body #awraadSplashScreen:not(#awFullSplashV837),
-html body #awraadSplashLogo:not(#awFullSplashV837),
-html body .splash-center:not(#awFullSplashV837),
-html body .splash-logo-wrap:not(#awFullSplashV837),
-html body .splash-logo-img:not(#awFullSplashV837),
-html body .splash-title-en:not(#awFullSplashV837),
-html body .splash-title-ar:not(#awFullSplashV837),
-html body .splash-footer:not(#awFullSplashV837),
-html body .splash-powered-label:not(#awFullSplashV837),
-html body .splash-powered-brand:not(#awFullSplashV837) {
+/* === AW_SPLASH_V838_START === */
+/* V8.38: Royal Emerald Calligraphic Splash Screen (Fixed Subdir Path & Zero White Screen) */
+html #awraad-splash-preload-style:not(#awFullSplashV838),
+html #awraadSplashScreen:not(#awFullSplashV838),
+html #awraadSplashLogo:not(#awFullSplashV838),
+html .splash-center:not(#awFullSplashV838),
+html .splash-logo-wrap:not(#awFullSplashV838),
+html .splash-logo-img:not(#awFullSplashV838),
+html .splash-title-en:not(#awFullSplashV838),
+html .splash-title-ar:not(#awFullSplashV838),
+html .splash-footer:not(#awFullSplashV838),
+html .splash-powered-label:not(#awFullSplashV838),
+html .splash-powered-brand:not(#awFullSplashV838) {
   display: none !important;
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
+  z-index: -1 !important;
 }
-html.aw-splash-active-v837,
-html.aw-splash-active-v837 body {
+html.aw-splash-active-v838,
+html.aw-splash-active-v838 body {
   overflow: hidden !important;
-  background-color: #102013 !important;
+  background-color: #112115 !important;
 }
 
-#awFullSplashV837.aw-splash-v837 {
+html #awFullSplashV838.aw-splash-v838,
+html.aw-prepaint #awFullSplashV838.aw-splash-v838 {
   position: fixed !important;
-  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
   width: 100vw !important;
   height: 100vh !important;
   height: 100dvh !important;
-  z-index: 2147483645 !important;
+  z-index: 2147483647 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px) !important;
   box-sizing: border-box !important;
-  background: linear-gradient(180deg, #102013 0%, #102013 45%, #0b150d 100%) !important;
+  background: linear-gradient(180deg, #112115 0%, #112115 45%, #0b160d 100%) !important;
   opacity: 1 !important;
   visibility: visible !important;
   transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease !important;
@@ -8691,13 +8696,13 @@ html.aw-splash-active-v837 body {
   touch-action: manipulation !important;
 }
 
-#awFullSplashV837.aw-splash-v837.aw-splash-leaving-v837 {
+html #awFullSplashV838.aw-splash-v838.aw-splash-leaving-v838 {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
 }
 
-#awFullSplashV837 .aw-splash-img-v837 {
+html #awFullSplashV838 .aw-splash-img-v838 {
   width: 100% !important;
   height: 100% !important;
   max-width: 100% !important;
@@ -8705,12 +8710,14 @@ html.aw-splash-active-v837 body {
   object-fit: contain !important;
   object-position: center center !important;
   display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
   pointer-events: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #awFullSplashV837.aw-splash-v837 {
+  html #awFullSplashV838.aw-splash-v838 {
     transition: opacity 0.15s linear !important;
   }
 }
-/* === AW_SPLASH_V837_END === */
+/* === AW_SPLASH_V838_END === */

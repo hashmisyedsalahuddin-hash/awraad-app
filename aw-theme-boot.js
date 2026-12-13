@@ -329,15 +329,32 @@
 })();
 /* === AW_FONT_LOCKED_MARKS_BOOT_V1_END === */
 
-/* === AW_SPLASH_BOOT_V837_START === */
+/* === AW_SPLASH_BOOT_V838_START === */
 (function () {
   try {
     var p = (window.location.pathname || '').toLowerCase();
-    var isHome = (p === '' || p === '/' || /\/index\.html?$/.test(p) || p === 'index.html');
-    if (isHome && !sessionStorage.getItem('aw_splash_shown_v837')) {
-      document.documentElement.classList.add('aw-splash-active-v837');
-      document.documentElement.style.backgroundColor = '#102013';
+    var isSubPage = /(hizb|bashair|usboo|shajara|qaseeda|daily|dua_|tareeqa|asma_|tajweed_explanation|malfoozaat|privacy)/i.test(p);
+    var isHome = !isSubPage && (!p || p.endsWith('/') || /\/index\.html?$/i.test(p) || p === 'index.html' || !/\.html?$/i.test(p));
+    if (!isHome) return;
+
+    var navType = '';
+    try {
+      var ne = performance.getEntriesByType && performance.getEntriesByType('navigation');
+      if (ne && ne[0]) navType = ne[0].type || '';
+    } catch (e) {}
+    if (navType === 'back_forward') return;
+
+    var ref = (document.referrer || '').toLowerCase();
+    var fromSub = ref && /(hizb|bashair|usboo|shajara|qaseeda|daily|dua_|tareeqa|asma_|tajweed_explanation|malfoozaat|privacy)/i.test(ref);
+    var shown = false;
+    try { shown = sessionStorage.getItem('aw_splash_shown_v838') === '1'; } catch (e) {}
+
+    if (navType === 'reload' || (!fromSub && !shown)) {
+      document.documentElement.classList.add('aw-splash-active-v838');
+      setTimeout(function () {
+        document.documentElement.classList.remove('aw-splash-active-v838');
+      }, 3600);
     }
   } catch (e) {}
 })();
-/* === AW_SPLASH_BOOT_V837_END === */
+/* === AW_SPLASH_BOOT_V838_END === */
