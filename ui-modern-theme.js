@@ -5778,7 +5778,7 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_ROYAL_V8_START === */
 (function () {
-  var MADINA_SRC = "./assets/madina-header.webp?v=828";
+  var MADINA_SRC = "./assets/madina-header.webp?v=834";
 
   // One-time cleanup of stale '0' inset so Android native bridge restores true clearance
   try {
@@ -7268,8 +7268,8 @@ function getSequencePaletteIndex(now) {
       stage.innerHTML =
         '<img class="aw-proto-banner aw-proto-banner-dark" src="./assets/navbar-banner-dark.webp?v=832" alt="Awraad e Alaviya Nooriya" loading="eager" decoding="sync">' +
         '<img class="aw-proto-banner aw-proto-banner-light" src="./assets/navbar-banner-light.webp?v=832" alt="Awraad e Alaviya Nooriya" loading="eager" decoding="sync">' +
-        '<img class="aw-proto-madina aw-proto-madina-dark" src="./assets/madina-header.webp?v=833" alt="Madina" loading="eager" decoding="sync">' +
-        '<img class="aw-proto-madina aw-proto-madina-light" src="./assets/madina-header-light.webp?v=833" alt="Madina" loading="eager" decoding="sync">';
+        '<img class="aw-proto-madina aw-proto-madina-dark" src="./assets/madina-header.webp?v=834" alt="Madina" loading="eager" decoding="sync">' +
+        '<img class="aw-proto-madina aw-proto-madina-light" src="./assets/madina-header-light.webp?v=834" alt="Madina" loading="eager" decoding="sync">';
       nav.appendChild(stage);
     }
 
@@ -7314,10 +7314,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.33",
-  "revision": 532,
+  "version": "v8.34",
+  "revision": 533,
   "updatedAt": "13 Dec 2026",
-  "sourceHash": "8fc4f686595eddeb",
+  "sourceHash": "609daf9885621d3c",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7387,11 +7387,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.34: true transparent Madina arch cutout (zero outer green box, blends cleanly across all 98 Light & Dark themes)",
     "v8.33: hole-free solid HD Madina arch silhouette + high-contrast Light theme Madina (vivid green Gumbad)",
     "v8.32: pixel-exact transparent prototype navbar banner (Dark gold & Light bronze) + HD green-Gumbad Madina",
     "v8.30: exact prototype Tasmiya calligraphic foil, Small-Caps Silsila typography & 27x21 3-Pin icon",
-    "v8.29: pixel-accurate prototype filigree, triple-line forked diamond crest & symmetric 50% navbar alignment",
-    "v8.28: exact prototype navbar (3-pin, antique-gold tasmiya & Silsila, ornate filigree, HD transparent Madina & double-line faceted diamond crest)"
+    "v8.29: pixel-accurate prototype filigree, triple-line forked diamond crest & symmetric 50% navbar alignment"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
