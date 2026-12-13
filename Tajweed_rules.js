@@ -7464,7 +7464,7 @@
     }
 })();
 // ==========================================
-// PART 15: FULL-SCREEN ADAPTIVE ROYAL EMERALD LAUNCH SPLASH (v8.40)
+// PART 15: FULL-SCREEN ADAPTIVE ROYAL EMERALD LAUNCH SPLASH (v8.44)
 // ==========================================
 (function() {
     const SPLASH_DURATION_MS = 10000;
@@ -7476,7 +7476,21 @@
         if (st && st.parentNode) st.parentNode.removeChild(st);
     }
 
+    function isNativeSplashActive() {
+        try {
+            return Boolean(
+                window.AwraadNativeSplash ||
+                (navigator.userAgent && navigator.userAgent.indexOf('AwraadNativeSplashV1') !== -1)
+            );
+        } catch (e) { return false; }
+    }
+
     function showLaunchSplash() {
+        if (isNativeSplashActive()) {
+            try { sessionStorage.setItem(SPLASH_KEY, '1'); } catch (e) {}
+            removePendingCover();
+            return;
+        }
         try {
             if (sessionStorage.getItem(SPLASH_KEY)) {
                 removePendingCover();

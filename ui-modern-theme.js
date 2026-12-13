@@ -7493,7 +7493,7 @@ function getSequencePaletteIndex(now) {
         var numBadge = leftWrap.querySelector('.aw-card-num-v843');
         if (!card.hidden) {
           visNum++;
-          if (numBadge) numBadge.textContent = (visNum < 10 ? '0' : '') + visNum;
+          var _nTxt = (visNum < 10 ? '0' : '') + visNum; if (numBadge && numBadge.textContent !== _nTxt) numBadge.textContent = _nTxt;
         }
       });
     });
@@ -7504,33 +7504,33 @@ function getSequencePaletteIndex(now) {
     upgradeAllNavCardsV843();
   }
 
+  var _awV844Busy = false;
+  var _awV844Timer = null;
+  function runSafeV844() {
+    if (_awV844Busy) return;
+    _awV844Busy = true;
+    try { mountNavbarV843(); upgradeAllNavCardsV843(); } finally { _awV844Busy = false; }
+  }
+  function scheduleV844() {
+    if (_awV844Timer) return;
+    _awV844Timer = setTimeout(function () { _awV844Timer = null; runSafeV844(); }, 60);
+  }
   function bootV843() {
-    runV843();
-    setTimeout(runV843, 180);
-    setTimeout(runV843, 650);
-
+    runSafeV844();
+    setTimeout(runSafeV844, 220);
+    setTimeout(runSafeV844, 750);
     var tries = 0;
     var iv = setInterval(function () {
       tries++;
-      if (mountNavbarV843()) {
-        upgradeAllNavCardsV843();
-        if (tries > 6) clearInterval(iv);
+      if (mountNavbarV843()) { upgradeAllNavCardsV843(); if (tries >= 4) clearInterval(iv); }
+      if (tries >= 25) clearInterval(iv);
+    }, 150);
+    if (typeof MutationObserver !== 'undefined') {
+      var tajCard = document.getElementById('mainTajweedNavCard');
+      if (tajCard) {
+        var tObs = new MutationObserver(scheduleV844);
+        tObs.observe(tajCard, { attributes: true, attributeFilter: ['hidden'] });
       }
-      if (tries > 40) clearInterval(iv);
-    }, 120);
-
-    if (typeof MutationObserver !== 'undefined' && document.body) {
-      var obs = new MutationObserver(function () {
-        if (!document.getElementById('awNavStageV843') && document.getElementById('injected-app-navbar')) {
-          mountNavbarV843();
-        }
-        var tajCard = document.getElementById('mainTajweedNavCard');
-        if (tajCard && tajCard.closest('.index-nav-grid')) {
-          upgradeAllNavCardsV843();
-        }
-      });
-      obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
-      setTimeout(function () { obs.disconnect(); }, 10000);
     }
   }
 
@@ -7544,10 +7544,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.43",
-  "revision": 542,
+  "version": "v8.44",
+  "revision": 543,
   "updatedAt": "13 Dec 2026",
-  "sourceHash": "c477d3cc5c00f83a",
+  "sourceHash": "255959d57c3bf8ac",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7617,11 +7617,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.44: audited fix for splash freeze (MutationObserver loop), theme-preload order & native 0ms 10s full-screen splash overlay",
     "v8.43: upgrade Navbar (3-line calligraphic + Madina arch + diamond divider) & all 54 Nav Cards with notched double borders, thematic Islamic artwork & numbered badges",
     "v8.42: unify Original Theme & Splash Royal Emerald + Navbar Gold/Bronze colors & native full-screen 10s Android launch splash",
     "v8.40: audited exact full-screen adaptive Royal Emerald Splash (zero white CSS, zero blank green screen)",
-    "v8.39: single unified Royal Emerald Splash (clean HD artwork, zero white screen, zero app flash)",
-    "v8.38: fix blank white splash screen (subdir GitHub Pages path detection, legacy white splash purge & reload support)"
+    "v8.39: single unified Royal Emerald Splash (clean HD artwork, zero white screen, zero app flash)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
