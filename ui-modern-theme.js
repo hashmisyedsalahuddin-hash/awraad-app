@@ -7247,20 +7247,34 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_ABOUT_SHARE_V825_END === */
 
-/* === AW_NAVBAR_PROTOTYPE_V829_START === */
+/* === AW_NAVBAR_PROTOTYPE_V830_START === */
 (function () {
   'use strict';
-  if (window.__AW_NAVBAR_PROTOTYPE_V829__) return;
-  window.__AW_NAVBAR_PROTOTYPE_V829__ = true;
+  if (window.__AW_NAVBAR_PROTOTYPE_V830__) return;
+  window.__AW_NAVBAR_PROTOTYPE_V830__ = true;
 
+  // Exact Prototype 3-Pin Icon (27x21 proportional bars, sturdy 2.8px thickness, metallic gold sheen in Dark)
   var THREE_PIN_SVG =
-    '<svg class="aw-3pin-ic" viewBox="0 0 24 18" width="23" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
-      '<line x1="2" y1="3" x2="22" y2="3"/>' +
-      '<line x1="2" y1="9" x2="22" y2="9"/>' +
-      '<line x1="2" y1="15" x2="22" y2="15"/>' +
+    '<svg class="aw-3pin-ic aw-3pin-v830" viewBox="0 0 28 22" width="27" height="21" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="aw3PinGold830" x1="0%" y1="0%" x2="0%" y2="100%">' +
+          '<stop offset="0%" stop-color="#EFE0B6"/>' +
+          '<stop offset="55%" stop-color="#D7BC7B"/>' +
+          '<stop offset="100%" stop-color="#B6944D"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<rect class="aw-3pin-bar" x="1" y="1.6" width="26" height="2.8" rx="1.15"/>' +
+      '<rect class="aw-3pin-bar" x="1" y="9.6" width="26" height="2.8" rx="1.15"/>' +
+      '<rect class="aw-3pin-bar" x="1" y="17.6" width="26" height="2.8" rx="1.15"/>' +
     '</svg>';
 
-  // Exact Top Filigree Scroll under Silsila Name (Center Double-Diamond + Symmetrical S-Scrolls + Dots + Tapered Needles)
+  // Exact Small-Caps Silsila Markup (Tall S, A, N initials matching prototype engraved Roman serif)
+  var SILSILA_HTML =
+    '<span class="aw-s-cap">S</span>ILSILA-E-' +
+    '<span class="aw-s-cap">A</span>LAVIYA-' +
+    '<span class="aw-s-cap">N</span>OORIYA';
+
+  // Exact Top Filigree Scroll under Silsila Name
   var FILIGREE_SVG =
     '<svg id="awNavFiligreeV829" class="aw-nav-filigree-v829" viewBox="0 0 260 22" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
       '<defs>' +
@@ -7287,7 +7301,7 @@ function getSequencePaletteIndex(now) {
       '<polygon points="130,10.7 132.9,14.8 130,19.3 127.1,14.8" fill="currentColor" opacity="0.96"/>' +
     '</svg>';
 
-  // Exact Bottom Triple-Line Forked Diamond Divider (Single Full-Width Undistorted SVG)
+  // Exact Bottom Triple-Line Forked Diamond Divider
   var DIAMOND_BAR_SVG =
     '<svg id="awNavDiamondDiv" class="aw-nav-diamond-div aw-nav-diamond-v829" viewBox="0 0 560 36" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
       '<defs>' +
@@ -7337,29 +7351,53 @@ function getSequencePaletteIndex(now) {
       '<polygon class="aw-nd-core-gem" points="280,10.2 286.8,18 280,25.8 273.2,18" fill="url(#awCoreGem829)"/>' +
     '</svg>';
 
-  function applyExactNavbarV829() {
+  function fitSilsilaExact() {
+    var nav = document.getElementById('injected-app-navbar');
+    if (!nav) return;
+    var brand = nav.querySelector('#awNavBrandCenter');
+    var silsila = nav.querySelector('.aw-nav-silsila');
+    if (!brand || !silsila) return;
+    var avail = brand.clientWidth;
+    if (!avail || avail < 120) return;
+
+    var maxFs = Math.min(18.0, Math.max(12.2, avail * 0.068));
+    var fs = maxFs;
+    silsila.style.setProperty('font-size', fs.toFixed(2) + 'px', 'important');
+    while (silsila.scrollWidth > (avail - 2) && fs > 10.2) {
+      fs -= 0.25;
+      silsila.style.setProperty('font-size', fs.toFixed(2) + 'px', 'important');
+    }
+  }
+
+  function applyExactNavbarV830() {
     var nav = document.getElementById('injected-app-navbar');
     if (!nav) return false;
 
-    // 1. Crisp 3-Pin Menu Icon
+    // 1. Exact Prototype 3-Pin Icon
     var btn = document.getElementById('openDrawerBtn');
-    if (btn && !btn.querySelector('.aw-3pin-ic')) {
+    if (btn && !btn.querySelector('.aw-3pin-v830')) {
       btn.innerHTML = THREE_PIN_SVG;
     }
 
-    // 2. Replace any old filigree with exact V829 Top Filigree
+    // 2. Center Brand: Tasmiya + Small-Caps Silsila + Exact Filigree
     var brand = nav.querySelector('#awNavBrandCenter');
     if (brand) {
+      var silsila = brand.querySelector('.aw-nav-silsila');
+      if (silsila && !silsila.querySelector('.aw-s-cap')) {
+        silsila.setAttribute('translate', 'no');
+        silsila.classList.add('no-tajweed');
+        silsila.innerHTML = SILSILA_HTML;
+      }
+
       brand.querySelectorAll('.aw-nav-scroll-orn, #awNavFiligreeV828').forEach(function (el) {
         if (el && el.parentNode) el.parentNode.removeChild(el);
       });
-      var silsila = brand.querySelector('.aw-nav-silsila');
       if (silsila && !brand.querySelector('#awNavFiligreeV829')) {
         silsila.insertAdjacentHTML('afterend', FILIGREE_SVG);
       }
     }
 
-    // 3. Replace Bottom Divider with exact V829 Triple-Line Forked Diamond SVG
+    // 3. Bottom Triple-Line Forked Diamond Divider
     var existingDiv = nav.querySelector('#awNavDiamondDiv');
     if (!existingDiv || !existingDiv.classList.contains('aw-nav-diamond-v829')) {
       var tmp = document.createElement('div');
@@ -7372,23 +7410,39 @@ function getSequencePaletteIndex(now) {
       }
     }
 
-    try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+    fitSilsilaExact();
+    requestAnimationFrame(fitSilsilaExact);
     return true;
   }
 
-  function bootV829() {
-    if (applyExactNavbarV829()) {
-      setTimeout(applyExactNavbarV829, 220);
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(fitSilsilaExact, 50);
+  });
+  window.addEventListener('orientationchange', function () {
+    setTimeout(fitSilsilaExact, 120);
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      fitSilsilaExact();
+    }).catch(function () {});
+  }
+
+  function bootV830() {
+    if (applyExactNavbarV830()) {
+      setTimeout(applyExactNavbarV830, 180);
+      setTimeout(fitSilsilaExact, 450);
       return;
     }
     var tries = 0;
     var iv = setInterval(function () {
       tries++;
-      if (applyExactNavbarV829() || tries > 40) clearInterval(iv);
+      if (applyExactNavbarV830() || tries > 40) clearInterval(iv);
     }, 100);
     if (typeof MutationObserver !== 'undefined' && document.body) {
       var obs = new MutationObserver(function () {
-        if (applyExactNavbarV829()) obs.disconnect();
+        if (applyExactNavbarV830()) obs.disconnect();
       });
       obs.observe(document.body, { childList: true, subtree: true });
       setTimeout(function () { obs.disconnect(); }, 5000);
@@ -7396,19 +7450,19 @@ function getSequencePaletteIndex(now) {
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootV829);
+    document.addEventListener('DOMContentLoaded', bootV830);
   } else {
-    bootV829();
+    bootV830();
   }
 })();
-/* === AW_NAVBAR_PROTOTYPE_V829_END === */
+/* === AW_NAVBAR_PROTOTYPE_V830_END === */
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.29",
-  "revision": 529,
+  "version": "v8.30",
+  "revision": 530,
   "updatedAt": "13 Dec 2026",
-  "sourceHash": "0f91f630fad92b14",
+  "sourceHash": "c141b3cf0a881037",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7478,11 +7532,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.30: exact prototype Tasmiya calligraphic foil, Small-Caps Silsila typography & 27x21 3-Pin icon",
     "v8.29: pixel-accurate prototype filigree, triple-line forked diamond crest & symmetric 50% navbar alignment",
     "v8.28: exact prototype navbar (3-pin, antique-gold tasmiya & Silsila, ornate filigree, HD transparent Madina & double-line faceted diamond crest)",
     "v8.27: HD transparent Madina arch (theme-blending, green Gumbad), unified faceted-diamond Navbar & Drawer dividers",
-    "v8.25: conditional Main Screen Tajweed card (ON-only) & auto-updating About App features + version engine",
-    "Nav v8.24: Guidance & References section (Tajweed & Muqaddima), Settings & Preferences, About App (version & features) & Share App (GitHub + Play Store slot)"
+    "v8.25: conditional Main Screen Tajweed card (ON-only) & auto-updating About App features + version engine"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */

@@ -8514,27 +8514,30 @@ html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer hr.drawe
 }
 /* === AW_NAV_MADINA_DIAMOND_V827_END === */
 
-/* === AW_NAVBAR_PROTOTYPE_V829_START === */
+/* === AW_NAVBAR_PROTOTYPE_V830_START === */
 /* =========================================================================
-   V8.29: 100% EXACT PROTOTYPE NAVBAR FINE-TUNE
-   Symmetric 50.0% center axis + exact filigree + triple-line forked diamond
+   V8.30: EXACT PROTOTYPE NAVBAR TYPOGRAPHY, 3-PIN SIZE & SYMMETRIC LAYOUT
+   - 27x21 sturdy 3-Pin menu icon (metallic gold in dark, antique bronze in light)
+   - Classical Amiri Bold Tasmiya with champagne-gold foil sheen
+   - Engraved Roman Small-Caps Silsila (tall S/A/N, weight 600, gold foil)
+   - Symmetric 50.0% axis aligning Tasmiya, Silsila, Filigree & Forked Diamond
    ========================================================================= */
 
-/* 1. Mathematically Symmetric Grid so Brand, Filigree & Diamond share exact 50% center */
+/* 1. Mathematically Symmetric 3-Column Header Grid */
 html body #injected-app-navbar#injected-app-navbar#injected-app-navbar.app-navbar,
 html body.awraad-modern-ui #injected-app-navbar#injected-app-navbar#injected-app-navbar.app-navbar {
   display: grid !important;
-  grid-template-columns: 58px minmax(0, 1fr) 58px !important;
+  grid-template-columns: 54px minmax(0, 1fr) 54px !important;
   grid-template-rows: auto auto !important;
   align-items: center !important;
   column-gap: 2px !important;
-  row-gap: 9px !important;
+  row-gap: 7px !important;
   padding-left: 8px !important;
   padding-right: 8px !important;
   padding-bottom: 6px !important;
 }
 
-/* 2. Crisp 3-Pin Hamburger Icon (Left-aligned inside symmetric 58px column) */
+/* 2. Exact Prototype 3-Pin Menu Icon (Left) */
 html body #injected-app-navbar#injected-app-navbar .nav-left {
   grid-column: 1 !important;
   grid-row: 1 !important;
@@ -8542,9 +8545,9 @@ html body #injected-app-navbar#injected-app-navbar .nav-left {
   padding-left: 4px !important;
 }
 html body #injected-app-navbar#injected-app-navbar #openDrawerBtn.nav-btn {
-  width: 36px !important;
-  height: 36px !important;
-  padding: 4px !important;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 5px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -8552,18 +8555,23 @@ html body #injected-app-navbar#injected-app-navbar #openDrawerBtn.nav-btn {
   border: none !important;
   box-shadow: none !important;
 }
-html body #injected-app-navbar #openDrawerBtn.nav-btn svg {
+html body #injected-app-navbar #openDrawerBtn.nav-btn svg.aw-3pin-v830 {
+  width: 27px !important;
+  height: 21px !important;
   pointer-events: none !important;
   display: block !important;
 }
-html.dark-mode body #injected-app-navbar#injected-app-navbar #openDrawerBtn.nav-btn {
-  color: #D8BF82 !important;
+html.dark-mode body #injected-app-navbar#injected-app-navbar #openDrawerBtn.nav-btn .aw-3pin-bar {
+  fill: url(#aw3PinGold830) !important;
 }
-html:not(.dark-mode) body #injected-app-navbar#injected-app-navbar #openDrawerBtn.nav-btn {
-  color: #74511B !important;
+html.dark-mode body #injected-app-navbar#injected-app-navbar #openDrawerBtn.nav-btn svg.aw-3pin-v830 {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65)) !important;
+}
+html:not(.dark-mode) body #injected-app-navbar#injected-app-navbar #openDrawerBtn.nav-btn .aw-3pin-bar {
+  fill: #6E4B17 !important;
 }
 
-/* 3. Center Brand Block (Dead-center 50%): Tasmiya + Silsila + Exact Filigree */
+/* 3. Center Brand Block (Dead-center 50%) */
 html body #injected-app-navbar#injected-app-navbar #awNavBrandCenter.aw-nav-brand-center {
   grid-column: 2 !important;
   grid-row: 1 !important;
@@ -8578,46 +8586,76 @@ html body #injected-app-navbar#injected-app-navbar #awNavBrandCenter.aw-nav-bran
   width: 100% !important;
   overflow: visible !important;
 }
+
+/* 3a. Tasmiya: Prominent Calligraphic Naskh, Bold 700, Champagne-Gold Foil Sheen */
 html body #injected-app-navbar#injected-app-navbar .aw-nav-tasmiya {
-  font-family: 'Amiri', 'Traditional Arabic', serif !important;
-  font-size: clamp(18px, 4.85vw, 23.5px) !important;
+  font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif !important;
+  font-size: clamp(21px, 5.75vw, 27px) !important;
   font-weight: 700 !important;
-  line-height: 1.38 !important;
-  margin: 0 0 2px 0 !important;
+  line-height: 1.42 !important;
+  padding: 2px 6px 1px !important;
+  margin: 0 !important;
   white-space: nowrap !important;
+  letter-spacing: 0 !important;
 }
 html.dark-mode body #injected-app-navbar#injected-app-navbar .aw-nav-tasmiya {
-  color: #DFC78B !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65) !important;
+  color: #E3CC91 !important;
+  background: linear-gradient(180deg, #F5E9C4 0%, #E0C584 52%, #B9964D 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  filter: drop-shadow(0 1.5px 2.2px rgba(0, 0, 0, 0.72)) !important;
 }
 html:not(.dark-mode) body #injected-app-navbar#injected-app-navbar .aw-nav-tasmiya {
-  color: #6B4817 !important;
+  color: #654214 !important;
+  background: none !important;
+  -webkit-text-fill-color: #654214 !important;
   text-shadow: none !important;
+  filter: none !important;
 }
 
+/* 3b. Silsila Name: Engraved Roman Serif, SemiBold 600, Tall Small-Caps Initials (S, A, N) */
 html body #injected-app-navbar#injected-app-navbar .aw-nav-silsila {
-  font-family: 'Cinzel', Georgia, 'Times New Roman', serif !important;
-  font-size: clamp(11.2px, 3.25vw, 16.5px) !important;
-  font-weight: 700 !important;
-  line-height: 1.18 !important;
+  font-family: 'Cinzel', 'Trajan Pro', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Times New Roman', serif !important;
+  font-size: clamp(12.2px, 3.65vw, 17.5px) !important;
+  font-weight: 600 !important;
+  line-height: 1.16 !important;
   letter-spacing: 0.032em !important;
   text-transform: uppercase !important;
   white-space: nowrap !important;
-  margin: 0 !important;
+  padding: 1px 2px !important;
+  margin: -1px 0 0 0 !important;
+  font-feature-settings: "kern" 1, "liga" 0 !important;
+}
+html body #injected-app-navbar#injected-app-navbar .aw-nav-silsila .aw-s-cap {
+  font-size: 1.24em !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  display: inline !important;
+  vertical-align: baseline !important;
 }
 html.dark-mode body #injected-app-navbar#injected-app-navbar .aw-nav-silsila {
-  color: #DEC689 !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65) !important;
+  color: #E1C889 !important;
+  background: linear-gradient(180deg, #F6EAC6 0%, #DFC382 54%, #B59249 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.78)) !important;
 }
 html:not(.dark-mode) body #injected-app-navbar#injected-app-navbar .aw-nav-silsila {
-  color: #5E3F13 !important;
+  color: #5A3B12 !important;
+  background: none !important;
+  -webkit-text-fill-color: #5A3B12 !important;
   text-shadow: none !important;
+  filter: none !important;
 }
 
-/* Top Filigree Scroll (exact proportion ~28-30% of navbar width, dead-centered over diamond) */
+/* 3c. Top Filigree Scroll (exact proportion dead-centered over diamond) */
 html body #injected-app-navbar .aw-nav-filigree-v829 {
   display: block !important;
-  width: clamp(112px, 31vw, 146px) !important;
+  width: clamp(114px, 32vw, 148px) !important;
   height: auto !important;
   margin: 4px auto 0 !important;
   overflow: visible !important;
@@ -8631,7 +8669,7 @@ html:not(.dark-mode) body #injected-app-navbar .aw-nav-filigree-v829 {
   opacity: 0.92 !important;
 }
 
-/* 4. Right Side: HD Transparent Madina Arch (Right-aligned inside symmetric 58px column) */
+/* 4. Right Side: HD Transparent Madina Arch (Symmetric 54px column) */
 html body #injected-app-navbar#injected-app-navbar .nav-right {
   grid-column: 3 !important;
   grid-row: 1 !important;
@@ -8639,7 +8677,7 @@ html body #injected-app-navbar#injected-app-navbar .nav-right {
 }
 html body #injected-app-navbar#injected-app-navbar .aw-nav-madina-slot {
   height: 70px !important;
-  width: 58px !important;
+  width: 54px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: flex-end !important;
@@ -8651,7 +8689,7 @@ html body #injected-app-navbar#injected-app-navbar .aw-nav-madina-slot {
 html body #injected-app-navbar#injected-app-navbar .aw-nav-madina-img {
   height: 70px !important;
   width: auto !important;
-  max-width: 58px !important;
+  max-width: 54px !important;
   object-fit: contain !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -8663,7 +8701,7 @@ html.dark-mode body #injected-app-navbar#injected-app-navbar .aw-nav-madina-img 
   filter: drop-shadow(0 2px 7px rgba(0, 0, 0, 0.58)) !important;
 }
 
-/* 5. Bottom Full-Width Triple-Line Forked Diamond Divider (Zero Stretch, Exact Prototype Ratio) */
+/* 5. Bottom Full-Width Triple-Line Forked Diamond Divider */
 html body #injected-app-navbar#injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v829 {
   grid-column: 1 / -1 !important;
   grid-row: 2 !important;
@@ -8691,4 +8729,4 @@ html:not(.dark-mode) body #injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v
 html:not(.dark-mode) body #injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v829 .aw-nd-core-gem {
   fill: #9A712C !important;
 }
-/* === AW_NAVBAR_PROTOTYPE_V829_END === */
+/* === AW_NAVBAR_PROTOTYPE_V830_END === */
