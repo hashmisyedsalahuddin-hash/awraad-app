@@ -7438,12 +7438,41 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_ALL_54_IMG_CARDS_V847_END === */
 
+/* === AW_UI_HIERARCHY_V848_START === */
+(function () {
+  'use strict';
+  if (window.__AW_UI_HIERARCHY_V848__) return;
+  window.__AW_UI_HIERARCHY_V848__ = true;
+
+  function syncPairedSectionHeadingsV848() {
+    var headings = document.querySelectorAll('.section-heading');
+    for (var i = 0; i < headings.length; i++) {
+      var h = headings[i];
+      var next = h.nextElementSibling;
+      if (next && next.classList && next.classList.contains('section-heading') && next.classList.contains('urdu-heading')) {
+        if (!h.classList.contains('aw-sh-paired-top')) h.classList.add('aw-sh-paired-top');
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      syncPairedSectionHeadingsV848();
+      setTimeout(syncPairedSectionHeadingsV848, 250);
+    });
+  } else {
+    syncPairedSectionHeadingsV848();
+    setTimeout(syncPairedSectionHeadingsV848, 250);
+  }
+})();
+/* === AW_UI_HIERARCHY_V848_END === */
+
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.47",
-  "revision": 546,
-  "updatedAt": "13 Dec 2026",
-  "sourceHash": "45a98d8d19b06022",
+  "version": "v8.48",
+  "revision": 548,
+  "updatedAt": "14 Dec 2026",
+  "sourceHash": "b83ee49a54e04d03",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7513,11 +7542,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.48: fix section-heading SVG divider (remove nested url(#gR) for preflight pass)",
+    "v8.48: distinct theme-adaptive UI hierarchy for Malfoozat Plaque, Utility Continue Reading Strip & Borderless Architectural Section Headings",
     "v8.47: slice & apply all 42 calligraphic Nav Cards across all 54 app slots (100% theme-adaptive transparent Dark/Light cutouts + v8.32 Navbar intact)",
     "v8.46: restore exact v8.32 prototype Navbar & make all 54 Nav Cards 100% theme-adaptive (transparent Main Index cutouts + painterly notched sub-cards)",
-    "v8.45: exact sliced calligraphic Main Index nav cards (6 Dark Emerald Gold + 6 Light Ivory Bronze transparent notched cards)",
-    "v8.44: audited fix for splash freeze (MutationObserver loop), theme-preload order & native 0ms 10s full-screen splash overlay",
-    "v8.43: upgrade Navbar (3-line calligraphic + Madina arch + diamond divider) & all 54 Nav Cards with notched double borders, thematic Islamic artwork & numbered badges"
+    "v8.45: exact sliced calligraphic Main Index nav cards (6 Dark Emerald Gold + 6 Light Ivory Bronze transparent notched cards)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
