@@ -8728,21 +8728,30 @@ html body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina {
 }
 /* === AW_MADINA_WIDE_V835_END === */
 
-/* === AW_ALL_CARDS_THEME_V846_START === */
-/* V8.46: 100% Theme-Adaptive Transparent Main Index Cards + Matching Notched Painterly Sub-Cards Across All 54 Slots */
+/* === AW_ALL_54_IMG_CARDS_V847_START === */
+/* V8.47: All 54 Nav Cards Across Entire App as 100% Theme-Adaptive Transparent Calligraphic Cutouts */
 @media screen {
-  /* ---------- A. MAIN INDEX (#main-menu) TRANSPARENT THEME-ADAPTIVE IMAGE CARDS ---------- */
-  html body #main-menu .index-nav-grid {
+  html body .index-nav-grid,
+  html body .shijra-grid,
+  html body .bashair-default-grid {
     display: grid !important;
     grid-template-columns: 1fr !important;
     gap: 8px !important;
     margin-top: 8px !important;
   }
 
-  html body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v846,
-  html body.awraad-modern-ui #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v846,
-  html.dark-mode body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v846,
-  html:not(.dark-mode) body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v846 {
+  html body a.nav-card.aw-img-card-v847,
+  html body a.sub-nav-card.aw-img-card-v847,
+  html body a.bashair-nav-card.aw-img-card-v847,
+  html body.awraad-modern-ui a.nav-card.aw-img-card-v847,
+  html body.awraad-modern-ui a.sub-nav-card.aw-img-card-v847,
+  html body.awraad-modern-ui a.bashair-nav-card.aw-img-card-v847,
+  html.dark-mode body a.nav-card.aw-img-card-v847,
+  html.dark-mode body a.sub-nav-card.aw-img-card-v847,
+  html.dark-mode body a.bashair-nav-card.aw-img-card-v847,
+  html:not(.dark-mode) body a.nav-card.aw-img-card-v847,
+  html:not(.dark-mode) body a.sub-nav-card.aw-img-card-v847,
+  html:not(.dark-mode) body a.bashair-nav-card.aw-img-card-v847 {
     grid-column: 1 / -1 !important;
     display: block !important;
     position: relative !important;
@@ -8770,21 +8779,25 @@ html body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina {
     -webkit-tap-highlight-color: transparent !important;
   }
 
-  html body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v846[hidden] {
+  html body a.aw-img-card-v847[hidden] {
     display: none !important;
   }
-  html body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v846:hover {
+
+  html body a.aw-img-card-v847:hover {
     transform: translateY(-1px) !important;
     background: transparent !important;
     border-image-source: none !important;
   }
-  html body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v846:active {
+
+  html body a.aw-img-card-v847:active {
     transform: scale(0.985) !important;
   }
-  html body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v846 > *:not(.aw-mc-img) {
+
+  html body a.aw-img-card-v847 > *:not(.aw-nc-img) {
     display: none !important;
   }
-  html body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v846 .aw-mc-img {
+
+  html body a.aw-img-card-v847 .aw-nc-img {
     width: 100% !important;
     height: auto !important;
     display: none !important;
@@ -8792,241 +8805,26 @@ html body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina {
     user-select: none !important;
     -webkit-user-select: none !important;
   }
-  html.dark-mode body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v846 .aw-mc-dark {
+
+  html.dark-mode body a.aw-img-card-v847 .aw-nc-dark {
     display: block !important;
   }
-  html:not(.dark-mode) body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v846 .aw-mc-light {
+
+  html:not(.dark-mode) body a.aw-img-card-v847 .aw-nc-light {
     display: block !important;
-  }
-
-  /* ---------- B. ALL OTHER 48 NAV CARDS (DALAIL, SHAJARA, USBOO, QASEEDA, BASHAIR) ---------- */
-  html body .index-nav-grid,
-  html body .shijra-grid,
-  html body .bashair-default-grid {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 10px !important;
-    margin-top: 10px !important;
-  }
-
-  html body a.nav-card.aw-sub-card-v846,
-  html body a.sub-nav-card.aw-sub-card-v846,
-  html body a.bashair-nav-card.aw-sub-card-v846,
-  html body.awraad-modern-ui a.nav-card.aw-sub-card-v846,
-  html body.awraad-modern-ui a.sub-nav-card.aw-sub-card-v846,
-  html body.awraad-modern-ui a.bashair-nav-card.aw-sub-card-v846 {
-    grid-column: 1 / -1 !important;
-    position: relative !important;
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    direction: rtl !important;
-    gap: 8px !important;
-    min-height: 84px !important;
-    height: auto !important;
-    padding: 12px 14px !important;
-    margin: 0 !important;
-    border-radius: 0 !important;
-    border-style: solid !important;
-    border-width: 2px !important;
-    border-color: transparent !important;
-    background: transparent !important;
-    background-color: transparent !important;
-    background-image: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    text-decoration: none !important;
-    box-sizing: border-box !important;
-    transition: transform 0.14s ease !important;
-    -webkit-tap-highlight-color: transparent !important;
-  }
-
-  html.dark-mode body a.nav-card.aw-sub-card-v846,
-  html.dark-mode body a.sub-nav-card.aw-sub-card-v846,
-  html.dark-mode body a.bashair-nav-card.aw-sub-card-v846 {
-    border-image-source: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20d%3D%22M%2016%202%20H%20104%20Q%20104%2016%20118%2016%20V%20104%20Q%20104%20104%20104%20118%20H%2016%20Q%2016%20104%202%20104%20V%2016%20Q%2016%2016%2016%202%20Z%22%20fill%3D%22rgba(0%2C0%2C0%2C0.26)%22%20stroke%3D%22%23d9c28f%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M%2021%206.5%20H%2099%20Q%2099%2021%20113.5%2021%20V%2099%20Q%2099%2099%2099%20113.5%20H%2021%20Q%2021%2099%206.5%2099%20V%2021%20Q%2021%2021%2021%206.5%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23b89a5a%22%20stroke-width%3D%221.15%22%20stroke-opacity%3D%220.76%22%2F%3E%3C%2Fsvg%3E") !important;
-    border-image-slice: 24 fill !important;
-    border-image-width: 20px !important;
-    border-image-repeat: stretch !important;
-    color: #e8d6a8 !important;
-  }
-  html.dark-mode body a.nav-card.aw-sub-card-v846:hover,
-  html.dark-mode body a.sub-nav-card.aw-sub-card-v846:hover,
-  html.dark-mode body a.bashair-nav-card.aw-sub-card-v846:hover {
-    border-image-source: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20d%3D%22M%2016%202%20H%20104%20Q%20104%2016%20118%2016%20V%20104%20Q%20104%20104%20104%20118%20H%2016%20Q%2016%20104%202%20104%20V%2016%20Q%2016%2016%2016%202%20Z%22%20fill%3D%22rgba(0%2C0%2C0%2C0.38)%22%20stroke%3D%22%23f0ddb0%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M%2021%206.5%20H%2099%20Q%2099%2021%20113.5%2021%20V%2099%20Q%2099%2099%2099%20113.5%20H%2021%20Q%2021%2099%206.5%2099%20V%2021%20Q%2021%2021%2021%206.5%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23d9c28f%22%20stroke-width%3D%221.15%22%20stroke-opacity%3D%220.76%22%2F%3E%3C%2Fsvg%3E") !important;
-    background: transparent !important;
-    transform: translateY(-1px) !important;
-  }
-
-  html:not(.dark-mode) body a.nav-card.aw-sub-card-v846,
-  html:not(.dark-mode) body a.sub-nav-card.aw-sub-card-v846,
-  html:not(.dark-mode) body a.bashair-nav-card.aw-sub-card-v846 {
-    border-image-source: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20d%3D%22M%2016%202%20H%20104%20Q%20104%2016%20118%2016%20V%20104%20Q%20104%20104%20104%20118%20H%2016%20Q%2016%20104%202%20104%20V%2016%20Q%2016%2016%2016%202%20Z%22%20fill%3D%22rgba(255%2C253%2C248%2C0.62)%22%20stroke%3D%22%238c652c%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M%2021%206.5%20H%2099%20Q%2099%2021%20113.5%2021%20V%2099%20Q%2099%2099%2099%20113.5%20H%2021%20Q%2021%2099%206.5%2099%20V%2021%20Q%2021%2021%2021%206.5%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23b38b4d%22%20stroke-width%3D%221.15%22%20stroke-opacity%3D%220.76%22%2F%3E%3C%2Fsvg%3E") !important;
-    border-image-slice: 24 fill !important;
-    border-image-width: 20px !important;
-    border-image-repeat: stretch !important;
-    color: #3b280c !important;
-  }
-  html:not(.dark-mode) body a.nav-card.aw-sub-card-v846:hover,
-  html:not(.dark-mode) body a.sub-nav-card.aw-sub-card-v846:hover,
-  html:not(.dark-mode) body a.bashair-nav-card.aw-sub-card-v846:hover {
-    border-image-source: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20d%3D%22M%2016%202%20H%20104%20Q%20104%2016%20118%2016%20V%20104%20Q%20104%20104%20104%20118%20H%2016%20Q%2016%20104%202%20104%20V%2016%20Q%2016%2016%2016%202%20Z%22%20fill%3D%22rgba(255%2C250%2C238%2C0.82)%22%20stroke%3D%22%23684514%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M%2021%206.5%20H%2099%20Q%2099%2021%20113.5%2021%20V%2099%20Q%2099%2099%2099%20113.5%20H%2021%20Q%2021%2099%206.5%2099%20V%2021%20Q%2021%2021%2021%206.5%20Z%22%20fill%3D%22none%22%20stroke%3D%22%238c652c%22%20stroke-width%3D%221.15%22%20stroke-opacity%3D%220.76%22%2F%3E%3C%2Fsvg%3E") !important;
-    background: transparent !important;
-    color: #2b1c06 !important;
-    transform: translateY(-1px) !important;
-  }
-
-  html body a.aw-sub-card-v846:active {
-    transform: scale(0.986) !important;
-  }
-
-  /* Right Side (RTL Start): Real Painterly HD Miniature Illustration */
-  html body a.aw-sub-card-v846 .aw-card-ic.aw-sub-art-v846 {
-    flex: 0 0 58px !important;
-    width: 58px !important;
-    height: 58px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-  html body a.aw-sub-card-v846 .aw-card-ic.aw-sub-art-v846 img {
-    width: 56px !important;
-    height: 56px !important;
-    object-fit: contain !important;
-    display: block !important;
-    pointer-events: none !important;
-  }
-
-  /* Center: Calligraphic Arabic & Urdu Typography */
-  html body a.aw-sub-card-v846 .aw-card-body {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    gap: 2px !important;
-    padding: 2px 4px !important;
-  }
-  html body a.aw-sub-card-v846 .aw-card-main {
-    display: block !important;
-    width: 100% !important;
-    font-family: 'Amiri', serif !important;
-    font-size: clamp(20px, 5.2vw, 25px) !important;
-    font-weight: 700 !important;
-    line-height: 1.52 !important;
-    text-align: center !important;
-    word-wrap: break-word !important;
-  }
-  html body a.sub-nav-card.aw-sub-card-v846 .aw-card-main {
-    font-size: clamp(18px, 4.7vw, 22px) !important;
-  }
-  html.dark-mode body a.aw-sub-card-v846 .aw-card-main {
-    color: #e8d6a8 !important;
-  }
-  html:not(.dark-mode) body a.aw-sub-card-v846 .aw-card-main {
-    color: #4a2e0b !important;
-  }
-  html body a.aw-sub-card-v846 .urdu-sub,
-  html body a.aw-sub-card-v846 .bashair-nav-sub {
-    display: block !important;
-    width: 100% !important;
-    font-size: clamp(13.5px, 3.6vw, 16.5px) !important;
-    font-weight: 500 !important;
-    line-height: 1.58 !important;
-    margin: 0 !important;
-    text-align: center !important;
-  }
-  html.dark-mode body a.aw-sub-card-v846 .urdu-sub,
-  html.dark-mode body a.aw-sub-card-v846 .bashair-nav-sub {
-    color: #d9c28f !important;
-  }
-  html:not(.dark-mode) body a.aw-sub-card-v846 .urdu-sub,
-  html:not(.dark-mode) body a.aw-sub-card-v846 .bashair-nav-sub {
-    color: #684514 !important;
-  }
-
-  /* Left Side (RTL End): Staggered Upper-Right (01) + Centered Left (←) Matching Main Index Cards */
-  html body a.aw-sub-card-v846 .aw-card-left-v846 {
-    flex: 0 0 68px !important;
-    width: 68px !important;
-    height: 54px !important;
-    position: relative !important;
-    display: block !important;
-    direction: ltr !important;
-  }
-  html body a.aw-sub-card-v846 .aw-card-arrow {
-    position: absolute !important;
-    left: 2px !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    width: 31px !important;
-    height: 31px !important;
-    border-radius: 50% !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-  }
-  html body a.aw-sub-card-v846 .aw-card-arrow svg {
-    width: 15px !important;
-    height: 15px !important;
-    display: block !important;
-  }
-  html body a.aw-sub-card-v846 .aw-card-num-v846 {
-    position: absolute !important;
-    right: 2px !important;
-    top: 2px !important;
-    width: 24px !important;
-    height: 24px !important;
-    border-radius: 50% !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    font-family: Georgia, 'Times New Roman', serif !important;
-    font-size: 10.5px !important;
-    font-weight: 700 !important;
-    line-height: 1 !important;
-    box-sizing: border-box !important;
-    direction: ltr !important;
-  }
-  html.dark-mode body a.aw-sub-card-v846 .aw-card-num-v846,
-  html.dark-mode body a.aw-sub-card-v846 .aw-card-arrow {
-    color: #d9c28f !important;
-    border: 1.35px solid rgba(217, 194, 143, 0.85) !important;
-    background: rgba(0, 0, 0, 0.28) !important;
-  }
-  html:not(.dark-mode) body a.aw-sub-card-v846 .aw-card-num-v846,
-  html:not(.dark-mode) body a.aw-sub-card-v846 .aw-card-arrow {
-    color: #684514 !important;
-    border: 1.35px solid rgba(140, 101, 44, 0.78) !important;
-    background: rgba(255, 253, 248, 0.76) !important;
   }
 
   @media (min-width: 768px) {
-    html body #main-menu .index-nav-grid,
     html body .index-nav-grid,
     html body .shijra-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       gap: 12px !important;
     }
-    html body #main-menu .index-nav-grid > a.nav-card.aw-main-img-card-v846,
-    html body a.nav-card.aw-sub-card-v846,
-    html body a.sub-nav-card.aw-sub-card-v846 {
+    html body a.nav-card.aw-img-card-v847,
+    html body a.sub-nav-card.aw-img-card-v847 {
       grid-column: auto !important;
       max-width: none !important;
     }
   }
 }
-/* === AW_ALL_CARDS_THEME_V846_END === */
+/* === AW_ALL_54_IMG_CARDS_V847_END === */

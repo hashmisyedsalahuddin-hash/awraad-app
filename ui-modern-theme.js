@@ -7316,178 +7316,134 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_NAVBAR_IMG_EXACT_V832_END === */
 
-/* === AW_ALL_CARDS_THEME_V846_START === */
+/* === AW_ALL_54_IMG_CARDS_V847_START === */
 (function () {
   'use strict';
-  if (window.__AW_ALL_CARDS_THEME_V846__) return;
-  window.__AW_ALL_CARDS_THEME_V846__ = true;
+  if (window.__AW_ALL_54_IMG_CARDS_V847__) return;
+  window.__AW_ALL_54_IMG_CARDS_V847__ = true;
 
-  var MAIN_MAP = [
-    { re: /#menu-dalail$/i,             num: 1, alt: 'Dalail-ul-Khairat' },
-    { re: /Bashair_ul_Khairaat\.html/i, num: 2, alt: 'Salaat-u-Bashair-il-Khairat' },
-    { re: /Usboo_e_Shareef\.html/i,     num: 3, alt: 'Awraad-e-Usboo-e-Shareef' },
-    { re: /#menu-shijara$/i,            num: 4, alt: 'Shajara-e-Alaviyya' },
-    { re: /#menu-qaseeda$/i,            num: 5, alt: 'Al-Qasaaid-ush-Shareefah' },
-    { re: /Tajweed_Explanation\.html/i, num: 6, alt: 'Tajweed Color Guide' }
+  var MAIN_RULES = [
+    { re: /^#menu-dalail$/i,            id: '01', alt: 'Dalail-ul-Khairat' },
+    { re: /Bashair_ul_Khairaat\.html/i, id: '02', alt: 'Salaat-u-Bashair-il-Khairat' },
+    { re: /Usboo_e_Shareef\.html/i,     id: '03', alt: 'Awraad-e-Usboo-e-Shareef' },
+    { re: /^#menu-shijara$/i,           id: '04', alt: 'Shajara-e-Alaviyya' },
+    { re: /^#menu-qaseeda$/i,           id: '05', alt: 'Al-Qasaaid-ush-Shareefah' },
+    { re: /Tajweed_Explanation\.html/i, id: '06', alt: 'Tajweed Color Guide' }
   ];
 
-  function pickSubArtwork(card) {
-    var href = (card.getAttribute('href') || '').toLowerCase();
-    var txt = (card.textContent || '');
-    if (/hizb|dalail|dua_bada/.test(href) || /حِزْب|دَلَآئِل|دلائل/.test(txt)) return './assets/art-gumbad.webp?v=846';
-    if (/qaseeda|burda|ghousia|salaam/.test(href) || /قَصِيْد|قصیدہ|سلام/.test(txt)) return './assets/art-quill.webp?v=846';
-    if (/shajara|qadriya|chishtiyya|akbariya|asnaad|irshadaat|khidmat/.test(href) || /سلسلہ|شجرہ|اسناد|ارشادات|ہدایات/.test(txt)) return './assets/art-tree.webp?v=846';
-    if (/usboo|day-|daily|rozana|haftawari/.test(href) || /يَوْمُ|روزانہ|ہفتہ/.test(txt)) return './assets/art-rehal.webp?v=846';
-    if (/asma_ul_husna|asma_un_nabi|tajweed/.test(href) || /أَسْمَآء|اسماء|تجوید/.test(txt)) return './assets/art-quran.webp?v=846';
-    return './assets/art-kitab.webp?v=846';
+  var SUB_RULES = [
+    // Sheet 2: Dalail Part 1 (07..12)
+    { re: /Daily\.html/i,                           id: '07', alt: 'Fatiha-tul-Awraad' },
+    { re: /Dua_Iftitah\.html/i,                     id: '08', alt: 'Dua-e-Iftitah' },
+    { re: /Dua_Bada_Dalail-ul-Khairaat\.html/i,     id: '09', alt: 'Dua Bada Dalail-ul-Khairat' },
+    { re: /Tareeqa_Faatiha\.html/i,                 id: '10', alt: 'Tareeqa-e-Fatiha' },
+    { re: /Asma_ul_Husna\.html/i,                   id: '11', alt: 'Asma-ul-Husna' },
+    { re: /Asma_Un_Nabi\.html/i,                    id: '12', alt: 'Asma-un-Nabi' },
+    // Sheet 3: Dalail Hizbs 1..6 (13..18)
+    { re: /Monday_Hizb1\.html/i,                    id: '13', alt: 'Al-Hizb-ul-Awwal (Monday)' },
+    { re: /Tuesday_Hizb_Locked\.html/i,             id: '14', alt: 'Al-Hizb-uth-Thani (Tuesday)' },
+    { re: /Wednesday_Hizb_Locked\.html/i,           id: '15', alt: 'Al-Hizb-uth-Thalith (Wednesday)' },
+    { re: /Thursday_Hizb_Locked\.html/i,            id: '16', alt: 'Al-Hizb-ur-Rabi (Thursday)' },
+    { re: /Friday_Hizb_Locked\.html/i,              id: '17', alt: 'Al-Hizb-ul-Khamis (Friday)' },
+    { re: /Saturday_Hizb_Locked\.html/i,            id: '18', alt: 'Al-Hizb-us-Sadis (Saturday)' },
+    // Sheet 4: Dalail Part 3 + Qasaaid + Bashair (19..24)
+    { re: /Sunday_Hizb_Locked\.html/i,              id: '19', alt: 'Al-Hizb-us-Sabi (Sunday)' },
+    { re: /Monday_Hizb8\.html/i,                    id: '20', alt: 'Al-Hizb-uth-Thamin (Monday)' },
+    { re: /Dua_Yuqrau_Aqeeb_Alaviyya\.html/i,       id: '21', alt: 'Dua Aqeeb Awraad-e-Alaviyya' },
+    { re: /Qaseeda_e_Burda\.html/i,                 id: '22', alt: 'Qaseeda-e-Burda Shareef' },
+    { re: /Qaseeda_e_Ghousia\.html/i,               id: '23', alt: 'Qaseeda-e-Ghousia Shareef' },
+    { re: /(#bashair-salaat|Bashair_ul_Khairaat\.html)/i, id: '24', alt: 'Salaat-u-Bashair-il-Khairat' },
+    // Sheet 5 & Sheet 6 Card 1: Usboo-e-Shareef Days 1..7 (25..31)
+    { re: /#day-sunday$/i,                          id: '25', alt: 'Yawm-ul-Ahad (Sunday)' },
+    { re: /#day-monday$/i,                          id: '26', alt: 'Yawm-ul-Ithnain (Monday)' },
+    { re: /#day-tuesday$/i,                         id: '27', alt: 'Yawm-uth-Thulatha (Tuesday)' },
+    { re: /#day-wednesday$/i,                       id: '28', alt: 'Yawm-ul-Arbia (Wednesday)' },
+    { re: /#day-thursday$/i,                        id: '29', alt: 'Yawm-ul-Khamees (Thursday)' },
+    { re: /#day-friday$/i,                          id: '30', alt: 'Yawm-ul-Jumuah (Friday)' },
+    { re: /#day-saturday$/i,                        id: '31', alt: 'Yawm-us-Sabt (Saturday)' },
+    // Sheet 6 Cards 2..6 & Sheet 7 Cards 1..6: Shajara-e-Alaviyya (32..42)
+    { re: /#qadriya$/i,                             id: '32', alt: 'Silsila Qadriya' },
+    { re: /#chishtiyya$/i,                          id: '33', alt: 'Silsila Chishtiyya' },
+    { re: /#akbariya$/i,                            id: '34', alt: 'Silsila Akbariya Owaisiya' },
+    { re: /#asnaad$/i,                              id: '35', alt: 'Asnaad Dalail-ul-Khairat' },
+    { re: /#har-namaz$/i,                           id: '36', alt: 'Har Namaz Ke Baad Ke Mamoolat' },
+    { re: /#fajr-maghrib$/i,                        id: '37', alt: 'Fajr Aur Maghrib Ke Baad Ke Azkaar' },
+    { re: /#rozana$/i,                              id: '38', alt: 'Rozana Ke Mamoolat' },
+    { re: /#haftawari$/i,                           id: '39', alt: 'Haftawari Amaal' },
+    { re: /#irshadaat$/i,                           id: '40', alt: 'Irshadaat Baraye Mureed' },
+    { re: /#khidmat$/i,                             id: '41', alt: 'Hidayat-e-Murshid' },
+    { re: /#salaam$/i,                              id: '42', alt: 'Salaam' }
+  ];
+
+  function resolveCardV847(card) {
+    var href = (card.getAttribute('href') || '').trim();
+    var inMain = Boolean(card.closest('#main-menu'));
+    if (inMain) {
+      for (var i = 0; i < MAIN_RULES.length; i++) {
+        if (MAIN_RULES[i].re.test(href)) return MAIN_RULES[i];
+      }
+      if (card.id === 'mainTajweedNavCard') return MAIN_RULES[5];
+      return null;
+    }
+    for (var j = 0; j < SUB_RULES.length; j++) {
+      if (SUB_RULES[j].re.test(href)) return SUB_RULES[j];
+    }
+    return null;
   }
 
-  function mountMainIndexCardsV846() {
-    var grid = document.querySelector('#main-menu .index-nav-grid');
-    if (!grid) return;
-    var cards = grid.querySelectorAll(':scope > a.nav-card');
+  function mountAll54CardsV847() {
+    var cards = document.querySelectorAll('a.nav-card, a.sub-nav-card, a.bashair-nav-card');
     cards.forEach(function (card) {
-      if (card.dataset.awMainV846 === '1') return;
-      var href = card.getAttribute('href') || '';
-      var match = null;
-      for (var i = 0; i < MAIN_MAP.length; i++) {
-        if (MAIN_MAP[i].re.test(href)) { match = MAIN_MAP[i]; break; }
-      }
-      if (!match && card.id === 'mainTajweedNavCard') match = MAIN_MAP[5];
-      if (!match) return;
+      if (card.dataset.awImgCardV847 === '1') return;
+      var spec = resolveCardV847(card);
+      if (!spec) return;
 
-      card.dataset.awMainV846 = '1';
-      card.classList.remove('aw-card-v843', 'aw-sub-card-v846', 'aw-main-img-card-v845');
-      card.classList.add('aw-main-img-card-v846');
-      if (!card.getAttribute('aria-label')) card.setAttribute('aria-label', match.alt);
+      card.dataset.awImgCardV847 = '1';
+      card.classList.remove('aw-card-v843', 'aw-main-img-card-v845', 'aw-main-img-card-v846', 'aw-sub-card-v846');
+      card.classList.add('aw-img-card-v847');
+      if (!card.getAttribute('aria-label')) card.setAttribute('aria-label', spec.alt);
+
+      var eager = Boolean(card.closest('#main-menu') || card.closest('.bashair-default-grid'));
 
       var dImg = document.createElement('img');
-      dImg.className = 'aw-mc-img aw-mc-dark';
-      dImg.src = './assets/main-card-' + match.num + '-dark.webp?v=846';
-      dImg.alt = match.alt;
-      dImg.loading = 'eager';
-      dImg.decoding = 'sync';
+      dImg.className = 'aw-nc-img aw-nc-dark';
+      dImg.src = './assets/navcards/card-' + spec.id + '-dark.webp?v=847';
+      dImg.alt = spec.alt;
+      dImg.loading = eager ? 'eager' : 'lazy';
+      dImg.decoding = eager ? 'sync' : 'async';
 
       var lImg = document.createElement('img');
-      lImg.className = 'aw-mc-img aw-mc-light';
-      lImg.src = './assets/main-card-' + match.num + '-light.webp?v=846';
-      lImg.alt = match.alt;
-      lImg.loading = 'eager';
-      lImg.decoding = 'sync';
+      lImg.className = 'aw-nc-img aw-nc-light';
+      lImg.src = './assets/navcards/card-' + spec.id + '-light.webp?v=847';
+      lImg.alt = spec.alt;
+      lImg.loading = eager ? 'eager' : 'lazy';
+      lImg.decoding = eager ? 'sync' : 'async';
 
       card.appendChild(dImg);
       card.appendChild(lImg);
     });
   }
 
-  function mountAllOtherCardsV846() {
-    var grids = document.querySelectorAll('.index-nav-grid, .shijra-grid, .bashair-default-grid');
-    grids.forEach(function (grid) {
-      if (grid.closest('#main-menu')) return;
-
-      var cards = Array.prototype.slice.call(grid.children).filter(function (el) {
-        return el.tagName === 'A' && (
-          el.classList.contains('nav-card') ||
-          el.classList.contains('sub-nav-card') ||
-          el.classList.contains('bashair-nav-card')
-        );
-      });
-
-      var visNum = 0;
-      cards.forEach(function (card) {
-        card.classList.remove('aw-card-v843');
-        card.classList.add('aw-sub-card-v846');
-
-        var ic = card.querySelector('.aw-card-ic');
-        var body = card.querySelector('.aw-card-body');
-        var arrow = card.querySelector('.aw-card-arrow');
-
-        if (!body) {
-          var existing = Array.prototype.slice.call(card.childNodes);
-          var sub = null;
-          var mainNodes = [];
-          existing.forEach(function (n) {
-            if (n.nodeType === 1 && (n.classList.contains('urdu-sub') || n.classList.contains('bashair-nav-sub'))) sub = n;
-            else if (!(n.nodeType === 1 && (n.classList.contains('aw-card-ic') || n.classList.contains('aw-card-arrow') || n.classList.contains('aw-card-left-v846')))) {
-              mainNodes.push(n);
-            }
-          });
-          body = document.createElement('span');
-          body.className = 'aw-card-body';
-          var mainSpan = document.createElement('span');
-          mainSpan.className = 'aw-card-main';
-          mainNodes.forEach(function (n) { mainSpan.appendChild(n); });
-          body.appendChild(mainSpan);
-          if (sub) body.appendChild(sub);
-          card.innerHTML = '';
-          card.appendChild(body);
-        }
-
-        if (!ic) {
-          ic = document.createElement('span');
-          ic.className = 'aw-card-ic';
-          ic.setAttribute('aria-hidden', 'true');
-          card.insertBefore(ic, body);
-        }
-        if (!ic.classList.contains('aw-sub-art-v846')) {
-          ic.classList.add('aw-sub-art-v846');
-          ic.innerHTML = '<img src="' + pickSubArtwork(card) + '" alt="" loading="lazy" decoding="async">';
-        }
-
-        var leftWrap = card.querySelector('.aw-card-left-v846');
-        if (!leftWrap) {
-          leftWrap = document.createElement('span');
-          leftWrap.className = 'aw-card-left-v846';
-          leftWrap.setAttribute('aria-hidden', 'true');
-
-          var numEl = document.createElement('span');
-          numEl.className = 'aw-card-num-v846';
-          leftWrap.appendChild(numEl);
-
-          if (!arrow) {
-            arrow = document.createElement('span');
-            arrow.className = 'aw-card-arrow';
-          }
-          arrow.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12H8"/><path d="M11.5 8.5L8 12l3.5 3.5"/></svg>';
-          leftWrap.appendChild(arrow);
-          card.appendChild(leftWrap);
-        }
-
-        var numBadge = leftWrap.querySelector('.aw-card-num-v846');
-        if (!card.hidden) {
-          visNum++;
-          var nTxt = (visNum < 10 ? '0' : '') + visNum;
-          if (numBadge && numBadge.textContent !== nTxt) numBadge.textContent = nTxt;
-        }
-      });
-    });
-  }
-
-  function runV846() {
-    mountMainIndexCardsV846();
-    mountAllOtherCardsV846();
+  function bootV847() {
+    mountAll54CardsV847();
+    setTimeout(mountAll54CardsV847, 200);
+    setTimeout(mountAll54CardsV847, 700);
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      runV846();
-      setTimeout(runV846, 200);
-      setTimeout(runV846, 700);
-    });
+    document.addEventListener('DOMContentLoaded', bootV847);
   } else {
-    runV846();
-    setTimeout(runV846, 200);
-    setTimeout(runV846, 700);
+    bootV847();
   }
 })();
-/* === AW_ALL_CARDS_THEME_V846_END === */
+/* === AW_ALL_54_IMG_CARDS_V847_END === */
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.46",
-  "revision": 545,
+  "version": "v8.47",
+  "revision": 546,
   "updatedAt": "13 Dec 2026",
-  "sourceHash": "f5772491dbfdbbfd",
+  "sourceHash": "45a98d8d19b06022",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7557,11 +7513,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.47: slice & apply all 42 calligraphic Nav Cards across all 54 app slots (100% theme-adaptive transparent Dark/Light cutouts + v8.32 Navbar intact)",
     "v8.46: restore exact v8.32 prototype Navbar & make all 54 Nav Cards 100% theme-adaptive (transparent Main Index cutouts + painterly notched sub-cards)",
     "v8.45: exact sliced calligraphic Main Index nav cards (6 Dark Emerald Gold + 6 Light Ivory Bronze transparent notched cards)",
     "v8.44: audited fix for splash freeze (MutationObserver loop), theme-preload order & native 0ms 10s full-screen splash overlay",
-    "v8.43: upgrade Navbar (3-line calligraphic + Madina arch + diamond divider) & all 54 Nav Cards with notched double borders, thematic Islamic artwork & numbered badges",
-    "v8.42: unify Original Theme & Splash Royal Emerald + Navbar Gold/Bronze colors & native full-screen 10s Android launch splash"
+    "v8.43: upgrade Navbar (3-line calligraphic + Madina arch + diamond divider) & all 54 Nav Cards with notched double borders, thematic Islamic artwork & numbered badges"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
