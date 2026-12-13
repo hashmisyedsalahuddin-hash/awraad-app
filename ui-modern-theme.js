@@ -7247,11 +7247,11 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_ABOUT_SHARE_V825_END === */
 
-/* === AW_NAVBAR_PROTOTYPE_V828_START === */
+/* === AW_NAVBAR_PROTOTYPE_V829_START === */
 (function () {
   'use strict';
-  if (window.__AW_NAVBAR_PROTOTYPE_V828__) return;
-  window.__AW_NAVBAR_PROTOTYPE_V828__ = true;
+  if (window.__AW_NAVBAR_PROTOTYPE_V829__) return;
+  window.__AW_NAVBAR_PROTOTYPE_V829__ = true;
 
   var THREE_PIN_SVG =
     '<svg class="aw-3pin-ic" viewBox="0 0 24 18" width="23" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
@@ -7260,56 +7260,84 @@ function getSequencePaletteIndex(now) {
       '<line x1="2" y1="15" x2="22" y2="15"/>' +
     '</svg>';
 
+  // Exact Top Filigree Scroll under Silsila Name (Center Double-Diamond + Symmetrical S-Scrolls + Dots + Tapered Needles)
   var FILIGREE_SVG =
-    '<svg id="awNavFiligreeV828" class="aw-nav-filigree-v828" viewBox="0 0 220 18" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+    '<svg id="awNavFiligreeV829" class="aw-nav-filigree-v829" viewBox="0 0 260 22" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
       '<defs>' +
-        '<linearGradient id="awFilL828" x1="0%" y1="0%" x2="100%" y2="0%">' +
+        '<linearGradient id="awFilNeedleL829" x1="0%" y1="0%" x2="100%" y2="0%">' +
           '<stop offset="0%" stop-color="currentColor" stop-opacity="0"/>' +
-          '<stop offset="45%" stop-color="currentColor" stop-opacity="0.45"/>' +
-          '<stop offset="100%" stop-color="currentColor" stop-opacity="0.9"/>' +
+          '<stop offset="40%" stop-color="currentColor" stop-opacity="0.55"/>' +
+          '<stop offset="100%" stop-color="currentColor" stop-opacity="0.95"/>' +
         '</linearGradient>' +
-        '<linearGradient id="awFilR828" x1="0%" y1="0%" x2="100%" y2="0%">' +
-          '<stop offset="0%" stop-color="currentColor" stop-opacity="0.9"/>' +
-          '<stop offset="55%" stop-color="currentColor" stop-opacity="0.45"/>' +
+        '<linearGradient id="awFilNeedleR829" x1="0%" y1="0%" x2="100%" y2="0%">' +
+          '<stop offset="0%" stop-color="currentColor" stop-opacity="0.95"/>' +
+          '<stop offset="60%" stop-color="currentColor" stop-opacity="0.55"/>' +
           '<stop offset="100%" stop-color="currentColor" stop-opacity="0"/>' +
         '</linearGradient>' +
       '</defs>' +
-      '<line x1="8" y1="9" x2="72" y2="9" stroke="url(#awFilL828)" stroke-width="0.9" stroke-linecap="round"/>' +
-      '<line x1="148" y1="9" x2="212" y2="9" stroke="url(#awFilR828)" stroke-width="0.9" stroke-linecap="round"/>' +
-      '<circle cx="75" cy="9" r="1.15" fill="currentColor" opacity="0.82"/>' +
-      '<circle cx="145" cy="9" r="1.15" fill="currentColor" opacity="0.82"/>' +
-      '<path d="M 77 9 C 82 9, 84 3.4, 91 4.4 C 96.5 5.2, 98.5 12.6, 104.5 10.6 C 107 9.7, 108.5 7.4, 110 5.4" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>' +
-      '<path d="M 83 9.8 C 87 13.8, 94 13.6, 98.5 10.2" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.8"/>' +
-      '<path d="M 143 9 C 138 9, 136 3.4, 129 4.4 C 123.5 5.2, 121.5 12.6, 115.5 10.6 C 113 9.7, 111.5 7.4, 110 5.4" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>' +
-      '<path d="M 137 9.8 C 133 13.8, 126 13.6, 121.5 10.2" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" opacity="0.8"/>' +
-      '<circle cx="101.2" cy="5.8" r="0.9" fill="currentColor" opacity="0.72"/>' +
-      '<circle cx="118.8" cy="5.8" r="0.9" fill="currentColor" opacity="0.72"/>' +
-      '<polygon points="110,3.2 113.5,9 110,14.8 106.5,9" fill="currentColor" opacity="0.94"/>' +
+      '<polygon points="6,9.6 70,8.55 70,10.65" fill="url(#awFilNeedleL829)"/>' +
+      '<polygon points="254,9.6 190,8.55 190,10.65" fill="url(#awFilNeedleR829)"/>' +
+      '<circle cx="75.2" cy="9.6" r="1.55" fill="currentColor" opacity="0.92"/>' +
+      '<circle cx="184.8" cy="9.6" r="1.55" fill="currentColor" opacity="0.92"/>' +
+      '<path d="M 122.4 8.2 C 122.0 5.3, 125.6 5.2, 125.6 8.2 C 125.6 12.2, 121.2 15.8, 114.6 15.6 C 107.0 15.4, 103.4 5.2, 94.4 5.0 C 85.8 4.8, 80.2 10.5, 82.8 14.3 C 84.6 16.9, 89.2 15.9, 89.0 13.0 C 88.8 11.1, 86.4 10.8, 85.8 12.3" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>' +
+      '<path d="M 118.4 13.0 C 113.6 14.1, 108.6 11.8, 103.8 8.2 C 99.6 5.2, 94.2 5.3, 89.8 7.5" fill="none" stroke="currentColor" stroke-width="0.72" stroke-linecap="round" opacity="0.72"/>' +
+      '<path d="M 137.6 8.2 C 138.0 5.3, 134.4 5.2, 134.4 8.2 C 134.4 12.2, 138.8 15.8, 145.4 15.6 C 153.0 15.4, 156.6 5.2, 165.6 5.0 C 174.2 4.8, 179.8 10.5, 177.2 14.3 C 175.4 16.9, 170.8 15.9, 171.0 13.0 C 171.2 11.1, 173.6 10.8, 174.2 12.3" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>' +
+      '<path d="M 141.6 13.0 C 146.4 14.1, 151.4 11.8, 156.2 8.2 C 160.4 5.2, 165.8 5.3, 170.2 7.5" fill="none" stroke="currentColor" stroke-width="0.72" stroke-linecap="round" opacity="0.72"/>' +
+      '<polygon points="130,2.4 132.3,7.3 130,10.1 127.7,7.3" fill="currentColor" opacity="0.92"/>' +
+      '<polygon points="130,10.7 132.9,14.8 130,19.3 127.1,14.8" fill="currentColor" opacity="0.96"/>' +
     '</svg>';
 
-  var DIAMOND_CREST_SVG =
-    '<svg class="aw-nd-crest-svg" viewBox="0 0 116 24" width="116" height="24" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+  // Exact Bottom Triple-Line Forked Diamond Divider (Single Full-Width Undistorted SVG)
+  var DIAMOND_BAR_SVG =
+    '<svg id="awNavDiamondDiv" class="aw-nav-diamond-div aw-nav-diamond-v829" viewBox="0 0 560 36" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
       '<defs>' +
-        '<radialGradient id="awDiaGlow828" cx="50%" cy="50%" r="50%">' +
-          '<stop offset="0%" stop-color="currentColor" stop-opacity="0.34"/>' +
-          '<stop offset="65%" stop-color="currentColor" stop-opacity="0.10"/>' +
+        '<linearGradient id="awMainBeamL829" x1="0%" y1="0%" x2="100%" y2="0%">' +
+          '<stop offset="0%" stop-color="currentColor" stop-opacity="0"/>' +
+          '<stop offset="22%" stop-color="currentColor" stop-opacity="0.32"/>' +
+          '<stop offset="68%" stop-color="currentColor" stop-opacity="0.88"/>' +
+          '<stop offset="100%" stop-color="currentColor" stop-opacity="1"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="awMainBeamR829" x1="0%" y1="0%" x2="100%" y2="0%">' +
+          '<stop offset="0%" stop-color="currentColor" stop-opacity="1"/>' +
+          '<stop offset="32%" stop-color="currentColor" stop-opacity="0.88"/>' +
+          '<stop offset="78%" stop-color="currentColor" stop-opacity="0.32"/>' +
+          '<stop offset="100%" stop-color="currentColor" stop-opacity="0"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="awSideLineL829" x1="0%" y1="0%" x2="100%" y2="0%">' +
+          '<stop offset="0%" stop-color="currentColor" stop-opacity="0"/>' +
+          '<stop offset="45%" stop-color="currentColor" stop-opacity="0.48"/>' +
+          '<stop offset="100%" stop-color="currentColor" stop-opacity="0.82"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="awSideLineR829" x1="0%" y1="0%" x2="100%" y2="0%">' +
+          '<stop offset="0%" stop-color="currentColor" stop-opacity="0.82"/>' +
+          '<stop offset="55%" stop-color="currentColor" stop-opacity="0.48"/>' +
+          '<stop offset="100%" stop-color="currentColor" stop-opacity="0"/>' +
+        '</linearGradient>' +
+        '<radialGradient id="awDiaGlow829" cx="50%" cy="50%" r="50%">' +
+          '<stop offset="0%" stop-color="currentColor" stop-opacity="0.38"/>' +
+          '<stop offset="52%" stop-color="currentColor" stop-opacity="0.14"/>' +
           '<stop offset="100%" stop-color="currentColor" stop-opacity="0"/>' +
         '</radialGradient>' +
+        '<radialGradient id="awCoreGem829" cx="50%" cy="46%" r="55%">' +
+          '<stop offset="0%" stop-color="#FFF9DF" stop-opacity="1"/>' +
+          '<stop offset="48%" stop-color="currentColor" stop-opacity="0.98"/>' +
+          '<stop offset="100%" stop-color="currentColor" stop-opacity="0.82"/>' +
+        '</radialGradient>' +
       '</defs>' +
-      '<circle class="aw-nd-glow" cx="58" cy="12" r="11.5" fill="url(#awDiaGlow828)"/>' +
-      '<path d="M 6 12 L 22 8.8 L 19 12 L 22 15.2 Z" fill="currentColor" opacity="0.52"/>' +
-      '<circle cx="26.5" cy="12" r="1.25" fill="currentColor" opacity="0.88"/>' +
-      '<polyline points="38.5,5.5 31.5,12 38.5,18.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.80"/>' +
-      '<polygon points="58,2 71.5,12 58,22 44.5,12" fill="none" stroke="currentColor" stroke-width="1.35"/>' +
-      '<polygon points="58,5.2 67,12 58,18.8 49,12" fill="currentColor" opacity="0.92"/>' +
-      '<polygon points="58,5.2 58,12 49,12" fill="#FFF8E1" opacity="0.45"/>' +
-      '<polygon points="58,12 67,12 58,18.8" fill="#000000" opacity="0.20"/>' +
-      '<polyline points="77.5,5.5 84.5,12 77.5,18.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.80"/>' +
-      '<circle cx="89.5" cy="12" r="1.25" fill="currentColor" opacity="0.88"/>' +
-      '<path d="M 110 12 L 94 8.8 L 97 12 L 94 15.2 Z" fill="currentColor" opacity="0.52"/>' +
+      '<ellipse class="aw-nd-glow" cx="280" cy="18" rx="26" ry="17" fill="url(#awDiaGlow829)"/>' +
+      '<polygon points="10,18 118,17.25 256.2,16.55 256.2,19.45 118,18.75" fill="url(#awMainBeamL829)"/>' +
+      '<polygon points="550,18 442,17.25 303.8,16.55 303.8,19.45 442,18.75" fill="url(#awMainBeamR829)"/>' +
+      '<polygon points="94,12.2 252.5,11.6 252.5,12.8" fill="url(#awSideLineL829)"/>' +
+      '<polygon points="94,23.8 252.5,23.2 252.5,24.4" fill="url(#awSideLineL829)"/>' +
+      '<polygon points="466,12.2 307.5,11.6 307.5,12.8" fill="url(#awSideLineR829)"/>' +
+      '<polygon points="466,23.8 307.5,23.2 307.5,24.4" fill="url(#awSideLineR829)"/>' +
+      '<path d="M 254.2 16.9 L 266.8 9.9 L 265.9 11.5 L 258.5 18 L 265.9 24.5 L 266.8 26.1 L 254.2 19.1 Z" fill="currentColor" opacity="0.96"/>' +
+      '<path d="M 305.8 16.9 L 293.2 9.9 L 294.1 11.5 L 301.5 18 L 294.1 24.5 L 293.2 26.1 L 305.8 19.1 Z" fill="currentColor" opacity="0.96"/>' +
+      '<polygon points="280,2.8 293.2,18 280,33.2 266.8,18" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linejoin="miter" stroke-miterlimit="10"/>' +
+      '<polygon class="aw-nd-core-gem" points="280,10.2 286.8,18 280,25.8 273.2,18" fill="url(#awCoreGem829)"/>' +
     '</svg>';
 
-  function upgradePrototypeNavbar() {
+  function applyExactNavbarV829() {
     var nav = document.getElementById('injected-app-navbar');
     if (!nav) return false;
 
@@ -7319,61 +7347,48 @@ function getSequencePaletteIndex(now) {
       btn.innerHTML = THREE_PIN_SVG;
     }
 
-    // 2. Center Brand: Tasmiya + Silsila + Symmetrical Filigree Scroll
+    // 2. Replace any old filigree with exact V829 Top Filigree
     var brand = nav.querySelector('#awNavBrandCenter');
     if (brand) {
-      var oldOrn = brand.querySelector('.aw-nav-scroll-orn');
-      if (oldOrn && oldOrn.parentNode) oldOrn.parentNode.removeChild(oldOrn);
-
+      brand.querySelectorAll('.aw-nav-scroll-orn, #awNavFiligreeV828').forEach(function (el) {
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      });
       var silsila = brand.querySelector('.aw-nav-silsila');
-      if (silsila && !brand.querySelector('#awNavFiligreeV828')) {
+      if (silsila && !brand.querySelector('#awNavFiligreeV829')) {
         silsila.insertAdjacentHTML('afterend', FILIGREE_SVG);
       }
     }
 
-    // 3. Ensure HD Madina img has ?v=828 cache-buster
-    var madinaImg = nav.querySelector('.aw-nav-madina-img');
-    if (madinaImg && madinaImg.src && madinaImg.src.indexOf('v=828') === -1) {
-      madinaImg.src = './assets/madina-header.webp?v=828';
-    }
-
-    // 4. Replace Bottom Divider with Exact Double-Line + Undistorted Faceted Diamond Crest
+    // 3. Replace Bottom Divider with exact V829 Triple-Line Forked Diamond SVG
     var existingDiv = nav.querySelector('#awNavDiamondDiv');
-    if (!existingDiv || !existingDiv.classList.contains('aw-nav-diamond-v828')) {
-      var bar = document.createElement('div');
-      bar.id = 'awNavDiamondDiv';
-      bar.className = 'aw-nav-diamond-div aw-nav-diamond-v828';
-      bar.setAttribute('aria-hidden', 'true');
-      bar.innerHTML =
-        '<span class="aw-nd-wing aw-nd-left"><i class="aw-nd-l1"></i><i class="aw-nd-l2"></i></span>' +
-        DIAMOND_CREST_SVG +
-        '<span class="aw-nd-wing aw-nd-right"><i class="aw-nd-l1"></i><i class="aw-nd-l2"></i></span>';
-
+    if (!existingDiv || !existingDiv.classList.contains('aw-nav-diamond-v829')) {
+      var tmp = document.createElement('div');
+      tmp.innerHTML = DIAMOND_BAR_SVG;
+      var newSvg = tmp.firstElementChild;
       if (existingDiv && existingDiv.parentNode) {
-        existingDiv.parentNode.replaceChild(bar, existingDiv);
+        existingDiv.parentNode.replaceChild(newSvg, existingDiv);
       } else {
-        nav.appendChild(bar);
+        nav.appendChild(newSvg);
       }
     }
 
-    // Re-sync top clearance cleanly
     try { window.dispatchEvent(new Event('resize')); } catch (e) {}
     return true;
   }
 
-  function bootProtoNavbar() {
-    if (upgradePrototypeNavbar()) {
-      setTimeout(upgradePrototypeNavbar, 220);
+  function bootV829() {
+    if (applyExactNavbarV829()) {
+      setTimeout(applyExactNavbarV829, 220);
       return;
     }
     var tries = 0;
     var iv = setInterval(function () {
       tries++;
-      if (upgradePrototypeNavbar() || tries > 40) clearInterval(iv);
+      if (applyExactNavbarV829() || tries > 40) clearInterval(iv);
     }, 100);
     if (typeof MutationObserver !== 'undefined' && document.body) {
       var obs = new MutationObserver(function () {
-        if (upgradePrototypeNavbar()) obs.disconnect();
+        if (applyExactNavbarV829()) obs.disconnect();
       });
       obs.observe(document.body, { childList: true, subtree: true });
       setTimeout(function () { obs.disconnect(); }, 5000);
@@ -7381,19 +7396,19 @@ function getSequencePaletteIndex(now) {
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootProtoNavbar);
+    document.addEventListener('DOMContentLoaded', bootV829);
   } else {
-    bootProtoNavbar();
+    bootV829();
   }
 })();
-/* === AW_NAVBAR_PROTOTYPE_V828_END === */
+/* === AW_NAVBAR_PROTOTYPE_V829_END === */
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.28",
-  "revision": 528,
+  "version": "v8.29",
+  "revision": 529,
   "updatedAt": "13 Dec 2026",
-  "sourceHash": "577f8fccd229268f",
+  "sourceHash": "0f91f630fad92b14",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7463,11 +7478,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.29: pixel-accurate prototype filigree, triple-line forked diamond crest & symmetric 50% navbar alignment",
     "v8.28: exact prototype navbar (3-pin, antique-gold tasmiya & Silsila, ornate filigree, HD transparent Madina & double-line faceted diamond crest)",
     "v8.27: HD transparent Madina arch (theme-blending, green Gumbad), unified faceted-diamond Navbar & Drawer dividers",
     "v8.25: conditional Main Screen Tajweed card (ON-only) & auto-updating About App features + version engine",
-    "Nav v8.24: Guidance & References section (Tajweed & Muqaddima), Settings & Preferences, About App (version & features) & Share App (GitHub + Play Store slot)",
-    "Nav v8.23: 7-section ordered Menu Drawer (Dalail..Muqaddima), clean 1-6 Main Screen & relevant sections (?v=823)"
+    "Nav v8.24: Guidance & References section (Tajweed & Muqaddima), Settings & Preferences, About App (version & features) & Share App (GitHub + Play Store slot)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
