@@ -8618,3 +8618,17 @@ html body #injected-app-navbar.aw-nav-img-exact-v832 #openDrawerBtn.aw-proto-3pi
   transform: translate(-50%, -50%) scale(0.94) !important;
 }
 /* === AW_NAVBAR_IMG_EXACT_V832_END === */
+
+/* === AW_MADINA_LIGHT_FIX_V833_START === */
+html body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina {
+  display: none !important;
+}
+html.dark-mode body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina-dark {
+  display: block !important;
+  filter: drop-shadow(0 2px 7px rgba(0, 0, 0, 0.65)) !important;
+}
+html:not(.dark-mode) body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina-light {
+  display: block !important;
+  filter: drop-shadow(0 1.5px 3.5px rgba(38, 24, 8, 0.44)) !important;
+}
+/* === AW_MADINA_LIGHT_FIX_V833_END === */
