@@ -8514,219 +8514,107 @@ html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer hr.drawe
 }
 /* === AW_NAV_MADINA_DIAMOND_V827_END === */
 
-/* === AW_NAVBAR_PROTOTYPE_V830_START === */
+/* === AW_NAVBAR_IMG_EXACT_V832_START === */
 /* =========================================================================
-   V8.30: EXACT PROTOTYPE NAVBAR TYPOGRAPHY, 3-PIN SIZE & SYMMETRIC LAYOUT
-   - 27x21 sturdy 3-Pin menu icon (metallic gold in dark, antique bronze in light)
-   - Classical Amiri Bold Tasmiya with champagne-gold foil sheen
-   - Engraved Roman Small-Caps Silsila (tall S/A/N, weight 600, gold foil)
-   - Symmetric 50.0% axis aligning Tasmiya, Silsila, Filigree & Forked Diamond
+   V8.32: 100% PIXEL-EXACT PROTOTYPE NAVBAR IMAGE BANNER (TRANSPARENT CUTOUT)
+   - Exact Tasmiya (100% aeraab), Silsila typography, spacing, 3-Pin, filigree
+     and triple-line forked diamond cut transparently from prototype banner
+   - Zero dark-green box: auto-blends seamlessly into ALL 98 Dark & Light themes
+   - True-color HD Madina arch (Gumbad-e-Khazra always original green)
    ========================================================================= */
 
-/* 1. Mathematically Symmetric 3-Column Header Grid */
-html body #injected-app-navbar#injected-app-navbar#injected-app-navbar.app-navbar,
-html body.awraad-modern-ui #injected-app-navbar#injected-app-navbar#injected-app-navbar.app-navbar {
-  display: grid !important;
-  grid-template-columns: 54px minmax(0, 1fr) 54px !important;
-  grid-template-rows: auto auto !important;
-  align-items: center !important;
-  column-gap: 2px !important;
-  row-gap: 7px !important;
-  padding-left: 8px !important;
-  padding-right: 8px !important;
-  padding-bottom: 6px !important;
-}
-
-/* 2. Exact Prototype 3-Pin Menu Icon (Left) */
-html body #injected-app-navbar#injected-app-navbar .nav-left {
-  grid-column: 1 !important;
-  grid-row: 1 !important;
-  justify-self: start !important;
-  padding-left: 4px !important;
-}
-html body #injected-app-navbar#injected-app-navbar #openDrawerBtn.nav-btn {
-  width: 40px !important;
-  height: 40px !important;
-  padding: 5px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-}
-html body #injected-app-navbar #openDrawerBtn.nav-btn svg.aw-3pin-v830 {
-  width: 27px !important;
-  height: 21px !important;
-  pointer-events: none !important;
+html body #injected-app-navbar#injected-app-navbar#injected-app-navbar.app-navbar.aw-nav-img-exact-v832,
+html body.awraad-modern-ui #injected-app-navbar#injected-app-navbar#injected-app-navbar.app-navbar.aw-nav-img-exact-v832 {
   display: block !important;
-}
-html.dark-mode body #injected-app-navbar#injected-app-navbar #openDrawerBtn.nav-btn .aw-3pin-bar {
-  fill: url(#aw3PinGold830) !important;
-}
-html.dark-mode body #injected-app-navbar#injected-app-navbar #openDrawerBtn.nav-btn svg.aw-3pin-v830 {
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65)) !important;
-}
-html:not(.dark-mode) body #injected-app-navbar#injected-app-navbar #openDrawerBtn.nav-btn .aw-3pin-bar {
-  fill: #6E4B17 !important;
+  padding-top: calc(3px + env(safe-area-inset-top, 0px)) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  padding-bottom: 2px !important;
+  border-bottom: none !important;
 }
 
-/* 3. Center Brand Block (Dead-center 50%) */
-html body #injected-app-navbar#injected-app-navbar #awNavBrandCenter.aw-nav-brand-center {
-  grid-column: 2 !important;
-  grid-row: 1 !important;
-  justify-self: center !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 0 !important;
-  text-align: center !important;
-  min-width: 0 !important;
-  width: 100% !important;
-  overflow: visible !important;
+/* Hide legacy HTML/SVG navbar elements cleanly without breaking DOM hooks */
+html body #injected-app-navbar.aw-nav-img-exact-v832 .nav-left,
+html body #injected-app-navbar.aw-nav-img-exact-v832 .nav-right,
+html body #injected-app-navbar.aw-nav-img-exact-v832 #awNavBrandCenter,
+html body #injected-app-navbar.aw-nav-img-exact-v832 #awNavDiamondDiv {
+  display: none !important;
 }
 
-/* 3a. Tasmiya: Prominent Calligraphic Naskh, Bold 700, Champagne-Gold Foil Sheen */
-html body #injected-app-navbar#injected-app-navbar .aw-nav-tasmiya {
-  font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif !important;
-  font-size: clamp(21px, 5.75vw, 27px) !important;
-  font-weight: 700 !important;
-  line-height: 1.42 !important;
-  padding: 2px 6px 1px !important;
-  margin: 0 !important;
-  white-space: nowrap !important;
-  letter-spacing: 0 !important;
-}
-html.dark-mode body #injected-app-navbar#injected-app-navbar .aw-nav-tasmiya {
-  color: #E3CC91 !important;
-  background: linear-gradient(180deg, #F5E9C4 0%, #E0C584 52%, #B9964D 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  text-shadow: none !important;
-  filter: drop-shadow(0 1.5px 2.2px rgba(0, 0, 0, 0.72)) !important;
-}
-html:not(.dark-mode) body #injected-app-navbar#injected-app-navbar .aw-nav-tasmiya {
-  color: #654214 !important;
-  background: none !important;
-  -webkit-text-fill-color: #654214 !important;
-  text-shadow: none !important;
-  filter: none !important;
-}
-
-/* 3b. Silsila Name: Engraved Roman Serif, SemiBold 600, Tall Small-Caps Initials (S, A, N) */
-html body #injected-app-navbar#injected-app-navbar .aw-nav-silsila {
-  font-family: 'Cinzel', 'Trajan Pro', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Times New Roman', serif !important;
-  font-size: clamp(12.2px, 3.65vw, 17.5px) !important;
-  font-weight: 600 !important;
-  line-height: 1.16 !important;
-  letter-spacing: 0.032em !important;
-  text-transform: uppercase !important;
-  white-space: nowrap !important;
-  padding: 1px 2px !important;
-  margin: -1px 0 0 0 !important;
-  font-feature-settings: "kern" 1, "liga" 0 !important;
-}
-html body #injected-app-navbar#injected-app-navbar .aw-nav-silsila .aw-s-cap {
-  font-size: 1.24em !important;
-  font-weight: 600 !important;
-  line-height: 1 !important;
-  display: inline !important;
-  vertical-align: baseline !important;
-}
-html.dark-mode body #injected-app-navbar#injected-app-navbar .aw-nav-silsila {
-  color: #E1C889 !important;
-  background: linear-gradient(180deg, #F6EAC6 0%, #DFC382 54%, #B59249 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  text-shadow: none !important;
-  filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.78)) !important;
-}
-html:not(.dark-mode) body #injected-app-navbar#injected-app-navbar .aw-nav-silsila {
-  color: #5A3B12 !important;
-  background: none !important;
-  -webkit-text-fill-color: #5A3B12 !important;
-  text-shadow: none !important;
-  filter: none !important;
-}
-
-/* 3c. Top Filigree Scroll (exact proportion dead-centered over diamond) */
-html body #injected-app-navbar .aw-nav-filigree-v829 {
-  display: block !important;
-  width: clamp(114px, 32vw, 148px) !important;
-  height: auto !important;
-  margin: 4px auto 0 !important;
-  overflow: visible !important;
-}
-html.dark-mode body #injected-app-navbar .aw-nav-filigree-v829 {
-  color: #D2B36B !important;
-  opacity: 0.94 !important;
-}
-html:not(.dark-mode) body #injected-app-navbar .aw-nav-filigree-v829 {
-  color: #846024 !important;
-  opacity: 0.92 !important;
-}
-
-/* 4. Right Side: HD Transparent Madina Arch (Symmetric 54px column) */
-html body #injected-app-navbar#injected-app-navbar .nav-right {
-  grid-column: 3 !important;
-  grid-row: 1 !important;
-  justify-self: end !important;
-}
-html body #injected-app-navbar#injected-app-navbar .aw-nav-madina-slot {
-  height: 70px !important;
-  width: 54px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-end !important;
-  padding: 0 !important;
-  background: transparent !important;
-  border: none !important;
-  overflow: visible !important;
-}
-html body #injected-app-navbar#injected-app-navbar .aw-nav-madina-img {
-  height: 70px !important;
-  width: auto !important;
-  max-width: 54px !important;
-  object-fit: contain !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.30)) !important;
-}
-html.dark-mode body #injected-app-navbar#injected-app-navbar .aw-nav-madina-img {
-  filter: drop-shadow(0 2px 7px rgba(0, 0, 0, 0.58)) !important;
-}
-
-/* 5. Bottom Full-Width Triple-Line Forked Diamond Divider */
-html body #injected-app-navbar#injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v829 {
-  grid-column: 1 / -1 !important;
-  grid-row: 2 !important;
-  justify-self: center !important;
+/* Exact Prototype Aspect-Ratio Stage (1120x333) */
+html body #injected-app-navbar.aw-nav-img-exact-v832 #awNavProtoStage.aw-nav-proto-stage {
+  position: relative !important;
   width: 100% !important;
   max-width: 560px !important;
-  height: auto !important;
-  aspect-ratio: 560 / 36 !important;
-  max-height: 28px !important;
-  min-height: 20px !important;
+  aspect-ratio: 1120 / 333 !important;
   margin: 0 auto !important;
-  padding: 0 !important;
   display: block !important;
   overflow: visible !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
 }
-html.dark-mode body #injected-app-navbar#injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v829 {
-  color: #DFC684 !important;
+
+/* Transparent Full-Width Gold (Dark) & Bronze (Light) Prototype Cutout */
+html body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-banner {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  pointer-events: none !important;
+  display: none !important;
 }
-html:not(.dark-mode) body #injected-app-navbar#injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v829 {
-  color: #825C1F !important;
+html.dark-mode body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-banner-dark {
+  display: block !important;
+  filter: drop-shadow(0 1.5px 2.5px rgba(0, 0, 0, 0.72)) !important;
 }
-html:not(.dark-mode) body #injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v829 .aw-nd-glow {
-  opacity: 0.22 !important;
+html:not(.dark-mode) body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-banner-light {
+  display: block !important;
+  filter: none !important;
 }
-html:not(.dark-mode) body #injected-app-navbar #awNavDiamondDiv.aw-nav-diamond-v829 .aw-nd-core-gem {
-  fill: #9A712C !important;
+
+/* Exact Prototype-Positioned HD Transparent Madina Arch (Green Gumbad Always Intact) */
+html body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina {
+  position: absolute !important;
+  left: 85.089% !important;
+  top: 7.207% !important;
+  width: 10.268% !important;
+  height: 59.459% !important;
+  object-fit: contain !important;
+  pointer-events: none !important;
+  display: block !important;
+  z-index: 2 !important;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.34)) !important;
 }
-/* === AW_NAVBAR_PROTOTYPE_V830_END === */
+html.dark-mode body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina {
+  filter: drop-shadow(0 2px 7px rgba(0, 0, 0, 0.65)) !important;
+}
+
+/* Interactive Clickable Hit-Target Positioned Exactly Over the Prototype's 3-Pin Icon */
+html body #injected-app-navbar.aw-nav-img-exact-v832 #openDrawerBtn.aw-proto-3pin-hit {
+  position: absolute !important;
+  left: 6.384% !important;
+  top: 37.087% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 48px !important;
+  height: 48px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  z-index: 5 !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+html body #injected-app-navbar.aw-nav-img-exact-v832 #openDrawerBtn.aw-proto-3pin-hit * {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+html body #injected-app-navbar.aw-nav-img-exact-v832 #openDrawerBtn.aw-proto-3pin-hit:active {
+  background: rgba(214, 186, 114, 0.16) !important;
+  transform: translate(-50%, -50%) scale(0.94) !important;
+}
+/* === AW_NAVBAR_IMG_EXACT_V832_END === */
