@@ -9289,3 +9289,58 @@ html body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina {
   }
 }
 /* === AW_DRAWER_BANNER_V849_END === */
+
+/* === AW_DRAWER_DIAMOND_DIVIDER_V850_START === */
+/* V8.50: Replace Drawer Banner Dashed/Dotted Line with Matching Section Diamond Divider (Dark & Light) */
+@media screen {
+  html body #awraadSideDrawer#awraadSideDrawer .drawer-date-strip,
+  html body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-date-strip,
+  html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-date-strip,
+  html:not(.dark-mode) body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-date-strip {
+    position: relative !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    margin-top: 6px !important;
+    padding-top: 15px !important;
+    padding-bottom: 2px !important;
+    overflow: visible !important;
+  }
+
+  html body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-date-strip::before,
+  html body #awraadSideDrawer#awraadSideDrawer .drawer-date-strip::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 2px !important;
+    right: 2px !important;
+    top: 5px !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, transparent 0%, rgba(138, 102, 40, 0.52) 42%, transparent 50%, rgba(138, 102, 40, 0.52) 58%, transparent 100%) !important;
+    pointer-events: none !important;
+  }
+
+  html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-date-strip::before,
+  html.dark-mode body #awraadSideDrawer#awraadSideDrawer .drawer-date-strip::before {
+    background: linear-gradient(90deg, transparent 0%, rgba(214, 186, 114, 0.58) 42%, transparent 50%, rgba(214, 186, 114, 0.58) 58%, transparent 100%) !important;
+  }
+
+  html body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-date-strip::after,
+  html body #awraadSideDrawer#awraadSideDrawer .drawer-date-strip::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 5px !important;
+    width: 6px !important;
+    height: 6px !important;
+    transform: translate(-50%, -50%) rotate(45deg) !important;
+    background: #8A6628 !important;
+    opacity: 0.85 !important;
+    pointer-events: none !important;
+  }
+
+  html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-date-strip::after,
+  html.dark-mode body #awraadSideDrawer#awraadSideDrawer .drawer-date-strip::after {
+    background: #DEC580 !important;
+    opacity: 0.90 !important;
+  }
+}
+/* === AW_DRAWER_DIAMOND_DIVIDER_V850_END === */
