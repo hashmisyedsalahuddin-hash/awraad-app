@@ -7467,12 +7467,61 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_UI_HIERARCHY_V848_END === */
 
+/* === AW_DRAWER_BANNER_V849_START === */
+(function () {
+  'use strict';
+  if (window.__AW_DRAWER_BANNER_V849__) return;
+  window.__AW_DRAWER_BANNER_V849__ = true;
+
+  function mountDrawerBannerV849() {
+    var top = document.querySelector('#awraadSideDrawer .drawer-header-top');
+    if (!top) return false;
+    top.classList.add('aw-drawer-banner-ready-v849');
+
+    if (!top.querySelector('.aw-drawer-banner-v849')) {
+      var wrap = document.createElement('div');
+      wrap.className = 'aw-drawer-banner-v849';
+      wrap.setAttribute('dir', 'ltr');
+      wrap.innerHTML =
+        '<img class="aw-db-img aw-db-dark" src="./assets/drawer-banner-dark.webp?v=849" alt="Awraad-e-Alaviya-Nooriya" loading="eager" decoding="async">' +
+        '<img class="aw-db-img aw-db-light" src="./assets/drawer-banner-light.webp?v=849" alt="Awraad-e-Alaviya-Nooriya" loading="eager" decoding="async">';
+      var closeBtn = top.querySelector('#closeDrawerBtn');
+      if (closeBtn) top.insertBefore(wrap, closeBtn);
+      else top.appendChild(wrap);
+    }
+    return true;
+  }
+
+  function bootDrawerBannerV849() {
+    if (mountDrawerBannerV849()) return;
+    var tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      if (mountDrawerBannerV849() || tries > 45) clearInterval(iv);
+    }, 100);
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      var obs = new MutationObserver(function () {
+        if (mountDrawerBannerV849()) obs.disconnect();
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+      setTimeout(function () { obs.disconnect(); }, 5000);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootDrawerBannerV849);
+  } else {
+    bootDrawerBannerV849();
+  }
+})();
+/* === AW_DRAWER_BANNER_V849_END === */
+
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.48",
-  "revision": 548,
+  "version": "v8.49",
+  "revision": 549,
   "updatedAt": "14 Dec 2026",
-  "sourceHash": "b83ee49a54e04d03",
+  "sourceHash": "cd845e0409d12464",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7542,11 +7591,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.49: replace Side Drawer header icon & title with theme-adaptive transparent calligraphic banner (Dark Gold + Light Bronze)",
     "v8.48: fix section-heading SVG divider (remove nested url(#gR) for preflight pass)",
     "v8.48: distinct theme-adaptive UI hierarchy for Malfoozat Plaque, Utility Continue Reading Strip & Borderless Architectural Section Headings",
     "v8.47: slice & apply all 42 calligraphic Nav Cards across all 54 app slots (100% theme-adaptive transparent Dark/Light cutouts + v8.32 Navbar intact)",
-    "v8.46: restore exact v8.32 prototype Navbar & make all 54 Nav Cards 100% theme-adaptive (transparent Main Index cutouts + painterly notched sub-cards)",
-    "v8.45: exact sliced calligraphic Main Index nav cards (6 Dark Emerald Gold + 6 Light Ivory Bronze transparent notched cards)"
+    "v8.46: restore exact v8.32 prototype Navbar & make all 54 Nav Cards 100% theme-adaptive (transparent Main Index cutouts + painterly notched sub-cards)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
