@@ -7247,77 +7247,307 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_ABOUT_SHARE_V825_END === */
 
-/* === AW_NAVBAR_IMG_EXACT_V832_START === */
+/* === AW_NAV_AND_CARDS_V843_START === */
 (function () {
   'use strict';
-  if (window.__AW_NAVBAR_IMG_EXACT_V832__) return;
-  window.__AW_NAVBAR_IMG_EXACT_V832__ = true;
+  if (window.__AW_NAV_AND_CARDS_V843__) return;
+  window.__AW_NAV_AND_CARDS_V843__ = true;
 
-  function mountExactProtoNavbar() {
+  var MENU_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="3.5" y1="6.5" x2="20.5" y2="6.5"/><line x1="3.5" y1="12" x2="20.5" y2="12"/><line x1="3.5" y1="17.5" x2="20.5" y2="17.5"/></svg>';
+
+  var DIVIDER_SVG =
+    '<svg class="aw-nav-div-v843" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true">' +
+    '<defs><linearGradient id="awDivL" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="currentColor" stop-opacity="0.06"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.92"/></linearGradient>' +
+    '<linearGradient id="awDivR" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="currentColor" stop-opacity="0.92"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.06"/></linearGradient></defs>' +
+    '<line x1="8" y1="8" x2="184" y2="8" stroke="url(#awDivL)" stroke-width="1.25"/>' +
+    '<line x1="216" y1="8" x2="392" y2="8" stroke="url(#awDivR)" stroke-width="1.25"/>' +
+    '<polygon points="200,2 208,8 200,14 192,8" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.2"/>' +
+    '<polygon points="200,5 204,8 200,11 196,8" fill="currentColor"/>' +
+    '<circle cx="187" cy="8" r="1.5" fill="currentColor"/><circle cx="213" cy="8" r="1.5" fill="currentColor"/>' +
+    '</svg>';
+
+  var ART_SVGS = {
+    // 1. Green Gumbad-e-Khazra with hanging gold lanterns (Dalail-ul-Khairat & Hizbs)
+    gumbad:
+      '<svg viewBox="0 0 64 64" fill="none">' +
+      '<line x1="11" y1="6" x2="11" y2="16" stroke="#d9c28f" stroke-width="1.2"/>' +
+      '<path d="M8.5 16h5l-1 8h-3l-1-8z" fill="#e5c16c" stroke="#9d7732" stroke-width="0.9"/>' +
+      '<circle cx="11" cy="20" r="1.4" fill="#fff6d6"/>' +
+      '<line x1="53" y1="6" x2="53" y2="16" stroke="#d9c28f" stroke-width="1.2"/>' +
+      '<path d="M50.5 16h5l-1 8h-3l-1-8z" fill="#e5c16c" stroke="#9d7732" stroke-width="0.9"/>' +
+      '<circle cx="53" cy="20" r="1.4" fill="#fff6d6"/>' +
+      '<line x1="32" y1="8" x2="32" y2="15" stroke="#e5c16c" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<circle cx="32" cy="11.5" r="1.7" fill="#f3d991"/>' +
+      '<path d="M16 40c0-13 7-24 16-25 9 1 16 12 16 25H16z" fill="#177849" stroke="#d9c28f" stroke-width="1.4"/>' +
+      '<path d="M24 40c0-10 3.5-19 8-24.5" stroke="#2ca368" stroke-width="1.4" stroke-opacity="0.7"/>' +
+      '<rect x="13" y="40" width="38" height="4" rx="1.5" fill="#d9c28f"/>' +
+      '<rect x="11" y="44" width="42" height="12" rx="2" fill="#f0eadb" stroke="#9d7732" stroke-width="1.2"/>' +
+      '<path d="M19 56v-6a3.5 3.5 0 0 1 7 0v6M28.5 56v-7a3.5 3.5 0 0 1 7 0v7M38 56v-6a3.5 3.5 0 0 1 7 0v6" fill="#0d4a31"/>' +
+      '</svg>',
+
+    // 2. Radiant Golden Crescent & Starlight Dome (Bashair-ul-Khairat)
+    bashair:
+      '<svg viewBox="0 0 64 64" fill="none">' +
+      '<circle cx="32" cy="30" r="21" fill="#d9c28f" fill-opacity="0.14"/>' +
+      '<path d="M36 12a16 16 0 1 0 14 23 12.5 12.5 0 1 1-14-23z" fill="#e5c16c" stroke="#9d7732" stroke-width="1.2"/>' +
+      '<polygon points="44,14 45.7,18.2 50,18.5 46.7,21.3 47.7,25.5 44,23.2 40.3,25.5 41.3,21.3 38,18.5 42.3,18.2" fill="#f6e2a4" stroke="#9d7732" stroke-width="0.8"/>' +
+      '<path d="M16 49c0-6.5 7.2-11.5 16-11.5S48 42.5 48 49H16z" fill="#177849" stroke="#d9c28f" stroke-width="1.3"/>' +
+      '<rect x="13" y="49" width="38" height="4.5" rx="2" fill="#d9c28f"/>' +
+      '</svg>',
+
+    // 3. Open Kitab on Wooden Rehal with Glowing Lantern (Usboo / Weekly / Daily)
+    rehal:
+      '<svg viewBox="0 0 64 64" fill="none">' +
+      '<path d="M47 18h7l1.5 14h-10L47 18z" fill="#e5c16c" stroke="#9d7732" stroke-width="1.1"/>' +
+      '<circle cx="50.5" cy="25" r="3" fill="#fff7d6"/>' +
+      '<path d="M46 18c1-3 8-3 9 0M44 32h13v3H44z" fill="#b89242"/>' +
+      '<path d="M11 26l17 7v14l-17-6V26z" fill="#f7eed7" stroke="#9d7732" stroke-width="1.3"/>' +
+      '<path d="M45 26l-17 7v14l17-6V26z" fill="#efe1be" stroke="#9d7732" stroke-width="1.3"/>' +
+      '<path d="M15 31l9 3.5M15 35.5l9 3.5M41 31l-9 3.5M41 35.5l-9 3.5" stroke="#8c652c" stroke-width="1.1" stroke-linecap="round"/>' +
+      '<path d="M16 43l24 12M40 43L16 55" stroke="#8a5a2b" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<path d="M16 43l24 12M40 43L16 55" stroke="#d9c28f" stroke-width="1" stroke-linecap="round"/>' +
+      '</svg>',
+
+    // 4. Ornate Golden Spiritual Tree (Shajara-e-Alaviyya & Silsilas)
+    tree:
+      '<svg viewBox="0 0 64 64" fill="none">' +
+      '<path d="M32 54V33M32 45c-6 0-11-3-14-7M32 43c6 0 11-3 14-7M32 36c-5-3-8-7-9-12M32 36c5-3 8-7 9-12M24 54c4-2 12-2 16 0" stroke="#c79e4e" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<ellipse cx="32" cy="14" rx="5.5" ry="4" fill="#e5c16c" stroke="#8c652c" stroke-width="1"/>' +
+      '<ellipse cx="21" cy="19" rx="5.5" ry="3.8" transform="rotate(-24 21 19)" fill="#d9b460" stroke="#8c652c" stroke-width="1"/>' +
+      '<ellipse cx="43" cy="19" rx="5.5" ry="3.8" transform="rotate(24 43 19)" fill="#d9b460" stroke="#8c652c" stroke-width="1"/>' +
+      '<ellipse cx="14" cy="29" rx="5.5" ry="3.6" transform="rotate(-35 14 29)" fill="#248252" stroke="#d9c28f" stroke-width="1"/>' +
+      '<ellipse cx="50" cy="29" rx="5.5" ry="3.6" transform="rotate(35 50 29)" fill="#248252" stroke="#d9c28f" stroke-width="1"/>' +
+      '<ellipse cx="24" cy="28" rx="5" ry="3.5" fill="#e8cf8b" stroke="#8c652c" stroke-width="0.9"/>' +
+      '<ellipse cx="40" cy="28" rx="5" ry="3.5" fill="#e8cf8b" stroke="#8c652c" stroke-width="0.9"/>' +
+      '<ellipse cx="17" cy="38" rx="4.6" ry="3" fill="#e5c16c" stroke="#8c652c" stroke-width="0.9"/>' +
+      '<ellipse cx="47" cy="38" rx="4.6" ry="3" fill="#e5c16c" stroke="#8c652c" stroke-width="0.9"/>' +
+      '</svg>',
+
+    // 5. Open Manuscript Book & Golden Quill Pen (Qaseeda Burda, Ghousia & Salaam)
+    quill:
+      '<svg viewBox="0 0 64 64" fill="none">' +
+      '<path d="M9 28c7-3 15-2 23 3v20c-8-4-16-5-23-2V28z" fill="#f7eed7" stroke="#9d7732" stroke-width="1.3"/>' +
+      '<path d="M55 28c-7-3-15-2-23 3v20c8-4 16-5 23-2V28z" fill="#efe1be" stroke="#9d7732" stroke-width="1.3"/>' +
+      '<path d="M14 34c5-1 10 0 14 2M14 40c5-1 10 0 14 2M36 36c4-2 9-3 14-2" stroke="#8c652c" stroke-width="1.15" stroke-linecap="round"/>' +
+      '<path d="M38 40c4-11 11-21 19-28-2 10-6 19-14 25l-5 5-2-2z" fill="#e5c16c" stroke="#7c561a" stroke-width="1.2"/>' +
+      '<path d="M36 42L54 16" stroke="#7c561a" stroke-width="1.2" stroke-linecap="round"/>' +
+      '</svg>',
+
+    // 6. Ornamental Calligraphic Medallion (Asma-ul-Husna & Asma-un-Nabi)
+    asma:
+      '<svg viewBox="0 0 64 64" fill="none">' +
+      '<polygon points="32,6 39,14 50,14 50,25 58,32 50,39 50,50 39,50 32,58 25,50 14,50 14,39 6,32 14,25 14,14 25,14" fill="#0d4a31" stroke="#d9c28f" stroke-width="1.7"/>' +
+      '<circle cx="32" cy="32" r="18" fill="none" stroke="#d9c28f" stroke-width="1" stroke-dasharray="2.5 2"/>' +
+      '<text x="32" y="39" text-anchor="middle" fill="#f3dc9b" font-family="Amiri, serif" font-size="22" font-weight="700">اللّٰه</text>' +
+      '</svg>',
+
+    // 7. Emerald & Gold Kitab with Tasbeeh Beads (Duas, Fatiha, Maamoolat, Azkar)
+    kitab:
+      '<svg viewBox="0 0 64 64" fill="none">' +
+      '<path d="M14 17l20-7 17 10-20 8-17-11z" fill="#136041" stroke="#d9c28f" stroke-width="1.4"/>' +
+      '<path d="M14 17v18l17 11V28L14 17z" fill="#0b3e29" stroke="#d9c28f" stroke-width="1.3"/>' +
+      '<path d="M31 28l20-8v18l-20 8V28z" fill="#f3e7c9" stroke="#9d7732" stroke-width="1.3"/>' +
+      '<polygon points="32,16 37,19 32,22 27,19" fill="none" stroke="#f0d58c" stroke-width="1.2"/>' +
+      '<circle cx="43" cy="48" r="2.6" fill="#e5c16c" stroke="#8c652c" stroke-width="0.8"/>' +
+      '<circle cx="49" cy="46" r="2.6" fill="#e5c16c" stroke="#8c652c" stroke-width="0.8"/>' +
+      '<circle cx="53" cy="51" r="2.6" fill="#e5c16c" stroke="#8c652c" stroke-width="0.8"/>' +
+      '<circle cx="48" cy="55" r="2.6" fill="#e5c16c" stroke="#8c652c" stroke-width="0.8"/>' +
+      '<circle cx="42" cy="54" r="2.6" fill="#e5c16c" stroke="#8c652c" stroke-width="0.8"/>' +
+      '</svg>',
+
+    // 8. Tajweed Illuminated Star Medallion (Tajweed Color Guide)
+    tajweed:
+      '<svg viewBox="0 0 64 64" fill="none">' +
+      '<polygon points="32,8 39,17 50,14 47,25 56,32 47,39 50,50 39,47 32,56 25,47 14,50 17,39 8,32 17,25 14,14 25,17" fill="#0d4a31" stroke="#d9c28f" stroke-width="1.6"/>' +
+      '<circle cx="32" cy="21" r="3.4" fill="#c066ff"/><circle cx="43" cy="32" r="3.4" fill="#4cc9f0"/>' +
+      '<circle cx="32" cy="43" r="3.4" fill="#ff6b9d"/><circle cx="21" cy="32" r="3.4" fill="#f7c948"/>' +
+      '<circle cx="32" cy="32" r="5" fill="#e5c16c" stroke="#082a1d" stroke-width="1.4"/>' +
+      '</svg>'
+  };
+
+  function pickArtSvg(card) {
+    var href = (card.getAttribute('href') || '').toLowerCase();
+    var txt = (card.textContent || '');
+    if (/tajweed/.test(href) || /التَّجْوِيْد|تجوید/i.test(txt)) return ART_SVGS.tajweed;
+    if (/asma_ul_husna|asma_un_nabi/.test(href) || /أَسْمَاء|اسماء/.test(txt)) return ART_SVGS.asma;
+    if (/bashair/.test(href) || /بَشَآئِر|بشائر/.test(txt)) return ART_SVGS.bashair;
+    if (/qaseeda|burda|ghousia|salaam/.test(href) || /قَصِيْد|قصائد|قصیدہ|سلام/.test(txt)) return ART_SVGS.quill;
+    if (/shajara|shijara|qadriya|chishtiyya|akbariya|asnaad/.test(href) || /شَجَر|شجرہ|سلسلہ|اسناد/.test(txt)) return ART_SVGS.tree;
+    if (/usboo|day-|daily/.test(href) || /أُسْبُوْع|اسبوع|يَوْمُ|روزانہ/.test(txt)) return ART_SVGS.rehal;
+    if (/dalail|hizb/.test(href) || /دَلَآئِل|دلائل|حِزْب/.test(txt)) return ART_SVGS.gumbad;
+    return ART_SVGS.kitab;
+  }
+
+  function mountNavbarV843() {
     var nav = document.getElementById('injected-app-navbar');
     if (!nav) return false;
 
-    nav.classList.add('aw-nav-img-exact-v832');
+    nav.classList.remove('aw-nav-img-exact-v832');
+    nav.classList.add('aw-nav-v843');
 
-    var stage = nav.querySelector('#awNavProtoStage');
+    var stage = document.getElementById('awNavStageV843');
     if (!stage) {
       stage = document.createElement('div');
-      stage.id = 'awNavProtoStage';
-      stage.className = 'aw-nav-proto-stage';
-      stage.setAttribute('dir', 'ltr');
+      stage.id = 'awNavStageV843';
       stage.innerHTML =
-        '<img class="aw-proto-banner aw-proto-banner-dark" src="./assets/navbar-banner-dark.webp?v=832" alt="Awraad e Alaviya Nooriya" loading="eager" decoding="sync">' +
-        '<img class="aw-proto-banner aw-proto-banner-light" src="./assets/navbar-banner-light.webp?v=832" alt="Awraad e Alaviya Nooriya" loading="eager" decoding="sync">' +
-        '<img class="aw-proto-madina aw-proto-madina-dark" src="./assets/madina-header.webp?v=834" alt="Madina" loading="eager" decoding="sync">' +
-        '<img class="aw-proto-madina aw-proto-madina-light" src="./assets/madina-header-light.webp?v=834" alt="Madina" loading="eager" decoding="sync">';
+        '<div class="aw-nav-row-v843">' +
+          '<div class="aw-nav-menu-slot-v843" id="awNavMenuSlotV843"></div>' +
+          '<div class="aw-nav-center-v843">' +
+            '<div class="aw-nav-tasmiya-v843 no-tajweed" data-no-tajweed="1" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>' +
+            '<div class="aw-nav-ar-title-v843 no-tajweed" data-no-tajweed="1" lang="ar" dir="rtl">أَوْرَادُ الْعَلَوِيَّةِ النُّوْرِيَّةِ</div>' +
+            '<div class="aw-nav-en-sub-v843" dir="ltr">SILSILA-E-ALAVIYA-NOORIYA</div>' +
+          '</div>' +
+          '<div class="aw-nav-madina-slot-v843">' +
+            '<img class="aw-nav-madina-v843 aw-nav-madina-dark-v843" src="./assets/madina-header.webp?v=834" alt="Madina" loading="eager" decoding="sync">' +
+            '<img class="aw-nav-madina-v843 aw-nav-madina-light-v843" src="./assets/madina-header-light.webp?v=834" alt="Madina" loading="eager" decoding="sync">' +
+          '</div>' +
+        '</div>' +
+        DIVIDER_SVG;
       nav.appendChild(stage);
     }
 
-    // Move original clickable #openDrawerBtn inside stage directly over exact 3-Pin icon (preserves all click listeners!)
+    var slot = document.getElementById('awNavMenuSlotV843');
     var btn = document.getElementById('openDrawerBtn');
-    if (btn && btn.parentNode !== stage) {
-      btn.classList.add('aw-proto-3pin-hit');
+    if (btn && slot) {
+      btn.classList.remove('aw-proto-3pin-hit');
+      btn.classList.add('aw-nav-menu-btn-v843');
       btn.setAttribute('aria-label', 'Open Navigation Menu');
-      stage.appendChild(btn);
+      if (!btn.dataset.awMenuSvgV843) {
+        btn.dataset.awMenuSvgV843 = '1';
+        btn.innerHTML = MENU_SVG;
+      }
+      if (btn.parentNode !== slot) slot.appendChild(btn);
     }
 
     try { window.dispatchEvent(new Event('resize')); } catch (e) {}
     return true;
   }
 
-  function bootV832() {
-    if (mountExactProtoNavbar()) {
-      setTimeout(mountExactProtoNavbar, 180);
-      return;
-    }
+  function upgradeAllNavCardsV843() {
+    var grids = document.querySelectorAll('.index-nav-grid, .shijra-grid, .bashair-default-grid');
+    grids.forEach(function (grid) {
+      var cards = Array.prototype.slice.call(grid.children).filter(function (el) {
+        return el.tagName === 'A' && (el.classList.contains('nav-card') || el.classList.contains('sub-nav-card') || el.classList.contains('bashair-nav-card'));
+      });
+
+      var visNum = 0;
+      cards.forEach(function (card) {
+        card.classList.add('aw-card-v843');
+
+        // Ensure standard inner structure even if enhanceNavCards() didn't touch this card
+        var ic = card.querySelector('.aw-card-ic');
+        var body = card.querySelector('.aw-card-body');
+        var arrow = card.querySelector('.aw-card-arrow');
+
+        if (!body) {
+          var existing = Array.prototype.slice.call(card.childNodes);
+          var sub = null;
+          var mainNodes = [];
+          existing.forEach(function (n) {
+            if (n.nodeType === 1 && (n.classList.contains('urdu-sub') || n.classList.contains('bashair-nav-sub'))) sub = n;
+            else if (!(n.nodeType === 1 && (n.classList.contains('aw-card-ic') || n.classList.contains('aw-card-arrow') || n.classList.contains('aw-card-left-v843')))) {
+              mainNodes.push(n);
+            }
+          });
+          body = document.createElement('span');
+          body.className = 'aw-card-body';
+          var mainSpan = document.createElement('span');
+          mainSpan.className = 'aw-card-main';
+          mainNodes.forEach(function (n) { mainSpan.appendChild(n); });
+          body.appendChild(mainSpan);
+          if (sub) body.appendChild(sub);
+          card.innerHTML = '';
+          card.appendChild(body);
+        }
+
+        if (!ic) {
+          ic = document.createElement('span');
+          ic.className = 'aw-card-ic';
+          ic.setAttribute('aria-hidden', 'true');
+          card.insertBefore(ic, body);
+        }
+        if (!ic.classList.contains('aw-card-art-v843')) {
+          ic.classList.add('aw-card-art-v843');
+          ic.innerHTML = pickArtSvg(card);
+        }
+
+        var leftWrap = card.querySelector('.aw-card-left-v843');
+        if (!leftWrap) {
+          leftWrap = document.createElement('span');
+          leftWrap.className = 'aw-card-left-v843';
+          leftWrap.setAttribute('aria-hidden', 'true');
+
+          var numEl = document.createElement('span');
+          numEl.className = 'aw-card-num-v843';
+          leftWrap.appendChild(numEl);
+
+          if (!arrow) {
+            arrow = document.createElement('span');
+            arrow.className = 'aw-card-arrow';
+          }
+          arrow.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12H8"/><path d="M11.5 8.5L8 12l3.5 3.5"/></svg>';
+          leftWrap.appendChild(arrow);
+          card.appendChild(leftWrap);
+        }
+
+        var numBadge = leftWrap.querySelector('.aw-card-num-v843');
+        if (!card.hidden) {
+          visNum++;
+          if (numBadge) numBadge.textContent = (visNum < 10 ? '0' : '') + visNum;
+        }
+      });
+    });
+  }
+
+  function runV843() {
+    mountNavbarV843();
+    upgradeAllNavCardsV843();
+  }
+
+  function bootV843() {
+    runV843();
+    setTimeout(runV843, 180);
+    setTimeout(runV843, 650);
+
     var tries = 0;
     var iv = setInterval(function () {
       tries++;
-      if (mountExactProtoNavbar() || tries > 45) clearInterval(iv);
-    }, 100);
+      if (mountNavbarV843()) {
+        upgradeAllNavCardsV843();
+        if (tries > 6) clearInterval(iv);
+      }
+      if (tries > 40) clearInterval(iv);
+    }, 120);
+
     if (typeof MutationObserver !== 'undefined' && document.body) {
       var obs = new MutationObserver(function () {
-        if (mountExactProtoNavbar()) obs.disconnect();
+        if (!document.getElementById('awNavStageV843') && document.getElementById('injected-app-navbar')) {
+          mountNavbarV843();
+        }
+        var tajCard = document.getElementById('mainTajweedNavCard');
+        if (tajCard && tajCard.closest('.index-nav-grid')) {
+          upgradeAllNavCardsV843();
+        }
       });
-      obs.observe(document.body, { childList: true, subtree: true });
-      setTimeout(function () { obs.disconnect(); }, 5000);
+      obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+      setTimeout(function () { obs.disconnect(); }, 10000);
     }
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootV832);
+    document.addEventListener('DOMContentLoaded', bootV843);
   } else {
-    bootV832();
+    bootV843();
   }
 })();
-/* === AW_NAVBAR_IMG_EXACT_V832_END === */
+/* === AW_NAV_AND_CARDS_V843_END === */
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.42",
-  "revision": 541,
+  "version": "v8.43",
+  "revision": 542,
   "updatedAt": "13 Dec 2026",
-  "sourceHash": "f60d3252f13804bb",
+  "sourceHash": "c477d3cc5c00f83a",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7387,11 +7617,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.43: upgrade Navbar (3-line calligraphic + Madina arch + diamond divider) & all 54 Nav Cards with notched double borders, thematic Islamic artwork & numbered badges",
     "v8.42: unify Original Theme & Splash Royal Emerald + Navbar Gold/Bronze colors & native full-screen 10s Android launch splash",
     "v8.40: audited exact full-screen adaptive Royal Emerald Splash (zero white CSS, zero blank green screen)",
     "v8.39: single unified Royal Emerald Splash (clean HD artwork, zero white screen, zero app flash)",
-    "v8.38: fix blank white splash screen (subdir GitHub Pages path detection, legacy white splash purge & reload support)",
-    "v8.37: apply Royal Emerald Calligraphic Splash Screen with zero-flash emerald boot & seamless framing"
+    "v8.38: fix blank white splash screen (subdir GitHub Pages path detection, legacy white splash purge & reload support)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
