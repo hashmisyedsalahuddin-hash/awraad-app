@@ -8359,3 +8359,49 @@ html.dark-mode .aw-share-btn.primary {
   padding-top: 4px;
 }
 /* === AW_ABOUT_SHARE_MODALS_V824_END === */
+
+/* === AW_TAJWEED_MAIN_CARD_V825_START === */
+/* Main Screen Tajweed Nav Card: visible ONLY when Tajweed Colors setting is ON */
+html.tajweed-colors-off #main-menu#main-menu a#mainTajweedNavCard,
+html.tajweed-colors-off body.awraad-modern-ui #main-menu#main-menu a#mainTajweedNavCard.nav-card.aw-card-v8,
+html body.tajweed-colors-off #main-menu#main-menu a#mainTajweedNavCard,
+html body.tajweed-colors-off.awraad-modern-ui #main-menu#main-menu a#mainTajweedNavCard.nav-card.aw-card-v8,
+html.tajweed-colors-off #main-menu#main-menu a.nav-card[href*="Tajweed_Explanation.html"],
+html body.tajweed-colors-off #main-menu#main-menu a.nav-card[href*="Tajweed_Explanation.html"],
+#main-menu a#mainTajweedNavCard[hidden] {
+  display: none !important;
+}
+
+/* Auto-Updated Recent Changes list inside About App Modal */
+.aw-about-changelog {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  border: 1px solid var(--aw-border-subtle, rgba(168, 139, 73, 0.30));
+  font-size: 12.2px;
+  line-height: 1.45;
+  color: var(--aw-text-secondary, #484E56);
+}
+html.dark-mode .aw-about-changelog {
+  background: var(--aw-cal-dark-card, #14171C);
+  color: #C9C1B0;
+}
+html:not(.dark-mode) .aw-about-changelog {
+  background: var(--aw-cal-light-card, #EAE7E0);
+}
+.aw-about-changelog-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+.aw-about-changelog-dot {
+  color: var(--aw-accent-gold, #8A6628);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+html.dark-mode .aw-about-changelog-dot {
+  color: #DEC580;
+}
+/* === AW_TAJWEED_MAIN_CARD_V825_END === */
