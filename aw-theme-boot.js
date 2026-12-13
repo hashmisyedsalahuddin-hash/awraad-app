@@ -328,3 +328,16 @@
   } catch (e) {}
 })();
 /* === AW_FONT_LOCKED_MARKS_BOOT_V1_END === */
+
+/* === AW_SPLASH_BOOT_V837_START === */
+(function () {
+  try {
+    var p = (window.location.pathname || '').toLowerCase();
+    var isHome = (p === '' || p === '/' || /\/index\.html?$/.test(p) || p === 'index.html');
+    if (isHome && !sessionStorage.getItem('aw_splash_shown_v837')) {
+      document.documentElement.classList.add('aw-splash-active-v837');
+      document.documentElement.style.backgroundColor = '#102013';
+    }
+  } catch (e) {}
+})();
+/* === AW_SPLASH_BOOT_V837_END === */

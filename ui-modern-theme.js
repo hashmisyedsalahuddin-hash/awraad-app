@@ -7312,12 +7312,105 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_NAVBAR_IMG_EXACT_V832_END === */
 
+/* === AW_SPLASH_V837_START === */
+(function () {
+  'use strict';
+  if (window.__AW_SPLASH_V837__) return;
+  window.__AW_SPLASH_V837__ = true;
+
+  var p = (window.location.pathname || '').toLowerCase();
+  var isHome = (p === '' || p === '/' || /\/index\.html?$/.test(p) || p === 'index.html');
+  var root = document.documentElement;
+
+  function releaseBootLock() {
+    root.classList.remove('aw-splash-active-v837');
+    if (root.style && root.style.backgroundColor) {
+      root.style.removeProperty('background-color');
+    }
+  }
+
+  if (!isHome) {
+    releaseBootLock();
+    return;
+  }
+
+  var alreadyShown = false;
+  try { alreadyShown = sessionStorage.getItem('aw_splash_shown_v837') === '1'; } catch (e) {}
+  if (alreadyShown) {
+    releaseBootLock();
+    return;
+  }
+
+  try { sessionStorage.setItem('aw_splash_shown_v837', '1'); } catch (e) {}
+  root.classList.add('aw-splash-active-v837');
+
+  var dismissed = false;
+  var holdTimer = null;
+  var maxTimer = null;
+
+  function mountSplash() {
+    if (dismissed || document.getElementById('awFullSplashV837')) return;
+    var host = document.body || document.documentElement;
+    if (!host) return;
+
+    var el = document.createElement('div');
+    el.id = 'awFullSplashV837';
+    el.className = 'aw-splash-v837 print-none';
+    el.setAttribute('role', 'presentation');
+    el.setAttribute('aria-label', 'Awraad e Alaviya Nooriya');
+
+    var img = document.createElement('img');
+    img.className = 'aw-splash-img-v837';
+    img.src = './assets/splash-screen.webp?v=837';
+    img.alt = 'Awraad e Alaviya Nooriya — Powered By Silsila e Alaviya Nooriya';
+    img.loading = 'eager';
+    img.decoding = 'sync';
+
+    function dismissNow() {
+      if (dismissed) return;
+      dismissed = true;
+      clearTimeout(holdTimer);
+      clearTimeout(maxTimer);
+      el.classList.add('aw-splash-leaving-v837');
+      releaseBootLock();
+      setTimeout(function () {
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      }, 460);
+    }
+
+    el.addEventListener('click', dismissNow, { passive: true });
+    img.addEventListener('load', function () {
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(dismissNow, 1750);
+    });
+    img.addEventListener('error', dismissNow);
+
+    el.appendChild(img);
+    host.appendChild(el);
+
+    // If image came straight from cache
+    if (img.complete && img.naturalWidth > 0) {
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(dismissNow, 1750);
+    }
+    // Fail-safe guarantee: Splash never sticks > 3.2s
+    maxTimer = setTimeout(dismissNow, 3200);
+  }
+
+  if (document.body) {
+    mountSplash();
+  } else {
+    document.addEventListener('DOMContentLoaded', mountSplash, { once: true });
+  }
+})();
+/* === AW_SPLASH_V837_END === */
+
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.36",
-  "revision": 536,
+  "version": "v8.37",
+  "revision": 537,
   "updatedAt": "13 Dec 2026",
-  "sourceHash": "653428a56005ebae",
+  "sourceHash": "9b4933e8a1ac7be0",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7387,11 +7480,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.37: apply Royal Emerald Calligraphic Splash Screen with zero-flash emerald boot & seamless framing",
     "v8.36: fix Shaiyim Iqlab ي shaping, Haa-e-Zameer+Wasl, Yarmaloon tashdeed & Madd-e-Muttasil across app",
     "v8.35: widen HD Madina arch in Navbar for clearer minarets & green dome",
     "v8.34: true transparent Madina arch cutout (zero outer green box, blends cleanly across all 98 Light & Dark themes)",
-    "v8.34: true transparent Madina arch cutout (zero outer green box, blends cleanly across all 98 Light & Dark themes)",
-    "v8.33: hole-free solid HD Madina arch silhouette + high-contrast Light theme Madina (vivid green Gumbad)"
+    "v8.34: true transparent Madina arch cutout (zero outer green box, blends cleanly across all 98 Light & Dark themes)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */

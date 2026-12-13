@@ -8645,3 +8645,72 @@ html body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina {
   object-position: right center !important;
 }
 /* === AW_MADINA_WIDE_V835_END === */
+
+/* === AW_SPLASH_V837_START === */
+/* V8.37: Royal Emerald Calligraphic Full-Screen Splash Screen */
+html body #awraad-splash-preload-style:not(#awFullSplashV837),
+html body #awraadSplashScreen:not(#awFullSplashV837),
+html body #awraadSplashLogo:not(#awFullSplashV837),
+html body .splash-center:not(#awFullSplashV837),
+html body .splash-logo-wrap:not(#awFullSplashV837),
+html body .splash-logo-img:not(#awFullSplashV837),
+html body .splash-title-en:not(#awFullSplashV837),
+html body .splash-title-ar:not(#awFullSplashV837),
+html body .splash-footer:not(#awFullSplashV837),
+html body .splash-powered-label:not(#awFullSplashV837),
+html body .splash-powered-brand:not(#awFullSplashV837) {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html.aw-splash-active-v837,
+html.aw-splash-active-v837 body {
+  overflow: hidden !important;
+  background-color: #102013 !important;
+}
+
+#awFullSplashV837.aw-splash-v837 {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  z-index: 2147483645 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px) !important;
+  box-sizing: border-box !important;
+  background: linear-gradient(180deg, #102013 0%, #102013 45%, #0b150d 100%) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  touch-action: manipulation !important;
+}
+
+#awFullSplashV837.aw-splash-v837.aw-splash-leaving-v837 {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+#awFullSplashV837 .aw-splash-img-v837 {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  display: block !important;
+  pointer-events: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #awFullSplashV837.aw-splash-v837 {
+    transition: opacity 0.15s linear !important;
+  }
+}
+/* === AW_SPLASH_V837_END === */
