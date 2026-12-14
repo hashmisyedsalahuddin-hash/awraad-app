@@ -25,12 +25,17 @@ on:
         description: 'Optional Gradle Wrapper override (e.g. 8.11.1; leave blank for default)'
         required: false
         default: ''
+      min_native_build:
+        description: 'Optional minimum native APK build # to prompt Direct APK reinstall (leave blank for 0)'
+        required: false
+        default: ''
 
 env:
   AWRAAD_ANDROID_SDK: ${{ github.event.inputs.android_sdk || '35' }}
   AWRAAD_NODE_VERSION: ${{ github.event.inputs.node_version || '22' }}
   AWRAAD_JAVA_VERSION: ${{ github.event.inputs.java_version || '21' }}
   AWRAAD_GRADLE_VERSION: ${{ github.event.inputs.gradle_version || '' }}
+  AWRAAD_MIN_NATIVE_BUILD: ${{ github.event.inputs.min_native_build || '0' }}
 permissions:
   pages: write
   id-token: write
@@ -241,6 +246,7 @@ jobs:
           if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
             const hadController = Boolean(navigator.serviceWorker.controller);
             let refreshing = false;
+            let lastSwCheck = 0;
             navigator.serviceWorker.addEventListener('controllerchange', () => {
               if (hadController && !refreshing) {
                 refreshing = true;
@@ -249,8 +255,19 @@ jobs:
             });
             window.addEventListener('load', () => {
               navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
-                reg.update();
-                setInterval(() => { reg.update().catch(() => {}); }, 25000);
+                const checkUpdate = (force) => {
+                  const now = Date.now();
+                  if (!force && (now - lastSwCheck) < 600000) return;
+                  if (navigator.onLine === false) return;
+                  lastSwCheck = now;
+                  reg.update().catch(() => {});
+                };
+                checkUpdate(true);
+                window.addEventListener('online', () => checkUpdate(true));
+                document.addEventListener('visibilitychange', () => {
+                  if (document.visibilityState === 'visible') checkUpdate(false);
+                });
+                setInterval(() => checkUpdate(false), 1800000);
               }).catch(() => {});
             });
           }
@@ -265,7 +282,7 @@ jobs:
               const rel = base ? base + "/" + entry.name : entry.name;
               const full = path.join(dir, entry.name);
               if (entry.isDirectory()) out = out.concat(walk(full, rel));
-              else if (/\.(html|css|js|json|woff2|ttf|mp3|m4a|wav|ogg)$/i.test(entry.name) && entry.name !== "sw.js" && entry.name !== "version.json") {
+              else if (/\.(html|css|js|json|woff2|ttf|mp3|m4a|wav|ogg|webp|png|jpg|jpeg|svg)$/i.test(entry.name) && entry.name !== "sw.js" && entry.name !== "version.json") {
                 out.push("./" + rel);
               }
             }
@@ -276,17 +293,28 @@ jobs:
           const swLines = [
             "const CACHE_NAME = \"awraad-live-v" + buildNum + "\";",
             "const CORE_ASSETS = " + JSON.stringify(allAssets, null, 2) + ";",
+            "const STATIC_MEDIA_RE = /\\.(?:webp|png|jpg|jpeg|svg|woff2|ttf|mp3|m4a|wav|ogg)$/i;",
+            "",
+            "async function cacheInBatches(cache, urls, batchSize) {",
+            "  for (let i = 0; i < urls.length; i += batchSize) {",
+            "    const slice = urls.slice(i, i + batchSize);",
+            "    await Promise.all(slice.map((url) =>",
+            "      fetch(url, { cache: \"reload\" })",
+            "        .then((res) => (res && res.status === 200 ? cache.put(url, res) : null))",
+            "        .catch(() => {})",
+            "    ));",
+            "  }",
+            "}",
+            "",
+            "function fetchWithTimeout(request, ms) {",
+            "  if (typeof AbortController === \"undefined\") return fetch(request, { cache: \"no-store\" });",
+            "  const ctrl = new AbortController();",
+            "  const t = setTimeout(() => ctrl.abort(), ms);",
+            "  return fetch(request, { cache: \"no-store\", signal: ctrl.signal }).finally(() => clearTimeout(t));",
+            "}",
             "",
             "self.addEventListener(\"install\", (event) => {",
-            "  event.waitUntil(",
-            "    caches.open(CACHE_NAME).then((cache) =>",
-            "      Promise.all(CORE_ASSETS.map((url) =>",
-            "        fetch(url, { cache: \"reload\" })",
-            "          .then((res) => (res && res.status === 200 ? cache.put(url, res) : null))",
-            "          .catch(() => {})",
-            "      ))",
-            "    )",
-            "  );",
+            "  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cacheInBatches(cache, CORE_ASSETS, 8)));",
             "  self.skipWaiting();",
             "});",
             "",
@@ -302,7 +330,6 @@ jobs:
             "self.addEventListener(\"fetch\", (event) => {",
             "  if (event.request.method !== \"GET\") return;",
             "  const url = new URL(event.request.url);",
-            "",
             "  if (url.origin !== self.location.origin) return;",
             "  if (/googletagmanager|google-analytics|analytics\\.google/i.test(url.hostname + url.pathname)) return;",
             "",
@@ -311,8 +338,23 @@ jobs:
             "    return;",
             "  }",
             "",
+            "  if (STATIC_MEDIA_RE.test(url.pathname)) {",
+            "    event.respondWith(",
+            "      caches.open(CACHE_NAME).then((cache) =>",
+            "        cache.match(event.request, { ignoreSearch: true }).then((cached) => {",
+            "          if (cached) return cached;",
+            "          return fetch(event.request).then((res) => {",
+            "            if (res && res.status === 200) cache.put(event.request, res.clone());",
+            "            return res;",
+            "          });",
+            "        })",
+            "      )",
+            "    );",
+            "    return;",
+            "  }",
+            "",
             "  event.respondWith(",
-            "    fetch(event.request, { cache: \"no-store\" })",
+            "    fetchWithTimeout(event.request, 4500)",
             "      .then((response) => {",
             "        if (response && response.status === 200) {",
             "          const copy = response.clone();",
@@ -320,7 +362,11 @@ jobs:
             "        }",
             "        return response;",
             "      })",
-            "      .catch(() => caches.match(event.request, { ignoreSearch: true }))",
+            "      .catch(() => caches.match(event.request, { ignoreSearch: true }).then((hit) => {",
+            "        if (hit) return hit;",
+            "        if (event.request.mode === \"navigate\") return caches.match(\"./index.html\", { ignoreSearch: true });",
+            "        return new Response(\"Offline\", { status: 503, statusText: \"Offline\" });",
+            "      }))",
             "  );",
             "});"
           ];
@@ -423,12 +469,14 @@ jobs:
           const fs = require("fs");
           const url = process.env.PAGES_URL;
           const host = new URL(url).hostname;
+          const buildNum = process.env.BUILD_NUM || "0";
+          const sdkVal = process.env.SDK_VAL || "35";
 
           if (fs.existsSync("capacitor.config.json")) {
             const cfg = JSON.parse(fs.readFileSync("capacitor.config.json", "utf8"));
             delete cfg.bundledWebRuntime;
             cfg.backgroundColor = "#052316";
-            cfg.android = { ...(cfg.android || {}), backgroundColor: "#052316" };
+            cfg.android = { ...(cfg.android || {}), backgroundColor: "#052316", appendUserAgent: `AwraadChannel/direct AwraadNativeBuild/${buildNum} AwraadNativeSdk/${sdkVal}` };
             cfg.server = {
               ...(cfg.server || {}),
               url: url,
@@ -439,7 +487,7 @@ jobs:
             fs.writeFileSync("capacitor.config.json", JSON.stringify(cfg, null, 2));
           }
           CAP_CFG_EOF
-          PAGES_URL="$PAGES_URL" node /tmp/update_cap.js
+          PAGES_URL="$PAGES_URL" BUILD_NUM="${{ github.run_number }}" SDK_VAL="${AWRAAD_ANDROID_SDK:-35}" node /tmp/update_cap.js
 
       - name: Generate Native Android Project & Hide Android 12+ Default Icon Splash
         run: |
@@ -4408,7 +4456,7 @@ jobs:
           node - "${{ github.run_number }}" << 'VER_EOF'
           const fs = require("fs");
           const runNum = Number(process.argv[2] || 0);
-          let version = "v8.54", revision = 0, updatedAt = new Date().toISOString().slice(0, 10);
+          let version = "v8.57", revision = 0, updatedAt = new Date().toISOString().slice(0, 10);
           try {
             const js = fs.readFileSync("www/ui-modern-theme.js", "utf8");
             const vm = js.match(/"version"\s*:\s*"([^"]+)"/);
@@ -4418,11 +4466,14 @@ jobs:
             if (rm) revision = Number(rm[1]);
             if (um) updatedAt = um[1];
           } catch (e) {}
+          const cleanVer = String(version).replace(/^v/i, "") || ("1.0." + runNum);
           const payload = {
             version,
+            versionName: cleanVer,
             revision,
             buildNumber: runNum,
             androidSdk: Number(process.env.AWRAAD_ANDROID_SDK || 35),
+            minNativeBuild: Number(process.env.AWRAAD_MIN_NATIVE_BUILD || 0),
             updatedAt,
             apkUrl: "https://github.com/hashmisyedsalahuddin-hash/awraad-app/releases/latest/download/Awraad-e-Alaviya-Nooriya.apk",
             releasesUrl: "https://github.com/hashmisyedsalahuddin-hash/awraad-app/releases/latest"
@@ -4431,6 +4482,17 @@ jobs:
           fs.writeFileSync("www/version.json", json, "utf8");
           if (fs.existsSync("android/app/src/main/assets/public")) {
             fs.writeFileSync("android/app/src/main/assets/public/version.json", json, "utf8");
+            const idxP = "android/app/src/main/assets/public/index.html";
+            if (fs.existsSync(idxP)) {
+              let ih = fs.readFileSync(idxP, "utf8").replace(/[ \t]*<meta\b[^>]*name=["']awraad-channel["'][^>]*>\r?\n?/gi, "");
+              ih = ih.replace(/(<head\b[^>]*>)/i, '$1\n  <meta name="awraad-channel" content="direct">');
+              fs.writeFileSync(idxP, ih, "utf8");
+            }
+          }
+          if (fs.existsSync("android/app/build.gradle")) {
+            let bg = fs.readFileSync("android/app/build.gradle", "utf8");
+            bg = bg.replace(/versionName\s+"[^"]*"/, 'versionName "' + cleanVer + '"');
+            fs.writeFileSync("android/app/build.gradle", bg, "utf8");
           }
           console.log("✅ Published version.json:", JSON.stringify(payload));
           VER_EOF
@@ -4549,18 +4611,20 @@ jobs:
             exit 1
           fi
 
-          # 1. Switch Capacitor to 100% offline local bundle (zero server.url for Play Store compliance)
-          node -e 'const fs=require("fs"),c=JSON.parse(fs.readFileSync("capacitor.config.json","utf8"));c.server={androidScheme:"https"};fs.writeFileSync("capacitor.config.json",JSON.stringify(c,null,2));'
+          # 1. Switch Capacitor to 100% offline local bundle (zero server.url + Play Store policy channel tag)
+          BUILD_NUM="${{ github.run_number }}" SDK_VAL="${AWRAAD_ANDROID_SDK:-35}" node -e 'const fs=require("fs"),c=JSON.parse(fs.readFileSync("capacitor.config.json","utf8"));c.server={androidScheme:"https"};c.android={...(c.android||{}),backgroundColor:"#052316",appendUserAgent:`AwraadChannel/play AwraadNativeBuild/${process.env.BUILD_NUM} AwraadNativeSdk/${process.env.SDK_VAL}`};fs.writeFileSync("capacitor.config.json",JSON.stringify(c,null,2));'
           npx cap copy android
+          node -e 'const fs=require("fs"),p="android/app/src/main/assets/public/index.html";if(fs.existsSync(p)){let h=fs.readFileSync(p,"utf8").replace(/[ \t]*<meta\b[^>]*name=["\']awraad-channel["\'][^>]*>\r?\n?/gi,"");h=h.replace(/(<head\b[^>]*>)/i,"$1\n  <meta name=\"awraad-channel\" content=\"play\">");fs.writeFileSync(p,h,"utf8");}'
 
           # 2. Remove restricted QUERY_ALL_PACKAGES permission (keep Play-safe <queries> launcher filter)
           sed -i '/android\.permission\.QUERY_ALL_PACKAGES/d' android/app/src/main/AndroidManifest.xml
 
-          # 3. Target API 35 & set unique versionName + auto-increment versionCode
+          # 3. Target configured Android SDK & set semantic versionName + auto-increment versionCode
           sed -i "s/compileSdkVersion = [0-9]\+/compileSdkVersion = ${AWRAAD_ANDROID_SDK}/g; s/targetSdkVersion = [0-9]\+/targetSdkVersion = ${AWRAAD_ANDROID_SDK}/g" android/variables.gradle
           sed -i '/^android\.suppressUnsupportedCompileSdk=/d' android/gradle.properties 2>/dev/null || true; echo "android.suppressUnsupportedCompileSdk=${AWRAAD_ANDROID_SDK}" >> android/gradle.properties
           sed -i "s/versionCode [0-9]\+/versionCode ${{ github.run_number }}/g" android/app/build.gradle
-          sed -i "s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/g" android/app/build.gradle
+          APP_VER=$(node -e 'const fs=require("fs");try{const v=JSON.parse(fs.readFileSync("www/version.json","utf8"));console.log(v.versionName||String(v.version||"").replace(/^v/i,"")||"1.0");}catch(e){console.log("1.0");}')
+          sed -i "s/versionName \"[^\"]*\"/versionName \"${APP_VER}\"/g" android/app/build.gradle
 
           # 4. Decode & verify Play Store Upload Keystore
           printf "%s" "$PLAY_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > android/app/play-release.jks
@@ -4613,6 +4677,7 @@ jobs:
           echo "✅ PLAY STORE SIGNED .AAB READY"
 
       - name: Deploy 2-in-1 Live Web App to GitHub Pages
+        if: github.event_name != 'schedule'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
