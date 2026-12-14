@@ -4614,7 +4614,15 @@ jobs:
           # 1. Switch Capacitor to 100% offline local bundle (zero server.url + Play Store policy channel tag)
           BUILD_NUM="${{ github.run_number }}" SDK_VAL="${AWRAAD_ANDROID_SDK:-35}" node -e 'const fs=require("fs"),c=JSON.parse(fs.readFileSync("capacitor.config.json","utf8"));c.server={androidScheme:"https"};c.android={...(c.android||{}),backgroundColor:"#052316",appendUserAgent:`AwraadChannel/play AwraadNativeBuild/${process.env.BUILD_NUM} AwraadNativeSdk/${process.env.SDK_VAL}`};fs.writeFileSync("capacitor.config.json",JSON.stringify(c,null,2));'
           npx cap copy android
-          node -e 'const fs=require("fs"),p="android/app/src/main/assets/public/index.html";if(fs.existsSync(p)){let h=fs.readFileSync(p,"utf8").replace(/[ \t]*<meta\b[^>]*name=["\']awraad-channel["\'][^>]*>\r?\n?/gi,"");h=h.replace(/(<head\b[^>]*>)/i,"$1\n  <meta name=\"awraad-channel\" content=\"play\">");fs.writeFileSync(p,h,"utf8");}'
+          node << 'PLAY_META_EOF'
+          const fs = require("fs");
+          const idxP = "android/app/src/main/assets/public/index.html";
+          if (fs.existsSync(idxP)) {
+            let h = fs.readFileSync(idxP, "utf8").replace(/[ \t]*<meta\b[^>]*name=["']awraad-channel["'][^>]*>\r?\n?/gi, "");
+            h = h.replace(/(<head\b[^>]*>)/i, '$1\n  <meta name="awraad-channel" content="play">');
+            fs.writeFileSync(idxP, h, "utf8");
+          }
+          PLAY_META_EOF
 
           # 2. Remove restricted QUERY_ALL_PACKAGES permission (keep Play-safe <queries> launcher filter)
           sed -i '/android\.permission\.QUERY_ALL_PACKAGES/d' android/app/src/main/AndroidManifest.xml
