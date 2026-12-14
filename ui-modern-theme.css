@@ -9534,3 +9534,37 @@ html body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina {
   }
 }
 /* === AW_APK_UPDATER_V854_END === */
+
+/* === AW_LIGHT_NOSHINE_ONLY_START === */
+/* Light Modern UI Themes Only: Remove excessive white shine, gloss & top sheen (Everything else untouched) */
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .awraad-gloss-layer.awraad-gloss-layer,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .awraad-shine-sweep.awraad-shine-sweep {
+  display: none !important;
+  opacity: 0 !important;
+  background: none !important;
+  pointer-events: none !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #injected-daily-malfooz.daily-malfooz-container,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.nav-card.aw-card-v8,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.sub-nav-card.aw-card-v8,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .continue-reading-card,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .dua-entry.dua-entry.dua-entry,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .durood-repeat-box.durood-repeat-box.durood-repeat-box,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .qaseeda-bayt-card.qaseeda-bayt-card.qaseeda-bayt-card,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .malfooz-card.malfooz-card.malfooz-card,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .bashair-urdu-block.bashair-urdu-block.bashair-urdu-block,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .section-heading.section-heading.section-heading,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .title-box.title-box.title-box,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .screen-header.screen-header.screen-header,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #burdaStickyChorus#burdaStickyChorus.qaseeda-sticky-chorus,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #injected-app-navbar#injected-app-navbar#injected-app-navbar.app-navbar,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadBottomDock#awraadBottomDock#awraadBottomDock.awraad-bottom-dock,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #settingsModal#settingsModal#settingsModal .settings-header,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-header,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal#eventsModal .events-header,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awDockAwraadModal#awDockAwraadModal .aw-dock-popup-header,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .ux-modal .ux-modal-header.ux-modal-header {
+  background-image: none !important;
+  box-shadow: 0 2px 8px -4px rgba(24, 20, 14, 0.08) !important;
+}
+/* === AW_LIGHT_NOSHINE_ONLY_END === */
