@@ -9422,3 +9422,115 @@ html body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina {
   }
 }
 /* === AW_DRAWER_PT_CONTRAST_V851_END === */
+
+/* === AW_APK_UPDATER_V854_START === */
+/* V8.54: Theme-Adaptive Direct APK Update Notifier Banner (Matches Utility Strip Hierarchy) */
+@media screen {
+  html body #awApkUpdateBanner.aw-apk-update-banner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    max-width: 620px !important;
+    margin: 6px auto 10px !important;
+    padding: 9px 12px !important;
+    border-radius: 12px !important;
+    box-sizing: border-box !important;
+    direction: ltr !important;
+  }
+
+  html.dark-mode body #awApkUpdateBanner.aw-apk-update-banner {
+    background: rgba(0, 0, 0, 0.36) !important;
+    border: 1px solid rgba(217, 194, 143, 0.34) !important;
+    border-inline-start: 4px solid #d9c28f !important;
+    color: #F7F2E6 !important;
+    box-shadow: 0 5px 14px -10px rgba(0, 0, 0, 0.72) !important;
+  }
+
+  html:not(.dark-mode) body #awApkUpdateBanner.aw-apk-update-banner {
+    background: rgba(255, 253, 248, 0.80) !important;
+    border: 1px solid rgba(140, 101, 44, 0.36) !important;
+    border-inline-start: 4px solid #8c652c !important;
+    color: #2A1C0A !important;
+    box-shadow: 0 4px 12px -8px rgba(32, 22, 8, 0.16) !important;
+  }
+
+  html body #awApkUpdateBanner .aw-upd-info {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+  }
+
+  html body #awApkUpdateBanner .aw-upd-title {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+  }
+  html.dark-mode body #awApkUpdateBanner .aw-upd-title {
+    color: #F2D384 !important;
+  }
+  html:not(.dark-mode) body #awApkUpdateBanner .aw-upd-title {
+    color: #684514 !important;
+  }
+
+  html body #awApkUpdateBanner .aw-upd-sub {
+    font-size: 11.5px !important;
+    line-height: 1.35 !important;
+    opacity: 0.88 !important;
+  }
+
+  html body #awApkUpdateBanner .aw-upd-actions {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  html body #awApkUpdateBanner .aw-upd-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 6px 11px !important;
+    border-radius: 999px !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+  }
+  html.dark-mode body #awApkUpdateBanner .aw-upd-btn {
+    background: #d9c28f !important;
+    color: #08150E !important;
+    border: 1px solid #f0ddb0 !important;
+  }
+  html:not(.dark-mode) body #awApkUpdateBanner .aw-upd-btn {
+    background: #7A5219 !important;
+    color: #FFFDF8 !important;
+    border: 1px solid #59390E !important;
+  }
+
+  html body #awApkUpdateBanner .aw-upd-close {
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 15px !important;
+    line-height: 1 !important;
+    padding: 0 !important;
+    cursor: pointer !important;
+    background: transparent !important;
+  }
+  html.dark-mode body #awApkUpdateBanner .aw-upd-close {
+    color: #d9c28f !important;
+    border: 1px solid rgba(217, 194, 143, 0.45) !important;
+  }
+  html:not(.dark-mode) body #awApkUpdateBanner .aw-upd-close {
+    color: #684514 !important;
+    border: 1px solid rgba(140, 101, 44, 0.45) !important;
+  }
+}
+/* === AW_APK_UPDATER_V854_END === */

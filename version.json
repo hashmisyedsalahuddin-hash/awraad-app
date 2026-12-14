@@ -1,1 +1,9 @@
-{"build":"406","sha":"a3b02606a43caa482017e8c3062cc00dad125bed","ts":1797214523}
+{
+  "version": "v8.54",
+  "revision": 554,
+  "buildNumber": 407,
+  "androidSdk": 35,
+  "updatedAt": "14 Dec 2026",
+  "apkUrl": "https://github.com/hashmisyedsalahuddin-hash/awraad-app/releases/latest/download/Awraad-e-Alaviya-Nooriya.apk",
+  "releasesUrl": "https://github.com/hashmisyedsalahuddin-hash/awraad-app/releases/latest"
+}

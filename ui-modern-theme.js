@@ -7863,12 +7863,185 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_HIERARCHICAL_BACK_V852_END === */
 
+/* === AW_APK_UPDATER_V854_START === */
+/* V8.54: Offline-Safe Direct APK Update Notifier (Android Native APK Only, 5 Languages, 24h Throttled) */
+(function () {
+  'use strict';
+  if (window.__AW_APK_UPDATER_V854__) return;
+  window.__AW_APK_UPDATER_V854__ = true;
+
+  var VERSION_URL = 'https://hashmisyedsalahuddin-hash.github.io/awraad-app/version.json';
+  var DEFAULT_APK_URL = 'https://github.com/hashmisyedsalahuddin-hash/awraad-app/releases/latest/download/Awraad-e-Alaviya-Nooriya.apk';
+  var CHECK_KEY = 'aw_apk_upd_last_chk_v1';
+  var DISMISS_KEY = 'aw_apk_upd_dismiss_rev_v1';
+  var CACHE_KEY = 'aw_apk_upd_remote_v1';
+  var CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
+
+  var COPY = {
+    en:    { title: 'New App Update Available', sub: 'Latest version ready to install', btn: 'Update' },
+    roman: { title: 'Naya App Update Maujood Hai', sub: 'Naya version install karne ke liye tayyar hai', btn: 'Update Karein' },
+    ur:    { title: 'نیا ایپ اپ ڈیٹ دستیاب ہے', sub: 'نیا ورژن انسٹال کرنے کے لیے تیار ہے', btn: 'اپ ڈیٹ کریں' },
+    ml:    { title: 'പുതിയ ആപ്പ് അപ്ഡേറ്റ് ലഭ്യമാണ്', sub: 'ഏറ്റവും പുതിയ പതിപ്പ് ഇൻസ്റ്റാൾ ചെയ്യാൻ തയ്യാറാണ്', btn: 'അപ്ഡേറ്റ്' },
+    hi:    { title: 'नया ऐप अपडेट उपलब्ध है', sub: 'नया वर्ज़न इंस्टॉल करने के लिए तैयार है', btn: 'अपडेट करें' }
+  };
+
+  function isNativeAndroidApk() {
+    try {
+      if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) {
+        return true;
+      }
+      if (/AwraadNativeSplashV1/i.test(navigator.userAgent || '')) return true;
+      if (window.Capacitor && window.Capacitor.Plugins && (window.Capacitor.Plugins.AwraadExit || window.Capacitor.Plugins.AwraadWidget)) {
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function getActiveLang() {
+    try {
+      var l = localStorage.getItem('awraad_app_lang');
+      if (l && COPY[l]) return l;
+    } catch (e) {}
+    return 'en';
+  }
+
+  function getLocalRevision() {
+    try {
+      if (window.AWRAAD_AUTO_ABOUT && Number(window.AWRAAD_AUTO_ABOUT.revision) > 0) {
+        return Number(window.AWRAAD_AUTO_ABOUT.revision);
+      }
+    } catch (e) {}
+    return 0;
+  }
+
+  function renderUpdateBanner(info) {
+    if (!info || !Number(info.revision)) return;
+    var localRev = getLocalRevision();
+    if (!localRev || Number(info.revision) <= localRev) return;
+
+    try {
+      if (Number(localStorage.getItem(DISMISS_KEY) || 0) >= Number(info.revision)) return;
+    } catch (e) {}
+
+    var mainMenu = document.getElementById('main-menu');
+    if (!mainMenu) return;
+
+    var existing = document.getElementById('awApkUpdateBanner');
+    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+
+    var lang = getActiveLang();
+    var c = COPY[lang] || COPY.en;
+    var verTag = info.version ? (' (' + info.version + ')') : '';
+    var dlUrl = (info.apkUrl && /^https:\/\//.test(info.apkUrl)) ? info.apkUrl : DEFAULT_APK_URL;
+
+    var banner = document.createElement('div');
+    banner.id = 'awApkUpdateBanner';
+    banner.className = 'aw-apk-update-banner print-none no-smart-break';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', c.title);
+
+    var infoBox = document.createElement('div');
+    infoBox.className = 'aw-upd-info';
+    infoBox.setAttribute('dir', lang === 'ur' ? 'rtl' : 'auto');
+
+    var tEl = document.createElement('div');
+    tEl.className = 'aw-upd-title';
+    tEl.textContent = c.title + verTag;
+
+    var sEl = document.createElement('div');
+    sEl.className = 'aw-upd-sub';
+    sEl.textContent = c.sub;
+
+    infoBox.appendChild(tEl);
+    infoBox.appendChild(sEl);
+
+    var actBox = document.createElement('div');
+    actBox.className = 'aw-upd-actions';
+
+    var btn = document.createElement('a');
+    btn.className = 'aw-upd-btn';
+    btn.href = dlUrl;
+    btn.target = '_blank';
+    btn.rel = 'noopener noreferrer';
+    btn.textContent = c.btn;
+
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'aw-upd-close';
+    closeBtn.setAttribute('aria-label', 'Dismiss');
+    closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', function () {
+      try { localStorage.setItem(DISMISS_KEY, String(info.revision)); } catch (e) {}
+      if (banner.parentNode) banner.parentNode.removeChild(banner);
+    });
+
+    actBox.appendChild(btn);
+    actBox.appendChild(closeBtn);
+    banner.appendChild(infoBox);
+    banner.appendChild(actBox);
+
+    var grid = mainMenu.querySelector('.index-nav-grid');
+    if (grid && grid.parentNode) grid.parentNode.insertBefore(banner, grid);
+    else mainMenu.insertBefore(banner, mainMenu.firstChild);
+  }
+
+  function checkForApkUpdate() {
+    if (!isNativeAndroidApk()) return;
+    if (!document.getElementById('main-menu')) return;
+
+    // Show cached newer release immediately if already fetched within last 24h
+    var now = Date.now();
+    var lastCheck = 0;
+    try {
+      lastCheck = Number(localStorage.getItem(CHECK_KEY) || 0);
+      var cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+      if (cached && cached.revision) renderUpdateBanner(cached);
+    } catch (e) {}
+
+    if (now - lastCheck < CHECK_INTERVAL_MS) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    if (typeof fetch !== 'function') return;
+
+    try { localStorage.setItem(CHECK_KEY, String(now)); } catch (e) {}
+
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 5000) : null;
+
+    fetch(VERSION_URL + '?d=' + Math.floor(now / 86400000), {
+      cache: 'no-store',
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (timer) clearTimeout(timer);
+        if (!data || !Number(data.revision)) return;
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+        renderUpdateBanner(data);
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+      });
+  }
+
+  function bootApkUpdater() {
+    setTimeout(checkForApkUpdate, 3500);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootApkUpdater);
+  } else {
+    bootApkUpdater();
+  }
+})();
+/* === AW_APK_UPDATER_V854_END === */
+
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.53",
-  "revision": 553,
+  "version": "v8.54",
+  "revision": 554,
   "updatedAt": "14 Dec 2026",
-  "sourceHash": "29464f4989f342d8",
+  "sourceHash": "7dc76b498207a300",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7938,11 +8111,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.54: future-proof Build.yml (ubuntu-latest, configurable SDK/Node/Java/Gradle, monthly health-check, version.json) & offline-safe Direct APK Update Notifier",
     "v8.53: localize all toasts & tooltips across all 5 languages (Continue Reading clear, Auto-Scroll end, Bookmarks, Exit hint, Settings & Notifications)",
     "v8.52: hierarchical Dockbar & Hardware Back navigation across all sub-sections (Dalail 15 pages, Usboo 7 days, Shajara, Qaseeda, Bashair & dalail-intro)",
     "v8.51: fix Present Namaaz (.is-now) text readability in Side Drawer prayer bar across all Dark & Light themes",
-    "v8.50: replace drawer banner dotted line with section diamond divider & update App Icon from HD drawer banner emblem",
-    "v8.49: replace Side Drawer header icon & title with theme-adaptive transparent calligraphic banner (Dark Gold + Light Bronze)"
+    "v8.50: replace drawer banner dotted line with section diamond divider & update App Icon from HD drawer banner emblem"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
