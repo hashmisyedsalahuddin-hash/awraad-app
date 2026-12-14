@@ -4,8 +4,33 @@ on:
   push:
     branches:
       - main
+  schedule:
+    # Monthly automatic toolchain & SDK health-check build (1st of every month, 04:00 UTC / 09:30 IST)
+    - cron: '0 4 1 * *'
   workflow_dispatch:
+    inputs:
+      android_sdk:
+        description: 'Android Compile & Target SDK (e.g. 35, 36, 37)'
+        required: false
+        default: '35'
+      node_version:
+        description: 'Node.js Major Version (e.g. 22, 24)'
+        required: false
+        default: '22'
+      java_version:
+        description: 'Java Temurin Version (e.g. 21, 25)'
+        required: false
+        default: '21'
+      gradle_version:
+        description: 'Optional Gradle Wrapper override (e.g. 8.11.1; leave blank for default)'
+        required: false
+        default: ''
 
+env:
+  AWRAAD_ANDROID_SDK: ${{ github.event.inputs.android_sdk || '35' }}
+  AWRAAD_NODE_VERSION: ${{ github.event.inputs.node_version || '22' }}
+  AWRAAD_JAVA_VERSION: ${{ github.event.inputs.java_version || '21' }}
+  AWRAAD_GRADLE_VERSION: ${{ github.event.inputs.gradle_version || '' }}
 permissions:
   pages: write
   id-token: write
@@ -13,7 +38,7 @@ permissions:
 
 jobs:
   check-bundle:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     outputs:
       exists: ${{ steps.check.outputs.exists }}
     steps:
@@ -34,7 +59,7 @@ jobs:
   build-and-deploy:
     needs: check-bundle
     if: needs.check-bundle.outputs.exists == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v5
@@ -128,13 +153,11 @@ jobs:
         uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
-          java-version: '21'
-
+          java-version: ${{ env.AWRAAD_JAVA_VERSION }}
       - name: Setup Node.js 22
         uses: actions/setup-node@v5
         with:
-          node-version: 22
-
+          node-version: ${{ env.AWRAAD_NODE_VERSION }}
       - name: Install Capacitor Dependencies
         run: |
           npm install
@@ -4365,6 +4388,64 @@ jobs:
           node /tmp/install_native_splash.js
       # === AW_NATIVE_SPLASH_STEP_V844_END ===
 
+      # === AW_FUTURE_PROOF_TOOLCHAIN_V854_START ===
+      - name: Configure Dynamic SDK/Gradle, Publish version.json & Log Toolchain Health
+        run: |
+          set -euo pipefail
+          SDK_VAL="${AWRAAD_ANDROID_SDK:-35}"
+          echo "▶ Applying Android compileSdkVersion/targetSdkVersion = ${SDK_VAL}..."
+          if [ -f "android/variables.gradle" ]; then
+            sed -i "s/compileSdkVersion = [0-9]\+/compileSdkVersion = ${SDK_VAL}/g; s/targetSdkVersion = [0-9]\+/targetSdkVersion = ${SDK_VAL}/g" android/variables.gradle
+          fi
+          if [ -f "android/gradle.properties" ]; then
+            sed -i '/^android\.suppressUnsupportedCompileSdk=/d' android/gradle.properties || true
+            echo "android.suppressUnsupportedCompileSdk=${SDK_VAL}" >> android/gradle.properties
+          fi
+          if [ -n "${AWRAAD_GRADLE_VERSION:-}" ] && [ -f "android/gradle/wrapper/gradle-wrapper.properties" ]; then
+            echo "▶ Applying Gradle Wrapper override = ${AWRAAD_GRADLE_VERSION}..."
+            sed -i "s#gradle-[0-9.]\+-all\.zip#gradle-${AWRAAD_GRADLE_VERSION}-all.zip#g; s#gradle-[0-9.]\+-bin\.zip#gradle-${AWRAAD_GRADLE_VERSION}-bin.zip#g" android/gradle/wrapper/gradle-wrapper.properties
+          fi
+          node - "${{ github.run_number }}" << 'VER_EOF'
+          const fs = require("fs");
+          const runNum = Number(process.argv[2] || 0);
+          let version = "v8.54", revision = 0, updatedAt = new Date().toISOString().slice(0, 10);
+          try {
+            const js = fs.readFileSync("www/ui-modern-theme.js", "utf8");
+            const vm = js.match(/"version"\s*:\s*"([^"]+)"/);
+            const rm = js.match(/"revision"\s*:\s*(\d+)/);
+            const um = js.match(/"updatedAt"\s*:\s*"([^"]+)"/);
+            if (vm) version = vm[1];
+            if (rm) revision = Number(rm[1]);
+            if (um) updatedAt = um[1];
+          } catch (e) {}
+          const payload = {
+            version,
+            revision,
+            buildNumber: runNum,
+            androidSdk: Number(process.env.AWRAAD_ANDROID_SDK || 35),
+            updatedAt,
+            apkUrl: "https://github.com/hashmisyedsalahuddin-hash/awraad-app/releases/latest/download/Awraad-e-Alaviya-Nooriya.apk",
+            releasesUrl: "https://github.com/hashmisyedsalahuddin-hash/awraad-app/releases/latest"
+          };
+          const json = JSON.stringify(payload, null, 2) + "\n";
+          fs.writeFileSync("www/version.json", json, "utf8");
+          if (fs.existsSync("android/app/src/main/assets/public")) {
+            fs.writeFileSync("android/app/src/main/assets/public/version.json", json, "utf8");
+          }
+          console.log("✅ Published version.json:", JSON.stringify(payload));
+          VER_EOF
+          {
+            echo "### Awraad Toolchain & Future-Proof Health Check"
+            echo "- **Trigger:** `${{ github.event_name }}` (Build #${{ github.run_number }})"
+            echo "- **Runner OS:** $(lsb_release -ds 2>/dev/null || uname -sr)"
+            echo "- **Node.js:** $(node -v)"
+            echo "- **Java:** $(java -version 2>&1 | head -n 1)"
+            echo "- **Target/Compile SDK:** API ${SDK_VAL}"
+            echo "- **Latest Android Platform on Runner:** $(ls -1 "${ANDROID_HOME:-/usr/local/lib/android/sdk}/platforms" 2>/dev/null | sort -V | tail -n 1 || echo unknown)"
+            echo "- **Gradle Wrapper:** $(grep -oE 'gradle-[0-9.]+-(all|bin)\.zip' android/gradle/wrapper/gradle-wrapper.properties 2>/dev/null || echo default)"
+          } >> "$GITHUB_STEP_SUMMARY"
+      # === AW_FUTURE_PROOF_TOOLCHAIN_V854_END ===
+
       - name: Compile Android APK
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -4476,8 +4557,8 @@ jobs:
           sed -i '/android\.permission\.QUERY_ALL_PACKAGES/d' android/app/src/main/AndroidManifest.xml
 
           # 3. Target API 35 & set unique versionName + auto-increment versionCode
-          sed -i 's/compileSdkVersion = [0-9]\+/compileSdkVersion = 35/g; s/targetSdkVersion = [0-9]\+/targetSdkVersion = 35/g' android/variables.gradle
-          grep -q 'suppressUnsupportedCompileSdk' android/gradle.properties || echo 'android.suppressUnsupportedCompileSdk=35' >> android/gradle.properties
+          sed -i "s/compileSdkVersion = [0-9]\+/compileSdkVersion = ${AWRAAD_ANDROID_SDK}/g; s/targetSdkVersion = [0-9]\+/targetSdkVersion = ${AWRAAD_ANDROID_SDK}/g" android/variables.gradle
+          sed -i '/^android\.suppressUnsupportedCompileSdk=/d' android/gradle.properties 2>/dev/null || true; echo "android.suppressUnsupportedCompileSdk=${AWRAAD_ANDROID_SDK}" >> android/gradle.properties
           sed -i "s/versionCode [0-9]\+/versionCode ${{ github.run_number }}/g" android/app/build.gradle
           sed -i "s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/g" android/app/build.gradle
 
@@ -4539,6 +4620,7 @@ jobs:
           keep_files: false
 
       - name: Clear Old Release & Publish Permanent Android APK to GitHub Releases
+        if: github.event_name != 'schedule'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
