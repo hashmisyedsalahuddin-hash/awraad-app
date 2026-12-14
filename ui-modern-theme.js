@@ -7516,12 +7516,317 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_DRAWER_BANNER_V849_END === */
 
+/* === AW_HIERARCHICAL_BACK_V852_START === */
+/* V8.52: Hierarchical Sub-Section -> Sub-Menu -> Main Menu Navigation for Dockbar Back & Hardware Back */
+(function () {
+  'use strict';
+  if (window.__AW_HIERARCHICAL_BACK_V852__) return;
+  window.__AW_HIERARCHICAL_BACK_V852__ = true;
+
+  var DALAIL_MENU = './index.html#menu-dalail';
+  var SHAJARA_MENU = './index.html#menu-shijara';
+  var QASEEDA_MENU = './index.html#menu-qaseeda';
+  var BASHAIR_MENU = './index.html#menu-bashair';
+  var MAIN_MENU = './index.html#main-menu';
+
+  // Exact parent sub-menu for every dedicated reading page across the app
+  var PAGE_PARENT_MAP = {
+    'daily.html': DALAIL_MENU,
+    'dua_iftitah.html': DALAIL_MENU,
+    'dua_bada_dalail-ul-khairaat.html': DALAIL_MENU,
+    'tareeqa_faatiha.html': DALAIL_MENU,
+    'asma_ul_husna.html': DALAIL_MENU,
+    'asma_un_nabi.html': DALAIL_MENU,
+    'monday_hizb1.html': DALAIL_MENU,
+    'tuesday_hizb_locked.html': DALAIL_MENU,
+    'wednesday_hizb_locked.html': DALAIL_MENU,
+    'thursday_hizb_locked.html': DALAIL_MENU,
+    'friday_hizb_locked.html': DALAIL_MENU,
+    'saturday_hizb_locked.html': DALAIL_MENU,
+    'sunday_hizb_locked.html': DALAIL_MENU,
+    'monday_hizb8.html': DALAIL_MENU,
+    'dua_yuqrau_aqeeb_alaviyya.html': DALAIL_MENU,
+    'qaseeda_e_burda.html': QASEEDA_MENU,
+    'qaseeda_e_ghousia.html': QASEEDA_MENU,
+    'tajweed_explanation.html': MAIN_MENU,
+    'malfoozaat_e_bahrul_irfan.html': MAIN_MENU,
+    'privacy.html': MAIN_MENU
+  };
+
+  var SECTION_SELECTOR = '.hizb-section, .index-section, .shijra-section, .day-section, .usboo-section';
+  var MENU_GRID_SELECTOR = '.index-nav-grid, .shijra-grid, .bashair-default-grid';
+  var enteredSubFromPageMenu = false;
+
+  function getCurrentFileName() {
+    var p = (window.location.pathname || '').split('/').pop() || '';
+    return p.toLowerCase() || 'index.html';
+  }
+
+  function isIndexPage() {
+    var f = getCurrentFileName();
+    return Boolean(document.getElementById('main-menu')) || f === '' || f === 'index.html';
+  }
+
+  function isOnMainMenuNow() {
+    var mm = document.getElementById('main-menu');
+    if (!mm) return false;
+    var cs = window.getComputedStyle(mm);
+    return Boolean(cs && cs.display !== 'none' && cs.visibility !== 'hidden');
+  }
+
+  function getActiveSectionEl() {
+    var secs = document.querySelectorAll(SECTION_SELECTOR);
+    for (var i = 0; i < secs.length; i++) {
+      if (secs[i].classList.contains('active')) return secs[i];
+    }
+    var h = (window.location.hash || '').replace(/^#/, '');
+    if (h) {
+      var byId = document.getElementById(h);
+      if (byId && byId.matches && byId.matches(SECTION_SELECTOR)) return byId;
+    }
+    return null;
+  }
+
+  function findInPageMenuSection() {
+    var grids = document.querySelectorAll(MENU_GRID_SELECTOR);
+    for (var i = 0; i < grids.length; i++) {
+      var sec = grids[i].closest(SECTION_SELECTOR);
+      if (sec) return sec;
+    }
+    var byId = document.getElementById('index-menu') || document.getElementById('default-view');
+    if (byId) return byId;
+    return null;
+  }
+
+  function flushProgressSafe() {
+    try {
+      if (typeof window.awraadFlushReadingProgress === 'function') {
+        window.awraadFlushReadingProgress();
+      }
+    } catch (e) {}
+  }
+
+  function switchInPageSection(targetSec) {
+    if (!targetSec) return false;
+    var targetHash = targetSec.id ? ('#' + targetSec.id) : '';
+    try {
+      history.replaceState(null, '', window.location.pathname + targetHash);
+    } catch (e) {}
+
+    if (typeof window.showActiveSection === 'function') {
+      try { window.showActiveSection(); } catch (e) {}
+    }
+
+    // Guarantee target section is active even if page doesn't rely on showActiveSection
+    var secs = document.querySelectorAll(SECTION_SELECTOR);
+    if (secs.length > 1) {
+      for (var i = 0; i < secs.length; i++) {
+        secs[i].classList.toggle('active', secs[i] === targetSec);
+      }
+    }
+
+    try { window.scrollTo(0, 0); } catch (e) {}
+    try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+    return true;
+  }
+
+  function recordOriginSection(secId) {
+    try {
+      if (secId) sessionStorage.setItem('aw_last_index_section', secId);
+    } catch (e) {}
+  }
+
+  function getLastIndexSection() {
+    try {
+      return (sessionStorage.getItem('aw_last_index_section') || '').toLowerCase();
+    } catch (e) {
+      return '';
+    }
+  }
+
+  // Track which menu section the user clicked from (distinguishes Main Menu vs Sub-Menu entry)
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!link) return;
+    if (isIndexPage()) {
+      var activeSec = getActiveSectionEl();
+      if (activeSec && activeSec.id) recordOriginSection(activeSec.id);
+    } else {
+      var menuSec = findInPageMenuSection();
+      if (menuSec && menuSec.contains(link)) {
+        var href = (link.getAttribute('href') || '').trim();
+        if (href.charAt(0) === '#') enteredSubFromPageMenu = true;
+      }
+    }
+  }, true);
+
+  function hasAnyOpenOverlay() {
+    return Boolean(document.querySelector(
+      '#awraadSideDrawer.open, #awraadShortcutRail.open, #settingsModal.show, #prayerTimesModal.show, #eventsModal.show, #bookmarksModal.show, #quickSearchModal.show, #tasbeehModal.show, .ux-modal.show, .aw-dock-popup.open'
+    ));
+  }
+
+  function navigateToParentSubMenu() {
+    flushProgressSafe();
+
+    // A. Inside index.html -> nested sub-section (#dalail-intro -> #menu-dalail), otherwise -> #main-menu
+    if (isIndexPage()) {
+      var activeIdx = getActiveSectionEl();
+      var activeId = activeIdx ? (activeIdx.id || '').toLowerCase() : (window.location.hash || '').replace(/^#/, '').toLowerCase();
+      var targetId = (activeId === 'dalail-intro') ? 'menu-dalail' : 'main-menu';
+      var targetEl = document.getElementById(targetId) || document.getElementById('main-menu');
+      if (targetEl) {
+        switchInPageSection(targetEl);
+        return true;
+      }
+      window.location.hash = '#' + targetId;
+      return true;
+    }
+
+    var file = getCurrentFileName();
+    var hash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+
+    // B. Usboo_e_Shareef.html: Day reading sub-section -> 7-day sub-menu -> Main Menu
+    if (file === 'usboo_e_shareef.html') {
+      var usbooMenu = findInPageMenuSection();
+      var activeUsboo = getActiveSectionEl();
+      var inDaySub = Boolean(
+        (hash && hash.indexOf('day-') === 0) ||
+        (usbooMenu && activeUsboo && activeUsboo !== usbooMenu)
+      );
+      if (inDaySub && usbooMenu) {
+        enteredSubFromPageMenu = false;
+        switchInPageSection(usbooMenu);
+        return true;
+      }
+      window.location.replace(MAIN_MENU);
+      return true;
+    }
+
+    // C. Shajara_e_Alaviyya.html: Reading sub-section -> Shajara sub-menu (#index-menu or index.html#menu-shijara) -> Main Menu
+    if (file === 'shajara_e_alaviyya.html') {
+      var shajaraMenu = findInPageMenuSection();
+      var activeShaj = getActiveSectionEl();
+      var onShajMenu = Boolean(
+        (shajaraMenu && activeShaj === shajaraMenu) ||
+        (!hash && shajaraMenu && shajaraMenu.classList.contains('active')) ||
+        hash === 'index-menu'
+      );
+      if (onShajMenu) {
+        window.location.replace(MAIN_MENU);
+        return true;
+      }
+      if (enteredSubFromPageMenu && shajaraMenu) {
+        enteredSubFromPageMenu = false;
+        switchInPageSection(shajaraMenu);
+        return true;
+      }
+      window.location.replace(SHAJARA_MENU);
+      return true;
+    }
+
+    // D. Bashair_ul_Khairaat.html: Respect entry source (#default-view, #menu-bashair, or #main-menu)
+    if (file === 'bashair_ul_khairaat.html') {
+      var bashMenu = findInPageMenuSection();
+      var activeBash = getActiveSectionEl();
+      var onBashMenu = Boolean(bashMenu && activeBash === bashMenu);
+      if (!onBashMenu && enteredSubFromPageMenu && bashMenu) {
+        enteredSubFromPageMenu = false;
+        switchInPageSection(bashMenu);
+        return true;
+      }
+      var lastIdx = getLastIndexSection();
+      var ref = (document.referrer || '').toLowerCase();
+      if (lastIdx === 'menu-bashair' || ref.indexOf('#menu-bashair') !== -1) {
+        window.location.replace(BASHAIR_MENU);
+        return true;
+      }
+      window.location.replace(MAIN_MENU);
+      return true;
+    }
+
+    // E. Any other page with an internal sub-menu grid (future-proof guard)
+    var genericMenu = findInPageMenuSection();
+    var genericActive = getActiveSectionEl();
+    if (genericMenu && genericActive && genericActive !== genericMenu) {
+      enteredSubFromPageMenu = false;
+      switchInPageSection(genericMenu);
+      return true;
+    }
+
+    // F. Exact parent sub-menu map (all 15 Dalail pages, 2 Qaseeda pages, Tajweed, Malfoozat, etc.)
+    if (Object.prototype.hasOwnProperty.call(PAGE_PARENT_MAP, file)) {
+      window.location.replace(PAGE_PARENT_MAP[file]);
+      return true;
+    }
+
+    // G. Fallback to page's own .back-to-sub-index link or Main Menu
+    var parentLink = document.querySelector('.back-to-sub-index a[href]');
+    var parentHref = parentLink ? (parentLink.getAttribute('href') || '').trim() : '';
+    window.location.replace(parentHref || MAIN_MENU);
+    return true;
+  }
+
+  window.awraadNavigateParentBack = navigateToParentSubMenu;
+
+  // 1. Intercept Dockbar Back button in capture phase (keeps overlay close & Main Menu Exit untouched)
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('#awDockBackExitBtn') : null;
+    if (!btn) return;
+    if (hasAnyOpenOverlay()) return;
+    if (isOnMainMenuNow()) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    navigateToParentSubMenu();
+  }, true);
+
+  // 2. Wrap Android Hardware Back (awraadHandleNativeBack) so hardware Back also returns to parent sub-menu
+  function patchNativeBackWrapper() {
+    var orig = window.awraadHandleNativeBack;
+    if (typeof orig !== 'function' || orig.__awHierBackV852) return;
+
+    var wrapped = function () {
+      try {
+        // Keep drawer/modal/shortcut-rail/dock-Tasbeeh close untouched
+        if (hasAnyOpenOverlay()) return orig.apply(this, arguments);
+
+        // Keep Main Menu double-tap Exit toast untouched
+        if (isOnMainMenuNow()) return orig.apply(this, arguments);
+
+        // Keep active Tasbeeh session warning guard untouched
+        var tasbeehLive = (typeof window.isTasbeehSessionLive === 'function')
+          ? window.isTasbeehSessionLive()
+          : Boolean(window.tasbeehSessionActive);
+        if (tasbeehLive) return orig.apply(this, arguments);
+
+        // Inside any sub-section or sub-menu -> step back cleanly to parent sub-menu
+        navigateToParentSubMenu();
+        return 'HANDLED';
+      } catch (err) {
+        return orig.apply(this, arguments);
+      }
+    };
+    wrapped.__awHierBackV852 = true;
+    window.awraadHandleNativeBack = wrapped;
+  }
+
+  patchNativeBackWrapper();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', patchNativeBackWrapper);
+  }
+  setTimeout(patchNativeBackWrapper, 250);
+  setTimeout(patchNativeBackWrapper, 900);
+})();
+/* === AW_HIERARCHICAL_BACK_V852_END === */
+
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.51",
-  "revision": 551,
+  "version": "v8.52",
+  "revision": 552,
   "updatedAt": "14 Dec 2026",
-  "sourceHash": "9817525b47e27b82",
+  "sourceHash": "6b3db2a632c2a3a7",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7591,11 +7896,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.52: hierarchical Dockbar & Hardware Back navigation across all sub-sections (Dalail 15 pages, Usboo 7 days, Shajara, Qaseeda, Bashair & dalail-intro)",
     "v8.51: fix Present Namaaz (.is-now) text readability in Side Drawer prayer bar across all Dark & Light themes",
     "v8.50: replace drawer banner dotted line with section diamond divider & update App Icon from HD drawer banner emblem",
     "v8.49: replace Side Drawer header icon & title with theme-adaptive transparent calligraphic banner (Dark Gold + Light Bronze)",
-    "v8.48: fix section-heading SVG divider (remove nested url(#gR) for preflight pass)",
-    "v8.48: distinct theme-adaptive UI hierarchy for Malfoozat Plaque, Utility Continue Reading Strip & Borderless Architectural Section Headings"
+    "v8.48: fix section-heading SVG divider (remove nested url(#gR) for preflight pass)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
