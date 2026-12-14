@@ -5916,7 +5916,7 @@ function getSequencePaletteIndex(now) {
       brand.setAttribute('dir', 'ltr');
       brand.setAttribute('translate', 'no');
       brand.innerHTML =
-        '<div class="aw-nav-tasmiya no-tajweed" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>' +
+        '<div class="aw-nav-tasmiya no-tajweed" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمَٰنِ الرَّحِيمِ</div>' +
         '<div class="aw-nav-silsila" dir="ltr">SILSILA-E-ALAVIYA-NOORIYA</div>';
       var navLeft = nav.querySelector('.nav-left');
       if (navLeft && navLeft.parentNode === nav) navLeft.insertAdjacentElement('afterend', brand);
@@ -8080,12 +8080,74 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_APK_UPDATER_V854_END === */
 
+/* === AW_JALALAH_KHADA_GUARD_V1_START === */
+/* Permanent Runtime Safeguard: Ensures Arabic Allah/Lillah/Allahumma always keep Khada Zabar (U+0651 U+0670) */
+(function () {
+  'use strict';
+  if (window.__AW_JALALAH_KHADA_GUARD_V1__) return;
+  window.__AW_JALALAH_KHADA_GUARD_V1__ = true;
+
+  var STRIP = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+  var VALID = {
+    'الله': 1, 'والله': 1, 'فالله': 1, 'بالله': 1, 'تالله': 1, 'كالله': 1,
+    'أبالله': 1, 'ابالله': 1, 'وبالله': 1, 'فبالله': 1, 'وتالله': 1, 'فتالله': 1, 'ءالله': 1, 'آلله': 1,
+    'ٱلله': 1, 'وٱلله': 1, 'فٱلله': 1, 'بٱلله': 1, 'تٱلله': 1,
+    'لله': 1, 'ولله': 1, 'فلله': 1, 'ألله': 1,
+    'اللهم': 1, 'واللهم': 1, 'فاللهم': 1, 'ٱللهم': 1, 'وٱللهم': 1, 'فٱللهم': 1
+  };
+  var WORD_RE = /([\u0621-\u064A\u0671\u064B-\u065F\u0670\u06D6-\u06ED\u0640]*\u0644[\u064B-\u065F\u0670\u0640]*\u0644[\u064B-\u065F\u0670\u0640]*\u0647[\u0621-\u064A\u0671\u064B-\u065F\u0670\u06D6-\u06ED\u0640]*)/g;
+  var L2_RE = /\u0644([\u064B-\u065F\u0670\u0640]*)\u0644([\u064B-\u065F\u0670\u0640]*)\u0647/;
+
+  function fixText(str) {
+    if (!str || str.indexOf('\u0644') === -1 || str.indexOf('\u0647') === -1) return str;
+    return str.replace(WORD_RE, function (word) {
+      if (!VALID[word.replace(STRIP, '')]) return word;
+      var m = word.match(L2_RE);
+      if (!m || m[2] === '\u0651\u0670') return word;
+      return word.replace(L2_RE, '\u0644$1\u0644\u0651\u0670\u0647');
+    });
+  }
+
+  function sweepDom(root) {
+    try {
+      var target = root || document.body;
+      if (!target || !document.createTreeWalker) return;
+      var walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT, null, false);
+      var node;
+      while ((node = walker.nextNode())) {
+        var p = node.parentNode;
+        if (p && (p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE' || p.nodeName === 'TEXTAREA')) continue;
+        var val = node.nodeValue;
+        if (val && val.indexOf('\u0647') !== -1) {
+          var next = fixText(val);
+          if (next !== val) node.nodeValue = next;
+        }
+      }
+    } catch (e) {}
+  }
+
+  window.awEnsureJalalahKhadaZabar = sweepDom;
+
+  function bootSweep() {
+    sweepDom(document.body);
+    setTimeout(function () { sweepDom(document.body); }, 650);
+    setTimeout(function () { sweepDom(document.body); }, 1800);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootSweep);
+  } else {
+    bootSweep();
+  }
+})();
+/* === AW_JALALAH_KHADA_GUARD_V1_END === */
+
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.57",
-  "revision": 562,
+  "version": "v8.58",
+  "revision": 563,
   "updatedAt": "15 Dec 2026",
-  "sourceHash": "7ecfc1b3c348fd11",
+  "sourceHash": "fde293a88091e954",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8155,11 +8217,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "Permanent fix: enforce Khada Zabar (لّٰه) on all Allah/Lillah/Allahumma across app + runtime guard + 7-point awraad-guard lock",
     "Rollback to 5286f00 (v8.57 exact www restored, Build.yml Step 20 fix preserved)",
     "Light Modern UI Themes: remove excessive shine & gloss layers (all else untouched)",
     "v8.60: 3-way complete rollback of v8.58 optical changes (restore pre-v8.58 Satin Optical Engine, keep v8.59 Build.yml fix)",
-    "v8.59: fix Build.yml Step 20 Play Store .aab bash quoting bug (heredoc + bash -n verified)",
-    "v8.58: Eye-Comfort Matte Optical Engine (zero glare, zero AMOLED halation, zero text-shadow blur, blue-light softened 98 Day/Night themes & balanced Tajweed colors)"
+    "v8.59: fix Build.yml Step 20 Play Store .aab bash quoting bug (heredoc + bash -n verified)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
