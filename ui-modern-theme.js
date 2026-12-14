@@ -7312,10 +7312,10 @@ function getSequencePaletteIndex(now) {
       stage.className = 'aw-nav-proto-stage';
       stage.setAttribute('dir', 'ltr');
       stage.innerHTML =
-        '<img class="aw-proto-banner aw-proto-banner-dark" src="./assets/navbar-banner-dark.webp?v=832" alt="Awraad e Alaviya Nooriya" loading="eager" decoding="sync">' +
-        '<img class="aw-proto-banner aw-proto-banner-light" src="./assets/navbar-banner-light.webp?v=832" alt="Awraad e Alaviya Nooriya" loading="eager" decoding="sync">' +
+        '<img class="aw-proto-banner aw-proto-banner-dark" src="./assets/navbar-banner-dark.webp?v=855" alt="Awraad e Alaviya Nooriya" loading="eager" decoding="sync">' +
+        '<img class="aw-proto-banner aw-proto-banner-light" src="./assets/navbar-banner-light.webp?v=855" alt="Awraad e Alaviya Nooriya" loading="eager" decoding="sync">' +
         '<img class="aw-proto-madina aw-proto-madina-dark" src="./assets/madina-header.webp?v=834" alt="Madina" loading="eager" decoding="sync">' +
-        '<img class="aw-proto-madina aw-proto-madina-light" src="./assets/madina-header-light.webp?v=834" alt="Madina" loading="eager" decoding="sync">';
+        '<img class="aw-proto-madina aw-proto-madina-light" src="./assets/madina-header-light.webp?v=855" alt="Madina" loading="eager" decoding="sync">';
       nav.appendChild(stage);
     }
 
@@ -7449,14 +7449,14 @@ function getSequencePaletteIndex(now) {
 
       var dImg = document.createElement('img');
       dImg.className = 'aw-nc-img aw-nc-dark';
-      dImg.src = './assets/navcards/card-' + spec.id + '-dark.webp?v=847';
+      dImg.src = './assets/navcards/card-' + spec.id + '-dark.webp?v=855';
       dImg.alt = spec.alt;
       dImg.loading = eager ? 'eager' : 'lazy';
       dImg.decoding = eager ? 'sync' : 'async';
 
       var lImg = document.createElement('img');
       lImg.className = 'aw-nc-img aw-nc-light';
-      lImg.src = './assets/navcards/card-' + spec.id + '-light.webp?v=847';
+      lImg.src = './assets/navcards/card-' + spec.id + '-light.webp?v=855';
       lImg.alt = spec.alt;
       lImg.loading = eager ? 'eager' : 'lazy';
       lImg.decoding = eager ? 'sync' : 'async';
@@ -7525,8 +7525,8 @@ function getSequencePaletteIndex(now) {
       wrap.className = 'aw-drawer-banner-v849';
       wrap.setAttribute('dir', 'ltr');
       wrap.innerHTML =
-        '<img class="aw-db-img aw-db-dark" src="./assets/drawer-banner-dark.webp?v=849" alt="Awraad-e-Alaviya-Nooriya" loading="eager" decoding="async">' +
-        '<img class="aw-db-img aw-db-light" src="./assets/drawer-banner-light.webp?v=849" alt="Awraad-e-Alaviya-Nooriya" loading="eager" decoding="async">';
+        '<img class="aw-db-img aw-db-dark" src="./assets/drawer-banner-dark.webp?v=855" alt="Awraad-e-Alaviya-Nooriya" loading="eager" decoding="async">' +
+        '<img class="aw-db-img aw-db-light" src="./assets/drawer-banner-light.webp?v=855" alt="Awraad-e-Alaviya-Nooriya" loading="eager" decoding="async">';
       var closeBtn = top.querySelector('#closeDrawerBtn');
       if (closeBtn) top.insertBefore(wrap, closeBtn);
       else top.appendChild(wrap);
@@ -8038,10 +8038,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.54",
-  "revision": 554,
+  "version": "v8.55",
+  "revision": 555,
   "updatedAt": "14 Dec 2026",
-  "sourceHash": "7dc76b498207a300",
+  "sourceHash": "fd77ce7a08d79fba",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8111,11 +8111,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.55: rebuild all 42 Light & Dark nav-card WebPs with zero-hole & zero-halo illustration cutouts",
     "v8.54: future-proof Build.yml (ubuntu-latest, configurable SDK/Node/Java/Gradle, monthly health-check, version.json) & offline-safe Direct APK Update Notifier",
     "v8.53: localize all toasts & tooltips across all 5 languages (Continue Reading clear, Auto-Scroll end, Bookmarks, Exit hint, Settings & Notifications)",
     "v8.52: hierarchical Dockbar & Hardware Back navigation across all sub-sections (Dalail 15 pages, Usboo 7 days, Shajara, Qaseeda, Bashair & dalail-intro)",
-    "v8.51: fix Present Namaaz (.is-now) text readability in Side Drawer prayer bar across all Dark & Light themes",
-    "v8.50: replace drawer banner dotted line with section diamond divider & update App Icon from HD drawer banner emblem"
+    "v8.51: fix Present Namaaz (.is-now) text readability in Side Drawer prayer bar across all Dark & Light themes"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
