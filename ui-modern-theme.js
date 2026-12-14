@@ -6683,6 +6683,7 @@ function getSequencePaletteIndex(now) {
 /* === AW_REMOVE_SEARCH_V818_END === */
 
 /* === AW_NORMAL_OPTICAL_V822_START === */
+/* V8.58: Eye-Comfort Matte Optical Engine — Zero Glare, Zero Halation, Zero Blue-Spike & Zero Blur (All 98 Day/Night Themes) */
 (function () {
   'use strict';
   if (window.__AW_NORMAL_OPTICAL_V822__) return;
@@ -6724,19 +6725,26 @@ function getSequencePaletteIndex(now) {
   function relLum(rgb) {
     var a = [0, 0, 0];
     for (var i = 0; i < 3; i++) {
-      var c = rgb[i] / 255;
+      var c = clamp(rgb[i], 0, 255) / 255;
       a[i] = c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
     }
     return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
   }
 
-  // Neutral luminance tuning: preserves true theme hue with zero sepia shift
+  function mixRgb(a, b, t) {
+    return [
+      Math.round(a[0] + (b[0] - a[0]) * t),
+      Math.round(a[1] + (b[1] - a[1]) * t),
+      Math.round(a[2] + (b[2] - a[2]) * t)
+    ];
+  }
+
   function tuneToLum(rgb, targetL) {
     var curL = relLum(rgb);
-    if (Math.abs(curL - targetL) < 0.003) return rgb.slice();
+    if (Math.abs(curL - targetL) < 0.002) return rgb.slice();
     var lo = 0, hi = 1, best = rgb.slice();
     if (curL > targetL) {
-      for (var i = 0; i < 14; i++) {
+      for (var i = 0; i < 16; i++) {
         var mid = (lo + hi) * 0.5;
         var f = 1 - mid;
         var cand = [Math.round(rgb[0] * f), Math.round(rgb[1] * f), Math.round(rgb[2] * f)];
@@ -6744,18 +6752,49 @@ function getSequencePaletteIndex(now) {
         if (relLum(cand) > targetL) lo = mid; else hi = mid;
       }
     } else {
-      for (var j = 0; j < 14; j++) {
+      for (var j = 0; j < 16; j++) {
         var mid2 = (lo + hi) * 0.5;
         var cand2 = [
-          Math.round(rgb[0] + (244 - rgb[0]) * mid2),
-          Math.round(rgb[1] + (244 - rgb[1]) * mid2),
-          Math.round(rgb[2] + (244 - rgb[2]) * mid2)
+          Math.round(rgb[0] + (236 - rgb[0]) * mid2),
+          Math.round(rgb[1] + (232 - rgb[1]) * mid2),
+          Math.round(rgb[2] + (222 - rgb[2]) * mid2)
         ];
         best = cand2;
         if (relLum(cand2) < targetL) lo = mid2; else hi = mid2;
       }
     }
     return best;
+  }
+
+  // Day Paper Comfort: tempers harsh cool-blue glare & high chroma while preserving each theme's true personality
+  function comfortDayPaper(rgb, targetL) {
+    var c = rgb.slice();
+    // 1. Reduce excess blue-light spike (protects eyes on cool sapphire/cyan/indigo themes)
+    if (c[2] > c[0] + 4) {
+      var excess = c[2] - (c[0] + 4);
+      c[2] = Math.round(c[0] + 4 + excess * 0.22);
+      c[0] = clamp(Math.round(c[0] + excess * 0.14), 0, 255);
+      c[1] = clamp(Math.round(c[1] + excess * 0.04), 0, 255);
+    }
+    // 2. Cap excessive chroma toward calm warm paper so vibrant tints never tire eyes
+    var mx = Math.max(c[0], c[1], c[2]), mn = Math.min(c[0], c[1], c[2]);
+    if (mx > 0 && ((mx - mn) / mx) > 0.12) {
+      c = mixRgb(c, [226, 221, 211], 0.34);
+    } else {
+      c = mixRgb(c, [228, 223, 213], 0.14);
+    }
+    var tuned = tuneToLum(c, targetL);
+    if (tuned[2] > tuned[0] + 6) {
+      tuned[2] = tuned[0] + 6;
+      tuned = tuneToLum(tuned, targetL);
+    }
+    return tuned;
+  }
+
+  // Night Velvet Comfort: lifts pitch-black out of AMOLED halation zone & calms saturated dark hues
+  function comfortNightVelvet(rgb, targetL) {
+    var base = mixRgb(rgb, [24, 24, 22], 0.24);
+    return tuneToLum(base, targetL);
   }
 
   function toHex(rgb) {
@@ -6771,23 +6810,7 @@ function getSequencePaletteIndex(now) {
   }
 
   function ensureAmbientLayers() {
-    try {
-      if (!document.body || localStorage.getItem('app_custom_bg')) return;
-      var bg = document.querySelector('.awraad-bg-layer');
-      if (!document.querySelector('.awraad-gloss-layer')) {
-        var g = document.createElement('div');
-        g.className = 'awraad-gloss-layer print-none';
-        if (bg && bg.parentNode) bg.parentNode.insertBefore(g, bg.nextSibling);
-        else document.body.insertBefore(g, document.body.firstChild);
-      }
-      if (!document.querySelector('.awraad-shine-sweep')) {
-        var s = document.createElement('div');
-        s.className = 'awraad-shine-sweep print-none';
-        var gl = document.querySelector('.awraad-gloss-layer');
-        if (gl && gl.parentNode) gl.parentNode.insertBefore(s, gl.nextSibling);
-        else document.body.insertBefore(s, document.body.firstChild);
-      }
-    } catch (e) {}
+    // Keep DOM clean; gloss & shine layers stay disabled in Eye-Comfort Matte mode for 0% haze
   }
 
   function persistCalSnap(cal) {
@@ -6804,12 +6827,11 @@ function getSequencePaletteIndex(now) {
 
   function calibrateNormalOptical(pal, mode) {
     try {
-      ensureAmbientLayers();
       if (localStorage.getItem('app_custom_bg')) return;
       var root = document.documentElement;
       var isNight = (mode === 'night') ? true : (mode === 'day' ? false : root.classList.contains('dark-mode'));
       var gradStr = '';
-      var fallbackRgb = isNight ? [16, 28, 32] : [238, 236, 232];
+      var fallbackRgb = isNight ? [20, 28, 26] : [232, 227, 217];
 
       if (pal && pal[isNight ? 'night' : 'day'] && pal[isNight ? 'night' : 'day']['--aw-bg-gradient']) {
         gradStr = pal[isNight ? 'night' : 'day']['--aw-bg-gradient'];
@@ -6826,42 +6848,42 @@ function getSequencePaletteIndex(now) {
       var cal = {};
 
       if (!isNight) {
-        // LIGHT MODE NORMAL RANGE: Canvas L <= 0.70, Card L in [0.70, 0.77], subtle satin gloss
-        var k = rawL > 0.70 ? clamp(Math.pow(0.70 / rawL, 1 / 2.2), 0.85, 1.0) : 1.0;
+        // DAY EYE-COMFORT MATTE PAPER: Canvas L <= 0.64, Card L in [0.66, 0.72], zero cool-blue glare
+        var k = rawL > 0.64 ? clamp(Math.pow(0.64 / rawL, 1 / 2.2), 0.82, 0.96) : 0.96;
         var effCanvasL = rawL * Math.pow(k, 2.2);
-        var cardL = clamp(effCanvasL + 0.065, 0.70, 0.77);
-        var cardHoverL = clamp(cardL - 0.035, 0.65, 0.73);
-        var barL = clamp(effCanvasL - 0.04, 0.56, 0.66);
-        var modalL = clamp(effCanvasL + 0.02, 0.62, 0.72);
-        var fabRgb = tuneToLum(baseRgb, barL);
+        var cardL = clamp(effCanvasL + 0.055, 0.66, 0.72);
+        var cardHoverL = clamp(cardL - 0.04, 0.61, 0.68);
+        var barL = clamp(effCanvasL - 0.03, 0.55, 0.63);
+        var modalL = clamp(effCanvasL + 0.025, 0.62, 0.69);
+        var fabRgb = comfortDayPaper(baseRgb, barL);
+        var blueSepia = baseRgb[2] > baseRgb[0] + 10 ? ' sepia(0.08)' : '';
 
-        cal['--aw-cal-light-bg-filter'] = 'brightness(' + k.toFixed(3) + ') saturate(0.96)';
-        cal['--aw-cal-light-card'] = toHex(tuneToLum(baseRgb, cardL));
-        cal['--aw-cal-light-card-hover'] = toHex(tuneToLum(baseRgb, cardHoverL));
+        cal['--aw-cal-light-bg-filter'] = 'brightness(' + k.toFixed(3) + ') saturate(0.88)' + blueSepia;
+        cal['--aw-cal-light-card'] = toHex(comfortDayPaper(baseRgb, cardL));
+        cal['--aw-cal-light-card-hover'] = toHex(comfortDayPaper(baseRgb, cardHoverL));
         cal['--aw-cal-light-bar'] = toHex(fabRgb);
-        cal['--aw-cal-light-fab'] = toRgba(fabRgb, 0.90);
-        cal['--aw-cal-light-modal'] = toHex(tuneToLum(baseRgb, modalL));
-        cal['--aw-cal-gloss-1'] = 'radial-gradient(ellipse at 20% 8%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 56%)';
-        cal['--aw-cal-gloss-2'] = 'radial-gradient(circle at 86% 88%, rgba(168, 139, 73, 0.09) 0%, transparent 52%)';
-        cal['--aw-cal-gloss-op'] = '0.42';
+        cal['--aw-cal-light-fab'] = toRgba(fabRgb, 0.96);
+        cal['--aw-cal-light-modal'] = toHex(comfortDayPaper(baseRgb, modalL));
+        cal['--aw-cal-gloss-1'] = 'none';
+        cal['--aw-cal-gloss-2'] = 'none';
+        cal['--aw-cal-gloss-op'] = '0';
       } else {
-        // DARK MODE NORMAL RANGE: Canvas L ~ 0.018 (rich velvet hue), Card L ~ 0.0125, subtle satin gloss
-        var dkTarget = 0.018;
+        // NIGHT EYE-COMFORT VELVET: Canvas L ~ 0.015, Card L ~ 0.021 (eliminates pitch-black halation), warm ivory ink ~9.8:1
+        var dkTarget = 0.0155;
         var dk = rawL > dkTarget
-          ? clamp(Math.pow(dkTarget / rawL, 1 / 2.2), 0.62, 0.94)
-          : clamp(Math.pow(dkTarget / rawL, 1 / 2.2), 0.90, 1.00);
-        var barRgb = tuneToLum(baseRgb, 0.0135);
-        var glowRgb = tuneToLum(baseRgb, 0.14);
+          ? clamp(Math.pow(dkTarget / rawL, 1 / 2.2), 0.60, 0.92)
+          : clamp(Math.pow(dkTarget / rawL, 1 / 2.2), 0.92, 1.04);
+        var barRgb = comfortNightVelvet(baseRgb, 0.0175);
 
-        cal['--aw-cal-dark-bg-filter'] = 'brightness(' + dk.toFixed(3) + ') saturate(1.10) contrast(1.03)';
-        cal['--aw-cal-dark-card'] = toHex(tuneToLum(baseRgb, 0.0125));
-        cal['--aw-cal-dark-card-active'] = toHex(tuneToLum(baseRgb, 0.021));
+        cal['--aw-cal-dark-bg-filter'] = 'brightness(' + dk.toFixed(3) + ') saturate(0.92)';
+        cal['--aw-cal-dark-card'] = toHex(comfortNightVelvet(baseRgb, 0.0215));
+        cal['--aw-cal-dark-card-active'] = toHex(comfortNightVelvet(baseRgb, 0.031));
         cal['--aw-cal-dark-bar'] = toHex(barRgb);
-        cal['--aw-cal-dark-fab'] = toRgba(barRgb, 0.88);
-        cal['--aw-cal-dark-modal'] = toHex(tuneToLum(baseRgb, 0.0155));
-        cal['--aw-cal-gloss-1'] = 'radial-gradient(ellipse at 22% 8%, ' + toRgba(glowRgb, 0.22) + ' 0%, transparent 58%)';
-        cal['--aw-cal-gloss-2'] = 'radial-gradient(circle at 86% 86%, rgba(214, 186, 114, 0.09) 0%, transparent 54%)';
-        cal['--aw-cal-gloss-op'] = '0.40';
+        cal['--aw-cal-dark-fab'] = toRgba(barRgb, 0.96);
+        cal['--aw-cal-dark-modal'] = toHex(comfortNightVelvet(baseRgb, 0.024));
+        cal['--aw-cal-gloss-1'] = 'none';
+        cal['--aw-cal-gloss-2'] = 'none';
+        cal['--aw-cal-gloss-op'] = '0';
       }
 
       Object.keys(cal).forEach(function (key) {
@@ -7864,7 +7886,7 @@ function getSequencePaletteIndex(now) {
 /* === AW_HIERARCHICAL_BACK_V852_END === */
 
 /* === AW_APK_UPDATER_V854_START === */
-/* V8.54: Offline-Safe Direct APK Update Notifier (Android Native APK Only, 5 Languages, 24h Throttled) */
+/* V8.57: Play-Policy-Safe & SDK-Aware Direct APK Update Notifier (Direct APK Only, Auto-Hidden in Play Store .aab & PWA) */
 (function () {
   'use strict';
   if (window.__AW_APK_UPDATER_V854__) return;
@@ -7872,9 +7894,9 @@ function getSequencePaletteIndex(now) {
 
   var VERSION_URL = 'https://hashmisyedsalahuddin-hash.github.io/awraad-app/version.json';
   var DEFAULT_APK_URL = 'https://github.com/hashmisyedsalahuddin-hash/awraad-app/releases/latest/download/Awraad-e-Alaviya-Nooriya.apk';
-  var CHECK_KEY = 'aw_apk_upd_last_chk_v1';
-  var DISMISS_KEY = 'aw_apk_upd_dismiss_rev_v1';
-  var CACHE_KEY = 'aw_apk_upd_remote_v1';
+  var CHECK_KEY = 'aw_apk_upd_last_chk_v2';
+  var DISMISS_KEY = 'aw_apk_upd_dismiss_sig_v2';
+  var CACHE_KEY = 'aw_apk_upd_remote_v2';
   var CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
 
   var COPY = {
@@ -7885,8 +7907,20 @@ function getSequencePaletteIndex(now) {
     hi:    { title: 'नया ऐप अपडेट उपलब्ध है', sub: 'नया वर्ज़न इंस्टॉल करने के लिए तैयार है', btn: 'अपडेट करें' }
   };
 
-  function isNativeAndroidApk() {
+  function isPlayStoreBuild() {
     try {
+      if (window.AWRAAD_CHANNEL === 'play') return true;
+      if (/AwraadChannel\/play\b/i.test(navigator.userAgent || '')) return true;
+      var meta = document.querySelector('meta[name="awraad-channel"]');
+      if (meta && String(meta.getAttribute('content') || '').toLowerCase() === 'play') return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function isNativeAndroidApk() {
+    if (isPlayStoreBuild()) return false;
+    try {
+      if (/AwraadChannel\/direct\b/i.test(navigator.userAgent || '')) return true;
       if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) {
         return true;
       }
@@ -7896,6 +7930,17 @@ function getSequencePaletteIndex(now) {
       }
     } catch (e) {}
     return false;
+  }
+
+  function getInstalledNativeInfo() {
+    var ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+    var bm = ua.match(/AwraadNativeBuild\/(\d+)/i);
+    var sm = ua.match(/AwraadNativeSdk\/(\d+)/i);
+    return {
+      nativeBuild: bm ? Number(bm[1]) : 0,
+      nativeSdk: sm ? Number(sm[1]) : 0,
+      isLocalBundle: (typeof location !== 'undefined' && (location.hostname === 'localhost' || location.protocol === 'capacitor:' || location.protocol === 'file:'))
+    };
   }
 
   function getActiveLang() {
@@ -7915,13 +7960,34 @@ function getSequencePaletteIndex(now) {
     return 0;
   }
 
-  function renderUpdateBanner(info) {
-    if (!info || !Number(info.revision)) return;
+  function needsApkUpdate(info) {
+    if (!info) return false;
+    var nat = getInstalledNativeInfo();
+    var remoteSdk = Number(info.androidSdk || 0);
+    var minNativeBuild = Number(info.minNativeBuild || 0);
+    var remoteRev = Number(info.revision || 0);
     var localRev = getLocalRevision();
-    if (!localRev || Number(info.revision) <= localRev) return;
 
+    // 1. Future Android Target SDK bump (e.g. API 35 -> 36/37)
+    if (nat.nativeSdk > 0 && remoteSdk > nat.nativeSdk) return true;
+    // 2. Explicit native Java/plugin update milestone
+    if (nat.nativeBuild > 0 && minNativeBuild > 0 && minNativeBuild > nat.nativeBuild) return true;
+    // 3. Offline/bundled Direct APK fallback where local bundle is older than latest web release
+    if (nat.isLocalBundle && localRev > 0 && remoteRev > localRev) return true;
+    // 4. Legacy pre-v8.57 Direct APK without UA markers: only prompt if local revision lags remote
+    if (!nat.nativeBuild && !nat.nativeSdk && localRev > 0 && remoteRev > localRev) return true;
+    return false;
+  }
+
+  function getUpdateSig(info) {
+    return [Number(info.androidSdk || 0), Number(info.minNativeBuild || 0), Number(info.revision || 0)].join(':');
+  }
+
+  function renderUpdateBanner(info) {
+    if (isPlayStoreBuild() || !needsApkUpdate(info)) return;
+    var sig = getUpdateSig(info);
     try {
-      if (Number(localStorage.getItem(DISMISS_KEY) || 0) >= Number(info.revision)) return;
+      if (localStorage.getItem(DISMISS_KEY) === sig) return;
     } catch (e) {}
 
     var mainMenu = document.getElementById('main-menu');
@@ -7972,7 +8038,7 @@ function getSequencePaletteIndex(now) {
     closeBtn.setAttribute('aria-label', 'Dismiss');
     closeBtn.textContent = '×';
     closeBtn.addEventListener('click', function () {
-      try { localStorage.setItem(DISMISS_KEY, String(info.revision)); } catch (e) {}
+      try { localStorage.setItem(DISMISS_KEY, sig); } catch (e) {}
       if (banner.parentNode) banner.parentNode.removeChild(banner);
     });
 
@@ -7990,13 +8056,12 @@ function getSequencePaletteIndex(now) {
     if (!isNativeAndroidApk()) return;
     if (!document.getElementById('main-menu')) return;
 
-    // Show cached newer release immediately if already fetched within last 24h
     var now = Date.now();
     var lastCheck = 0;
     try {
       lastCheck = Number(localStorage.getItem(CHECK_KEY) || 0);
       var cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-      if (cached && cached.revision) renderUpdateBanner(cached);
+      if (cached) renderUpdateBanner(cached);
     } catch (e) {}
 
     if (now - lastCheck < CHECK_INTERVAL_MS) return;
@@ -8015,7 +8080,7 @@ function getSequencePaletteIndex(now) {
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (timer) clearTimeout(timer);
-        if (!data || !Number(data.revision)) return;
+        if (!data) return;
         try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) {}
         renderUpdateBanner(data);
       })
@@ -8025,6 +8090,7 @@ function getSequencePaletteIndex(now) {
   }
 
   function bootApkUpdater() {
+    if (isPlayStoreBuild()) return;
     setTimeout(checkForApkUpdate, 3500);
   }
 
@@ -8038,10 +8104,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.56",
-  "revision": 556,
+  "version": "v8.59",
+  "revision": 559,
   "updatedAt": "14 Dec 2026",
-  "sourceHash": "2e6a55e93eff4286",
+  "sourceHash": "db99a0d089165d30",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8111,11 +8177,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.59: fix Build.yml Step 20 Play Store .aab bash quoting bug (heredoc + bash -n verified)",
+    "v8.58: Eye-Comfort Matte Optical Engine (zero glare, zero AMOLED halation, zero text-shadow blur, blue-light softened 98 Day/Night themes & balanced Tajweed colors)",
+    "v8.57: future-proof 3-channel auto-update (Play Store policy-safe .aab, SDK-aware Direct APK updater, resilient offline-first PWA sw.js & non-disruptive monthly health-check)",
     "v8.56: horizontal-gradient zero-blotch, zero-halo & zero-hole Light/Dark nav-card cutouts across all 42 cards",
-    "v8.55: rebuild all 42 Light & Dark nav-card WebPs with zero-hole & zero-halo illustration cutouts",
-    "v8.54: future-proof Build.yml (ubuntu-latest, configurable SDK/Node/Java/Gradle, monthly health-check, version.json) & offline-safe Direct APK Update Notifier",
-    "v8.53: localize all toasts & tooltips across all 5 languages (Continue Reading clear, Auto-Scroll end, Bookmarks, Exit hint, Settings & Notifications)",
-    "v8.52: hierarchical Dockbar & Hardware Back navigation across all sub-sections (Dalail 15 pages, Usboo 7 days, Shajara, Qaseeda, Bashair & dalail-intro)"
+    "v8.55: rebuild all 42 Light & Dark nav-card WebPs with zero-hole & zero-halo illustration cutouts"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */

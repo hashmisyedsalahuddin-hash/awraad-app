@@ -7809,80 +7809,109 @@ html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) .settings-range-slide
 
 /* === AW_NORMAL_OPTICAL_V822_START === */
 /* =========================================================================
-   V8.22: BALANCED NORMAL-RANGE OPTICAL ENGINE (ALL 98 LIGHT & DARK THEMES)
-   Glare, Gloss, Backdrop-Blur & Shine calibrated to natural satin comfort
+   V8.58: EYE-COMFORT MATTE OPTICAL ENGINE (ALL 98 LIGHT & DARK THEMES)
+   Zero Glare, Zero Halation, Zero Text-Shadow Blur, Zero Milky Gloss Veil
    ========================================================================= */
 
-/* 1. NORMAL-RANGE AMBIENT GLOSS & SILK SHINE LAYERS (Dark + Light, hidden on custom-bg) */
-html body.awraad-modern-ui:not(.custom-bg-active) .awraad-gloss-layer.awraad-gloss-layer,
-html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui:not(.custom-bg-active) .awraad-gloss-layer.awraad-gloss-layer {
-  display: block !important;
-  background: var(--aw-cal-gloss-1, none), var(--aw-cal-gloss-2, none) !important;
-  opacity: var(--aw-cal-gloss-op, 0.40) !important;
-  pointer-events: none !important;
-}
-html:not(.dark-mode) body.awraad-modern-ui:not(.custom-bg-active) .awraad-shine-sweep.awraad-shine-sweep {
-  display: block !important;
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.012) 44%, transparent 64%) !important;
-  opacity: 0.72 !important;
-  pointer-events: none !important;
-}
-html.dark-mode body.awraad-modern-ui:not(.custom-bg-active) .awraad-shine-sweep.awraad-shine-sweep {
-  display: block !important;
-  background: linear-gradient(125deg, rgba(214, 186, 114, 0.036) 0%, rgba(255, 255, 255, 0.010) 44%, transparent 64%) !important;
-  opacity: 0.65 !important;
-  pointer-events: none !important;
-}
-html[data-aw-scrolling="1"] body.awraad-modern-ui .awraad-shine-sweep.awraad-shine-sweep {
+/* 1. DISABLE MILKY AMBIENT GLOSS & SHINE SWEEP LAYERS (100% haze-free clarity) */
+html body.awraad-modern-ui .awraad-gloss-layer.awraad-gloss-layer,
+html body.awraad-modern-ui .awraad-shine-sweep.awraad-shine-sweep,
+html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body.awraad-modern-ui .awraad-gloss-layer.awraad-gloss-layer {
+  display: none !important;
   opacity: 0 !important;
+  background: none !important;
+  pointer-events: none !important;
 }
 
-/* 2. NORMAL-RANGE LIGHTWEIGHT BACKDROP-BLUR (Overlays: 4px, Floating Controls: 6px; Scroll Cards stay none for 60fps) */
+/* 2. ZERO TEXT-SHADOW & CRISP SUBPIXEL TYPOGRAPHY (Eliminates Arabic/Urdu diacritic blur) */
+html body.awraad-modern-ui .dua-entry,
+html body.awraad-modern-ui .dua-entry *,
+html body.awraad-modern-ui .ruled-text,
+html body.awraad-modern-ui .ruled-text *,
+html body.awraad-modern-ui .misra,
+html body.awraad-modern-ui .misra *,
+html body.awraad-modern-ui .quran-ayat,
+html body.awraad-modern-ui .quran-ayat *,
+html body.awraad-modern-ui .malfooz-text,
+html body.awraad-modern-ui .daily-malfooz-text,
+html body.awraad-modern-ui .bashair-urdu-block,
+html body.awraad-modern-ui .bashair-urdu-block *,
+html body.awraad-modern-ui .qaseeda-bayt-card,
+html body.awraad-modern-ui .qaseeda-bayt-card *,
+html body.awraad-modern-ui .title-main,
+html body.awraad-modern-ui .title-sub,
+html body.awraad-modern-ui .allah-name,
+html body.awraad-modern-ui .prophet-name,
+html body.awraad-modern-ui .shaykh-name,
+html body.awraad-modern-ui .jazooli-name,
+html body.awraad-modern-ui [class*="tajweed-"],
+html body.awraad-modern-ui .noon-qutni {
+  text-shadow: none !important;
+  -webkit-font-smoothing: antialiased !important;
+  text-rendering: optimizeLegibility !important;
+  font-synthesis: none !important;
+}
+
+/* Remove backdrop-blur over reading controls so scrolled text underneath never smears */
+html body.awraad-modern-ui .floating-fab-btn.floating-fab-btn,
+html body.awraad-modern-ui .autoscroll-bar.autoscroll-bar,
+html body.awraad-modern-ui .hijri-stepper-box.hijri-stepper-box,
+html body.awraad-modern-ui .dua-entry,
+html body.awraad-modern-ui .durood-repeat-box,
+html body.awraad-modern-ui .qaseeda-bayt-card,
+html body.awraad-modern-ui .malfooz-card,
+html body.awraad-modern-ui .bashair-urdu-block {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
 html body.awraad-modern-ui .drawer-backdrop.drawer-backdrop,
 html body.awraad-modern-ui .aw-dock-popup-overlay.aw-dock-popup-overlay,
 html body.awraad-modern-ui #settingsModal.settings-modal,
 html body.awraad-modern-ui #prayerTimesModal.prayer-modal,
 html body.awraad-modern-ui #eventsModal.events-modal,
 html body.awraad-modern-ui .ux-modal.ux-modal {
-  backdrop-filter: blur(4px) !important;
-  -webkit-backdrop-filter: blur(4px) !important;
-}
-html body.awraad-modern-ui .floating-fab-btn.floating-fab-btn,
-html body.awraad-modern-ui .autoscroll-bar.autoscroll-bar,
-html body.awraad-modern-ui .hijri-stepper-box.hijri-stepper-box {
-  backdrop-filter: blur(6px) !important;
-  -webkit-backdrop-filter: blur(6px) !important;
+  backdrop-filter: blur(2px) !important;
+  -webkit-backdrop-filter: blur(2px) !important;
 }
 
 /* =========================================================================
-   3. LIGHT MODE: NORMAL-RANGE GLARE-FREE SATIN PAPER (Canvas <= 0.70, Card 0.70-0.77)
+   3. DAY MODE: WARM MATTE BOOK PAPER (Canvas <= 0.64, Card 0.66-0.72, Zero Glare)
    ========================================================================= */
 html:not(.dark-mode):not(.custom-bg-active),
 html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) {
-  --aw-surface-card: var(--aw-cal-light-card, #EAE7E0) !important;
-  --aw-surface-modal: var(--aw-cal-light-modal, #E2DED6) !important;
-  --aw-shadow-card: 0 3px 10px -4px rgba(24, 20, 14, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
-  --aw-border-gold: rgba(124, 92, 36, 0.56) !important;
-  --aw-border-subtle: rgba(124, 92, 36, 0.24) !important;
+  --aw-surface-card: var(--aw-cal-light-card, #E3DFD6) !important;
+  --aw-surface-modal: var(--aw-cal-light-modal, #DDD8CE) !important;
+  --aw-shadow-card: 0 2px 8px -4px rgba(24, 20, 14, 0.08) !important;
+  --aw-border-gold: rgba(124, 92, 36, 0.42) !important;
+  --aw-border-subtle: rgba(124, 92, 36, 0.22) !important;
 }
 html:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active),
 html:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) {
-  --aw-text-primary: #1E2227 !important;
-  --aw-text-secondary: #484E56 !important;
-  --aw-text-arabic: #1A1E22 !important;
+  --aw-text-primary: #1F1D19 !important;
+  --aw-text-secondary: #4D473F !important;
+  --aw-text-arabic: #1B1916 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .dua-entry,
+html:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .ruled-text,
+html:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .misra,
+html:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .quran-ayat,
+html:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .daily-malfooz-text,
+html:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .malfooz-text,
+html:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active) .bashair-urdu-block {
+  color: #1B1916 !important;
 }
 
 html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .awraad-bg-layer {
-  filter: var(--aw-cal-light-bg-filter, brightness(0.90) saturate(0.96)) !important;
+  filter: var(--aw-cal-light-bg-filter, brightness(0.88) saturate(0.88)) !important;
 }
 html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .awraad-bg-layer::after {
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2256%22%20height%3D%2256%22%20viewBox%3D%220%200%2056%2056%22%3E%3Cpath%20d%3D%22M28%200%20L56%2028%20L28%2056%20L0%2028%20Z%22%20fill%3D%22none%22%20stroke%3D%22%236E5322%22%20stroke-opacity%3D%220.05%22%20stroke-width%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%222.2%22%20fill%3D%22none%22%20stroke%3D%22%236E5322%22%20stroke-opacity%3D%220.06%22%20stroke-width%3D%220.6%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2256%22%20height%3D%2256%22%20viewBox%3D%220%200%2056%2056%22%3E%3Cpath%20d%3D%22M28%200%20L56%2028%20L28%2056%20L0%2028%20Z%22%20fill%3D%22none%22%20stroke%3D%22%236E5322%22%20stroke-opacity%3D%220.035%22%20stroke-width%3D%220.6%22%2F%3E%3C%2Fsvg%3E") !important;
   background-size: 56px 56px !important;
   background-repeat: repeat !important;
-  opacity: 0.85 !important;
+  opacity: 0.55 !important;
 }
 
-/* Light Mode Cards: Clean True-Hue Satin Paper (Zero glare, subtle natural elevation) */
+/* Day Mode Reading Cards: Pure Flat Matte Paper (Zero glossy top glare) */
 html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #injected-daily-malfooz.daily-malfooz-container,
 html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.nav-card.aw-card-v8,
 html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.sub-nav-card.aw-card-v8,
@@ -7896,40 +7925,40 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
 html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .title-box.title-box.title-box,
 html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .screen-header.screen-header.screen-header,
 html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #burdaStickyChorus#burdaStickyChorus.qaseeda-sticky-chorus {
-  background-color: var(--aw-cal-light-card, #EAE7E0) !important;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.015) 100%) !important;
-  border: 1.1px solid rgba(124, 92, 36, 0.52) !important;
-  box-shadow: 0 3px 10px -4px rgba(24, 20, 14, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+  background-color: var(--aw-cal-light-card, #E3DFD6) !important;
+  background-image: none !important;
+  border: 1px solid rgba(124, 92, 36, 0.36) !important;
+  box-shadow: 0 2px 8px -4px rgba(24, 20, 14, 0.08) !important;
 }
 html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.nav-card.aw-card-v8:hover,
 html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.sub-nav-card.aw-card-v8:hover,
 html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.nav-card.aw-card-v8:active,
 html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.sub-nav-card.aw-card-v8:active {
-  background-color: var(--aw-cal-light-card-hover, #E1DDD4) !important;
+  background-color: var(--aw-cal-light-card-hover, #DAD5CA) !important;
   background-image: none !important;
   border-color: #7C5C24 !important;
   box-shadow: 0 2px 6px rgba(24, 20, 14, 0.08) !important;
 }
 
-/* Light Navbar & Dockbar: 100% Opaque Satin (Zero scrolled text ghosting) */
+/* Day Navbar, Dockbar & Controls: 100% Opaque Matte */
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #injected-app-navbar#injected-app-navbar#injected-app-navbar.app-navbar,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadBottomDock#awraadBottomDock#awraadBottomDock.awraad-bottom-dock {
-  background-color: var(--aw-cal-light-bar, #DDD9D0) !important;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.02) 100%) !important;
+  background-color: var(--aw-cal-light-bar, #D8D3C8) !important;
+  background-image: none !important;
   opacity: 1 !important;
   isolation: isolate !important;
 }
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) .floating-fab-btn.floating-fab-btn,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) .autoscroll-bar.autoscroll-bar,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) .hijri-stepper-box.hijri-stepper-box {
-  background-color: var(--aw-cal-light-fab, rgba(221, 217, 208, 0.90)) !important;
+  background-color: var(--aw-cal-light-fab, rgba(216, 211, 200, 0.96)) !important;
   background-image: none !important;
-  border: 1.15px solid rgba(124, 92, 36, 0.60) !important;
+  border: 1.1px solid rgba(124, 92, 36, 0.50) !important;
   color: #5C4114 !important;
-  box-shadow: 0 3px 10px rgba(24, 20, 14, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 3px 9px rgba(24, 20, 14, 0.12) !important;
 }
 
-/* Light Modals, Headers & Side Drawer */
+/* Day Modals, Headers & Side Drawer: Clean Solid Matte (Zero busy SVG grid behind text) */
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #settingsModal#settingsModal#settingsModal .settings-card,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-card,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #eventsModal#eventsModal#eventsModal .events-card,
@@ -7939,12 +7968,10 @@ html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) .pt-submodal .pt-subc
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehContentBox.tasbeeh-content,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #tasbeehMinimized#tasbeehMinimized.tasbeeh-minimized,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer.side-drawer {
-  background-color: var(--aw-cal-light-modal, #E2DED6) !important;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2256%22%20height%3D%2256%22%20viewBox%3D%220%200%2056%2056%22%3E%3Cpath%20d%3D%22M28%200%20L56%2028%20L28%2056%20L0%2028%20Z%22%20fill%3D%22none%22%20stroke%3D%22%236E5322%22%20stroke-opacity%3D%220.05%22%20stroke-width%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%222.2%22%20fill%3D%22none%22%20stroke%3D%22%236E5322%22%20stroke-opacity%3D%220.06%22%20stroke-width%3D%220.6%22%2F%3E%3C%2Fsvg%3E") !important;
-  background-size: 56px 56px !important;
-  background-repeat: repeat !important;
-  border-color: rgba(124, 92, 36, 0.56) !important;
-  box-shadow: 0 -6px 22px rgba(20, 16, 10, 0.16) !important;
+  background-color: var(--aw-cal-light-modal, #DDD8CE) !important;
+  background-image: none !important;
+  border-color: rgba(124, 92, 36, 0.44) !important;
+  box-shadow: 0 -6px 20px rgba(20, 16, 10, 0.16) !important;
 }
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #settingsModal#settingsModal#settingsModal .settings-header,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-header,
@@ -7953,10 +7980,10 @@ html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awDockAwraadModal#aw
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) .ux-modal .ux-modal-header.ux-modal-header,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) .pt-submodal .pt-subhead.pt-subhead,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehDragHandle.tasbeeh-drag-handle {
-  background-color: var(--aw-cal-light-bar, #DDD9D0) !important;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.02) 100%) !important;
-  border-bottom: 1.15px solid rgba(124, 92, 36, 0.54) !important;
-  box-shadow: 0 2px 6px rgba(24, 20, 14, 0.06) !important;
+  background-color: var(--aw-cal-light-bar, #D8D3C8) !important;
+  background-image: none !important;
+  border-bottom: 1px solid rgba(124, 92, 36, 0.44) !important;
+  box-shadow: 0 2px 5px rgba(24, 20, 14, 0.06) !important;
 }
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #settingsModal#settingsModal#settingsModal .aw-settings-cat-card,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #settingsModal#settingsModal#settingsModal .aw-palette-strip,
@@ -7964,25 +7991,40 @@ html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #prayerTimesModal#pra
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #prayerTimesModal#prayerTimesModal#prayerTimesModal .pt-settings-box,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #eventsModal#eventsModal#eventsModal .event-item,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awDockAwraadModal#awDockAwraadModal .aw-dock-awraad-item {
-  background-color: var(--aw-cal-light-card, #EAE7E0) !important;
+  background-color: var(--aw-cal-light-card, #E3DFD6) !important;
   background-image: none !important;
-  border: 1px solid rgba(124, 92, 36, 0.34) !important;
-  box-shadow: 0 1px 4px rgba(24, 20, 14, 0.05) !important;
+  border: 1px solid rgba(124, 92, 36, 0.30) !important;
+  box-shadow: 0 1px 3px rgba(24, 20, 14, 0.05) !important;
 }
 
 /* =========================================================================
-   4. DARK MODE: NORMAL-RANGE LUXURY VELVET-SATIN (Canvas ~ 0.018, Card ~ 0.0125)
+   4. NIGHT MODE: EYE-COMFORT DEEP VELVET (Card L ~ 0.021, Warm Ivory #DDD4C2 -> ~9.8:1 Zero Halation)
    ========================================================================= */
-html.dark-mode,
-html.dark-mode body.awraad-modern-ui:not(.custom-bg-active) {
-  --aw-text-arabic: #F2EDE2 !important;
-  --aw-text-primary: #F2EDE2 !important;
+html.dark-mode:not(.custom-bg-active):not(.custom-text-active),
+html.dark-mode:not(.custom-bg-active):not(.custom-text-active) body.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) {
+  --aw-text-arabic: #DDD4C2 !important;
+  --aw-text-primary: #DBD3C2 !important;
+  --aw-text-secondary: #B3AA99 !important;
+  --aw-dark-arabic: #DDD4C2 !important;
+  --aw-border-gold: rgba(204, 176, 108, 0.38) !important;
+  --aw-border-subtle: rgba(204, 176, 108, 0.22) !important;
+}
+html.dark-mode:not(.custom-bg-active):not(.custom-text-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .dua-entry,
+html.dark-mode:not(.custom-bg-active):not(.custom-text-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .ruled-text,
+html.dark-mode:not(.custom-bg-active):not(.custom-text-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .misra,
+html.dark-mode:not(.custom-bg-active):not(.custom-text-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .quran-ayat,
+html.dark-mode:not(.custom-bg-active):not(.custom-text-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .daily-malfooz-text,
+html.dark-mode:not(.custom-bg-active):not(.custom-text-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .malfooz-text,
+html.dark-mode:not(.custom-bg-active):not(.custom-text-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .bashair-urdu-block,
+html.dark-mode:not(.custom-bg-active):not(.custom-text-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .title-main,
+html.dark-mode:not(.custom-bg-active):not(.custom-text-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.custom-text-active) .title-sub {
+  color: #DDD4C2 !important;
 }
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui:not(.custom-bg-active) .awraad-bg-layer {
-  filter: var(--aw-cal-dark-bg-filter, brightness(0.76) saturate(1.10) contrast(1.03)) !important;
+  filter: var(--aw-cal-dark-bg-filter, brightness(0.78) saturate(0.92)) !important;
 }
 
-/* Dark Mode Cards (All 55 themes): Rich True-Hue Satin with Subtle Gold Hairline */
+/* Night Mode Cards (All 98 themes): Calm Deep Velvet Matte (Zero pitch-black shock, zero bright border glare) */
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]):not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) #injected-daily-malfooz.daily-malfooz-container,
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]):not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) a.nav-card.aw-card-v8,
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]):not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) a.sub-nav-card.aw-card-v8,
@@ -7994,18 +8036,18 @@ html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]):not(.custom-b
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]):not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .bashair-urdu-block.bashair-urdu-block.bashair-urdu-block,
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]):not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .section-heading.section-heading.section-heading,
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]):not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .title-box.title-box.title-box {
-  background-color: var(--aw-cal-dark-card, #14171C) !important;
-  background-image: linear-gradient(170deg, rgba(255, 255, 255, 0.025) 0%, rgba(0, 0, 0, 0.14) 100%) !important;
-  border: 1.1px solid rgba(214, 186, 114, 0.68) !important;
-  box-shadow: 0 5px 16px -8px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(214, 186, 114, 0.09) !important;
+  background-color: var(--aw-cal-dark-card, #1A1E23) !important;
+  background-image: none !important;
+  border: 1px solid rgba(204, 176, 108, 0.34) !important;
+  box-shadow: 0 3px 12px -6px rgba(0, 0, 0, 0.42) !important;
 }
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]):not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) a.nav-card.aw-card-v8:active,
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]):not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) a.sub-nav-card.aw-card-v8:active {
-  background-color: var(--aw-cal-dark-card-active, #1D2129) !important;
-  border-color: #E5CD8B !important;
+  background-color: var(--aw-cal-dark-card-active, #232830) !important;
+  border-color: rgba(214, 186, 114, 0.56) !important;
 }
 
-/* Royal Emerald & Antique Gold: Normal Satin Finish */
+/* Royal Emerald & Antique Gold Night: Calm Deep Emerald Velvet (#122921, L=0.019 — zero pitch-black halation) */
 html[data-aw-palette="royal-emerald-antique-gold"].dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) #injected-daily-malfooz.daily-malfooz-container,
 html[data-aw-palette="royal-emerald-antique-gold"].dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) a.nav-card.aw-card-v8,
 html[data-aw-palette="royal-emerald-antique-gold"].dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) a.sub-nav-card.aw-card-v8,
@@ -8016,9 +8058,10 @@ html[data-aw-palette="royal-emerald-antique-gold"].dark-mode:not(.custom-bg-acti
 html[data-aw-palette="royal-emerald-antique-gold"].dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .malfooz-card.malfooz-card.malfooz-card,
 html[data-aw-palette="royal-emerald-antique-gold"].dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .bashair-urdu-block.bashair-urdu-block.bashair-urdu-block,
 html[data-aw-palette="royal-emerald-antique-gold"].dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .section-heading.section-heading.section-heading {
-  background-color: #051A14 !important;
-  background-image: linear-gradient(170deg, rgba(255, 255, 255, 0.024) 0%, rgba(0, 0, 0, 0.16) 100%) !important;
-  box-shadow: 0 5px 16px -8px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(214, 186, 114, 0.10) !important;
+  background-color: #122921 !important;
+  background-image: none !important;
+  border: 1px solid rgba(204, 176, 108, 0.36) !important;
+  box-shadow: 0 3px 12px -6px rgba(0, 0, 0, 0.44) !important;
 }
 
 /* Preserve transparent nested .dua-entry inside Shajara & fourteen-times-box (Dark + Light) */
@@ -8031,7 +8074,7 @@ html:not(.custom-bg-active) body.awraad-modern-ui:not(.custom-bg-active) .fourte
   box-shadow: none !important;
 }
 
-/* Dark Navbar, Dockbar, Modal Headers & Side Drawer: 100% Opaque True-Hue Satin */
+/* Night Navbar, Dockbar, Modal Headers & Side Drawer: 100% Opaque Velvet Matte */
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #injected-app-navbar#injected-app-navbar#injected-app-navbar.app-navbar,
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #awraadBottomDock#awraadBottomDock#awraadBottomDock.awraad-bottom-dock,
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #burdaStickyChorus#burdaStickyChorus.qaseeda-sticky-chorus,
@@ -8042,8 +8085,8 @@ html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-m
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui .ux-modal .ux-modal-header.ux-modal-header,
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui .pt-submodal .pt-subhead.pt-subhead,
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehDragHandle.tasbeeh-drag-handle {
-  background-color: var(--aw-cal-dark-bar, #13161B) !important;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(0, 0, 0, 0.12) 100%) !important;
+  background-color: var(--aw-cal-dark-bar, #161A1F) !important;
+  background-image: none !important;
   opacity: 1 !important;
 }
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .settings-card,
@@ -8055,25 +8098,60 @@ html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-m
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehContentBox.tasbeeh-content,
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #tasbeehMinimized#tasbeehMinimized.tasbeeh-minimized,
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer.side-drawer {
-  background-color: var(--aw-cal-dark-modal, #161A20) !important;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2256%22%20height%3D%2256%22%20viewBox%3D%220%200%2056%2056%22%3E%3Cpath%20d%3D%22M28%200%20L56%2028%20L28%2056%20L0%2028%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23D6BA73%22%20stroke-opacity%3D%220.05%22%20stroke-width%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%222.2%22%20fill%3D%22none%22%20stroke%3D%22%23D6BA73%22%20stroke-opacity%3D%220.058%22%20stroke-width%3D%220.6%22%2F%3E%3C%2Fsvg%3E") !important;
-  background-size: 56px 56px !important;
-  background-repeat: repeat !important;
+  background-color: var(--aw-cal-dark-modal, #1B2026) !important;
+  background-image: none !important;
 }
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui .floating-fab-btn.floating-fab-btn,
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui .autoscroll-bar.autoscroll-bar,
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui .hijri-stepper-box.hijri-stepper-box {
-  background-color: var(--aw-cal-dark-fab, rgba(19, 22, 27, 0.88)) !important;
+  background-color: var(--aw-cal-dark-fab, rgba(22, 26, 31, 0.96)) !important;
   background-image: none !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(214, 186, 114, 0.12) !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.42) !important;
 }
 
-/* Normal Subtle Satin Active Buttons (Zero harsh neon halo) */
+/* =========================================================================
+   5. EYE-COMFORT TAJWEED & SACRED NAME COLORS (WCAG AA+/AAA — Zero Faded Day, Zero Neon Night)
+   ========================================================================= */
+/* Day Mode Tajweed (All >= 5.5:1 on warm matte paper) */
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-madd,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-madd-muttasil,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-madd-munfasil { color: #6A1B7A !important; }
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-ikhfa,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-ghunnah,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-idgham-ghunnah { color: #164785 !important; }
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-idgham-no-ghunnah { color: #4A525B !important; }
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-iqlab-meem { color: #9A3B00 !important; }
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-ra-pur,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-mustaliyah { color: #A61748 !important; }
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-ra-baareek { color: #0B5C59 !important; }
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-qalqalah { color: #785100 !important; }
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .noon-qutni { color: #9A2018 !important; }
+
+/* Night Mode Tajweed & Sacred Names (6.5:1 - 8.8:1 soft luminous tones — zero neon eye-sting) */
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-madd,
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-madd-muttasil,
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-madd-munfasil { color: #D49DE8 !important; }
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-ikhfa,
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-ghunnah,
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-idgham-ghunnah { color: #82BFE0 !important; }
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-idgham-no-ghunnah { color: #AEB7BF !important; }
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-iqlab-meem { color: #E4A362 !important; }
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-ra-pur,
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-mustaliyah { color: #E48CA9 !important; }
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-ra-baareek { color: #78CBC6 !important; }
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .tajweed-qalqalah { color: #DCBB66 !important; }
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active):not(.hide-tajweed):not(.no-tajweed):not(.tajweed-colors-off):not(.tajweed-off) .noon-qutni { color: #E28B80 !important; }
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .allah-name { color: #E6939C !important; }
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .prophet-name { color: #8ED4A5 !important; }
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .shaykh-name,
+html.dark-mode:not(.custom-bg-active) body.dark-mode.awraad-modern-ui:not(.custom-bg-active) .jazooli-name { color: #C2B4E8 !important; }
+
+/* Calm Active Buttons (Zero harsh neon halo) */
 html.dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .aw-seg-group .aw-seg-btn.active,
 html.dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .aw-lang-pills .aw-lang-pill.active,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #settingsModal#settingsModal#settingsModal .aw-seg-group .aw-seg-btn.active,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #settingsModal#settingsModal#settingsModal .aw-lang-pills .aw-lang-pill.active {
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18) !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16) !important;
 }
 /* === AW_NORMAL_OPTICAL_V822_END === */
 
