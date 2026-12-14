@@ -7518,10 +7518,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.50",
-  "revision": 550,
+  "version": "v8.51",
+  "revision": 551,
   "updatedAt": "14 Dec 2026",
-  "sourceHash": "35289e21aae74475",
+  "sourceHash": "9817525b47e27b82",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7591,11 +7591,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.51: fix Present Namaaz (.is-now) text readability in Side Drawer prayer bar across all Dark & Light themes",
     "v8.50: replace drawer banner dotted line with section diamond divider & update App Icon from HD drawer banner emblem",
     "v8.49: replace Side Drawer header icon & title with theme-adaptive transparent calligraphic banner (Dark Gold + Light Bronze)",
     "v8.48: fix section-heading SVG divider (remove nested url(#gR) for preflight pass)",
-    "v8.48: distinct theme-adaptive UI hierarchy for Malfoozat Plaque, Utility Continue Reading Strip & Borderless Architectural Section Headings",
-    "v8.47: slice & apply all 42 calligraphic Nav Cards across all 54 app slots (100% theme-adaptive transparent Dark/Light cutouts + v8.32 Navbar intact)"
+    "v8.48: distinct theme-adaptive UI hierarchy for Malfoozat Plaque, Utility Continue Reading Strip & Borderless Architectural Section Headings"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */

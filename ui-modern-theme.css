@@ -9344,3 +9344,81 @@ html body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina {
   }
 }
 /* === AW_DRAWER_DIAMOND_DIVIDER_V850_END === */
+
+/* === AW_DRAWER_PT_CONTRAST_V851_START === */
+/* V8.51: Fix Present Namaaz (.is-now) & All Prayer Slide Readability in Side Drawer (Dark & Light Themes) */
+@media screen {
+  /* Dark Mode — Present Namaaz Active Slide */
+  html.dark-mode body #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now,
+  html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now {
+    background: linear-gradient(180deg, rgba(214, 186, 114, 0.24) 0%, rgba(168, 139, 73, 0.14) 100%) !important;
+    border: 1.15px solid #DEC580 !important;
+    box-shadow: none !important;
+  }
+  html.dark-mode body #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-name,
+  html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-name {
+    color: #FFFDF7 !important;
+    font-weight: 800 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55) !important;
+  }
+  html.dark-mode body #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-time,
+  html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-time {
+    color: #F2D384 !important;
+    font-weight: 800 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55) !important;
+  }
+  html.dark-mode body #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-badge,
+  html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-badge {
+    background: #D6BA73 !important;
+    color: #08100D !important;
+  }
+
+  /* Dark Mode — Non-Active Slides */
+  html.dark-mode body #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide:not(.is-now):not(.is-makrooh) .aw-pt-flow-name {
+    color: #F5EFE0 !important;
+  }
+  html.dark-mode body #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide:not(.is-now):not(.is-makrooh) .aw-pt-flow-time {
+    color: #E8D6A8 !important;
+  }
+
+  /* Light Mode — Present Namaaz Active Slide */
+  html:not(.dark-mode) body #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now,
+  html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now {
+    background: rgba(184, 138, 56, 0.22) !important;
+    border: 1.15px solid rgba(140, 101, 44, 0.68) !important;
+    box-shadow: none !important;
+  }
+  html:not(.dark-mode) body #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-name,
+  html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-name {
+    color: #1A140B !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+  }
+  html:not(.dark-mode) body #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-time,
+  html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-time {
+    color: #59390E !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+  }
+  html:not(.dark-mode) body #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-badge,
+  html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-badge,
+  html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer#awraadSideDrawer .drawer-pt-status-pill.is-now {
+    background: #7A5219 !important;
+    color: #FFFDF8 !important;
+  }
+
+  /* Dark & Light Mode — Makrooh Slide High Contrast */
+  html body #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-makrooh .aw-pt-flow-name {
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+  }
+  html body #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-makrooh .aw-pt-flow-time {
+    color: #FDE68A !important;
+    font-weight: 800 !important;
+  }
+  html body #awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-makrooh .aw-pt-flow-badge {
+    background: #FDE68A !important;
+    color: #6E1418 !important;
+  }
+}
+/* === AW_DRAWER_PT_CONTRAST_V851_END === */
