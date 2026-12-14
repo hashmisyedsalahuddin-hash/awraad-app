@@ -1555,6 +1555,7 @@ function getSequencePaletteIndex(now) {
             toast.className = 'awraad-theme-toast print-none';
             document.body.appendChild(toast);
         }
+        toast.setAttribute('dir', 'auto');
         toast.textContent = (typeof window.awT === 'function') ? window.awT(msg) : msg;
         toast.classList.add('show');
         clearTimeout(toastTimer);
@@ -3822,6 +3823,46 @@ function getSequencePaletteIndex(now) {
     LOOKUP[normKey(row[0])] = row;
     LOOKUP[normKey(row[1])] = row;
   }
+
+  /* === AW_TOAST_I18N_V853_START === */
+  var EXTRA_TOAST_ROWS_V853 = [
+    ["Continue Reading clear ho gayi","Continue Reading cleared","Continue Reading clear ho gayi","جاری مطالعہ صاف کر دیا گیا","തുടർന്ന് വായിക്കൽ മായ്ച്ചു","कंटिन्यू रीडिंग हटा दिया गया"],
+    ["Page mukammal ho gaya","Reached the end of the page","Page mukammal ho gaya","صفحہ مکمل ہو گیا","പേജ് പൂർത്തിയായി","पृष्ठ पूरा हो गया"],
+    ["Bookmark hata diya gaya","Bookmark removed","Bookmark hata diya gaya","بک مارک ہٹا دیا گیا","ബുക്ക്മാർക്ക് നീക്കം ചെയ്തു","बुकमार्क हटा दिया गया"],
+    ["★ Page Bookmark ho gaya!","★ Page bookmarked!","★ Page Bookmark ho gaya!","★ صفحہ بک مارک ہو گیا!","★ പേജ് ബുക്ക്മാർക്ക് ചെയ്തു!","★ पृष्ठ बुकमार्क हो गया!"],
+    ["Malfooz bookmark hata diya gaya","Malfooz bookmark removed","Malfooz bookmark hata diya gaya","ملفوظ بک مارک ہٹا دیا گیا","മൽഫൂസ് ബുക്ക്മാർക്ക് നീക്കം ചെയ്തു","मलफ़ूज़ बुकमार्क हटा दिया गया"],
+    ["★ Malfooz Bookmark ho gaya!","★ Malfooz bookmarked!","★ Malfooz Bookmark ho gaya!","★ ملفوظ بک مارک ہو گیا!","★ മൽഫൂസ് ബുക്ക്മാർക്ക് ചെയ്തു!","★ मलफ़ूज़ बुकमार्क हो गया!"],
+    ["Optional Scroll Button OFF hai — Settings mein ON karein","Auto-Scroll button is OFF — enable it in Settings","Optional Scroll Button OFF hai — Settings mein ON karein","اسکرول بٹن بند ہے — ترتیبات میں جا کر آن کریں","സ്ക്രോൾ ബട്ടൺ ഓഫ് ആണ് — ക്രമീകരണങ്ങളിൽ ഓൺ ചെയ്യുക","स्क्रॉल बटन बंद है — सेटिंग्स में जाकर ऑन करें"],
+    ["Exit ke liye naya APK install karein","Please install the latest APK to exit directly","Exit ke liye naya APK install karein","ایپ بند کرنے کے لیے نیا APK انسٹال کریں","പുറത്തുകടക്കാൻ ഏറ്റവും പുതിയ APK ഇൻസ്റ്റാൾ ചെയ്യുക","ऐप बंद करने के लिए नया APK इंस्टॉल करें"],
+    ["✅ Default Settings apply ho gayi hain!","✅ Default settings restored!","✅ Default Settings apply ho gayi hain!","✅ ڈیفالٹ ترتیبات بحال ہو گئیں!","✅ ഡിഫോൾട്ട് ക്രമീകരണങ്ങൾ പുനഃസ്ഥാപിച്ചു!","✅ डिफ़ॉल्ट सेटिंग्स लागू हो गई हैं!"],
+    ["Drag ya Tap karke open karein","Drag or tap to open","Drag ya Tap karke open karein","کھولنے کے لیے ڈریگ یا ٹیپ کریں","തുറക്കാൻ ഡ്രാഗ് അല്ലെങ്കിൽ ടാപ്പ് ചെയ്യുക","खोलने के लिए ड्रैग या टैप करें"],
+    ["Google Meet Link copy karein:","Copy Google Meet link:","Google Meet Link copy karein:","گوگل میٹ لنک کاپی کریں:","ഗൂഗിൾ മീറ്റ് ലിങ്ക് പകർത്തുക:","गूगल मीट लिंक कॉपी करें:"],
+    ["🔔 Notifications chalu karne ke liye toggle ya Test par tap karein.","🔔 Tap the toggle or Test to enable notifications.","🔔 Notifications chalu karne ke liye toggle ya Test par tap karein.","🔔 نوٹیفکیشنز آن کرنے کے لیے ٹوگل یا ٹیسٹ پر ٹیپ کریں۔","🔔 നോട്ടിഫിക്കേഷനുകൾ ഓൺ ആക്കാൻ ടോഗിൾ അല്ലെങ്കിൽ ടെസ്റ്റ് ടാപ്പ് ചെയ്യുക.","🔔 नोटिफ़िकेशन चालू करने के लिए टॉगल या टेस्ट पर टैप करें।"],
+    ["⚠️ Notification permission deny hai — Phone Settings se allow karein.","⚠️ Notification permission denied — please allow it in Phone Settings.","⚠️ Notification permission deny hai — Phone Settings se allow karein.","⚠️ نوٹیفکیشن کی اجازت بند ہے — فون کی ترتیبات سے اجازت دیں۔","⚠️ നോട്ടിഫിക്കേഷൻ അനുമതി നിരസിച്ചു — ഫോൺ ക്രമീകരണങ്ങളിൽ അനുവദിക്കുക.","⚠️ नोटिफ़िकेशन अनुमति बंद है — फ़ोन सेटिंग्स से अनुमति दें।"],
+    ["⚠️ Notification schedule error — app restart karke try karein.","⚠️ Notification scheduling error — please restart the app and try again.","⚠️ Notification schedule error — app restart karke try karein.","⚠️ نوٹیفکیشن شیڈول میں خرابی — ایپ دوبارہ کھول کر کوشش کریں۔","⚠️ നോട്ടിഫിക്കേഷൻ ഷെഡ്യൂൾ പിശക് — ആപ്പ് വീണ്ടും തുറന്ന് ശ്രമിക്കുക.","⚠️ नोटिफ़िकेशन शेड्यूल त्रुटि — ऐप रीस्टार्ट करके फिर कोशिश करें।"],
+    ["🔔 Alerts active karne ke liye Test ya Toggle par tap karein.","🔔 Tap Test or the toggle to activate alerts.","🔔 Alerts active karne ke liye Test ya Toggle par tap karein.","🔔 الرٹس فعال کرنے کے لیے ٹیسٹ یا ٹوگل پر ٹیپ کریں۔","🔔 അലേർട്ടുകൾ സജീവമാക്കാൻ ടെസ്റ്റ് അല്ലെങ്കിൽ ടോഗിൾ ടാപ്പ് ചെയ്യുക.","🔔 अलर्ट सक्रिय करने के लिए टेस्ट या टॉगल पर टैप करें।"],
+    ["⚠️ Phone notification permission allow karein.","⚠️ Please allow notification permission on your phone.","⚠️ Phone notification permission allow karein.","⚠️ براہِ کرم فون پر نوٹیفکیشن کی اجازت دیں۔","⚠️ ദയവായി ഫോണിൽ നോട്ടിഫിക്കേഷൻ അനുമതി നൽകുക.","⚠️ कृपया फ़ोन पर नोटिफ़िकेशन अनुमति दें।"],
+    ["📋 Upar exact Urdu notification preview show kar diya gaya hai.","📋 Exact Urdu notification preview is shown above.","📋 Upar exact Urdu notification preview show kar diya gaya hai.","📋 اوپر اردو نوٹیفکیشن کا درست پیش نظارہ دکھایا گیا ہے۔","📋 കൃത്യമായ ഉറുദു നോട്ടിഫിക്കേഷൻ പ്രിവ്യൂ മുകളിൽ കാണിച്ചിരിക്കുന്നു.","📋 ऊपर उर्दू नोटिफ़िकेशन का सटीक प्रीव्यू दिखाया गया है।"],
+    ["Koi result nahi mila. Dua, Hizb, Shaykh ka naam ya Malfooz number (masalan 25) type karein.","No results found. Type a Dua, Hizb, Shaykh name, or Malfooz number (e.g., 25).","Koi result nahi mila. Dua, Hizb, Shaykh ka naam ya Malfooz number (masalan 25) type karein.","کوئی نتیجہ نہیں ملا۔ دعا، حزب، شیخ کا نام یا ملفوظ نمبر (مثلاً 25) لکھیں۔","ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല. ദുആ, ഹിസ്ബ്, ശൈഖിന്റെ പേര് അല്ലെങ്കിൽ മൽഫൂസ് നമ്പർ (ഉദാ: 25) ടൈപ്പ് ചെയ്യുക.","कोई परिणाम नहीं मिला। दुआ, हिज़्ब, शेख़ का नाम या मलफ़ूज़ नंबर (जैसे 25) टाइप करें।"],
+    ["Abhi koi event list mein nahi hai.","No events are listed yet.","Abhi koi event list mein nahi hai.","فی الحال فہرست میں کوئی تقریب شامل نہیں ہے۔","ഇതുവരെ ഇവന്റുകളൊന്നും ചേർത്തിട്ടില്ല.","अभी सूची में कोई कार्यक्रम नहीं है।"],
+    ["Play Store par .aab publish hone ke baad official Google Play Store link yahan add kar diya jayega.","The official Google Play Store link will be added here once published.","Play Store par .aab publish hone ke baad official Google Play Store link yahan add kar diya jayega.","پلے اسٹور پر شائع ہونے کے بعد آفیشل گوگل پلے اسٹور لنک یہاں شامل کر دیا جائے گا۔","പ്ലേ സ്റ്റോറിൽ പ്രസിദ്ധീകരിച്ച ശേഷം ഔദ്യോഗിക ഗൂഗിൾ പ്ലേ സ്റ്റോർ ലിങ്ക് ഇവിടെ ചേർക്കും.","प्ले स्टोर पर प्रकाशित होने के बाद आधिकारिक गूगल प्ले स्टोर लिंक यहाँ जोड़ दिया जाएगा।"],
+    ["Doston aur ahbaab ke saath Awraad e Alaviya Nooriya share karein (Web App & Android APK):","Share Awraad e Alaviya Nooriya with friends and family (Web App & Android APK):","Doston aur ahbaab ke saath Awraad e Alaviya Nooriya share karein (Web App & Android APK):","دوستوں اور احباب کے ساتھ اورادِ علویہ نوریہ شیئر کریں (ویب ایپ اور اینڈرائیڈ APK):","സുഹൃത്തുക്കളുമായും കുടുംബാംഗങ്ങളുമായും ഔറാദെ അലവിയ്യ നൂരിയ്യ പങ്കിടുക (വെബ് ആപ്പ് & ആൻഡ്രോയിഡ് APK):","दोस्तों और परिवार के साथ औराद-ए-अलविया नूरिया साझा करें (वेब ऐप और एंड्रॉइड APK):"],
+    ["Sacred Name Colors ON","Sacred Name Colors ON","Muqaddas Naam ke Rang ON","مقدس ناموں کے رنگ آن","പവിത്ര നാമ നിറങ്ങൾ ഓൺ","पवित्र नाम के रंग ऑन"],
+    ["Sacred Name Colors OFF","Sacred Name Colors OFF","Muqaddas Naam ke Rang OFF","مقدس ناموں کے رنگ آف","പവിത്ര നാമ നിറങ്ങൾ ഓഫ്","पवित्र नाम के रंग ऑफ"],
+    ["Daily Dynamic Background ON (Sunrise / Maghrib)","Daily Dynamic Background ON (Sunrise / Maghrib)","Rozana Dynamic Background ON (Sunrise / Maghrib)","روزانہ ڈائنامک بیک گراؤنڈ آن (طلوع / مغرب)","ദൈനംദിന ഡൈനാമിക് പശ്ചാത്തലം ഓൺ (സൂര്യോദയം / മഗ്‌രിബ്)","दैनिक डायनामिक बैकग्राउंड ऑन (सूर्योदय / मग़रिब)"],
+    ["Daily Dynamic Background OFF","Daily Dynamic Background OFF","Rozana Dynamic Background OFF","روزانہ ڈائنامک بیک گراؤنڈ آف","ദൈനംദിന ഡൈനാമിക് പശ്ചാത്തലം ഓഫ്","दैनिक डायनामिक बैकग्राउंड ऑफ"],
+    ["Auto (Sunrise / Maghrib) Mode Active","Auto (Sunrise / Maghrib) Mode Active","Auto (Sunrise / Maghrib) Mode Chalu Hai","آٹو (طلوع / مغرب) موڈ فعال ہے","ഓട്ടോ (സൂര്യോദയം / മഗ്‌രിബ്) മോഡ് സജീവം","ऑटो (सूर्योदय / मग़रिब) मोड चालू है"],
+    ["Manual Light Palette Active","Manual Light Theme Active","Manual Light Theme Chalu Hai","مینوئل لائٹ تھیم فعال ہے","മാനുവൽ ലൈറ്റ് തീം സജീവം","मैनुअल लाइट थीम चालू है"],
+    ["Manual Velvet Dark Active","Manual Dark Theme Active","Manual Dark Theme Chalu Hai","مینوئل ڈارک تھیم فعال ہے","മാനുവൽ ഡാർക്ക് തീം സജീവം","मैनुअल डार्क थीम चालू है"]
+  ];
+  for (var er = 0; er < EXTRA_TOAST_ROWS_V853.length; er++) {
+    var erow = EXTRA_TOAST_ROWS_V853[er];
+    ROWS.push(erow);
+    LOOKUP[normKey(erow[0])] = erow;
+    LOOKUP[normKey(erow[1])] = erow;
+    LOOKUP[normKey(erow[2])] = erow;
+  }
+  /* === AW_TOAST_I18N_V853_END === */
 
   function getLang() {
     try {
@@ -6108,7 +6149,8 @@ function getSequencePaletteIndex(now) {
         el.style.cssText = 'position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:100090;background:rgba(12,24,20,0.92);color:#F6F2E7;padding:8px 14px;border-radius:18px;font-size:12.5px;white-space:nowrap;border:1px solid rgba(212,175,55,0.45);box-shadow:0 6px 18px rgba(0,0,0,0.35);pointer-events:none;transition:opacity 0.25s ease;';
         document.body.appendChild(el);
       }
-      el.textContent = msg;
+      el.setAttribute('dir', 'auto');
+      el.textContent = (typeof window.awT === 'function') ? window.awT(msg) : msg;
       el.style.opacity = '1';
       clearTimeout(el._t);
       el._t = setTimeout(function () { el.style.opacity = '0'; }, 2400);
@@ -7148,7 +7190,7 @@ function getSequencePaletteIndex(now) {
             '<span class="aw-share-card-title">Google Play Store</span>' +
             '<span class="aw-about-badge">Coming Soon</span>' +
           '</div>' +
-          '<div class="aw-about-feat-desc">Play Store par .aab publish hone ke baad official Google Play Store link yahan add kar diya jayega.</div>' +
+          '<div class="aw-about-feat-desc" dir="auto">' + ((typeof window.awT === 'function') ? window.awT('Play Store par .aab publish hone ke baad official Google Play Store link yahan add kar diya jayega.') : 'Play Store par .aab publish hone ke baad official Google Play Store link yahan add kar diya jayega.') + '</div>' +
         '</div>';
 
     wrap.innerHTML =
@@ -7163,7 +7205,7 @@ function getSequencePaletteIndex(now) {
               '<span class="aw-share-card-title">GitHub / Direct App Link</span>' +
               '<span class="aw-about-badge">' + esc(formatVersionLabel(m)) + '</span>' +
             '</div>' +
-            '<div class="aw-about-feat-desc">Doston aur ahbaab ke saath Awraad e Alaviya Nooriya share karein (Web App &amp; Android APK):</div>' +
+            '<div class="aw-about-feat-desc" dir="auto">' + ((typeof window.awT === 'function') ? window.awT('Doston aur ahbaab ke saath Awraad e Alaviya Nooriya share karein (Web App & Android APK):') : 'Doston aur ahbaab ke saath Awraad e Alaviya Nooriya share karein (Web App &amp; Android APK):').replace(/&/g, '&amp;') + '</div>' +
             '<div class="aw-share-url-box">' + esc(GITHUB_APP_URL) + '</div>' +
             '<div class="aw-share-btn-row">' +
               '<button type="button" class="aw-share-btn primary" id="awNativeShareBtn">Share Now</button>' +
@@ -7823,10 +7865,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.52",
-  "revision": 552,
+  "version": "v8.53",
+  "revision": 553,
   "updatedAt": "14 Dec 2026",
-  "sourceHash": "6b3db2a632c2a3a7",
+  "sourceHash": "29464f4989f342d8",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -7896,11 +7938,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.53: localize all toasts & tooltips across all 5 languages (Continue Reading clear, Auto-Scroll end, Bookmarks, Exit hint, Settings & Notifications)",
     "v8.52: hierarchical Dockbar & Hardware Back navigation across all sub-sections (Dalail 15 pages, Usboo 7 days, Shajara, Qaseeda, Bashair & dalail-intro)",
     "v8.51: fix Present Namaaz (.is-now) text readability in Side Drawer prayer bar across all Dark & Light themes",
     "v8.50: replace drawer banner dotted line with section diamond divider & update App Icon from HD drawer banner emblem",
-    "v8.49: replace Side Drawer header icon & title with theme-adaptive transparent calligraphic banner (Dark Gold + Light Bronze)",
-    "v8.48: fix section-heading SVG divider (remove nested url(#gR) for preflight pass)"
+    "v8.49: replace Side Drawer header icon & title with theme-adaptive transparent calligraphic banner (Dark Gold + Light Bronze)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */

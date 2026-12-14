@@ -5742,7 +5742,7 @@
             }
 
             if (resetAllDoneMsg) {
-                resetAllDoneMsg.textContent = '✅ Default Settings apply ho gayi hain!';
+                resetAllDoneMsg.setAttribute('dir', 'auto'); resetAllDoneMsg.textContent = (typeof window.awT === 'function') ? window.awT('✅ Default Settings apply ho gayi hain!') : '✅ Default Settings apply ho gayi hain!';
                 if (resetMsgTimer) clearTimeout(resetMsgTimer);
                 resetMsgTimer = setTimeout(() => {
                     resetAllDoneMsg.textContent = '';
@@ -7183,6 +7183,7 @@
             toast.className = 'exit-toast print-none';
             document.body.appendChild(toast);
         }
+        toast.setAttribute('dir', 'auto');
         toast.textContent = /* AW_EXIT_TOAST_I18N_V1 */ ((typeof window.awT === 'function') ? window.awT(message || 'App band karne ke liye dobara tap karein') : (message || 'App band karne ke liye dobara tap karein'));
         // Restart animation cleanly
         toast.classList.remove('show');
@@ -8503,12 +8504,12 @@
                     if (interactive) {
                         perm = await LN.requestPermissions();
                     } else {
-                        updateNotifStatusUI('🔔 Notifications chalu karne ke liye toggle ya Test par tap karein.');
+                        updateNotifStatusUI((typeof window.awT === 'function') ? window.awT('🔔 Notifications chalu karne ke liye toggle ya Test par tap karein.') : '🔔 Notifications chalu karne ke liye toggle ya Test par tap karein.');
                         return;
                     }
                 }
                 if (!perm || perm.display !== 'granted') {
-                    updateNotifStatusUI('⚠️ Notification permission deny hai — Phone Settings se allow karein.');
+                    updateNotifStatusUI((typeof window.awT === 'function') ? window.awT('⚠️ Notification permission deny hai — Phone Settings se allow karein.') : '⚠️ Notification permission deny hai — Phone Settings se allow karein.');
                     return;
                 }
 
@@ -8597,7 +8598,7 @@
                 const timeText = timeMode === 'both' ? 'Maghrib & Subah 7 AM' : (timeMode === 'maghrib' ? 'Maghrib 6:30 PM' : 'Subah 7:00 AM');
                 updateNotifStatusUI(`✅ ${notifications.length} alag-alag Mashaykh Urs alerts scheduled (${timeText})`);
             } catch (err) {
-                updateNotifStatusUI('⚠️ Notification schedule error — app restart karke try karein.');
+                updateNotifStatusUI((typeof window.awT === 'function') ? window.awT('⚠️ Notification schedule error — app restart karke try karein.') : '⚠️ Notification schedule error — app restart karke try karein.');
             }
             return;
         }
@@ -8613,7 +8614,7 @@
             } else if (Notification.permission === 'denied') {
                 updateNotifStatusUI('⚠️ Browser notifications blocked hain. Test dabakar preview dekh sakte hain.');
             } else {
-                updateNotifStatusUI('🔔 Alerts active karne ke liye Test ya Toggle par tap karein.');
+                updateNotifStatusUI((typeof window.awT === 'function') ? window.awT('🔔 Alerts active karne ke liye Test ya Toggle par tap karein.') : '🔔 Alerts active karne ke liye Test ya Toggle par tap karein.');
             }
         } else {
             updateNotifStatusUI('ℹ️ Full background Urs alerts Android APK mein automatically chalte hain.');
@@ -8677,7 +8678,7 @@
                     scheduleAllUrsNotifications(true);
                     return;
                 } else {
-                    updateNotifStatusUI('⚠️ Phone notification permission allow karein.');
+                    updateNotifStatusUI((typeof window.awT === 'function') ? window.awT('⚠️ Phone notification permission allow karein.') : '⚠️ Phone notification permission allow karein.');
                     return;
                 }
             } catch (err) {}
@@ -8697,7 +8698,7 @@
                 }
             } catch (e) {}
         }
-        updateNotifStatusUI('📋 Upar exact Urdu notification preview show kar diya gaya hai.');
+        updateNotifStatusUI((typeof window.awT === 'function') ? window.awT('📋 Upar exact Urdu notification preview show kar diya gaya hai.') : '📋 Upar exact Urdu notification preview show kar diya gaya hai.');
     }
 
     window.rescheduleUrsNotifications = scheduleAllUrsNotifications;
@@ -9027,10 +9028,10 @@
                         copyBtn.innerHTML = '<span>✓ Link Copied!</span>';
                         setTimeout(() => { copyBtn.innerHTML = window.AWRAAD_SVG.copySm + '<span>Copy Link</span>'; }, 1800);
                     }).catch(() => {
-                        prompt('Google Meet Link copy karein:', urlToCopy);
+                        prompt((typeof window.awT === 'function') ? window.awT('Google Meet Link copy karein:') : 'Google Meet Link copy karein:', urlToCopy);
                     });
                 } else {
-                    prompt('Google Meet Link copy karein:', urlToCopy);
+                    prompt((typeof window.awT === 'function') ? window.awT('Google Meet Link copy karein:') : 'Google Meet Link copy karein:', urlToCopy);
                 }
             });
         });
@@ -10446,7 +10447,8 @@
             toast.className = 'exit-toast print-none';
             document.body.appendChild(toast);
         }
-        toast.textContent = msg;
+        toast.setAttribute('dir', 'auto');
+        toast.textContent = /* AW_QUICK_TOAST_I18N_V853 */ ((typeof window.awT === 'function') ? window.awT(msg) : msg);
         toast.classList.remove('show');
         void toast.offsetWidth;
         toast.classList.add('show');
@@ -11544,7 +11546,7 @@
         }
 
         if (!results.length) {
-            listEl.innerHTML = `<div class="bookmark-empty-state">Koi result nahi mila. Dua, Hizb, Shaykh ka naam ya Malfooz number (masalan <code>25</code>) type karein.</div>`;
+            listEl.innerHTML = `<div class="bookmark-empty-state" dir="auto">${(typeof window.awT === 'function') ? window.awT('Koi result nahi mila. Dua, Hizb, Shaykh ka naam ya Malfooz number (masalan 25) type karein.') : 'Koi result nahi mila. Dua, Hizb, Shaykh ka naam ya Malfooz number (masalan 25) type karein.'}</div>`;
             return;
         }
 
