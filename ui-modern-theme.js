@@ -7449,14 +7449,14 @@ function getSequencePaletteIndex(now) {
 
       var dImg = document.createElement('img');
       dImg.className = 'aw-nc-img aw-nc-dark';
-      dImg.src = './assets/navcards/card-' + spec.id + '-dark.webp?v=856';
+      dImg.src = './assets/navcards/card-' + spec.id + '-dark.webp?v=847r';
       dImg.alt = spec.alt;
       dImg.loading = eager ? 'eager' : 'lazy';
       dImg.decoding = eager ? 'sync' : 'async';
 
       var lImg = document.createElement('img');
       lImg.className = 'aw-nc-img aw-nc-light';
-      lImg.src = './assets/navcards/card-' + spec.id + '-light.webp?v=856';
+      lImg.src = './assets/navcards/card-' + spec.id + '-light.webp?v=847r';
       lImg.alt = spec.alt;
       lImg.loading = eager ? 'eager' : 'lazy';
       lImg.decoding = eager ? 'sync' : 'async';
@@ -8145,9 +8145,9 @@ function getSequencePaletteIndex(now) {
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
   "version": "v8.47",
-  "revision": 568,
+  "revision": 569,
   "updatedAt": "15 Dec 2026",
-  "sourceHash": "4851c3a1992a138f",
+  "sourceHash": "c248c5b9d5b3afcf",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8217,11 +8217,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "Fix nav-card cache-buster (?v=856 -> ?v=847r) to load restored initial v8.47 slices without stale cache",
     "Restore initial 84 calligraphic nav-card slices from v8.47 (94f7068) — all other app files untouched",
     "3-way complete rollback to 66a0d22 (restore clean v8.56 nav-cards & optical engine; keep Khada Zabar lock & Light visibility fix)",
     "Scientific Optician Calibration (100% Exact): 196/196 Light & Dark themes inside WCAG/APCA/ISO safe range (zero glare, zero halation, zero blur, clean matte modals)",
-    "Scientific Optician Calibration: 196/196 Light & Dark themes inside WCAG/APCA/ISO eye-comfort range (zero glare, zero halation, zero blur)",
-    "Fix Light Modern UI Themes visibility: high-contrast buttons, icons, labels & text across Tasbeeh, Auto-Scroll, FABs, Modals, Drawer, Calendar & Headings (Dark Mode untouched)"
+    "Scientific Optician Calibration: 196/196 Light & Dark themes inside WCAG/APCA/ISO eye-comfort range (zero glare, zero halation, zero blur)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
