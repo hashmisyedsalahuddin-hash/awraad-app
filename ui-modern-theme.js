@@ -8144,10 +8144,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.56",
-  "revision": 567,
+  "version": "v8.47",
+  "revision": 568,
   "updatedAt": "15 Dec 2026",
-  "sourceHash": "910260a47927433f",
+  "sourceHash": "4851c3a1992a138f",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8217,11 +8217,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "Restore initial 84 calligraphic nav-card slices from v8.47 (94f7068) — all other app files untouched",
     "3-way complete rollback to 66a0d22 (restore clean v8.56 nav-cards & optical engine; keep Khada Zabar lock & Light visibility fix)",
     "Scientific Optician Calibration (100% Exact): 196/196 Light & Dark themes inside WCAG/APCA/ISO safe range (zero glare, zero halation, zero blur, clean matte modals)",
     "Scientific Optician Calibration: 196/196 Light & Dark themes inside WCAG/APCA/ISO eye-comfort range (zero glare, zero halation, zero blur)",
-    "Fix Light Modern UI Themes visibility: high-contrast buttons, icons, labels & text across Tasbeeh, Auto-Scroll, FABs, Modals, Drawer, Calendar & Headings (Dark Mode untouched)",
-    "Permanent fix: enforce Khada Zabar (لّٰه) on all Allah/Lillah/Allahumma across app + runtime guard + 7-point awraad-guard lock"
+    "Fix Light Modern UI Themes visibility: high-contrast buttons, icons, labels & text across Tasbeeh, Auto-Scroll, FABs, Modals, Drawer, Calendar & Headings (Dark Mode untouched)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
