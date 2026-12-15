@@ -10054,3 +10054,56 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
   }
 }
 /* === AW_EXIT_CONFIRM_V864_END === */
+
+/* === AW_ABOUT_DRAWER_BANNER_V865_START === */
+/* V8.65: Side Drawer Theme-Adaptive Calligraphic Banner inside About App & Features Hero */
+@media screen {
+  html body #awAboutAppModal .aw-about-hero.aw-about-hero-banner-v865 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    padding: 14px 14px 15px !important;
+    text-align: center !important;
+  }
+
+  html body #awAboutAppModal .aw-about-hero-banner-v865 .aw-about-banner-wrap {
+    width: 100% !important;
+    max-width: 390px !important;
+    margin: 0 auto !important;
+    line-height: 0 !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+  }
+
+  html body #awAboutAppModal .aw-about-hero-banner-v865 .aw-about-banner-img {
+    width: 100% !important;
+    height: auto !important;
+    display: none !important;
+    object-fit: contain !important;
+    pointer-events: none !important;
+  }
+
+  html.dark-mode body #awAboutAppModal .aw-about-hero-banner-v865 .aw-about-banner-dark,
+  body.dark-mode #awAboutAppModal .aw-about-hero-banner-v865 .aw-about-banner-dark {
+    display: block !important;
+    filter: drop-shadow(0 1.5px 2.5px rgba(0, 0, 0, 0.72)) !important;
+  }
+
+  html:not(.dark-mode) body:not(.dark-mode) #awAboutAppModal .aw-about-hero-banner-v865 .aw-about-banner-light {
+    display: block !important;
+    filter: none !important;
+  }
+
+  html body #awAboutAppModal .aw-about-hero-banner-v865 .aw-about-meta-row {
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    margin-top: 0 !important;
+  }
+}
+/* === AW_ABOUT_DRAWER_BANNER_V865_END === */

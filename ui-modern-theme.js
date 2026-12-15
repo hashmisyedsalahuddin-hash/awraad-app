@@ -7144,16 +7144,15 @@ function getSequencePaletteIndex(now) {
           '<button type="button" class="ux-modal-close-btn" data-aw-close="awAboutAppModal" aria-label="Close">&times;</button>' +
         '</div>' +
         '<div class="ux-modal-body">' +
-          '<div class="aw-about-hero">' +
-            '<img class="aw-about-logo" src="./icon-192.png" alt="Awraad Logo" onerror="this.style.display=\'none\'">' +
-            '<div>' +
-              '<div class="aw-about-title-en">Awraad e Alaviya Nooriya</div>' +
-              '<div class="aw-about-title-ar" dir="rtl">أَوْرَادُ الْعَلَوِيَّةِ النُّوْرِيَّةِ</div>' +
-              '<div class="aw-about-meta-row">' +
-                '<span class="aw-about-badge">' + esc(formatVersionLabel(m)) + '</span>' +
-                (m.updatedAt ? '<span class="aw-about-badge">Updated ' + esc(m.updatedAt) + '</span>' : '') +
-                (statsBadge ? '<span class="aw-about-badge">' + esc(statsBadge) + '</span>' : '') +
-              '</div>' +
+          '<div class="aw-about-hero aw-about-hero-banner-v865">' +
+            '<div class="aw-about-banner-wrap" dir="ltr">' +
+              '<img class="aw-about-banner-img aw-about-banner-dark" src="./assets/drawer-banner-dark.webp?v=856" alt="Awraad-e-Alaviya-Nooriya" loading="eager" decoding="async">' +
+              '<img class="aw-about-banner-img aw-about-banner-light" src="./assets/drawer-banner-light.webp?v=856" alt="Awraad-e-Alaviya-Nooriya" loading="eager" decoding="async">' +
+            '</div>' +
+            '<div class="aw-about-meta-row">' +
+              '<span class="aw-about-badge">' + esc(formatVersionLabel(m)) + '</span>' +
+              (m.updatedAt ? '<span class="aw-about-badge">Updated ' + esc(m.updatedAt) + '</span>' : '') +
+              (statsBadge ? '<span class="aw-about-badge">' + esc(statsBadge) + '</span>' : '') +
             '</div>' +
           '</div>' +
           '<div class="aw-about-sec-label">Complete Features &amp; Details (' + (m.features ? m.features.length : 0) + ')</div>' +
@@ -8407,10 +8406,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.64",
-  "revision": 571,
+  "version": "v8.65",
+  "revision": 572,
   "updatedAt": "15 Dec 2026",
-  "sourceHash": "44961ef5ab527c81",
+  "sourceHash": "9ac4670abb889cdf",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8480,11 +8479,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.65: use theme-adaptive Side Drawer calligraphic banner in About App & Features hero card",
     "v8.64: rename Side Drawer Main Menu to Home & add royal Exit Confirmation popup (YES/NO)",
     "v8.63: Royal Emerald illuminated medallion bay for all 42 Light nav-cards (100% raw untouched HD artwork, zero holes/halos) + zero-hole Dark cards",
     "Fix nav-card cache-buster (?v=856 -> ?v=847r) to load restored initial v8.47 slices without stale cache",
-    "Restore initial 84 calligraphic nav-card slices from v8.47 (94f7068) — all other app files untouched",
-    "3-way complete rollback to 66a0d22 (restore clean v8.56 nav-cards & optical engine; keep Khada Zabar lock & Light visibility fix)"
+    "Restore initial 84 calligraphic nav-card slices from v8.47 (94f7068) — all other app files untouched"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
