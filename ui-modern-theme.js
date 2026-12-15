@@ -8021,10 +8021,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.60",
-  "revision": 565,
+  "version": "v8.61",
+  "revision": 566,
   "updatedAt": "15 Dec 2026",
-  "sourceHash": "21bc68e8217cb78e",
+  "sourceHash": "f49b28ef68ccc17c",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8094,11 +8094,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "Scientific Optician Calibration (100% Exact): 196/196 Light & Dark themes inside WCAG/APCA/ISO safe range (zero glare, zero halation, zero blur, clean matte modals)",
     "Scientific Optician Calibration: 196/196 Light & Dark themes inside WCAG/APCA/ISO eye-comfort range (zero glare, zero halation, zero blur)",
     "Fix Light Modern UI Themes visibility: high-contrast buttons, icons, labels & text across Tasbeeh, Auto-Scroll, FABs, Modals, Drawer, Calendar & Headings (Dark Mode untouched)",
     "Permanent fix: enforce Khada Zabar (لّٰه) on all Allah/Lillah/Allahumma across app + runtime guard + 7-point awraad-guard lock",
-    "Rollback to 5286f00 (v8.57 exact www restored, Build.yml Step 20 fix preserved)",
-    "Light Modern UI Themes: remove excessive shine & gloss layers (all else untouched)"
+    "Rollback to 5286f00 (v8.57 exact www restored, Build.yml Step 20 fix preserved)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */

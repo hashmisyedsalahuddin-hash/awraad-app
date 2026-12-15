@@ -7879,7 +7879,7 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
   --aw-surface-card: var(--aw-cal-light-card, #EAE7E0) !important;
   --aw-surface-modal: var(--aw-cal-light-modal, #E2DED6) !important;
   --aw-shadow-card: 0 3px 10px -4px rgba(24, 20, 14, 0.08) !important;
-  --aw-border-gold: rgba(124, 92, 36, 0.56) !important;
+  --aw-border-gold: rgba(124, 92, 36, 0.50) !important;
   --aw-border-subtle: rgba(124, 92, 36, 0.24) !important;
 }
 html:not(.dark-mode):not(.custom-bg-active):not(.custom-text-active),
@@ -7896,7 +7896,7 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
   background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2256%22%20height%3D%2256%22%20viewBox%3D%220%200%2056%2056%22%3E%3Cpath%20d%3D%22M28%200%20L56%2028%20L28%2056%20L0%2028%20Z%22%20fill%3D%22none%22%20stroke%3D%22%236E5322%22%20stroke-opacity%3D%220.05%22%20stroke-width%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%222.2%22%20fill%3D%22none%22%20stroke%3D%22%236E5322%22%20stroke-opacity%3D%220.06%22%20stroke-width%3D%220.6%22%2F%3E%3C%2Fsvg%3E") !important;
   background-size: 56px 56px !important;
   background-repeat: repeat !important;
-  opacity: 0.85 !important;
+  opacity: 0.65 !important;
 }
 
 /* Light Mode Cards: Clean True-Hue Satin Paper (Zero glare, subtle natural elevation) */
@@ -7915,7 +7915,7 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
 html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #burdaStickyChorus#burdaStickyChorus.qaseeda-sticky-chorus {
   background-color: var(--aw-cal-light-card, #EAE7E0) !important;
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.015) 100%) !important;
-  border: 1.1px solid rgba(124, 92, 36, 0.52) !important;
+  border: 1.05px solid rgba(124, 92, 36, 0.46) !important;
   box-shadow: 0 3px 10px -4px rgba(24, 20, 14, 0.08) !important;
 }
 html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.nav-card.aw-card-v8:hover,
@@ -7941,7 +7941,7 @@ html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) .autoscroll-bar.autos
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) .hijri-stepper-box.hijri-stepper-box {
   background-color: var(--aw-cal-light-fab, rgba(221, 217, 208, 0.90)) !important;
   background-image: none !important;
-  border: 1.15px solid rgba(124, 92, 36, 0.60) !important;
+  border: 1.1px solid rgba(124, 92, 36, 0.56) !important;
   color: #5C4114 !important;
   box-shadow: 0 3px 10px rgba(24, 20, 14, 0.14) !important;
 }
@@ -7957,10 +7957,10 @@ html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #tasbeehModal#tasbeeh
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #tasbeehMinimized#tasbeehMinimized.tasbeeh-minimized,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer.side-drawer {
   background-color: var(--aw-cal-light-modal, #E2DED6) !important;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2256%22%20height%3D%2256%22%20viewBox%3D%220%200%2056%2056%22%3E%3Cpath%20d%3D%22M28%200%20L56%2028%20L28%2056%20L0%2028%20Z%22%20fill%3D%22none%22%20stroke%3D%22%236E5322%22%20stroke-opacity%3D%220.05%22%20stroke-width%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%222.2%22%20fill%3D%22none%22%20stroke%3D%22%236E5322%22%20stroke-opacity%3D%220.06%22%20stroke-width%3D%220.6%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-image: none !important;
   background-size: 56px 56px !important;
   background-repeat: repeat !important;
-  border-color: rgba(124, 92, 36, 0.56) !important;
+  border-color: rgba(124, 92, 36, 0.50) !important;
   box-shadow: 0 -6px 22px rgba(20, 16, 10, 0.16) !important;
 }
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #settingsModal#settingsModal#settingsModal .settings-header,
@@ -7972,7 +7972,7 @@ html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) .pt-submodal .pt-subh
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehDragHandle.tasbeeh-drag-handle {
   background-color: var(--aw-cal-light-bar, #DDD9D0) !important;
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.02) 100%) !important;
-  border-bottom: 1.15px solid rgba(124, 92, 36, 0.54) !important;
+  border-bottom: 1.1px solid rgba(124, 92, 36, 0.50) !important;
   box-shadow: 0 2px 6px rgba(24, 20, 14, 0.06) !important;
 }
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #settingsModal#settingsModal#settingsModal .aw-settings-cat-card,
@@ -8074,7 +8074,7 @@ html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-m
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #tasbeehMinimized#tasbeehMinimized.tasbeeh-minimized,
 html.dark-mode:not([data-aw-palette="royal-emerald-antique-gold"]) body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer.side-drawer {
   background-color: var(--aw-cal-dark-modal, #161A20) !important;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2256%22%20height%3D%2256%22%20viewBox%3D%220%200%2056%2056%22%3E%3Cpath%20d%3D%22M28%200%20L56%2028%20L28%2056%20L0%2028%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23D6BA73%22%20stroke-opacity%3D%220.05%22%20stroke-width%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2228%22%20r%3D%222.2%22%20fill%3D%22none%22%20stroke%3D%22%23D6BA73%22%20stroke-opacity%3D%220.058%22%20stroke-width%3D%220.6%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-image: none !important;
   background-size: 56px 56px !important;
   background-repeat: repeat !important;
 }
@@ -8091,7 +8091,7 @@ html.dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal 
 html.dark-mode body.awraad-modern-ui #settingsModal#settingsModal#settingsModal .aw-lang-pills .aw-lang-pill.active,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #settingsModal#settingsModal#settingsModal .aw-seg-group .aw-seg-btn.active,
 html:not(.dark-mode) body.awraad-modern-ui:not(.dark-mode) #settingsModal#settingsModal#settingsModal .aw-lang-pills .aw-lang-pill.active {
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18) !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16) !important;
 }
 /* === AW_NORMAL_OPTICAL_V822_END === */
 
