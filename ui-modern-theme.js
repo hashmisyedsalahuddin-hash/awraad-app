@@ -6683,97 +6683,220 @@ function getSequencePaletteIndex(now) {
 /* === AW_REMOVE_SEARCH_V818_END === */
 
 /* === AW_NORMAL_OPTICAL_V822_START === */
-(function(){
+(function () {
   'use strict';
-  if(window.__AW_NORMAL_OPTICAL_V822__)return;
-  window.__AW_NORMAL_OPTICAL_V822__=true;
-  var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
-  function parseColor(s){
-    s=String(s||'').trim();
-    var m=s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
-    if(m){var h=m[1];if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
-    var r=s.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
-    return r?[+r[1],+r[2],+r[3]]:null;
+  if (window.__AW_NORMAL_OPTICAL_V822__) return;
+  window.__AW_NORMAL_OPTICAL_V822__ = true;
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function parseColor(str) {
+    var s = String(str || '').trim();
+    var m = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (m) {
+      var h = m[1];
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    }
+    var r = s.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+    return r ? [+r[1], +r[2], +r[3]] : null;
   }
-  function extractRgbs(g){
-    var out=[],re=/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+(?:\s*,\s*[\d.]+)?\s*\)/g,m;
-    while((m=re.exec(String(g||'')))!==null){var c=parseColor(m[0]);if(c)out.push(c);}
+
+  function extractRgbs(gradStr) {
+    var out = [];
+    var re = /#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+(?:\s*,\s*[\d.]+)?\s*\)/g;
+    var m;
+    var s = String(gradStr || '');
+    while ((m = re.exec(s)) !== null) {
+      var c = parseColor(m[0]);
+      if (c) out.push(c);
+    }
     return out;
   }
-  function avgRgb(list,fb){
-    if(!list||!list.length)return fb;
-    var r=0,g=0,b=0;for(var i=0;i<list.length;i++){r+=list[i][0];g+=list[i][1];b+=list[i][2];}
-    return[Math.round(r/list.length),Math.round(g/list.length),Math.round(b/list.length)];
+
+  function avgRgb(list, fallback) {
+    if (!list || !list.length) return fallback;
+    var r = 0, g = 0, b = 0;
+    for (var i = 0; i < list.length; i++) { r += list[i][0]; g += list[i][1]; b += list[i][2]; }
+    return [Math.round(r / list.length), Math.round(g / list.length), Math.round(b / list.length)];
   }
-  function relLum(rgb){
-    var a=[0,0,0];
-    for(var i=0;i<3;i++){var c=clamp(rgb[i],0,255)/255;a[i]=c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4);}
-    return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2];
+
+  function relLum(rgb) {
+    var a = [0, 0, 0];
+    for (var i = 0; i < 3; i++) {
+      var c = rgb[i] / 255;
+      a[i] = c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    }
+    return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
   }
-  function tuneToLum(rgb,tL){
-    if(Math.abs(relLum(rgb)-tL)<0.0015)return rgb.slice();
-    var lo=0,hi=1,best=rgb.slice();
-    if(relLum(rgb)>tL){
-      for(var i=0;i<16;i++){var m=(lo+hi)/2,f=1-m,c=[Math.round(rgb[0]*f),Math.round(rgb[1]*f),Math.round(rgb[2]*f)];best=c;if(relLum(c)>tL)lo=m;else hi=m;}
-    }else{
-      for(var j=0;j<16;j++){var m2=(lo+hi)/2,c2=[Math.round(rgb[0]+(240-rgb[0])*m2),Math.round(rgb[1]+(238-rgb[1])*m2),Math.round(rgb[2]+(232-rgb[2])*m2)];best=c2;if(relLum(c2)<tL)lo=m2;else hi=m2;}
+
+  // Neutral luminance tuning: preserves true theme hue with zero sepia shift
+  function tuneToLum(rgb, targetL) {
+    var curL = relLum(rgb);
+    if (Math.abs(curL - targetL) < 0.003) return rgb.slice();
+    var lo = 0, hi = 1, best = rgb.slice();
+    if (curL > targetL) {
+      for (var i = 0; i < 14; i++) {
+        var mid = (lo + hi) * 0.5;
+        var f = 1 - mid;
+        var cand = [Math.round(rgb[0] * f), Math.round(rgb[1] * f), Math.round(rgb[2] * f)];
+        best = cand;
+        if (relLum(cand) > targetL) lo = mid; else hi = mid;
+      }
+    } else {
+      for (var j = 0; j < 14; j++) {
+        var mid2 = (lo + hi) * 0.5;
+        var cand2 = [
+          Math.round(rgb[0] + (244 - rgb[0]) * mid2),
+          Math.round(rgb[1] + (244 - rgb[1]) * mid2),
+          Math.round(rgb[2] + (244 - rgb[2]) * mid2)
+        ];
+        best = cand2;
+        if (relLum(cand2) < targetL) lo = mid2; else hi = mid2;
+      }
     }
     return best;
   }
-  function calDay(rgb,tL){
-    var c=tuneToLum(rgb,tL);
-    if(c[2]>c[0]+8){
-      var ex=c[2]-(c[0]+8);c[2]=Math.round(c[0]+8);
-      c[0]=clamp(Math.round(c[0]+ex*0.24),0,255);c[1]=clamp(Math.round(c[1]+ex*0.08),0,255);
-      c=tuneToLum(c,tL);if(c[2]>c[0]+8){c[2]=c[0]+8;c=tuneToLum(c,tL);}
-    }
-    return c;
+
+  function toHex(rgb) {
+    return '#' + rgb.map(function (c) {
+      return ('0' + clamp(Math.round(c), 0, 255).toString(16)).slice(-2);
+    }).join('').toUpperCase();
   }
-  function calNight(rgb,tL){
-    var b=rgb.slice();if(Math.max(b[0],b[1],b[2])<8)b=[16,20,22];
-    var lo=0.2,hi=6.0,best=b.slice();
-    for(var i=0;i<16;i++){var m=(lo+hi)/2,c=[clamp(Math.round(b[0]*m),0,82),clamp(Math.round(b[1]*m),0,82),clamp(Math.round(b[2]*m),0,82)];best=c;if(relLum(c)<tL)lo=m;else hi=m;}
-    return relLum(best)<tL-0.001?tuneToLum(best,tL):best;
+
+  function toRgba(rgb, alpha) {
+    return 'rgba(' + clamp(Math.round(rgb[0]), 0, 255) + ', ' +
+      clamp(Math.round(rgb[1]), 0, 255) + ', ' +
+      clamp(Math.round(rgb[2]), 0, 255) + ', ' + alpha + ')';
   }
-  function toHex(rgb){return'#'+rgb.map(function(c){return('0'+clamp(Math.round(c),0,255).toString(16)).slice(-2);}).join('').toUpperCase();}
-  function toRgba(rgb,a){return'rgba('+clamp(Math.round(rgb[0]),0,255)+', '+clamp(Math.round(rgb[1]),0,255)+', '+clamp(Math.round(rgb[2]),0,255)+', '+a+')';}
-  function persistSnap(cal){try{var raw=localStorage.getItem('awraad_instant_boot_v1');if(!raw)return;var s=JSON.parse(raw);if(s&&s.tokens){Object.keys(cal).forEach(function(k){s.tokens[k]=cal[k];});localStorage.setItem('awraad_instant_boot_v1',JSON.stringify(s));}}catch(e){}}
-  function calibrate(pal,mode){
-    try{
-      if(localStorage.getItem('app_custom_bg'))return;
-      var root=document.documentElement,isNight=(mode==='night')?true:(mode==='day'?false:root.classList.contains('dark-mode'));
-      var grad=(pal&&pal[isNight?'night':'day']&&pal[isNight?'night':'day']['--aw-bg-gradient'])||root.style.getPropertyValue('--aw-bg-gradient')||'';
-      var stops=extractRgbs(grad);if(!stops.length&&pal){var sw=parseColor(isNight?pal.swatchNight:pal.swatchDay);if(sw)stops=[sw];}
-      var base=avgRgb(stops,isNight?[16,28,30]:[234,230,222]),rawL=Math.max(0.002,relLum(base)),cal={};
-      if(!isNight){
-        var k=rawL>0.66?clamp(Math.pow(0.66/rawL,1/2.2),0.84,0.98):0.98,effL=rawL*Math.pow(k,2.2);
-        var cardL=clamp(effL+0.055,0.68,0.74),barRgb=calDay(base,clamp(effL-0.035,0.56,0.65));
-        cal['--aw-cal-light-bg-filter']='brightness('+k.toFixed(3)+') saturate(0.94)'+(base[2]>base[0]+10?' sepia(0.06)':'');
-        cal['--aw-cal-light-card']=toHex(calDay(base,cardL));
-        cal['--aw-cal-light-card-hover']=toHex(calDay(base,clamp(cardL-0.035,0.63,0.70)));
-        cal['--aw-cal-light-bar']=toHex(barRgb);cal['--aw-cal-light-fab']=toRgba(barRgb,0.96);
-        cal['--aw-cal-light-modal']=toHex(calDay(base,clamp(effL+0.02,0.62,0.71)));
-      }else{
-        var dkT=0.016,dk=rawL>dkT?clamp(Math.pow(dkT/rawL,1/2.2),0.64,0.94):clamp(Math.pow(dkT/rawL,1/2.2),0.92,1.04);
-        var dBar=calNight(base,0.018);
-        cal['--aw-cal-dark-bg-filter']='brightness('+dk.toFixed(3)+') saturate(1.04)';
-        cal['--aw-cal-dark-card']=toHex(calNight(base,0.0195));
-        cal['--aw-cal-dark-card-active']=toHex(calNight(base,0.029));
-        cal['--aw-cal-dark-bar']=toHex(dBar);cal['--aw-cal-dark-fab']=toRgba(dBar,0.96);
-        cal['--aw-cal-dark-modal']=toHex(calNight(base,0.022));
+
+  function ensureAmbientLayers() {
+    try {
+      if (!document.body || localStorage.getItem('app_custom_bg')) return;
+      var bg = document.querySelector('.awraad-bg-layer');
+      if (!document.querySelector('.awraad-gloss-layer')) {
+        var g = document.createElement('div');
+        g.className = 'awraad-gloss-layer print-none';
+        if (bg && bg.parentNode) bg.parentNode.insertBefore(g, bg.nextSibling);
+        else document.body.insertBefore(g, document.body.firstChild);
       }
-      cal['--aw-cal-gloss-1']='none';cal['--aw-cal-gloss-2']='none';cal['--aw-cal-gloss-op']='0';
-      Object.keys(cal).forEach(function(k){root.style.setProperty(k,cal[k]);});
-      persistSnap(cal);setTimeout(function(){persistSnap(cal);},0);
-    }catch(e){}
+      if (!document.querySelector('.awraad-shine-sweep')) {
+        var s = document.createElement('div');
+        s.className = 'awraad-shine-sweep print-none';
+        var gl = document.querySelector('.awraad-gloss-layer');
+        if (gl && gl.parentNode) gl.parentNode.insertBefore(s, gl.nextSibling);
+        else document.body.insertBefore(s, document.body.firstChild);
+      }
+    } catch (e) {}
   }
-  var prev=window.awApplySmartContrast;
-  if(typeof prev==='function'&&!prev.__awNormalV822Wrapped){
-    window.awApplySmartContrast=function(p,m){var r=prev.apply(this,arguments);calibrate(p,m);return r;};
-    window.awApplySmartContrast.__awNormalV822Wrapped=true;
+
+  function persistCalSnap(cal) {
+    try {
+      var raw = localStorage.getItem('awraad_instant_boot_v1');
+      if (!raw) return;
+      var snap = JSON.parse(raw);
+      if (snap && snap.tokens) {
+        Object.keys(cal).forEach(function (key) { snap.tokens[key] = cal[key]; });
+        localStorage.setItem('awraad_instant_boot_v1', JSON.stringify(snap));
+      }
+    } catch (e) {}
   }
-  function boot(){if(typeof window.awApplyModernPaletteNow==='function'){try{window.awApplyModernPaletteNow();}catch(e){}}else{calibrate(null,document.documentElement.classList.contains('dark-mode')?'night':'day');}}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,0);});else boot();
+
+  function calibrateNormalOptical(pal, mode) {
+    try {
+      ensureAmbientLayers();
+      if (localStorage.getItem('app_custom_bg')) return;
+      var root = document.documentElement;
+      var isNight = (mode === 'night') ? true : (mode === 'day' ? false : root.classList.contains('dark-mode'));
+      var gradStr = '';
+      var fallbackRgb = isNight ? [16, 28, 32] : [238, 236, 232];
+
+      if (pal && pal[isNight ? 'night' : 'day'] && pal[isNight ? 'night' : 'day']['--aw-bg-gradient']) {
+        gradStr = pal[isNight ? 'night' : 'day']['--aw-bg-gradient'];
+      } else {
+        gradStr = root.style.getPropertyValue('--aw-bg-gradient') || '';
+      }
+      var stops = extractRgbs(gradStr);
+      if (!stops.length && pal) {
+        var sw = parseColor(isNight ? pal.swatchNight : pal.swatchDay);
+        if (sw) stops = [sw];
+      }
+      var baseRgb = avgRgb(stops, fallbackRgb);
+      var rawL = Math.max(0.002, relLum(baseRgb));
+      var cal = {};
+
+      if (!isNight) {
+        // LIGHT MODE NORMAL RANGE: Canvas L <= 0.70, Card L in [0.70, 0.77], subtle satin gloss
+        var k = rawL > 0.70 ? clamp(Math.pow(0.70 / rawL, 1 / 2.2), 0.85, 1.0) : 1.0;
+        var effCanvasL = rawL * Math.pow(k, 2.2);
+        var cardL = clamp(effCanvasL + 0.065, 0.70, 0.77);
+        var cardHoverL = clamp(cardL - 0.035, 0.65, 0.73);
+        var barL = clamp(effCanvasL - 0.04, 0.56, 0.66);
+        var modalL = clamp(effCanvasL + 0.02, 0.62, 0.72);
+        var fabRgb = tuneToLum(baseRgb, barL);
+
+        cal['--aw-cal-light-bg-filter'] = 'brightness(' + k.toFixed(3) + ') saturate(0.96)';
+        cal['--aw-cal-light-card'] = toHex(tuneToLum(baseRgb, cardL));
+        cal['--aw-cal-light-card-hover'] = toHex(tuneToLum(baseRgb, cardHoverL));
+        cal['--aw-cal-light-bar'] = toHex(fabRgb);
+        cal['--aw-cal-light-fab'] = toRgba(fabRgb, 0.90);
+        cal['--aw-cal-light-modal'] = toHex(tuneToLum(baseRgb, modalL));
+        cal['--aw-cal-gloss-1'] = 'radial-gradient(ellipse at 20% 8%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 56%)';
+        cal['--aw-cal-gloss-2'] = 'radial-gradient(circle at 86% 88%, rgba(168, 139, 73, 0.09) 0%, transparent 52%)';
+        cal['--aw-cal-gloss-op'] = '0.42';
+      } else {
+        // DARK MODE NORMAL RANGE: Canvas L ~ 0.018 (rich velvet hue), Card L ~ 0.0125, subtle satin gloss
+        var dkTarget = 0.018;
+        var dk = rawL > dkTarget
+          ? clamp(Math.pow(dkTarget / rawL, 1 / 2.2), 0.62, 0.94)
+          : clamp(Math.pow(dkTarget / rawL, 1 / 2.2), 0.90, 1.00);
+        var barRgb = tuneToLum(baseRgb, 0.0135);
+        var glowRgb = tuneToLum(baseRgb, 0.14);
+
+        cal['--aw-cal-dark-bg-filter'] = 'brightness(' + dk.toFixed(3) + ') saturate(1.10) contrast(1.03)';
+        cal['--aw-cal-dark-card'] = toHex(tuneToLum(baseRgb, 0.0125));
+        cal['--aw-cal-dark-card-active'] = toHex(tuneToLum(baseRgb, 0.021));
+        cal['--aw-cal-dark-bar'] = toHex(barRgb);
+        cal['--aw-cal-dark-fab'] = toRgba(barRgb, 0.88);
+        cal['--aw-cal-dark-modal'] = toHex(tuneToLum(baseRgb, 0.0155));
+        cal['--aw-cal-gloss-1'] = 'radial-gradient(ellipse at 22% 8%, ' + toRgba(glowRgb, 0.22) + ' 0%, transparent 58%)';
+        cal['--aw-cal-gloss-2'] = 'radial-gradient(circle at 86% 86%, rgba(214, 186, 114, 0.09) 0%, transparent 54%)';
+        cal['--aw-cal-gloss-op'] = '0.40';
+      }
+
+      Object.keys(cal).forEach(function (key) {
+        root.style.setProperty(key, cal[key]);
+      });
+
+      persistCalSnap(cal);
+      setTimeout(function () { persistCalSnap(cal); }, 0);
+    } catch (e) {}
+  }
+
+  var prevContrast = window.awApplySmartContrast;
+  if (typeof prevContrast === 'function' && !prevContrast.__awNormalV822Wrapped) {
+    window.awApplySmartContrast = function (pal, mode) {
+      var res = prevContrast.apply(this, arguments);
+      calibrateNormalOptical(pal, mode);
+      return res;
+    };
+    window.awApplySmartContrast.__awNormalV822Wrapped = true;
+  }
+
+  function bootNormal() {
+    ensureAmbientLayers();
+    if (typeof window.awApplyModernPaletteNow === 'function') {
+      try { window.awApplyModernPaletteNow(); } catch (e) {}
+    } else {
+      calibrateNormalOptical(null, document.documentElement.classList.contains('dark-mode') ? 'night' : 'day');
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(bootNormal, 0); });
+  } else {
+    bootNormal();
+  }
 })();
 /* === AW_NORMAL_OPTICAL_V822_END === */
 
@@ -8021,10 +8144,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.61",
-  "revision": 566,
+  "version": "v8.56",
+  "revision": 567,
   "updatedAt": "15 Dec 2026",
-  "sourceHash": "f49b28ef68ccc17c",
+  "sourceHash": "910260a47927433f",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8094,11 +8217,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "3-way complete rollback to 66a0d22 (restore clean v8.56 nav-cards & optical engine; keep Khada Zabar lock & Light visibility fix)",
     "Scientific Optician Calibration (100% Exact): 196/196 Light & Dark themes inside WCAG/APCA/ISO safe range (zero glare, zero halation, zero blur, clean matte modals)",
     "Scientific Optician Calibration: 196/196 Light & Dark themes inside WCAG/APCA/ISO eye-comfort range (zero glare, zero halation, zero blur)",
     "Fix Light Modern UI Themes visibility: high-contrast buttons, icons, labels & text across Tasbeeh, Auto-Scroll, FABs, Modals, Drawer, Calendar & Headings (Dark Mode untouched)",
-    "Permanent fix: enforce Khada Zabar (لّٰه) on all Allah/Lillah/Allahumma across app + runtime guard + 7-point awraad-guard lock",
-    "Rollback to 5286f00 (v8.57 exact www restored, Build.yml Step 20 fix preserved)"
+    "Permanent fix: enforce Khada Zabar (لّٰه) on all Allah/Lillah/Allahumma across app + runtime guard + 7-point awraad-guard lock"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
