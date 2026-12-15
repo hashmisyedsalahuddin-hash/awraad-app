@@ -1509,7 +1509,7 @@
                     <div class="tasbeeh-controls">
                         <button id="tasbeehStartBtn" style="display:none; background-color:#1e7e34;">Start</button>
                         <button id="tasbeehPauseBtn" style="display:none; background-color:#c0392b;">Pause</button>
-                        <button id="tasbeehResumeBtn" style="display:none; background-color:#F2D384;">Resume</button>
+                        <button id="tasbeehResumeBtn" style="display:none; background-color:#D8B35C; color:#1E2227;">Resume</button>
                         <button id="tasbeehResetBtn">Reset</button>
                         <button id="tasbeehSoundBtn">Sound: ON</button>
                         <button id="tasbeehVibrateBtn">Vibrate: ON</button>
@@ -11128,7 +11128,7 @@
         if (!list.length) {
             body.innerHTML = `
                 <div class="bookmark-empty-state">
-                    <div style="margin-bottom:8px; color:#F2D384;">${I.star}</div>
+                    <div style="margin-bottom:8px; color:var(--aw-accent-gold, #D6BA73);">${I.star}</div>
                     Abhi koi Bookmark save nahi hai.<br>
                     Kisi bhi Dua, Hizb ya Shajara page par upar <strong>★ Star</strong> icon tap karke save kar sakte hain.
                 </div>

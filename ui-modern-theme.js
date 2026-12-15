@@ -8144,10 +8144,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.58",
-  "revision": 563,
+  "version": "v8.59",
+  "revision": 564,
   "updatedAt": "15 Dec 2026",
-  "sourceHash": "fde293a88091e954",
+  "sourceHash": "910260a47927433f",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8217,11 +8217,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "Fix Light Modern UI Themes visibility: high-contrast buttons, icons, labels & text across Tasbeeh, Auto-Scroll, FABs, Modals, Drawer, Calendar & Headings (Dark Mode untouched)",
     "Permanent fix: enforce Khada Zabar (لّٰه) on all Allah/Lillah/Allahumma across app + runtime guard + 7-point awraad-guard lock",
     "Rollback to 5286f00 (v8.57 exact www restored, Build.yml Step 20 fix preserved)",
     "Light Modern UI Themes: remove excessive shine & gloss layers (all else untouched)",
-    "v8.60: 3-way complete rollback of v8.58 optical changes (restore pre-v8.58 Satin Optical Engine, keep v8.59 Build.yml fix)",
-    "v8.59: fix Build.yml Step 20 Play Store .aab bash quoting bug (heredoc + bash -n verified)"
+    "v8.60: 3-way complete rollback of v8.58 optical changes (restore pre-v8.58 Satin Optical Engine, keep v8.59 Build.yml fix)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */

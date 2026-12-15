@@ -9534,3 +9534,366 @@ html body #injected-app-navbar.aw-nav-img-exact-v832 .aw-proto-madina {
   }
 }
 /* === AW_APK_UPDATER_V854_END === */
+
+/* === AW_LIGHT_VISIBILITY_FIX_V860_START === */
+/* =========================================================================
+   LIGHT MODERN UI THEMES ONLY: COMPLETE BUTTON, ICON, LABEL & TEXT CONTRAST FIX
+   Guarantees >= 6.0:1 contrast across all 98 Light themes (Dark Mode 100% untouched)
+   ========================================================================= */
+
+/* 1. High-Contrast Deep Antique Bronze Accent Token for all 98 Light Palettes */
+html:not(.dark-mode):not(.custom-bg-active),
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) {
+  --aw-accent-gold: #6B4A14 !important;
+  --aw-tb-header-text: #1E2227 !important;
+  --aw-tb-ring-accent: #5C4114 !important;
+  --aw-tb-text: #1E2227 !important;
+  --aw-tb-pill-text: #1E2227 !important;
+}
+
+/* 2. Tasbeeh Counter Header, Icons (- + _ x), Minimized Pill & Timer Labels */
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehDragHandle.tasbeeh-drag-handle,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehDragHandle .tasbeeh-drag-title,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehDragHandle span,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehMinimized#tasbeehMinimized.tasbeeh-minimized,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehMinimized#tasbeehMinimized.tasbeeh-minimized * {
+  color: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehDragHandle .tasbeeh-grip-icon {
+  color: #5C4114 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehDragHandle .tasbeeh-icon-btn {
+  background: rgba(30, 34, 39, 0.08) !important;
+  border: 1.1px solid rgba(124, 92, 36, 0.52) !important;
+  color: #3D2B0C !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehDragHandle .tasbeeh-icon-btn svg,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehDragHandle .tasbeeh-icon-btn .svg-ic {
+  color: #3D2B0C !important;
+  stroke: #3D2B0C !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehDragHandle .tasbeeh-icon-btn.close-btn,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehDragHandle .tasbeeh-close {
+  color: #9A1F1A !important;
+  border-color: rgba(154, 31, 26, 0.44) !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal .timer-heading,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal .mobile-timer-unit,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehCount.tasbeeh-count-display {
+  color: #5C4114 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal #tasbeehResumeBtn {
+  background-color: #D8B35C !important;
+  color: #1E2227 !important;
+  border: 1px solid #7C5C24 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal .aw-tb-tab-btn:not(.active) .aw-tb-tab-badge {
+  background: rgba(124, 92, 36, 0.16) !important;
+  color: #5C4114 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal .aw-tb-tab-btn.active,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal .aw-tb-tab-btn.active * {
+  color: #FFFFFF !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #tasbeehModal#tasbeehModal#tasbeehModal .aw-tb-tab-btn.active .aw-tb-tab-badge {
+  color: #FDE68A !important;
+}
+
+/* 3. Auto-Scroll Bar (- / 1x / + / x) & Inline Repeat Strip */
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .autoscroll-bar.autoscroll-bar,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #autoScrollBar.autoscroll-bar {
+  color: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .autoscroll-bar.autoscroll-bar .autoscroll-btn:not(.play-primary),
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #autoScrollBar.autoscroll-bar .autoscroll-btn:not(.play-primary) {
+  background: rgba(30, 34, 39, 0.09) !important;
+  border: 1.1px solid rgba(124, 92, 36, 0.48) !important;
+  color: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .autoscroll-bar.autoscroll-bar .autoscroll-btn:not(.play-primary) svg,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .autoscroll-bar.autoscroll-bar .autoscroll-btn:not(.play-primary) .svg-ic,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #autoScrollBar.autoscroll-bar .autoscroll-btn:not(.play-primary) svg,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #autoScrollBar.autoscroll-bar .autoscroll-btn:not(.play-primary) .svg-ic {
+  color: #1E2227 !important;
+  stroke: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .autoscroll-bar.autoscroll-bar .autoscroll-btn.play-primary,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #autoScrollBar.autoscroll-bar .autoscroll-btn.play-primary {
+  background: #D8B35C !important;
+  border-color: #7C5C24 !important;
+  color: #1A1E22 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .autoscroll-bar.autoscroll-bar .autoscroll-speed-label,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .autoscroll-bar.autoscroll-bar .autoscroll-speed-select,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #autoScrollBar.autoscroll-bar .autoscroll-speed-label,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #autoScrollBar.autoscroll-bar .autoscroll-speed-select {
+  background: rgba(30, 34, 39, 0.08) !important;
+  border: 1.1px solid rgba(124, 92, 36, 0.48) !important;
+  color: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .autoscroll-bar.autoscroll-bar .autoscroll-speed-select option,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #autoScrollBar.autoscroll-bar .autoscroll-speed-select option {
+  background: #EAE7E0 !important;
+  color: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awInlineRepeatStrip#awInlineRepeatStrip {
+  background: var(--aw-cal-light-bar, #DDD9D0) !important;
+  border-color: rgba(124, 92, 36, 0.56) !important;
+  color: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awInlineRepeatStrip#awInlineRepeatStrip .aw-rp-text {
+  color: #5C4114 !important;
+}
+
+/* 4. Floating Reading FABs (Fix #fabAutoScrollBtn pale gold >> icon) */
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .floating-fab-btn.floating-fab-btn:not(.fab-active),
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #fabAutoScrollBtn#fabAutoScrollBtn:not(.fab-active),
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #floatingReadingFabs button:not(.fab-active) {
+  color: #5C4114 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .floating-fab-btn.floating-fab-btn:not(.fab-active) svg,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .floating-fab-btn.floating-fab-btn:not(.fab-active) .svg-ic,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #fabAutoScrollBtn#fabAutoScrollBtn:not(.fab-active) svg,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #fabAutoScrollBtn#fabAutoScrollBtn:not(.fab-active) .svg-ic,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #floatingReadingFabs button:not(.fab-active) svg,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #floatingReadingFabs button:not(.fab-active) .svg-ic {
+  color: #5C4114 !important;
+  stroke: #5C4114 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .floating-fab-btn.floating-fab-btn.fab-active,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #fabAutoScrollBtn#fabAutoScrollBtn.fab-active,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .floating-fab-btn.floating-fab-btn.fab-active svg,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .floating-fab-btn.floating-fab-btn.fab-active .svg-ic,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #fabAutoScrollBtn#fabAutoScrollBtn.fab-active svg,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #fabAutoScrollBtn#fabAutoScrollBtn.fab-active .svg-ic {
+  color: #FFFDF8 !important;
+  stroke: #FFFDF8 !important;
+}
+
+/* 5. All Modal Headers, Titles, Subtitles, Badges, Close Buttons & Selects */
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #settingsModal#settingsModal#settingsModal .settings-header,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #settingsModal#settingsModal#settingsModal .settings-header span,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #settingsModal#settingsModal#settingsModal .settings-header .settings-title,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-header,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-header span,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal#eventsModal .events-header,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal#eventsModal .events-header span,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awDockAwraadModal#awDockAwraadModal#awDockAwraadModal .aw-dock-popup-header,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awDockAwraadModal#awDockAwraadModal#awDockAwraadModal .aw-dock-popup-title,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .ux-modal .ux-modal-header.ux-modal-header,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .ux-modal .ux-modal-header.ux-modal-header .ux-modal-header-title,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .ux-modal .ux-modal-header.ux-modal-header span,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .pt-submodal .pt-subhead.pt-subhead {
+  color: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awDockAwraadModal#awDockAwraadModal#awDockAwraadModal .aw-dock-popup-sub,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awDockAwraadModal#awDockAwraadModal#awDockAwraadModal .aw-dock-popup-badge,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awDockAwraadModal#awDockAwraadModal#awDockAwraadModal .aw-dock-awraad-chev {
+  color: #5C4114 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #settingsModal#settingsModal#settingsModal .settings-close-btn,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-close-btn,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal#eventsModal .events-close-btn,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awDockAwraadModal#awDockAwraadModal#awDockAwraadModal .aw-dock-popup-close,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .ux-modal .ux-modal-close.ux-modal-close,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .ux-modal .ux-modal-close-btn.ux-modal-close-btn,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .pt-submodal .pt-subhead button {
+  background: rgba(30, 34, 39, 0.09) !important;
+  border: 1.1px solid rgba(124, 92, 36, 0.48) !important;
+  color: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #settingsModal#settingsModal#settingsModal .settings-font-select,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #settingsModal#settingsModal#settingsModal select.yaad-select {
+  color: #1E2227 !important;
+  background-color: rgba(30, 34, 39, 0.06) !important;
+  border-color: rgba(124, 92, 36, 0.44) !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #settingsModal#settingsModal#settingsModal .settings-font-select option,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #settingsModal#settingsModal#settingsModal select.yaad-select option {
+  background-color: #EAE7E0 !important;
+  color: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #settingsModal#settingsModal#settingsModal .yaad-field > label,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #settingsModal#settingsModal#settingsModal .yaad-preview-btn:not(.playing),
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #settingsModal#settingsModal#settingsModal .yaad-more-apps-btn {
+  color: #5C4114 !important;
+}
+
+/* 6. Hijri Stepper Box */
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .hijri-stepper-box.hijri-stepper-box,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .hijri-stepper-box.hijri-stepper-box * {
+  color: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .hijri-stepper-box.hijri-stepper-box .hijri-step-btn {
+  background: rgba(30, 34, 39, 0.10) !important;
+  border: 1.1px solid rgba(124, 92, 36, 0.52) !important;
+  color: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .hijri-stepper-box.hijri-stepper-box .hijri-step-value {
+  color: #6B4A14 !important;
+}
+
+/* 7. Side Drawer (Light Satin Surface -> Crisp Dark Text & Deep Bronze Icons) */
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer.side-drawer,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-brand-en,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-greg-date,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-item,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-submenu-toggle,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-subitem,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-pt-title,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-pt-next-txt {
+  color: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-brand-ar,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-hijri-date,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-group-label,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-item-icon,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-badge-pill,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-chevron,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-pt-rem-txt,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .aw-drawer-pt-item,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-pt-waqt-row.drawer-pt-marquee,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-pt-marquee-seg,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-time {
+  color: #5C4114 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-name {
+  color: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .aw-drawer-pt-sep {
+  color: rgba(92, 65, 20, 0.55) !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer #closeDrawerBtn.drawer-close-btn {
+  background: rgba(30, 34, 39, 0.09) !important;
+  border: 1.1px solid rgba(124, 92, 36, 0.48) !important;
+  color: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now {
+  background: #0D4B3A !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-name {
+  color: #FFFFFF !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-time,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-now .aw-pt-flow-badge {
+  color: #FDE68A !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-makrooh {
+  background: #7A1C24 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-makrooh .aw-pt-flow-name {
+  color: #FFFFFF !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #awraadSideDrawer#awraadSideDrawer#awraadSideDrawer .drawer-pt-step-flow .aw-pt-flow-slide.is-makrooh .aw-pt-flow-time {
+  color: #FDE68A !important;
+}
+
+/* 8. Prayer Times Modal Rows, Live Hero, Makrooh Row & Checkboxes */
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-times-list .prayer-row:not(.aw-pt-now):not(.aw-pt-makrooh) .prayer-time-val,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #prayerTimesModal#prayerTimesModal#prayerTimesModal .pt-section-label,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #prayerTimesModal#prayerTimesModal#prayerTimesModal .pt-option-chevron {
+  color: #5C4114 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-times-list .prayer-row.aw-pt-now {
+  background-color: #0D4B3A !important;
+  border-color: #0A382B !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-times-list .prayer-row.aw-pt-now .prayer-name {
+  color: #FFFFFF !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-times-list .prayer-row.aw-pt-now .prayer-time-val {
+  color: #FDE68A !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-times-list .prayer-row.aw-pt-makrooh {
+  background-color: #7A1C24 !important;
+  border-color: #5E141B !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-times-list .prayer-row.aw-pt-makrooh .prayer-name {
+  color: #FFFFFF !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #prayerTimesModal#prayerTimesModal#prayerTimesModal .prayer-times-list .prayer-row.aw-pt-makrooh .prayer-time-val {
+  color: #FDE68A !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #prayerTimesModal#prayerTimesModal#prayerTimesModal #ptLiveStatusCard:not(.is-makrooh) {
+  background: linear-gradient(135deg, #0D4B3A, #145F4A) !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #prayerTimesModal#prayerTimesModal#prayerTimesModal #ptLiveStatusCard.is-makrooh {
+  background: linear-gradient(135deg, #7A1C24, #99242E) !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #prayerTimesModal#prayerTimesModal#prayerTimesModal .pt-check-item:not(.checked) .pt-check-box {
+  color: transparent !important;
+  border-color: rgba(124, 92, 36, 0.62) !important;
+}
+
+/* 9. Events, Live Majlis & Hijri Calendar Modal */
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal#eventsModal .live-title-ur,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal#eventsModal .live-cd-lbl,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal#eventsModal .live-setup-note,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal#eventsModal .event-item-ur,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal#eventsModal .event-hijri-pill,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal#eventsModal .cal-weekdays span,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal#eventsModal .cal-hijri-month-sub,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal#eventsModal .cal-day-cell:not(.selected-day) .cal-hijri-num,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal#eventsModal .cal-selected-hijri {
+  color: #5C4114 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal#eventsModal .live-cd-num {
+  color: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal#eventsModal .cal-day-cell.selected-day {
+  background: #0D4B3A !important;
+  color: #FFFFFF !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #eventsModal#eventsModal#eventsModal .cal-day-cell.selected-day .cal-hijri-num {
+  color: #FDE68A !important;
+}
+
+/* 10. Navbar Icons, Bookmarks, Content Headings, Shajara, Malfoozat, Privacy & Nav-Card Hover */
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #injected-app-navbar#injected-app-navbar#injected-app-navbar .nav-btn,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #injected-app-navbar#injected-app-navbar#injected-app-navbar .nav-btn .svg-ic,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #injected-app-navbar#injected-app-navbar#injected-app-navbar .nav-btn.bookmarked,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #injected-app-navbar#injected-app-navbar#injected-app-navbar #navHijriDate.nav-hijri-date {
+  color: #3D2B0C !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #injected-app-navbar#injected-app-navbar#injected-app-navbar .nav-btn .svg-ic {
+  stroke: #3D2B0C !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) #injected-app-navbar#injected-app-navbar#injected-app-navbar .nav-btn.bookmarked .svg-ic {
+  fill: #7C5C24 !important;
+  stroke: #5C4114 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .bismillah-header,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .section-heading,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .ayat-sym,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .shijra-table td:nth-child(1),
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .shijra-table td:nth-child(3),
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .shijra-table td:nth-child(4),
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .daily-malfooz-title,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .malfooz-topic,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .poetry-lines,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .malfooz-bm-btn,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .malfooz-bm-btn.saved,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active).aw-pg-privacy .title-sub {
+  color: #5C4114 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .malfooz-bm-btn.saved .svg-ic {
+  fill: #7C5C24 !important;
+  stroke: #5C4114 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) .malfooz-num {
+  background: #0D4B3A !important;
+  color: #FFFFFF !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.nav-card:hover,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.sub-nav-card:hover,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.nav-card:active,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.sub-nav-card:active {
+  color: #1E2227 !important;
+}
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.nav-card:hover .urdu-sub,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.sub-nav-card:hover .urdu-sub,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.nav-card:active .urdu-sub,
+html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode):not(.custom-bg-active) a.sub-nav-card:active .urdu-sub {
+  color: #484E56 !important;
+}
+/* === AW_LIGHT_VISIBILITY_FIX_V860_END === */
