@@ -3411,6 +3411,18 @@
             entry.innerHTML = htmlContent;
 
             // Protect excluded nodes
+            /* AW_QASEEDA_FULL_TAJWEED_NO3MADD_V866_ENTRY */
+            if (entry && entry.classList && entry.classList.contains('qaseeda-bayt-card')) {
+                var qMisras = entry.querySelectorAll('.qaseeda-misra');
+                if (qMisras.length > 0) {
+                    entry.dataset.tajweedDone = '1';
+                    for (var qmi = 0; qmi < qMisras.length; qmi++) {
+                        if (qMisras[qmi].dataset.tajweedDone !== '1') processSingleEntry(qMisras[qmi]);
+                    }
+                    return;
+                }
+            }
+            var isQaseedaNo3Madd = Boolean(document.body && (document.body.classList.contains('qaseeda-page') || document.body.classList.contains('qaseeda-burda-page') || document.body.classList.contains('qaseeda-ghousia-page')));
             var protectedItems = [];
             var protectNodes = [];
             var nodeList = entry.querySelectorAll('.no-tajweed, .repeat-badge, .dua-note, .wasl-wrapper, .bashair-ref, .rub-el-hizb, .rub-hizb-stack');
@@ -3489,6 +3501,8 @@
                     }
                 });
 
+                /* AW_QASEEDA_SKIP_3MADD_V866 */
+                if (!isQaseedaNo3Madd) {
                 htmlContent = htmlContent.replace(maddCandidateRegex, function(match, p1, tags1, maddChar, zaaedChar, existingMadd, sep, nextWord, offset, fullStr) {
                     var isYaaNidaAllah = (/^[\u064A\u06CC][\u064E\u0670]?$/.test(p1) && (maddChar === '\u0627' || maddChar === '\u0622' || maddChar.indexOf('\u0670') !== -1) && /^للّ?ٰ?ه/.test(fullStr.slice(offset + match.length, offset + match.length + 12).replace(/<[^>]+>/g, '')));
                     if (!isYaaNidaAllah && isBareAlifWasl(nextWord, offset, fullStr, match.length)) return match;
@@ -3531,6 +3545,7 @@
                     }
                     return match;
                 });
+                }
 
                 htmlContent = htmlContent.replace(silaTawilahRegex, function(match, p1, tags1, p2, p3, p4, offset, fullStr) {
                     if (isBareAlifWasl(p4, offset, fullStr, match.length)) return match;
@@ -3540,13 +3555,25 @@
                 });
 
                 /* AW_TJ_NO_NESTED_MADD_V1 */
-                htmlContent = htmlContent.replace(/(<span class="tajweed-madd">[\s\S]*?<\/span>)|(\u0622[\u064B-\u065F\u0670]*)/g, function(m, existingSpan, alifMadd) {
-                    return existingSpan ? existingSpan : '<span class="tajweed-madd">' + alifMadd + '</span>';
+                /* AW_QASEEDA_MARK_3MADD_GUARD_V866 */
+                var isQaseedaExcludedMaddAt = function(fullStr, endPos) {
+                    if (!isQaseedaNo3Madd) return false;
+                    var after = fullStr.slice(endPos).replace(/<[^>]+>/g, "");
+                    if (/^[\u064B-\u065F\u0670\u0627\u0649\u06CC\s\u200C\u200D]*[\u0621\u0623\u0625\u0626\u0624\u0622\u0674]/.test(after)) return true;
+                    if (/^[\u064B-\u065F\u0670\u200C\u200D]*[\u0621-\u064A\u06CC\u06A9][\u064B-\u0650\u0670]*[\u0651\u0652\u06DF\u06E1]/.test(after)) return true;
+                    return false;
+                };
+                htmlContent = htmlContent.replace(/(<span class="tajweed-madd">[\s\S]*?<\/span>)|(\u0622[\u064B-\u065F\u0670]*)/g, function(m, existingSpan, alifMadd, offset, fullStr) {
+                    if (existingSpan) return existingSpan;
+                    if (isQaseedaExcludedMaddAt(fullStr, offset + m.length)) return alifMadd;
+                    return '<span class="tajweed-madd">' + alifMadd + '</span>';
                 });
-                htmlContent = htmlContent.replace(/(<span class="tajweed-madd">[\s\S]*?<\/span>)|([\u0621-\u064A\u06CC\u06A9][\u064B-\u065F\u0670]*[\u0653\u06E4]+)/g, function(m, existingSpan, maddSeq) {
-                    return existingSpan ? existingSpan : '<span class="tajweed-madd">' + maddSeq + '</span>';
+                htmlContent = htmlContent.replace(/(<span class="tajweed-madd">[\s\S]*?<\/span>)|([\u0621-\u064A\u06CC\u06A9][\u064B-\u065F\u0670]*[\u0653\u06E4]+)/g, function(m, existingSpan, maddSeq, offset, fullStr) {
+                    if (existingSpan) return existingSpan;
+                    if (isQaseedaExcludedMaddAt(fullStr, offset + m.length)) return maddSeq;
+                    return '<span class="tajweed-madd">' + maddSeq + '</span>';
                 });
-                                htmlContent = htmlContent.replace(maddSilaRegex, '<span class="tajweed-madd">$1</span>');
+                htmlContent = htmlContent.replace(maddSilaRegex, '<span class="tajweed-madd">$1</span>');
                 htmlContent = htmlContent.replace(ghunnahMeemRegex, '<span class="tajweed-ghunnah">$1</span>');
                 htmlContent = htmlContent.replace(ghunnahNoonRegex, '<span class="tajweed-ghunnah">$1</span>');
 
@@ -3733,9 +3760,11 @@
             }
         }
         function runTajweedWithPageMode() {
+            /* AW_QASEEDA_FULL_MODE_V866 */
             var b = document.body;
-            var iqlabOnly = Boolean(b && (b.classList.contains("qaseeda-burda-page") || b.classList.contains("aw-iqlab-only")));
-            var skipAll = Boolean(b && (b.classList.contains("no-tajweed") || b.classList.contains("qaseeda-page")));
+            var isQaseeda = Boolean(b && (b.classList.contains("qaseeda-page") || b.classList.contains("qaseeda-burda-page") || b.classList.contains("qaseeda-ghousia-page")));
+            var iqlabOnly = Boolean(b && !isQaseeda && b.classList.contains("aw-iqlab-only"));
+            var skipAll = Boolean(b && !isQaseeda && b.classList.contains("no-tajweed"));
             if (iqlabOnly) {
                 applyIqlaabOnlyOnBoot();
             } else if (!skipAll) {
