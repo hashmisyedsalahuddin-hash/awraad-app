@@ -3519,7 +3519,12 @@ function getSequencePaletteIndex(now) {
     ["Scroll","Scroll","Scroll","اسکرول","സ്ക്രോൾ","स्क्रॉल"],
     ["Full","Menu","Menu","مینو","മെനു","मेनू"],
     ["Navigation","Navigation","Navigation","نیویگیشن","നാവിഗേഷൻ","नेविगेशन"],
-    ["Main Menu","Main Menu","Main Menu","مرکزی مینو","പ്രധാന മെനു","मुख्य मेनू"],
+    ["Home","Home","Home","ہوم","ഹോം","होम"],
+    ["Main Menu","Home","Home","ہوم","ഹോം","होम"],
+    ["EXIT AWRAAD APP","EXIT AWRAAD APP","EXIT AWRAAD APP","اوراد ایپ بند کریں","ഔറാദ് ആപ്പ് അടയ്ക്കുക","औराद ऐप बंद करें"],
+    ["Are you sure you want to exit?","Are you sure you want to exit?","Kya aap waqai app band karna chahte hain?","کیا آپ واقعی ایپ بند کرنا چاہتے ہیں؟","നിങ്ങൾക്ക് തീർച്ചയായും ആപ്പിൽ നിന്ന് പുറത്തുകടക്കണോ?","क्या आप वाकई ऐप बंद करना चाहते हैं?"],
+    ["YES","YES","HAAN","ہاں","അതെ","हाँ"],
+    ["NO","NO","NAHI","نہیں","ഇല്ല","नहीं"],
     ["Quick Search","Quick Search","Quick Search","فوری تلاش","വേഗത്തിലുള്ള തിരയൽ","त्वरित खोज"],
     ["Bookmarks & Favorites","Bookmarks & Favorites","Bookmarks aur Favorites","بک مارکس اور پسندیدہ","ബുക്ക്മാർക്കുകളും പ്രിയപ്പെട്ടവയും","बुकमार्क और पसंदीदा"],
     ["Bookmarks","Bookmarks","Bookmarks","بک مارکس","ബുക്ക്മാർക്കുകൾ","बुकमार्क"],
@@ -4124,6 +4129,7 @@ function getSequencePaletteIndex(now) {
     '#awraadShortcutFlyout',
     '.awraad-bottom-dock',
     '#awDockAwraadModal',
+    '#awExitConfirmModal',
     '.awraad-theme-banner',
     '#settingsModal',
     '#prayerTimesModal',
@@ -4623,6 +4629,7 @@ function getSequencePaletteIndex(now) {
     { sel: '#eventsModal', openCls: 'show' },
     { sel: '#prayerTimesModal', openCls: 'show' },
     { sel: '#tasbeehModal', openCls: 'show' },
+    { sel: '#awExitConfirmModal', openCls: 'show' },
     { sel: '.ux-modal', openCls: 'show' },
     { sel: '#awraadShortcutFlyout', openCls: 'open' },
     { sel: '#awraadShortcutRail', openCls: 'open' },
@@ -8142,12 +8149,268 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_JALALAH_KHADA_GUARD_V1_END === */
 
+/* === AW_EXIT_CONFIRM_V864_START === */
+(function () {
+  'use strict';
+  if (window.__AW_EXIT_CONFIRM_V864__) return;
+  window.__AW_EXIT_CONFIRM_V864__ = true;
+
+  function isOnHomeRoot() {
+    var mm = document.getElementById('main-menu');
+    if (mm) {
+      if (mm.classList.contains('active')) return true;
+      try {
+        var cs = window.getComputedStyle(mm);
+        if (cs && cs.display !== 'none' && cs.visibility !== 'hidden') return true;
+      } catch (e) {}
+      var h = (window.location.hash || '').toLowerCase();
+      if (h === '' || h === '#' || h === '#main-menu') return true;
+      return false;
+    }
+    var p = (window.location.pathname || '').toLowerCase();
+    var isIdx = (p === '' || p === '/' || p.endsWith('/index.html') || p === 'index.html');
+    var hash = (window.location.hash || '').toLowerCase();
+    return isIdx && (hash === '' || hash === '#' || hash === '#main-menu');
+  }
+
+  function hasOtherOpenOverlay() {
+    return Boolean(document.querySelector(
+      '#awraadSideDrawer.open, #awraadShortcutRail.open, #awraadShortcutFlyout.open, ' +
+      '#settingsModal.show, #prayerTimesModal.show, #eventsModal.show, #bookmarksModal.show, ' +
+      '#quickSearchModal.show, #tasbeehModal.show, .ux-modal.show, #awDockAwraadModal.show, ' +
+      '.pt-submodal.show, .palette-modal.show, .hijri-stepper-modal.show, ' +
+      '#navWarningModal.show, #resetAllConfirmModal.show'
+    ));
+  }
+
+  function tStr(txt) {
+    try {
+      if (typeof window.awT === 'function') return window.awT(txt);
+    } catch (e) {}
+    return txt;
+  }
+
+  function executeActualNativeExit() {
+    try { if (typeof window.awraadFlushReadingProgress === 'function') window.awraadFlushReadingProgress(); } catch (e) {}
+    try {
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AwraadExit &&
+          typeof window.Capacitor.Plugins.AwraadExit.exitApp === 'function') {
+        window.Capacitor.Plugins.AwraadExit.exitApp();
+        return true;
+      }
+    } catch (e) {}
+    try {
+      if (window.AwraadNativeBridge && typeof window.AwraadNativeBridge.exitApp === 'function') {
+        window.AwraadNativeBridge.exitApp();
+        return true;
+      }
+    } catch (e) {}
+    try {
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App &&
+          typeof window.Capacitor.Plugins.App.exitApp === 'function') {
+        window.Capacitor.Plugins.App.exitApp();
+        return true;
+      }
+    } catch (e) {}
+    try { window.close(); } catch (e) {}
+    try {
+      var hEl = document.getElementById('awDockExitHint');
+      if (hEl) {
+        hEl.textContent = tStr('Exit ke liye naya APK install karein');
+        hEl.style.opacity = '1';
+        clearTimeout(hEl._t);
+        hEl._t = setTimeout(function () { hEl.style.opacity = '0'; }, 2400);
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function ensureExitConfirmModal() {
+    var modal = document.getElementById('awExitConfirmModal');
+    if (modal) return modal;
+
+    modal = document.createElement('div');
+    modal.id = 'awExitConfirmModal';
+    modal.className = 'aw-exit-modal-overlay print-none';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'awExitModalTitle');
+    modal.setAttribute('aria-describedby', 'awExitModalMsg');
+    modal.innerHTML =
+      '<div class="aw-exit-modal-card" dir="auto">' +
+        '<h2 id="awExitModalTitle" class="aw-exit-modal-title" data-i18n-orig="EXIT AWRAAD APP">EXIT AWRAAD APP</h2>' +
+        '<p id="awExitModalMsg" class="aw-exit-modal-msg" data-i18n-orig="Are you sure you want to exit?">Are you sure you want to exit?</p>' +
+        '<div class="aw-exit-modal-actions">' +
+          '<button type="button" id="awExitConfirmYesBtn" class="aw-exit-btn aw-exit-btn-yes" data-i18n-orig="YES">YES</button>' +
+          '<button type="button" id="awExitConfirmNoBtn" class="aw-exit-btn aw-exit-btn-no" data-i18n-orig="NO">NO</button>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(modal);
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeExitConfirmModal();
+    });
+
+    var yesBtn = document.getElementById('awExitConfirmYesBtn');
+    var noBtn = document.getElementById('awExitConfirmNoBtn');
+
+    if (yesBtn) {
+      yesBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeExitConfirmModal();
+        setTimeout(executeActualNativeExit, 30);
+      });
+    }
+    if (noBtn) {
+      noBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeExitConfirmModal();
+      });
+    }
+
+    return modal;
+  }
+
+  function openExitConfirmModal() {
+    var modal = ensureExitConfirmModal();
+    var titleEl = document.getElementById('awExitModalTitle');
+    var msgEl = document.getElementById('awExitModalMsg');
+    var yesEl = document.getElementById('awExitConfirmYesBtn');
+    var noEl = document.getElementById('awExitConfirmNoBtn');
+    if (titleEl) titleEl.textContent = tStr('EXIT AWRAAD APP');
+    if (msgEl) msgEl.textContent = tStr('Are you sure you want to exit?');
+    if (yesEl) yesEl.textContent = tStr('YES');
+    if (noEl) noEl.textContent = tStr('NO');
+
+    var oldToast = document.getElementById('awraadExitToast');
+    if (oldToast) oldToast.classList.remove('show');
+
+    modal.classList.add('show');
+    if (document.body.classList.contains('aw-tv-dpad-active') && noEl) {
+      try { noEl.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  function closeExitConfirmModal() {
+    var modal = document.getElementById('awExitConfirmModal');
+    if (modal) modal.classList.remove('show');
+  }
+
+  window.awraadShowExitConfirmModal = openExitConfirmModal;
+  window.awraadCloseExitConfirmModal = closeExitConfirmModal;
+
+  // 1. Intercept Bottom Dockbar Exit button on Home screen (capture phase)
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('#awDockBackExitBtn') : null;
+    if (!btn) return;
+    var modal = document.getElementById('awExitConfirmModal');
+    if (modal && modal.classList.contains('show')) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      closeExitConfirmModal();
+      return;
+    }
+    if (hasOtherOpenOverlay()) return;
+    if (!isOnHomeRoot()) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    openExitConfirmModal();
+  }, true);
+
+  // 2. Wrap Android Hardware Back (window.awraadHandleNativeBack) -> show Exit Popup on Home
+  function patchNativeBackForExitModal() {
+    var orig = window.awraadHandleNativeBack;
+    if (typeof orig !== 'function' || orig.__awExitConfirmV864) return;
+
+    var wrapped = function () {
+      try {
+        var modal = document.getElementById('awExitConfirmModal');
+        if (modal && modal.classList.contains('show')) {
+          closeExitConfirmModal();
+          return 'HANDLED';
+        }
+        if (!hasOtherOpenOverlay() && isOnHomeRoot()) {
+          openExitConfirmModal();
+          return 'HANDLED';
+        }
+      } catch (e) {}
+      return orig.apply(this, arguments);
+    };
+    wrapped.__awExitConfirmV864 = true;
+    wrapped.__awHierBackV852 = orig.__awHierBackV852 || false;
+    window.awraadHandleNativeBack = wrapped;
+  }
+
+  // 3. Intercept PWA / Browser popstate on Home (replaces old double-tap toast with Exit Popup)
+  window.addEventListener('popstate', function (e) {
+    try {
+      var modal = document.getElementById('awExitConfirmModal');
+      if (modal && modal.classList.contains('show')) {
+        closeExitConfirmModal();
+        try { history.pushState({ awraadExitGuard: true }, '', window.location.href); } catch (err) {}
+        e.stopImmediatePropagation();
+        return;
+      }
+      if (isOnHomeRoot() && e.state && e.state.awraadExitBase && !hasOtherOpenOverlay()) {
+        try { history.pushState({ awraadExitGuard: true }, '', window.location.href); } catch (err) {}
+        openExitConfirmModal();
+        e.stopImmediatePropagation();
+      }
+    } catch (err) {}
+  }, true);
+
+  // 4. Escape / Backspace key closes Exit Confirmation Modal cleanly
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Backspace') {
+      var modal = document.getElementById('awExitConfirmModal');
+      if (modal && modal.classList.contains('show')) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeExitConfirmModal();
+      }
+    }
+  }, true);
+
+  // 5. Ensure Side Drawer label always shows "Home" (localized)
+  function normalizeDrawerHomeLabel() {
+    var labels = document.querySelectorAll('#awraadSideDrawer .drawer-item-label');
+    for (var i = 0; i < labels.length; i++) {
+      var orig = (labels[i].getAttribute('data-i18n-orig') || labels[i].textContent || '').trim();
+      if (/^main\s*menu$/i.test(orig)) {
+        labels[i].setAttribute('data-i18n-orig', 'Home');
+        labels[i].textContent = tStr('Home');
+      }
+    }
+  }
+
+  function bootV864() {
+    normalizeDrawerHomeLabel();
+    patchNativeBackForExitModal();
+    setTimeout(function () { normalizeDrawerHomeLabel(); patchNativeBackForExitModal(); }, 180);
+    setTimeout(function () { normalizeDrawerHomeLabel(); patchNativeBackForExitModal(); }, 650);
+    setTimeout(function () { patchNativeBackForExitModal(); }, 1500);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootV864);
+  } else {
+    bootV864();
+  }
+})();
+/* === AW_EXIT_CONFIRM_V864_END === */
+
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.63",
-  "revision": 570,
+  "version": "v8.64",
+  "revision": 571,
   "updatedAt": "15 Dec 2026",
-  "sourceHash": "0dd44bd9cbddbaf5",
+  "sourceHash": "44961ef5ab527c81",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8217,11 +8480,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.64: rename Side Drawer Main Menu to Home & add royal Exit Confirmation popup (YES/NO)",
     "v8.63: Royal Emerald illuminated medallion bay for all 42 Light nav-cards (100% raw untouched HD artwork, zero holes/halos) + zero-hole Dark cards",
     "Fix nav-card cache-buster (?v=856 -> ?v=847r) to load restored initial v8.47 slices without stale cache",
     "Restore initial 84 calligraphic nav-card slices from v8.47 (94f7068) — all other app files untouched",
-    "3-way complete rollback to 66a0d22 (restore clean v8.56 nav-cards & optical engine; keep Khada Zabar lock & Light visibility fix)",
-    "Scientific Optician Calibration (100% Exact): 196/196 Light & Dark themes inside WCAG/APCA/ISO safe range (zero glare, zero halation, zero blur, clean matte modals)"
+    "3-way complete rollback to 66a0d22 (restore clean v8.56 nav-cards & optical engine; keep Khada Zabar lock & Light visibility fix)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */

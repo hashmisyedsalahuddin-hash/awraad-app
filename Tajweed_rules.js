@@ -2653,7 +2653,7 @@
                 <div class="drawer-group-label">Navigation</div>
                 <a href="${indexPath}" class="drawer-item drawer-close-on-click">
                     <span class="drawer-item-icon">${I.home}</span>
-                    <span class="drawer-item-label">Main Menu</span>
+                    <span class="drawer-item-label">Home</span>
                 </a>
                 <a href="#" id="openQuickSearchDrawerBtn" class="drawer-item">
                     <span class="drawer-item-icon">${I.search}</span>
@@ -7198,6 +7198,7 @@
 
     function closeTopOpenModal() {
         const selectors = [
+            '#awExitConfirmModal.show',
             '#navWarningModal.show',
             '#resetAllConfirmModal.show',
             '.hijri-stepper-modal.show',
@@ -9861,7 +9862,7 @@
     ];
 
     const DEFAULT_PAGES_DIRECTORY = [
-        { title: 'Main Menu', titleUr: 'فہرستِ اورادِ علویہ نوریہ', href: './index.html#main-menu', tag: 'Menu' },
+        { title: 'Home', titleUr: 'فہرستِ اورادِ علویہ نوریہ', href: './index.html#main-menu', tag: 'Menu' },
         { title: 'Shajara e Shareef', titleUr: 'شجرہ شریف و اوراد', href: './Shajara_e_Alaviyya.html#qadriya', tag: 'Shajara' },
         { title: 'Dalail-ul-Khairat — Hizb 1', titleUr: 'الحزب الاول فی یوم الاثنین', href: './Monday_Hizb1.html', tag: 'Dalail' },
         { title: 'Dalail-ul-Khairat — Hizb 8', titleUr: 'الحزب الثامن فی یوم الاثنین', href: './Monday_Hizb8.html', tag: 'Dalail' },
@@ -12318,7 +12319,7 @@
         const html = `
             <div id="awraadShortcutBackdrop" class="shortcut-rail-backdrop print-none"></div>
             <nav id="awraadShortcutRail" class="shortcut-icon-rail print-none" dir="ltr" aria-label="Quick Sidebar Shortcuts">
-                <a href="${indexPath}" class="shortcut-rail-btn" data-rail-nav="home" title="Main Menu" aria-label="Main Menu">
+                <a href="${indexPath}" class="shortcut-rail-btn" data-rail-nav="home" title="Home" aria-label="Home">
                     ${I.home}<span class="shortcut-rail-lbl">Home</span>
                 </a>
                 <button type="button" class="shortcut-rail-btn" data-rail-trigger="openQuickSearchDrawerBtn" title="Quick Search" aria-label="Quick Search">
