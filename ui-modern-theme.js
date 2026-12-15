@@ -7449,14 +7449,14 @@ function getSequencePaletteIndex(now) {
 
       var dImg = document.createElement('img');
       dImg.className = 'aw-nc-img aw-nc-dark';
-      dImg.src = './assets/navcards/card-' + spec.id + '-dark.webp?v=847r';
+      dImg.src = './assets/navcards/card-' + spec.id + '-dark.webp?v=863';
       dImg.alt = spec.alt;
       dImg.loading = eager ? 'eager' : 'lazy';
       dImg.decoding = eager ? 'sync' : 'async';
 
       var lImg = document.createElement('img');
       lImg.className = 'aw-nc-img aw-nc-light';
-      lImg.src = './assets/navcards/card-' + spec.id + '-light.webp?v=847r';
+      lImg.src = './assets/navcards/card-' + spec.id + '-light.webp?v=863';
       lImg.alt = spec.alt;
       lImg.loading = eager ? 'eager' : 'lazy';
       lImg.decoding = eager ? 'sync' : 'async';
@@ -8144,10 +8144,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.47",
-  "revision": 569,
+  "version": "v8.63",
+  "revision": 570,
   "updatedAt": "15 Dec 2026",
-  "sourceHash": "c248c5b9d5b3afcf",
+  "sourceHash": "0dd44bd9cbddbaf5",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8217,11 +8217,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.63: Royal Emerald illuminated medallion bay for all 42 Light nav-cards (100% raw untouched HD artwork, zero holes/halos) + zero-hole Dark cards",
     "Fix nav-card cache-buster (?v=856 -> ?v=847r) to load restored initial v8.47 slices without stale cache",
     "Restore initial 84 calligraphic nav-card slices from v8.47 (94f7068) — all other app files untouched",
     "3-way complete rollback to 66a0d22 (restore clean v8.56 nav-cards & optical engine; keep Khada Zabar lock & Light visibility fix)",
-    "Scientific Optician Calibration (100% Exact): 196/196 Light & Dark themes inside WCAG/APCA/ISO safe range (zero glare, zero halation, zero blur, clean matte modals)",
-    "Scientific Optician Calibration: 196/196 Light & Dark themes inside WCAG/APCA/ISO eye-comfort range (zero glare, zero halation, zero blur)"
+    "Scientific Optician Calibration (100% Exact): 196/196 Light & Dark themes inside WCAG/APCA/ISO safe range (zero glare, zero halation, zero blur, clean matte modals)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
