@@ -10287,3 +10287,25 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
   }
 }
 /* === AW_SUBHEADER_HOME_STRIP_V868_END === */
+
+/* === AW_HIDEBAR_CUSTOM_V869_START === */
+/* V8.69: Smooth Touch-Scrollable Shortcut Rail Flyout Card (Dalail 15 items / Usboo 7 days / Shajara 4 items) */
+@media screen {
+  html body #awraadShortcutFlyout.shortcut-flyout-card {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: thin !important;
+  }
+
+  html body #awraadShortcutFlyout.shortcut-flyout-card .shortcut-flyout-link {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  html body #awraadShortcutRail.shortcut-icon-rail {
+    -webkit-overflow-scrolling: touch !important;
+  }
+}
+/* === AW_HIDEBAR_CUSTOM_V869_END === */

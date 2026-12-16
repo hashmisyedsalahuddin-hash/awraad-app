@@ -3513,6 +3513,9 @@ function getSequencePaletteIndex(now) {
     ["Home","Home","Home","ہوم","ഹോം","होम"],
     ["Search","Search","Search","تلاش","തിരയുക","खोजें"],
     ["Saved","Saved","Saved","محفوظ","സേവ് ചെയ്തവ","सेव्ड"],
+    ["Dalail","Dalail","Dalail","دلائل","ദലാഇൽ","दलाइल"],
+    ["Bashair","Bashair","Bashair","بشائر","ബഷാഇർ","बशाइर"],
+    ["Usboo","Usboo","Usboo","اسبوع","ഉസ്ബൂഅ്","उस्बू"],
     ["Shajara","Shajara","Shajara","شجرہ","ശജറ","शजरा"],
     ["Awraad","Awraad","Awraad","اوراد","ഔറാദ്","औराद"],
     ["Urs","Urs","Urs","عرس","ഉറൂസ്","उर्स"],
@@ -8733,10 +8736,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.68",
-  "revision": 576,
+  "version": "v8.69",
+  "revision": 577,
   "updatedAt": "16 Dec 2026",
-  "sourceHash": "8149db8138a9e747",
+  "sourceHash": "8756b050c6ab7b89",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8806,11 +8809,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.69: declutter Hide Bar (remove Dockbar duplicates, Live & Menu) and add Dalail, Bashair, Usboo & Shajara (4 Silsilas/Asnad) with scrollable flyouts",
     "v8.68: remove unused Search button from Shortcut Rail & add Option-2 Sub-Header Home Strip with breadcrumb (0px banner resize)",
     "v8.67: apply Khada Zabar before Yaa-e-Zaaed in non-Wasl contexts (67 in Qaseeda Burda + 1 in Sunday Hizb) while preserving Zabar in Wasl",
     "v8.66: apply full Tajweed_rules.js on Qaseeda section (Burda & Ghousia) excluding Madd-e-Muttasil, Madd-e-Munfasil & Madd-e-Laazim",
-    "v8.66: apply full Tajweed_rules.js on Qaseeda section (Burda & Ghousia) excluding Madd-e-Muttasil, Madd-e-Munfasil & Madd-e-Laazim",
-    "v8.65: use theme-adaptive Side Drawer calligraphic banner in About App & Features hero card"
+    "v8.66: apply full Tajweed_rules.js on Qaseeda section (Burda & Ghousia) excluding Madd-e-Muttasil, Madd-e-Munfasil & Madd-e-Laazim"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */

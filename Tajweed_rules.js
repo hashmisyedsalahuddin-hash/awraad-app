@@ -12235,26 +12235,53 @@
         document.head.appendChild(st);
     }
 
+    /* AW_HIDEBAR_CUSTOM_V869_GROUPS */
     function getSubmenuGroups() {
-        const isShajara = window.location.pathname.toLowerCase().endsWith('Shajara_e_Alaviyya.html');
+        const pathLower = window.location.pathname.toLowerCase();
+        const isShajara = pathLower.endsWith('shajara_e_alaviyya.html');
         const shajaraBase = isShajara ? '' : './Shajara_e_Alaviyya.html';
+        const isUsboo = pathLower.endsWith('usboo_e_shareef.html');
+        const usbooBase = isUsboo ? '' : './Usboo_e_Shareef.html';
         return {
+            dalail: {
+                title: 'Dalail-ul-Khairat',
+                items: [
+                    { label: 'Daily Awraad', href: './Daily.html' },
+                    { label: 'Dua e Iftitah', href: './Dua_Iftitah.html' },
+                    { label: 'Dua e Bada Dalail', href: './Dua_Bada_Dalail-ul-Khairaat.html' },
+                    { label: 'Tareeqa e Faatiha', href: './Tareeqa_Faatiha.html' },
+                    { label: 'Asma ul Husna', href: './Asma_ul_Husna.html' },
+                    { label: 'Asma un Nabi ﷺ', href: './Asma_Un_Nabi.html' },
+                    { label: 'Hizb 1 — Monday', href: './Monday_Hizb1.html' },
+                    { label: 'Hizb 2 — Tuesday', href: './Tuesday_Hizb_Locked.html' },
+                    { label: 'Hizb 3 — Wednesday', href: './Wednesday_Hizb_Locked.html' },
+                    { label: 'Hizb 4 — Thursday', href: './Thursday_Hizb_Locked.html' },
+                    { label: 'Hizb 5 — Friday', href: './Friday_Hizb_Locked.html' },
+                    { label: 'Hizb 6 — Saturday', href: './Saturday_Hizb_Locked.html' },
+                    { label: 'Hizb 7 — Sunday', href: './Sunday_Hizb_Locked.html' },
+                    { label: 'Hizb 8 — Monday', href: './Monday_Hizb8.html' },
+                    { label: 'Dua e Aqeeb Alaviya', href: './Dua_Yuqrau_Aqeeb_Alaviyya.html' }
+                ]
+            },
+            usboo: {
+                title: 'Usboo-e-Shareef',
+                items: [
+                    { label: 'Sunday — Yaum ul Ahad', href: usbooBase + '#day-sunday' },
+                    { label: 'Monday — Yaum ul Isnain', href: usbooBase + '#day-monday' },
+                    { label: 'Tuesday — Yaum us Sulasa', href: usbooBase + '#day-tuesday' },
+                    { label: 'Wednesday — Yaum ul Arbia', href: usbooBase + '#day-wednesday' },
+                    { label: 'Thursday — Yaum ul Khamees', href: usbooBase + '#day-thursday' },
+                    { label: 'Friday — Yaum ul Jumuah', href: usbooBase + '#day-friday' },
+                    { label: 'Saturday — Yaum us Sabt', href: usbooBase + '#day-saturday' }
+                ]
+            },
             shajara: {
-                title: 'Shajara e Shareef',
+                title: 'Shajara-e-Shareef',
                 items: [
                     { label: 'Silsila e Qadriya', href: shajaraBase + '#qadriya' },
                     { label: 'Silsila e Chishtiya', href: shajaraBase + '#chishtiyya' },
                     { label: 'Silsila e Akbariya', href: shajaraBase + '#akbariya' },
                     { label: 'Asnad e Dalail-ul-Khairat', href: shajaraBase + '#asnaad' }
-                ]
-            },
-            awraad: {
-                title: 'Awraad o Wazaef',
-                items: [
-                    { label: 'Rozana', href: shajaraBase + '#rozana' },
-                    { label: 'Fajr / Maghrib', href: shajaraBase + '#fajr-maghrib' },
-                    { label: 'Har Namaaz', href: shajaraBase + '#har-namaz' },
-                    { label: 'Haftwaar', href: shajaraBase + '#haftawari' }
                 ]
             }
         };
@@ -12297,14 +12324,22 @@
                 `<a href="${it.href}" class="shortcut-flyout-link"><span>${it.label}</span><span style="opacity:0.65;">›</span></a>`
             ).join('');
 
+        const navEl = document.getElementById('injected-app-navbar');
+        const navBottom = navEl ? Math.max(54, Math.ceil(navEl.getBoundingClientRect().bottom)) : 58;
+        const dockEl = document.querySelector('.awraad-bottom-dock');
+        const dockH = (dockEl && dockEl.offsetHeight > 0) ? Math.ceil(dockEl.getBoundingClientRect().height) : 74;
+        const minTop = navBottom + 6;
+        const availH = Math.max(180, window.innerHeight - minTop - dockH - 12);
+
+        flyout.style.maxHeight = availH + 'px';
+        flyout.scrollTop = 0;
         flyout.classList.add('open');
 
-        // Position flyout cleanly beside the selected icon button (clamped within viewport)
+        // Position flyout cleanly beside the selected icon button (clamped between Top Navbar & Bottom Dockbar)
         requestAnimationFrame(() => {
-            const btnRect = anchorBtn ? anchorBtn.getBoundingClientRect() : { top: 120 };
-            const flyH = flyout.offsetHeight || 190;
-            const minTop = 58;
-            const maxTop = Math.max(minTop, window.innerHeight - flyH - 14);
+            const btnRect = anchorBtn ? anchorBtn.getBoundingClientRect() : { top: minTop };
+            const flyH = Math.min(flyout.offsetHeight || 190, availH);
+            const maxTop = Math.max(minTop, window.innerHeight - dockH - flyH - 10);
             const targetTop = Math.min(maxTop, Math.max(minTop, btnRect.top - 8));
             flyout.style.top = targetTop + 'px';
         });
@@ -12335,6 +12370,7 @@
         }
     }
 
+    /* AW_HIDEBAR_CUSTOM_V869_RAIL */
     function buildShortcutRailOnce() {
         if (railBuilt && document.getElementById('awraadShortcutRail')) return;
         railBuilt = true;
@@ -12343,7 +12379,10 @@
         const pathLower = window.location.pathname.toLowerCase();
         const isIndex = pathLower.endsWith('index.html') || pathLower.endsWith('/') || pathLower === '';
         const indexPath = isIndex ? '#main-menu' : './index.html#main-menu';
+        const isBashair = pathLower.endsWith('bashair_ul_khairaat.html');
+        const bashairHref = isBashair ? '#bashair-salaat' : './Bashair_ul_Khairaat.html#bashair-salaat';
         const I = window.AWRAAD_SVG;
+        const bashairSvg = '<svg class="svg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4H12v16H4.5A2.5 2.5 0 0 0 2 22V6.5z"/><path d="M22 6.5A2.5 2.5 0 0 0 19.5 4H12v16h7.5A2.5 2.5 0 0 1 22 22V6.5z"/></svg>';
 
         const html = `
             <div id="awraadShortcutBackdrop" class="shortcut-rail-backdrop print-none"></div>
@@ -12355,34 +12394,21 @@
                     ${I.star}<span id="railBookmarkBadge" class="shortcut-rail-badge"></span><span class="shortcut-rail-lbl">Saved</span>
                 </button>
                 <div class="shortcut-rail-sep"></div>
-                <button type="button" class="shortcut-rail-btn" data-rail-flyout="shajara" title="Shajara e Shareef" aria-label="Shajara e Shareef">
+                <button type="button" class="shortcut-rail-btn" data-rail-flyout="dalail" title="Dalail-ul-Khairat" aria-label="Dalail-ul-Khairat">
+                    <span class="shortcut-rail-sub-dot">▸</span>${I.book}<span class="shortcut-rail-lbl">Dalail</span>
+                </button>
+                <a href="${bashairHref}" class="shortcut-rail-btn" data-rail-nav="bashair" title="Bashair-ul-Khairat" aria-label="Bashair-ul-Khairat">
+                    ${bashairSvg}<span class="shortcut-rail-lbl">Bashair</span>
+                </a>
+                <button type="button" class="shortcut-rail-btn" data-rail-flyout="usboo" title="Usboo-e-Shareef" aria-label="Usboo-e-Shareef">
+                    <span class="shortcut-rail-sub-dot">▸</span>${I.calendar}<span class="shortcut-rail-lbl">Usboo</span>
+                </button>
+                <button type="button" class="shortcut-rail-btn" data-rail-flyout="shajara" title="Shajara-e-Shareef" aria-label="Shajara-e-Shareef">
                     <span class="shortcut-rail-sub-dot">▸</span>${I.scroll}<span class="shortcut-rail-lbl">Shajara</span>
                 </button>
-                <button type="button" class="shortcut-rail-btn" data-rail-flyout="awraad" title="Awraad o Wazaef" aria-label="Awraad o Wazaef">
-                    <span class="shortcut-rail-sub-dot">▸</span>${I.book}<span class="shortcut-rail-lbl">Awraad</span>
-                </button>
                 <div class="shortcut-rail-sep"></div>
-                <button type="button" class="shortcut-rail-btn" data-rail-trigger="openLiveSessionBtn" title="Live Session (Meet)" aria-label="Live Session">
-                    ${I.video}<span class="shortcut-rail-lbl">Live</span>
-                </button>
-                <button type="button" class="shortcut-rail-btn" data-rail-trigger="openEventsCalendarBtn" title="Calendar & Urs Alerts" aria-label="Calendar & Urs">
-                    ${I.calendar}<span class="shortcut-rail-lbl">Urs</span>
-                </button>
-                <button type="button" class="shortcut-rail-btn" data-rail-trigger="openTasbeehBtn" title="Tasbeeh Counter" aria-label="Tasbeeh Counter">
-                    ${I.beads}<span class="shortcut-rail-lbl">Tasbeeh</span>
-                </button>
                 <button type="button" class="shortcut-rail-btn" data-rail-trigger="openAutoScrollBtn" title="Auto-Scroll Reading" aria-label="Auto-Scroll">
                     ${I.autoscroll}<span class="shortcut-rail-lbl">Scroll</span>
-                </button>
-                <button type="button" class="shortcut-rail-btn" data-rail-trigger="openPrayerTimesBtn" title="Prayer Times" aria-label="Prayer Times">
-                    ${I.mosque}<span class="shortcut-rail-lbl">Namaz</span>
-                </button>
-                <div class="shortcut-rail-sep"></div>
-                <button type="button" class="shortcut-rail-btn" data-rail-trigger="openSettingsBtn" title="Display & Font Settings" aria-label="Settings">
-                    ${I.settings}<span class="shortcut-rail-lbl">Settings</span>
-                </button>
-                <button type="button" class="shortcut-rail-btn" data-rail-full-drawer="1" title="Full Sidebar Menu" aria-label="Full Menu">
-                    ${I.menu}<span class="shortcut-rail-lbl">Full</span>
                 </button>
             </nav>
             <div id="awraadShortcutFlyout" class="shortcut-flyout-card print-none" dir="ltr" role="menu"></div>
@@ -12457,7 +12483,9 @@
         const navEl = document.getElementById('injected-app-navbar');
         const navBottom = navEl ? Math.max(48, Math.round(navEl.getBoundingClientRect().bottom)) : 54;
         rail.style.top = (navBottom + 4) + 'px';
-        rail.style.maxHeight = `calc(100vh - ${navBottom + 16}px)`;
+        const dockEl = document.querySelector('.awraad-bottom-dock');
+        const dockH = (dockEl && dockEl.offsetHeight > 0) ? Math.ceil(dockEl.getBoundingClientRect().height) : 74;
+        rail.style.maxHeight = `calc(100vh - ${navBottom + dockH + 16}px)`;
 
         railOpen = true;
         backdrop.classList.add('open');
