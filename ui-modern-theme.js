@@ -7371,7 +7371,7 @@ function getSequencePaletteIndex(now) {
 /* === AW_NAVBAR_IMG_EXACT_V832_END === */
 
 /* === AW_ALL_54_IMG_CARDS_V847_START === */
-/* Superseded in V8.71 by AW_NASKH_NAVCARDS_AYAH_V871 (Live 02. Naskh Calligraphy Nav Cards) */
+/* Superseded in V8.72 by AW_MUHAQQAQ_NAVCARDS_AYAH_V872 (05. Muhaqqaq-Style Calligraphy Nav Cards) */
 (function () {
   'use strict';
   window.__AW_ALL_54_IMG_CARDS_V847__ = true;
@@ -8623,11 +8623,11 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_SUBHEADER_HOME_STRIP_V868_END === */
 
-/* === AW_NASKH_NAVCARDS_AYAH_V871_START === */
+/* === AW_MUHAQQAQ_NAVCARDS_AYAH_V872_START === */
 (function () {
   'use strict';
-  if (window.__AW_NASKH_NAVCARDS_AYAH_V871__) return;
-  window.__AW_NASKH_NAVCARDS_AYAH_V871__ = true;
+  if (window.__AW_MUHAQQAQ_NAVCARDS_AYAH_V872__) return;
+  window.__AW_MUHAQQAQ_NAVCARDS_AYAH_V872__ = true;
 
   var ARROW_SVG =
     '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -8637,14 +8637,14 @@ function getSequencePaletteIndex(now) {
 
   var AYAH_FLOURISH_SVG =
     '<svg class="aw-nav-ayah-flourish" viewBox="0 0 320 20" fill="none" aria-hidden="true">' +
-      '<line x1="16" y1="10" x2="126" y2="10" stroke="currentColor" stroke-width="1" stroke-opacity="0.52"/>' +
-      '<line x1="194" y1="10" x2="304" y2="10" stroke="currentColor" stroke-width="1" stroke-opacity="0.52"/>' +
-      '<circle cx="134" cy="10" r="1.7" fill="currentColor" fill-opacity="0.72"/>' +
-      '<circle cx="143" cy="10" r="2.2" fill="currentColor" fill-opacity="0.88"/>' +
-      '<path d="M160 3.2 L168.5 10 L160 16.8 L151.5 10 Z" stroke="currentColor" stroke-width="1.25" fill="currentColor" fill-opacity="0.22"/>' +
+      '<line x1="14" y1="10" x2="122" y2="10" stroke="currentColor" stroke-width="1" stroke-opacity="0.54"/>' +
+      '<line x1="198" y1="10" x2="306" y2="10" stroke="currentColor" stroke-width="1" stroke-opacity="0.54"/>' +
+      '<circle cx="131" cy="10" r="1.7" fill="currentColor" fill-opacity="0.72"/>' +
+      '<circle cx="141" cy="10" r="2.2" fill="currentColor" fill-opacity="0.88"/>' +
+      '<path d="M160 2.8 L169.5 10 L160 17.2 L150.5 10 Z" stroke="currentColor" stroke-width="1.25" fill="currentColor" fill-opacity="0.22"/>' +
       '<circle cx="160" cy="10" r="2" fill="currentColor"/>' +
-      '<circle cx="177" cy="10" r="2.2" fill="currentColor" fill-opacity="0.88"/>' +
-      '<circle cx="186" cy="10" r="1.7" fill="currentColor" fill-opacity="0.72"/>' +
+      '<circle cx="179" cy="10" r="2.2" fill="currentColor" fill-opacity="0.88"/>' +
+      '<circle cx="189" cy="10" r="1.7" fill="currentColor" fill-opacity="0.72"/>' +
     '</svg>';
 
   // Exact Surah Ar-Ra'd 13:28 Ayah with locked Khada Zabar (U+0651 U+0670) on Jalalah
@@ -8663,19 +8663,18 @@ function getSequencePaletteIndex(now) {
   }
 
   function extractCardTexts(card) {
-    // Capture clean original Arabic/Urdu title & subtitle before DOM rebuild
-    var subEl = card.querySelector('.urdu-sub, .aw-naskh-sub');
+    var subEl = card.querySelector('.urdu-sub, .aw-muhaqqaq-sub, .aw-naskh-sub');
     var subText = subEl ? (subEl.textContent || '').replace(/s+/g, ' ').trim() : '';
 
     var clone = card.cloneNode(true);
-    var removeSel = '.urdu-sub, .aw-naskh-sub, .aw-nc-img, .aw-naskh-art, .aw-naskh-left, .aw-card-ic, .aw-card-arrow, svg, img';
+    var removeSel = '.urdu-sub, .aw-muhaqqaq-sub, .aw-naskh-sub, .aw-nc-img, .aw-muhaqqaq-art, .aw-muhaqqaq-left, .aw-naskh-art, .aw-naskh-left, .aw-card-ic, .aw-card-arrow, svg, img';
     clone.querySelectorAll(removeSel).forEach(function (n) {
       if (n.parentNode) n.parentNode.removeChild(n);
     });
     var mainText = (clone.textContent || '').replace(/s+/g, ' ').trim();
 
-    if (!mainText && card.dataset.awNaskhMain) mainText = card.dataset.awNaskhMain;
-    if (!subText && card.dataset.awNaskhSub) subText = card.dataset.awNaskhSub;
+    if (!mainText && card.dataset.awCardMain) mainText = card.dataset.awCardMain;
+    if (!subText && card.dataset.awCardSub) subText = card.dataset.awCardSub;
 
     return { main: mainText, sub: subText };
   }
@@ -8684,7 +8683,7 @@ function getSequencePaletteIndex(now) {
     return n < 10 ? ('0' + n) : String(n);
   }
 
-  function upgradeNavCardsToNaskh() {
+  function upgradeNavCardsToMuhaqqaq() {
     var grids = document.querySelectorAll('.index-nav-grid, .shijra-grid, .bashair-default-grid');
     grids.forEach(function (grid) {
       var cards = grid.querySelectorAll('a.nav-card, a.sub-nav-card, a.bashair-nav-card');
@@ -8692,19 +8691,21 @@ function getSequencePaletteIndex(now) {
 
       cards.forEach(function (card) {
         idx++;
-        if (card.dataset.awNaskhV871 === '1') return;
+        if (card.dataset.awMuhaqqaqV872 === '1') return;
 
         var texts = extractCardTexts(card);
         if (!texts.main) return;
 
-        card.dataset.awNaskhV871 = '1';
-        card.dataset.awNaskhMain = texts.main;
-        if (texts.sub) card.dataset.awNaskhSub = texts.sub;
+        card.dataset.awMuhaqqaqV872 = '1';
+        card.dataset.awCardMain = texts.main;
+        if (texts.sub) card.dataset.awCardSub = texts.sub;
 
-        // Clean legacy classes & conflicting inline box overrides (preserve hidden/display:none for #mainTajweedNavCard)
-        card.classList.remove('aw-img-card-v847', 'aw-card-v843', 'aw-main-img-card-v845', 'aw-main-img-card-v846', 'aw-sub-card-v846');
-        card.classList.add('aw-naskh-card-v871', 'no-tajweed');
-        if (!texts.sub) card.classList.add('aw-naskh-single');
+        card.classList.remove(
+          'aw-img-card-v847', 'aw-card-v843', 'aw-main-img-card-v845',
+          'aw-main-img-card-v846', 'aw-sub-card-v846', 'aw-naskh-card-v871', 'aw-naskh-single'
+        );
+        card.classList.add('aw-muhaqqaq-card-v872', 'no-tajweed');
+        if (!texts.sub) card.classList.add('aw-muhaqqaq-single');
 
         try {
           card.style.removeProperty('border');
@@ -8723,33 +8724,32 @@ function getSequencePaletteIndex(now) {
           card.setAttribute('aria-label', texts.main + (texts.sub ? ' — ' + texts.sub : ''));
         }
 
-        // Rebuild clean 3-column Royal Naskh card interior
         card.textContent = '';
 
-        // 1. Left Cluster: Circular Arrow + Ordinal Number Badge
+        // 1. Left Cluster: Circular Arrow + Ordinal Number Pill
         var leftWrap = document.createElement('span');
-        leftWrap.className = 'aw-naskh-left';
+        leftWrap.className = 'aw-muhaqqaq-left';
         leftWrap.setAttribute('aria-hidden', 'true');
 
         var arrowRing = document.createElement('span');
-        arrowRing.className = 'aw-naskh-arrow';
+        arrowRing.className = 'aw-muhaqqaq-arrow';
         arrowRing.innerHTML = ARROW_SVG;
 
         var numBadge = document.createElement('span');
-        numBadge.className = 'aw-naskh-num';
+        numBadge.className = 'aw-muhaqqaq-num';
         numBadge.textContent = pad2(idx);
 
         leftWrap.appendChild(arrowRing);
         leftWrap.appendChild(numBadge);
 
-        // 2. Center Column: Pure 02. Naskh Calligraphy Title + Optional Subtitle
+        // 2. Center Column: 05. Muhaqqaq-Style Stately Elongated Calligraphy Title + Subtitle
         var bodyWrap = document.createElement('span');
-        bodyWrap.className = 'aw-naskh-body no-tajweed';
+        bodyWrap.className = 'aw-muhaqqaq-body no-tajweed';
         bodyWrap.setAttribute('dir', 'rtl');
         bodyWrap.setAttribute('translate', 'no');
 
         var titleEl = document.createElement('span');
-        titleEl.className = 'aw-naskh-title no-tajweed' + (isLong ? ' is-long-title' : '');
+        titleEl.className = 'aw-muhaqqaq-title no-tajweed' + (isLong ? ' is-long-title' : '');
         titleEl.setAttribute('dir', 'rtl');
         titleEl.setAttribute('lang', 'ar');
         titleEl.textContent = texts.main;
@@ -8757,7 +8757,7 @@ function getSequencePaletteIndex(now) {
 
         if (texts.sub) {
           var subEl = document.createElement('span');
-          subEl.className = 'aw-naskh-sub urdu-sub no-tajweed' + (isLatinSub ? ' is-latin-sub' : '');
+          subEl.className = 'aw-muhaqqaq-sub urdu-sub no-tajweed' + (isLatinSub ? ' is-latin-sub' : '');
           subEl.setAttribute('dir', isLatinSub ? 'ltr' : 'rtl');
           subEl.textContent = texts.sub;
           bodyWrap.appendChild(subEl);
@@ -8765,11 +8765,11 @@ function getSequencePaletteIndex(now) {
 
         // 3. Right Medallion: Crisp HD 128x128 Artwork
         var artWrap = document.createElement('span');
-        artWrap.className = 'aw-naskh-art';
+        artWrap.className = 'aw-muhaqqaq-art';
         artWrap.setAttribute('aria-hidden', 'true');
 
         var img = document.createElement('img');
-        img.className = 'aw-naskh-art-img';
+        img.className = 'aw-muhaqqaq-art-img';
         img.src = artSrc;
         img.alt = '';
         img.loading = eager ? 'eager' : 'lazy';
@@ -8781,12 +8781,17 @@ function getSequencePaletteIndex(now) {
         card.appendChild(artWrap);
       });
 
-      // Inject 02. Naskh Quranic Footer Ayah cleanly below each Nav Cards grid (idempotent)
+      // Inject 05. Muhaqqaq-Style Footer Ayah cleanly below each Nav Cards grid
       if (cards.length > 0 && grid.parentNode) {
         var nextEl = grid.nextElementSibling;
+        if (nextEl && nextEl.classList.contains('aw-nav-ayah-footer') && nextEl.dataset.awAyahStyle !== 'muhaqqaq-v872') {
+          nextEl.parentNode.removeChild(nextEl);
+          nextEl = grid.nextElementSibling;
+        }
         if (!nextEl || !nextEl.classList.contains('aw-nav-ayah-footer')) {
           var ayahBox = document.createElement('div');
-          ayahBox.className = 'aw-nav-ayah-footer no-tajweed print-none';
+          ayahBox.className = 'aw-nav-ayah-footer aw-ayah-muhaqqaq-v872 no-tajweed print-none';
+          ayahBox.dataset.awAyahStyle = 'muhaqqaq-v872';
           ayahBox.setAttribute('dir', 'rtl');
           ayahBox.setAttribute('lang', 'ar');
           ayahBox.setAttribute('translate', 'no');
@@ -8805,26 +8810,26 @@ function getSequencePaletteIndex(now) {
     });
   }
 
-  function bootV871() {
-    upgradeNavCardsToNaskh();
-    setTimeout(upgradeNavCardsToNaskh, 160);
-    setTimeout(upgradeNavCardsToNaskh, 600);
+  function bootV872() {
+    upgradeNavCardsToMuhaqqaq();
+    setTimeout(upgradeNavCardsToMuhaqqaq, 160);
+    setTimeout(upgradeNavCardsToMuhaqqaq, 600);
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootV871);
+    document.addEventListener('DOMContentLoaded', bootV872);
   } else {
-    bootV871();
+    bootV872();
   }
 })();
-/* === AW_NASKH_NAVCARDS_AYAH_V871_END === */
+/* === AW_MUHAQQAQ_NAVCARDS_AYAH_V872_END === */
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.71",
-  "revision": 579,
+  "version": "v8.72",
+  "revision": 580,
   "updatedAt": "16 Dec 2026",
-  "sourceHash": "387576825bf6c98d",
+  "sourceHash": "4914e1e45f4322bd",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8894,11 +8899,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.72: switch all 54 Nav Cards & Alaa Bizikrillahi Footer Ayah to 05. Muhaqqaq-style stately classical calligraphy (offline Amiri & Amiri Quran)",
     "v8.71: switch all 54 Nav Cards to 02. Naskh calligraphy with Royal Double Frame & add 02. Naskh Alaa Bizikrillahi Footer Ayah below Nav Card grids",
     "v8.70: add Add to Bookmark option to Menu Bar (Side Drawer) and Hide Bar (Shortcut Rail) with live saved-state sync",
     "v8.69: declutter Hide Bar (remove Dockbar duplicates, Live & Menu) and add Dalail, Bashair, Usboo & Shajara (4 Silsilas/Asnad) with scrollable flyouts",
-    "v8.68: remove unused Search button from Shortcut Rail & add Option-2 Sub-Header Home Strip with breadcrumb (0px banner resize)",
-    "v8.67: apply Khada Zabar before Yaa-e-Zaaed in non-Wasl contexts (67 in Qaseeda Burda + 1 in Sunday Hizb) while preserving Zabar in Wasl"
+    "v8.68: remove unused Search button from Shortcut Rail & add Option-2 Sub-Header Home Strip with breadcrumb (0px banner resize)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
