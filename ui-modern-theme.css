@@ -10107,3 +10107,183 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
   }
 }
 /* === AW_ABOUT_DRAWER_BANNER_V865_END === */
+
+/* === AW_SUBHEADER_HOME_STRIP_V868_START === */
+/* V8.68: Option 2 Sub-Header Strip with Direct Home Pill & Breadcrumb (0px Top Banner Resize; Hidden on Home) */
+@media screen {
+  html body #injected-app-navbar #awSubHeaderStrip.aw-subbar-strip {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    direction: ltr !important;
+    width: 100% !important;
+    max-width: 560px !important;
+    margin: 3px auto 0 auto !important;
+    padding: 5px 12px !important;
+    box-sizing: border-box !important;
+    border-top: 1px solid rgba(154, 118, 46, 0.36) !important;
+    border-bottom: 1px solid rgba(154, 118, 46, 0.42) !important;
+    background: rgba(246, 241, 229, 0.62) !important;
+    line-height: 1.2 !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+  }
+
+  html.dark-mode body #injected-app-navbar #awSubHeaderStrip.aw-subbar-strip,
+  body.dark-mode #injected-app-navbar #awSubHeaderStrip.aw-subbar-strip {
+    border-top: 1px solid rgba(214, 186, 114, 0.24) !important;
+    border-bottom: 1px solid rgba(214, 186, 114, 0.32) !important;
+    background: rgba(0, 0, 0, 0.24) !important;
+  }
+
+  /* Auto-hide completely on Home screen */
+  html[data-aw-on-home="1"] body #injected-app-navbar #awSubHeaderStrip.aw-subbar-strip,
+  html body #injected-app-navbar #awSubHeaderStrip.aw-subbar-strip[hidden] {
+    display: none !important;
+  }
+
+  html body #injected-app-navbar #awSubHeaderStrip .aw-subbar-home-btn {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    flex: 0 0 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    height: 26px !important;
+    padding: 0 10px 0 8px !important;
+    margin: 0 !important;
+    border-radius: 999px !important;
+    border: 1px solid #8E6A26 !important;
+    background: rgba(154, 118, 46, 0.14) !important;
+    background-image: none !important;
+    box-shadow: 0 1px 2px rgba(45, 32, 10, 0.10) !important;
+    color: #3D2B0D !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2px !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent !important;
+    transition: transform 0.12s ease, background-color 0.14s ease !important;
+  }
+
+  html.dark-mode body #injected-app-navbar #awSubHeaderStrip .aw-subbar-home-btn,
+  body.dark-mode #injected-app-navbar #awSubHeaderStrip .aw-subbar-home-btn {
+    border-color: rgba(222, 195, 126, 0.68) !important;
+    background: rgba(222, 195, 126, 0.15) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35) !important;
+    color: #F4D98E !important;
+  }
+
+  html body #injected-app-navbar #awSubHeaderStrip .aw-subbar-home-btn:active {
+    transform: scale(0.94) !important;
+    background: rgba(154, 118, 46, 0.24) !important;
+  }
+
+  html.dark-mode body #injected-app-navbar #awSubHeaderStrip .aw-subbar-home-btn:active,
+  body.dark-mode #injected-app-navbar #awSubHeaderStrip .aw-subbar-home-btn:active {
+    background: rgba(222, 195, 126, 0.26) !important;
+  }
+
+  html body #injected-app-navbar #awSubHeaderStrip .aw-subbar-home-btn svg {
+    width: 13.5px !important;
+    height: 13.5px !important;
+    flex-shrink: 0 !important;
+    display: block !important;
+    stroke: currentColor !important;
+    fill: none !important;
+    pointer-events: none !important;
+  }
+
+  html body #injected-app-navbar #awSubHeaderStrip .aw-subbar-home-btn span {
+    color: inherit !important;
+    pointer-events: none !important;
+  }
+
+  html body #injected-app-navbar #awSubHeaderStrip .aw-subbar-divider {
+    flex: 0 0 auto !important;
+    width: 1px !important;
+    height: 15px !important;
+    background: rgba(142, 106, 38, 0.36) !important;
+  }
+
+  html.dark-mode body #injected-app-navbar #awSubHeaderStrip .aw-subbar-divider,
+  body.dark-mode #injected-app-navbar #awSubHeaderStrip .aw-subbar-divider {
+    background: rgba(222, 195, 126, 0.32) !important;
+  }
+
+  html body #injected-app-navbar #awSubHeaderStrip .aw-subbar-crumb {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 12.2px !important;
+    font-weight: 600 !important;
+    color: #3B3122 !important;
+  }
+
+  html.dark-mode body #injected-app-navbar #awSubHeaderStrip .aw-subbar-crumb,
+  body.dark-mode #injected-app-navbar #awSubHeaderStrip .aw-subbar-crumb {
+    color: rgba(246, 241, 228, 0.90) !important;
+  }
+
+  html body #injected-app-navbar #awSubHeaderStrip .aw-subbar-crumb-parent {
+    flex: 0 1 auto !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    opacity: 0.78 !important;
+    color: inherit !important;
+  }
+
+  html body #injected-app-navbar #awSubHeaderStrip .aw-subbar-crumb-sep {
+    flex: 0 0 auto !important;
+    color: #8E6A26 !important;
+    font-weight: 700 !important;
+  }
+
+  html.dark-mode body #injected-app-navbar #awSubHeaderStrip .aw-subbar-crumb-sep,
+  body.dark-mode #injected-app-navbar #awSubHeaderStrip .aw-subbar-crumb-sep {
+    color: #DEC37E !important;
+  }
+
+  html body #injected-app-navbar #awSubHeaderStrip .aw-subbar-crumb-cur {
+    flex: 0 1 auto !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-weight: 700 !important;
+    color: #241A0C !important;
+  }
+
+  html.dark-mode body #injected-app-navbar #awSubHeaderStrip .aw-subbar-crumb-cur,
+  body.dark-mode #injected-app-navbar #awSubHeaderStrip .aw-subbar-crumb-cur {
+    color: #FFFFFF !important;
+  }
+
+  /* Defense-in-depth: hide any stray rail search trigger if injected dynamically */
+  #awraadShortcutRail [data-rail-trigger="openQuickSearchDrawerBtn"] {
+    display: none !important;
+  }
+
+  body.aw-tv-dpad-active #awSubHeaderStrip .aw-subbar-home-btn:focus {
+    outline: 2px solid #DFBE6F !important;
+    outline-offset: 2px !important;
+  }
+}
+
+@media print {
+  #awSubHeaderStrip.aw-subbar-strip {
+    display: none !important;
+  }
+}
+/* === AW_SUBHEADER_HOME_STRIP_V868_END === */

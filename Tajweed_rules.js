@@ -12351,9 +12351,6 @@
                 <a href="${indexPath}" class="shortcut-rail-btn" data-rail-nav="home" title="Home" aria-label="Home">
                     ${I.home}<span class="shortcut-rail-lbl">Home</span>
                 </a>
-                <button type="button" class="shortcut-rail-btn" data-rail-trigger="openQuickSearchDrawerBtn" title="Quick Search" aria-label="Quick Search">
-                    ${I.search}<span class="shortcut-rail-lbl">Search</span>
-                </button>
                 <button type="button" class="shortcut-rail-btn" data-rail-trigger="openBookmarksBtn" title="Bookmarks & Favorites" aria-label="Bookmarks">
                     ${I.star}<span id="railBookmarkBadge" class="shortcut-rail-badge"></span><span class="shortcut-rail-lbl">Saved</span>
                 </button>
@@ -13660,7 +13657,7 @@
     var nav=document.getElementById('injected-app-navbar')||document.querySelector('.app-navbar');
     if(!nav) return 54;
     var nr=nav.getBoundingClientRect();
-    if(nr.height>10 && nr.bottom<220) return Math.ceil(nr.bottom);
+    if(nr.height>10 && nr.bottom<280) return Math.ceil(nr.bottom);
     return 54;
   }
 
