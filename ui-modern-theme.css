@@ -10361,3 +10361,357 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
   }
 }
 /* === AW_ADD_BOOKMARK_V870_END === */
+
+/* === AW_NASKH_NAVCARDS_AYAH_V871_START === */
+/* =========================================================================
+   V8.71: ALL 54 NAV CARDS IN 02. NASKH CALLIGRAPHY + FOOTER AYAH (TASMIYA STYLE)
+   100% Theme-Adaptive across all 98 Dark & Light palettes + Custom BG/Text safe
+   ========================================================================= */
+@media screen {
+  html body .index-nav-grid,
+  html body .shijra-grid,
+  html body .bashair-default-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    margin-top: 8px !important;
+  }
+
+  /* 1. Royal Double-Framed Naskh Nav Card Shell */
+  html body a.nav-card.aw-naskh-card-v871,
+  html body a.sub-nav-card.aw-naskh-card-v871,
+  html body a.bashair-nav-card.aw-naskh-card-v871,
+  html body.awraad-modern-ui a.nav-card.aw-naskh-card-v871,
+  html body.awraad-modern-ui a.sub-nav-card.aw-naskh-card-v871,
+  html body.awraad-modern-ui a.bashair-nav-card.aw-naskh-card-v871 {
+    grid-column: 1 / -1 !important;
+    position: relative !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    direction: ltr !important;
+    width: 100% !important;
+    max-width: 620px !important;
+    min-height: 76px !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 10px 13px !important;
+    box-sizing: border-box !important;
+    border-radius: 15px !important;
+    border: 1.4px solid rgba(148, 112, 46, 0.72) !important;
+    border-image: none !important;
+    border-image-source: none !important;
+    background: linear-gradient(180deg, rgba(255, 253, 248, 0.94) 0%, rgba(249, 243, 230, 0.92) 100%) !important;
+    box-shadow: 0 2px 9px rgba(45, 32, 10, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.78) !important;
+    text-decoration: none !important;
+    overflow: hidden !important;
+    isolation: isolate !important;
+    transition: transform 0.13s ease, box-shadow 0.16s ease, border-color 0.16s ease !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  /* Inner Ornamental Hairline Frame (Signature Royal Double-Border) */
+  html body a.aw-naskh-card-v871::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 3.5px !important;
+    border-radius: 11.5px !important;
+    border: 1px solid rgba(148, 112, 46, 0.34) !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+
+  html body a.aw-naskh-card-v871::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  /* Respect conditional hidden state (e.g. #mainTajweedNavCard when Tajweed OFF) */
+  html body a.aw-naskh-card-v871[hidden] {
+    display: none !important;
+  }
+
+  /* Dark Mode Card Surface (All 98 Dark Themes) */
+  html.dark-mode body a.nav-card.aw-naskh-card-v871,
+  html.dark-mode body a.sub-nav-card.aw-naskh-card-v871,
+  html.dark-mode body a.bashair-nav-card.aw-naskh-card-v871,
+  body.dark-mode a.nav-card.aw-naskh-card-v871,
+  body.dark-mode a.sub-nav-card.aw-naskh-card-v871,
+  body.dark-mode a.bashair-nav-card.aw-naskh-card-v871 {
+    border: 1.4px solid rgba(218, 189, 118, 0.74) !important;
+    background: linear-gradient(180deg, rgba(14, 24, 34, 0.76) 0%, rgba(8, 15, 22, 0.84) 100%) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(242, 211, 132, 0.14) !important;
+  }
+
+  /* Royal Emerald Signature Surface on default Dark Emerald palette */
+  html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body a.nav-card.aw-naskh-card-v871,
+  html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body a.sub-nav-card.aw-naskh-card-v871,
+  html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body a.bashair-nav-card.aw-naskh-card-v871 {
+    background: linear-gradient(180deg, rgba(10, 38, 30, 0.84) 0%, rgba(5, 22, 17, 0.90) 100%) !important;
+    border-color: rgba(220, 192, 122, 0.78) !important;
+  }
+
+  html.dark-mode body a.aw-naskh-card-v871::before,
+  body.dark-mode a.aw-naskh-card-v871::before {
+    border-color: rgba(218, 189, 118, 0.34) !important;
+  }
+
+  html body a.aw-naskh-card-v871:active {
+    transform: scale(0.985) !important;
+  }
+
+  html body a.aw-naskh-card-v871 > * {
+    position: relative !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+  }
+
+  /* 2. Left Cluster: Circular Arrow + Ordinal Number Pill */
+  html body a.aw-naskh-card-v871 .aw-naskh-left {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  html body a.aw-naskh-card-v871 .aw-naskh-arrow {
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1.15px solid rgba(138, 102, 40, 0.62) !important;
+    background: rgba(138, 102, 40, 0.08) !important;
+    color: #6B4A14 !important;
+    box-sizing: border-box !important;
+  }
+
+  html.dark-mode body a.aw-naskh-card-v871 .aw-naskh-arrow,
+  body.dark-mode a.aw-naskh-card-v871 .aw-naskh-arrow {
+    border-color: rgba(220, 192, 122, 0.68) !important;
+    background: rgba(0, 0, 0, 0.28) !important;
+    color: #E2C57B !important;
+  }
+
+  html body a.aw-naskh-card-v871 .aw-naskh-num {
+    min-width: 22px !important;
+    height: 22px !important;
+    padding: 0 4px !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid rgba(138, 102, 40, 0.46) !important;
+    background: rgba(138, 102, 40, 0.06) !important;
+    color: #5C4114 !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1 !important;
+    box-sizing: border-box !important;
+  }
+
+  html.dark-mode body a.aw-naskh-card-v871 .aw-naskh-num,
+  body.dark-mode a.aw-naskh-card-v871 .aw-naskh-num {
+    border-color: rgba(220, 192, 122, 0.52) !important;
+    background: rgba(220, 192, 122, 0.08) !important;
+    color: #DEC37E !important;
+  }
+
+  /* 3. Center Typography Column — Pure 02. NASKH Calligraphy */
+  html body a.aw-naskh-card-v871 .aw-naskh-body {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 1px !important;
+    padding: 2px 4px !important;
+  }
+
+  html body a.aw-naskh-card-v871 .aw-naskh-title {
+    display: block !important;
+    width: 100% !important;
+    font-family: 'Scheherazade New', 'Noto Naskh Arabic', 'Amiri', serif !important;
+    font-size: clamp(22px, 5.9vw, 27.5px) !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    line-height: 1.44 !important;
+    letter-spacing: 0 !important;
+    word-spacing: 0.05em !important;
+    color: #181E24 !important;
+    text-shadow: none !important;
+    text-align: center !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+    overflow-wrap: break-word !important;
+    font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1 !important;
+  }
+
+  html body a.aw-naskh-card-v871 .aw-naskh-title.is-long-title {
+    font-size: clamp(18.5px, 4.9vw, 23px) !important;
+    line-height: 1.42 !important;
+  }
+
+  html.dark-mode body a.aw-naskh-card-v871 .aw-naskh-title,
+  body.dark-mode a.aw-naskh-card-v871 .aw-naskh-title {
+    color: #F8F0DC !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.72) !important;
+  }
+
+  html body a.aw-naskh-card-v871 .aw-naskh-sub.urdu-sub {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: 'Scheherazade New', 'Noto Naskh Arabic', 'Amiri', serif !important;
+    font-size: clamp(14.5px, 3.8vw, 17px) !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    line-height: 1.42 !important;
+    color: #6B4A14 !important;
+    text-shadow: none !important;
+    text-align: center !important;
+    opacity: 0.96 !important;
+  }
+
+  html body a.aw-naskh-card-v871 .aw-naskh-sub.is-latin-sub {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px !important;
+  }
+
+  html.dark-mode body a.aw-naskh-card-v871 .aw-naskh-sub.urdu-sub,
+  body.dark-mode a.aw-naskh-card-v871 .aw-naskh-sub.urdu-sub {
+    color: #D7C18B !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65) !important;
+  }
+
+  /* 4. Right Artwork Medallion Bay */
+  html body a.aw-naskh-card-v871 .aw-naskh-art {
+    flex: 0 0 50px !important;
+    width: 50px !important;
+    height: 50px !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 3px !important;
+    box-sizing: border-box !important;
+    background: radial-gradient(circle at 50% 45%, rgba(16, 62, 48, 0.14) 0%, rgba(138, 102, 40, 0.08) 100%) !important;
+    border: 1px solid rgba(148, 112, 46, 0.36) !important;
+    overflow: hidden !important;
+  }
+
+  html.dark-mode body a.aw-naskh-card-v871 .aw-naskh-art,
+  body.dark-mode a.aw-naskh-card-v871 .aw-naskh-art {
+    background: radial-gradient(circle at 50% 45%, rgba(220, 192, 122, 0.14) 0%, rgba(0, 0, 0, 0.28) 100%) !important;
+    border-color: rgba(220, 192, 122, 0.36) !important;
+  }
+
+  html body a.aw-naskh-card-v871 .aw-naskh-art-img {
+    width: 44px !important;
+    height: 44px !important;
+    object-fit: contain !important;
+    display: block !important;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28)) !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+  }
+
+  html.dark-mode body a.aw-naskh-card-v871 .aw-naskh-art-img,
+  body.dark-mode a.aw-naskh-card-v871 .aw-naskh-art-img {
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.60)) !important;
+  }
+
+  /* Tablet / Wide Screen 2-Column Grid */
+  @media (min-width: 768px) {
+    html body .index-nav-grid,
+    html body .shijra-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 12px !important;
+    }
+    html body a.nav-card.aw-naskh-card-v871,
+    html body a.sub-nav-card.aw-naskh-card-v871 {
+      grid-column: auto !important;
+      max-width: none !important;
+    }
+  }
+
+  /* =========================================================================
+     5. NAV CARDS FOOTER AYAH (02. NASKH + TASMIYA BANNER DIAMOND FLOURISH)
+     ========================================================================= */
+  html body .aw-nav-ayah-footer {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 620px !important;
+    margin: 14px auto 8px auto !important;
+    padding: 6px 12px 2px 12px !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-align: center !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    color: #6B4A14 !important;
+  }
+
+  html.dark-mode body .aw-nav-ayah-footer,
+  body.dark-mode .aw-nav-ayah-footer {
+    color: #E5C87E !important;
+  }
+
+  html body .aw-nav-ayah-footer .aw-nav-ayah-text {
+    font-family: 'Scheherazade New', 'Amiri Quran', 'Amiri', 'Noto Naskh Arabic', serif !important;
+    font-size: clamp(23px, 6.2vw, 30px) !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    line-height: 1.55 !important;
+    letter-spacing: 0 !important;
+    word-spacing: 0.06em !important;
+    color: #6B4A14 !important;
+    text-shadow: none !important;
+    text-align: center !important;
+    direction: rtl !important;
+    font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1 !important;
+  }
+
+  html.dark-mode body .aw-nav-ayah-footer .aw-nav-ayah-text,
+  body.dark-mode .aw-nav-ayah-footer .aw-nav-ayah-text {
+    color: #E8CC82 !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72) !important;
+  }
+
+  html body .aw-nav-ayah-footer .aw-nav-ayah-flourish {
+    display: block !important;
+    width: min(240px, 72%) !important;
+    height: 16px !important;
+    margin: 2px auto 0 auto !important;
+    color: #8B6523 !important;
+    opacity: 0.88 !important;
+  }
+
+  html.dark-mode body .aw-nav-ayah-footer .aw-nav-ayah-flourish,
+  body.dark-mode .aw-nav-ayah-footer .aw-nav-ayah-flourish {
+    color: #DEC278 !important;
+    opacity: 0.86 !important;
+  }
+}
+
+@media print {
+  html body .aw-nav-ayah-footer {
+    display: none !important;
+  }
+}
+/* === AW_NASKH_NAVCARDS_AYAH_V871_END === */

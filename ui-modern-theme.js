@@ -7371,124 +7371,10 @@ function getSequencePaletteIndex(now) {
 /* === AW_NAVBAR_IMG_EXACT_V832_END === */
 
 /* === AW_ALL_54_IMG_CARDS_V847_START === */
+/* Superseded in V8.71 by AW_NASKH_NAVCARDS_AYAH_V871 (Live 02. Naskh Calligraphy Nav Cards) */
 (function () {
   'use strict';
-  if (window.__AW_ALL_54_IMG_CARDS_V847__) return;
   window.__AW_ALL_54_IMG_CARDS_V847__ = true;
-
-  var MAIN_RULES = [
-    { re: /^#menu-dalail$/i,            id: '01', alt: 'Dalail-ul-Khairat' },
-    { re: /Bashair_ul_Khairaat\.html/i, id: '02', alt: 'Salaat-u-Bashair-il-Khairat' },
-    { re: /Usboo_e_Shareef\.html/i,     id: '03', alt: 'Awraad-e-Usboo-e-Shareef' },
-    { re: /^#menu-shijara$/i,           id: '04', alt: 'Shajara-e-Alaviyya' },
-    { re: /^#menu-qaseeda$/i,           id: '05', alt: 'Al-Qasaaid-ush-Shareefah' },
-    { re: /Tajweed_Explanation\.html/i, id: '06', alt: 'Tajweed Color Guide' }
-  ];
-
-  var SUB_RULES = [
-    // Sheet 2: Dalail Part 1 (07..12)
-    { re: /Daily\.html/i,                           id: '07', alt: 'Fatiha-tul-Awraad' },
-    { re: /Dua_Iftitah\.html/i,                     id: '08', alt: 'Dua-e-Iftitah' },
-    { re: /Dua_Bada_Dalail-ul-Khairaat\.html/i,     id: '09', alt: 'Dua Bada Dalail-ul-Khairat' },
-    { re: /Tareeqa_Faatiha\.html/i,                 id: '10', alt: 'Tareeqa-e-Fatiha' },
-    { re: /Asma_ul_Husna\.html/i,                   id: '11', alt: 'Asma-ul-Husna' },
-    { re: /Asma_Un_Nabi\.html/i,                    id: '12', alt: 'Asma-un-Nabi' },
-    // Sheet 3: Dalail Hizbs 1..6 (13..18)
-    { re: /Monday_Hizb1\.html/i,                    id: '13', alt: 'Al-Hizb-ul-Awwal (Monday)' },
-    { re: /Tuesday_Hizb_Locked\.html/i,             id: '14', alt: 'Al-Hizb-uth-Thani (Tuesday)' },
-    { re: /Wednesday_Hizb_Locked\.html/i,           id: '15', alt: 'Al-Hizb-uth-Thalith (Wednesday)' },
-    { re: /Thursday_Hizb_Locked\.html/i,            id: '16', alt: 'Al-Hizb-ur-Rabi (Thursday)' },
-    { re: /Friday_Hizb_Locked\.html/i,              id: '17', alt: 'Al-Hizb-ul-Khamis (Friday)' },
-    { re: /Saturday_Hizb_Locked\.html/i,            id: '18', alt: 'Al-Hizb-us-Sadis (Saturday)' },
-    // Sheet 4: Dalail Part 3 + Qasaaid + Bashair (19..24)
-    { re: /Sunday_Hizb_Locked\.html/i,              id: '19', alt: 'Al-Hizb-us-Sabi (Sunday)' },
-    { re: /Monday_Hizb8\.html/i,                    id: '20', alt: 'Al-Hizb-uth-Thamin (Monday)' },
-    { re: /Dua_Yuqrau_Aqeeb_Alaviyya\.html/i,       id: '21', alt: 'Dua Aqeeb Awraad-e-Alaviyya' },
-    { re: /Qaseeda_e_Burda\.html/i,                 id: '22', alt: 'Qaseeda-e-Burda Shareef' },
-    { re: /Qaseeda_e_Ghousia\.html/i,               id: '23', alt: 'Qaseeda-e-Ghousia Shareef' },
-    { re: /(#bashair-salaat|Bashair_ul_Khairaat\.html)/i, id: '24', alt: 'Salaat-u-Bashair-il-Khairat' },
-    // Sheet 5 & Sheet 6 Card 1: Usboo-e-Shareef Days 1..7 (25..31)
-    { re: /#day-sunday$/i,                          id: '25', alt: 'Yawm-ul-Ahad (Sunday)' },
-    { re: /#day-monday$/i,                          id: '26', alt: 'Yawm-ul-Ithnain (Monday)' },
-    { re: /#day-tuesday$/i,                         id: '27', alt: 'Yawm-uth-Thulatha (Tuesday)' },
-    { re: /#day-wednesday$/i,                       id: '28', alt: 'Yawm-ul-Arbia (Wednesday)' },
-    { re: /#day-thursday$/i,                        id: '29', alt: 'Yawm-ul-Khamees (Thursday)' },
-    { re: /#day-friday$/i,                          id: '30', alt: 'Yawm-ul-Jumuah (Friday)' },
-    { re: /#day-saturday$/i,                        id: '31', alt: 'Yawm-us-Sabt (Saturday)' },
-    // Sheet 6 Cards 2..6 & Sheet 7 Cards 1..6: Shajara-e-Alaviyya (32..42)
-    { re: /#qadriya$/i,                             id: '32', alt: 'Silsila Qadriya' },
-    { re: /#chishtiyya$/i,                          id: '33', alt: 'Silsila Chishtiyya' },
-    { re: /#akbariya$/i,                            id: '34', alt: 'Silsila Akbariya Owaisiya' },
-    { re: /#asnaad$/i,                              id: '35', alt: 'Asnaad Dalail-ul-Khairat' },
-    { re: /#har-namaz$/i,                           id: '36', alt: 'Har Namaz Ke Baad Ke Mamoolat' },
-    { re: /#fajr-maghrib$/i,                        id: '37', alt: 'Fajr Aur Maghrib Ke Baad Ke Azkaar' },
-    { re: /#rozana$/i,                              id: '38', alt: 'Rozana Ke Mamoolat' },
-    { re: /#haftawari$/i,                           id: '39', alt: 'Haftawari Amaal' },
-    { re: /#irshadaat$/i,                           id: '40', alt: 'Irshadaat Baraye Mureed' },
-    { re: /#khidmat$/i,                             id: '41', alt: 'Hidayat-e-Murshid' },
-    { re: /#salaam$/i,                              id: '42', alt: 'Salaam' }
-  ];
-
-  function resolveCardV847(card) {
-    var href = (card.getAttribute('href') || '').trim();
-    var inMain = Boolean(card.closest('#main-menu'));
-    if (inMain) {
-      for (var i = 0; i < MAIN_RULES.length; i++) {
-        if (MAIN_RULES[i].re.test(href)) return MAIN_RULES[i];
-      }
-      if (card.id === 'mainTajweedNavCard') return MAIN_RULES[5];
-      return null;
-    }
-    for (var j = 0; j < SUB_RULES.length; j++) {
-      if (SUB_RULES[j].re.test(href)) return SUB_RULES[j];
-    }
-    return null;
-  }
-
-  function mountAll54CardsV847() {
-    var cards = document.querySelectorAll('a.nav-card, a.sub-nav-card, a.bashair-nav-card');
-    cards.forEach(function (card) {
-      if (card.dataset.awImgCardV847 === '1') return;
-      var spec = resolveCardV847(card);
-      if (!spec) return;
-
-      card.dataset.awImgCardV847 = '1';
-      card.classList.remove('aw-card-v843', 'aw-main-img-card-v845', 'aw-main-img-card-v846', 'aw-sub-card-v846');
-      card.classList.add('aw-img-card-v847');
-      if (!card.getAttribute('aria-label')) card.setAttribute('aria-label', spec.alt);
-
-      var eager = Boolean(card.closest('#main-menu') || card.closest('.bashair-default-grid'));
-
-      var dImg = document.createElement('img');
-      dImg.className = 'aw-nc-img aw-nc-dark';
-      dImg.src = './assets/navcards/card-' + spec.id + '-dark.webp?v=863';
-      dImg.alt = spec.alt;
-      dImg.loading = eager ? 'eager' : 'lazy';
-      dImg.decoding = eager ? 'sync' : 'async';
-
-      var lImg = document.createElement('img');
-      lImg.className = 'aw-nc-img aw-nc-light';
-      lImg.src = './assets/navcards/card-' + spec.id + '-light.webp?v=863';
-      lImg.alt = spec.alt;
-      lImg.loading = eager ? 'eager' : 'lazy';
-      lImg.decoding = eager ? 'sync' : 'async';
-
-      card.appendChild(dImg);
-      card.appendChild(lImg);
-    });
-  }
-
-  function bootV847() {
-    mountAll54CardsV847();
-    setTimeout(mountAll54CardsV847, 200);
-    setTimeout(mountAll54CardsV847, 700);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootV847);
-  } else {
-    bootV847();
-  }
 })();
 /* === AW_ALL_54_IMG_CARDS_V847_END === */
 
@@ -8737,12 +8623,208 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_SUBHEADER_HOME_STRIP_V868_END === */
 
+/* === AW_NASKH_NAVCARDS_AYAH_V871_START === */
+(function () {
+  'use strict';
+  if (window.__AW_NASKH_NAVCARDS_AYAH_V871__) return;
+  window.__AW_NASKH_NAVCARDS_AYAH_V871__ = true;
+
+  var ARROW_SVG =
+    '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<line x1="19" y1="12" x2="5" y2="12"/>' +
+      '<polyline points="11 6 5 12 11 18"/>' +
+    '</svg>';
+
+  var AYAH_FLOURISH_SVG =
+    '<svg class="aw-nav-ayah-flourish" viewBox="0 0 320 20" fill="none" aria-hidden="true">' +
+      '<line x1="16" y1="10" x2="126" y2="10" stroke="currentColor" stroke-width="1" stroke-opacity="0.52"/>' +
+      '<line x1="194" y1="10" x2="304" y2="10" stroke="currentColor" stroke-width="1" stroke-opacity="0.52"/>' +
+      '<circle cx="134" cy="10" r="1.7" fill="currentColor" fill-opacity="0.72"/>' +
+      '<circle cx="143" cy="10" r="2.2" fill="currentColor" fill-opacity="0.88"/>' +
+      '<path d="M160 3.2 L168.5 10 L160 16.8 L151.5 10 Z" stroke="currentColor" stroke-width="1.25" fill="currentColor" fill-opacity="0.22"/>' +
+      '<circle cx="160" cy="10" r="2" fill="currentColor"/>' +
+      '<circle cx="177" cy="10" r="2.2" fill="currentColor" fill-opacity="0.88"/>' +
+      '<circle cx="186" cy="10" r="1.7" fill="currentColor" fill-opacity="0.72"/>' +
+    '</svg>';
+
+  // Exact Surah Ar-Ra'd 13:28 Ayah with locked Khada Zabar (U+0651 U+0670) on Jalalah
+  var FOOTER_AYAH_AR = 'أَلَا بِذِكْرِ اللّٰهِ تَطْمَئِنُّ الْقُلُوبُ';
+
+  function resolveArtAsset(href, cardId) {
+    var h = String(href || '').toLowerCase();
+    if (cardId === 'mainTajweedNavCard' || /tajweed_explanation.html/.test(h)) return './assets/art-kitab.webp';
+    if (/^#menu-dalail$|hizb/.test(h)) return './assets/art-gumbad.webp';
+    if (/bashair|asma_ul_husna|asma_un_nabi/.test(h)) return './assets/art-quran.webp';
+    if (/usboo|#day-|daily.html|dua_|tareeqa_faatiha|#har-namaz|#fajr-maghrib|#rozana|#haftawari/.test(h)) return './assets/art-rehal.webp';
+    if (/^#menu-shijara$|#qadriya|#chishtiyya|#akbariya/.test(h)) return './assets/art-tree.webp';
+    if (/#asnaad/.test(h)) return './assets/art-kitab.webp';
+    if (/qaseeda|#irshadaat|#khidmat|#salaam/.test(h)) return './assets/art-quill.webp';
+    return './assets/art-gumbad.webp';
+  }
+
+  function extractCardTexts(card) {
+    // Capture clean original Arabic/Urdu title & subtitle before DOM rebuild
+    var subEl = card.querySelector('.urdu-sub, .aw-naskh-sub');
+    var subText = subEl ? (subEl.textContent || '').replace(/s+/g, ' ').trim() : '';
+
+    var clone = card.cloneNode(true);
+    var removeSel = '.urdu-sub, .aw-naskh-sub, .aw-nc-img, .aw-naskh-art, .aw-naskh-left, .aw-card-ic, .aw-card-arrow, svg, img';
+    clone.querySelectorAll(removeSel).forEach(function (n) {
+      if (n.parentNode) n.parentNode.removeChild(n);
+    });
+    var mainText = (clone.textContent || '').replace(/s+/g, ' ').trim();
+
+    if (!mainText && card.dataset.awNaskhMain) mainText = card.dataset.awNaskhMain;
+    if (!subText && card.dataset.awNaskhSub) subText = card.dataset.awNaskhSub;
+
+    return { main: mainText, sub: subText };
+  }
+
+  function pad2(n) {
+    return n < 10 ? ('0' + n) : String(n);
+  }
+
+  function upgradeNavCardsToNaskh() {
+    var grids = document.querySelectorAll('.index-nav-grid, .shijra-grid, .bashair-default-grid');
+    grids.forEach(function (grid) {
+      var cards = grid.querySelectorAll('a.nav-card, a.sub-nav-card, a.bashair-nav-card');
+      var idx = 0;
+
+      cards.forEach(function (card) {
+        idx++;
+        if (card.dataset.awNaskhV871 === '1') return;
+
+        var texts = extractCardTexts(card);
+        if (!texts.main) return;
+
+        card.dataset.awNaskhV871 = '1';
+        card.dataset.awNaskhMain = texts.main;
+        if (texts.sub) card.dataset.awNaskhSub = texts.sub;
+
+        // Clean legacy classes & conflicting inline box overrides (preserve hidden/display:none for #mainTajweedNavCard)
+        card.classList.remove('aw-img-card-v847', 'aw-card-v843', 'aw-main-img-card-v845', 'aw-main-img-card-v846', 'aw-sub-card-v846');
+        card.classList.add('aw-naskh-card-v871', 'no-tajweed');
+        if (!texts.sub) card.classList.add('aw-naskh-single');
+
+        try {
+          card.style.removeProperty('border');
+          card.style.removeProperty('background-color');
+          card.style.removeProperty('background');
+        } catch (e) {}
+
+        var href = card.getAttribute('href') || '';
+        var artSrc = resolveArtAsset(href, card.id);
+        var eager = Boolean(card.closest('#main-menu') || card.closest('.bashair-default-grid'));
+        var isLong = texts.main.length > 26;
+        var isLatinSub = texts.sub && !/[؀-ۿ]/.test(texts.sub);
+
+        card.setAttribute('dir', 'ltr');
+        if (!card.getAttribute('aria-label')) {
+          card.setAttribute('aria-label', texts.main + (texts.sub ? ' — ' + texts.sub : ''));
+        }
+
+        // Rebuild clean 3-column Royal Naskh card interior
+        card.textContent = '';
+
+        // 1. Left Cluster: Circular Arrow + Ordinal Number Badge
+        var leftWrap = document.createElement('span');
+        leftWrap.className = 'aw-naskh-left';
+        leftWrap.setAttribute('aria-hidden', 'true');
+
+        var arrowRing = document.createElement('span');
+        arrowRing.className = 'aw-naskh-arrow';
+        arrowRing.innerHTML = ARROW_SVG;
+
+        var numBadge = document.createElement('span');
+        numBadge.className = 'aw-naskh-num';
+        numBadge.textContent = pad2(idx);
+
+        leftWrap.appendChild(arrowRing);
+        leftWrap.appendChild(numBadge);
+
+        // 2. Center Column: Pure 02. Naskh Calligraphy Title + Optional Subtitle
+        var bodyWrap = document.createElement('span');
+        bodyWrap.className = 'aw-naskh-body no-tajweed';
+        bodyWrap.setAttribute('dir', 'rtl');
+        bodyWrap.setAttribute('translate', 'no');
+
+        var titleEl = document.createElement('span');
+        titleEl.className = 'aw-naskh-title no-tajweed' + (isLong ? ' is-long-title' : '');
+        titleEl.setAttribute('dir', 'rtl');
+        titleEl.setAttribute('lang', 'ar');
+        titleEl.textContent = texts.main;
+        bodyWrap.appendChild(titleEl);
+
+        if (texts.sub) {
+          var subEl = document.createElement('span');
+          subEl.className = 'aw-naskh-sub urdu-sub no-tajweed' + (isLatinSub ? ' is-latin-sub' : '');
+          subEl.setAttribute('dir', isLatinSub ? 'ltr' : 'rtl');
+          subEl.textContent = texts.sub;
+          bodyWrap.appendChild(subEl);
+        }
+
+        // 3. Right Medallion: Crisp HD 128x128 Artwork
+        var artWrap = document.createElement('span');
+        artWrap.className = 'aw-naskh-art';
+        artWrap.setAttribute('aria-hidden', 'true');
+
+        var img = document.createElement('img');
+        img.className = 'aw-naskh-art-img';
+        img.src = artSrc;
+        img.alt = '';
+        img.loading = eager ? 'eager' : 'lazy';
+        img.decoding = eager ? 'sync' : 'async';
+        artWrap.appendChild(img);
+
+        card.appendChild(leftWrap);
+        card.appendChild(bodyWrap);
+        card.appendChild(artWrap);
+      });
+
+      // Inject 02. Naskh Quranic Footer Ayah cleanly below each Nav Cards grid (idempotent)
+      if (cards.length > 0 && grid.parentNode) {
+        var nextEl = grid.nextElementSibling;
+        if (!nextEl || !nextEl.classList.contains('aw-nav-ayah-footer')) {
+          var ayahBox = document.createElement('div');
+          ayahBox.className = 'aw-nav-ayah-footer no-tajweed print-none';
+          ayahBox.setAttribute('dir', 'rtl');
+          ayahBox.setAttribute('lang', 'ar');
+          ayahBox.setAttribute('translate', 'no');
+          ayahBox.setAttribute('aria-label', 'Alaa Bizikrillahi Tatmainnul Quloob');
+
+          var ayahTxt = document.createElement('div');
+          ayahTxt.className = 'aw-nav-ayah-text no-tajweed';
+          ayahTxt.textContent = FOOTER_AYAH_AR;
+
+          ayahBox.appendChild(ayahTxt);
+          ayahBox.insertAdjacentHTML('beforeend', AYAH_FLOURISH_SVG);
+
+          grid.insertAdjacentElement('afterend', ayahBox);
+        }
+      }
+    });
+  }
+
+  function bootV871() {
+    upgradeNavCardsToNaskh();
+    setTimeout(upgradeNavCardsToNaskh, 160);
+    setTimeout(upgradeNavCardsToNaskh, 600);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootV871);
+  } else {
+    bootV871();
+  }
+})();
+/* === AW_NASKH_NAVCARDS_AYAH_V871_END === */
+
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.70",
-  "revision": 578,
+  "version": "v8.71",
+  "revision": 579,
   "updatedAt": "16 Dec 2026",
-  "sourceHash": "5b3201633db9b6d4",
+  "sourceHash": "387576825bf6c98d",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8812,11 +8894,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.71: switch all 54 Nav Cards to 02. Naskh calligraphy with Royal Double Frame & add 02. Naskh Alaa Bizikrillahi Footer Ayah below Nav Card grids",
     "v8.70: add Add to Bookmark option to Menu Bar (Side Drawer) and Hide Bar (Shortcut Rail) with live saved-state sync",
     "v8.69: declutter Hide Bar (remove Dockbar duplicates, Live & Menu) and add Dalail, Bashair, Usboo & Shajara (4 Silsilas/Asnad) with scrollable flyouts",
     "v8.68: remove unused Search button from Shortcut Rail & add Option-2 Sub-Header Home Strip with breadcrumb (0px banner resize)",
-    "v8.67: apply Khada Zabar before Yaa-e-Zaaed in non-Wasl contexts (67 in Qaseeda Burda + 1 in Sunday Hizb) while preserving Zabar in Wasl",
-    "v8.66: apply full Tajweed_rules.js on Qaseeda section (Burda & Ghousia) excluding Madd-e-Muttasil, Madd-e-Munfasil & Madd-e-Laazim"
+    "v8.67: apply Khada Zabar before Yaa-e-Zaaed in non-Wasl contexts (67 in Qaseeda Burda + 1 in Sunday Hizb) while preserving Zabar in Wasl"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
