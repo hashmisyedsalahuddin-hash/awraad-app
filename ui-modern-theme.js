@@ -8406,10 +8406,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.66",
-  "revision": 573,
-  "updatedAt": "15 Dec 2026",
-  "sourceHash": "8e00b937bda336b2",
+  "version": "v8.67",
+  "revision": 575,
+  "updatedAt": "16 Dec 2026",
+  "sourceHash": "d087d66b40f764ae",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8479,11 +8479,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.67: apply Khada Zabar before Yaa-e-Zaaed in non-Wasl contexts (67 in Qaseeda Burda + 1 in Sunday Hizb) while preserving Zabar in Wasl",
+    "v8.66: apply full Tajweed_rules.js on Qaseeda section (Burda & Ghousia) excluding Madd-e-Muttasil, Madd-e-Munfasil & Madd-e-Laazim",
     "v8.66: apply full Tajweed_rules.js on Qaseeda section (Burda & Ghousia) excluding Madd-e-Muttasil, Madd-e-Munfasil & Madd-e-Laazim",
     "v8.65: use theme-adaptive Side Drawer calligraphic banner in About App & Features hero card",
-    "v8.64: rename Side Drawer Main Menu to Home & add royal Exit Confirmation popup (YES/NO)",
-    "v8.63: Royal Emerald illuminated medallion bay for all 42 Light nav-cards (100% raw untouched HD artwork, zero holes/halos) + zero-hole Dark cards",
-    "Fix nav-card cache-buster (?v=856 -> ?v=847r) to load restored initial v8.47 slices without stale cache"
+    "v8.64: rename Side Drawer Main Menu to Home & add royal Exit Confirmation popup (YES/NO)"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
