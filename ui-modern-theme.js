@@ -8826,10 +8826,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.76",
-  "revision": 586,
+  "version": "v8.77",
+  "revision": 587,
   "updatedAt": "16 Dec 2026",
-  "sourceHash": "69bf8cb523146ba7",
+  "sourceHash": "f4df88ec64fbc588",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8899,11 +8899,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.77: set Alaa Bizikrillahi footer ayah font-size to 0.8em",
     "v8.76: set Alaa Bizikrillahi footer ayah font-size to balanced 0.7em",
     "v8.75: set Alaa Bizikrillahi footer ayah font-size to compact 0.55em",
     "v8.74: set Alaa Bizikrillahi footer ayah font-size to 0.8em",
-    "v8.74: set Alaa Bizikrillahi footer ayah font-size to 0.8em",
-    "rollback: restore 3-way app state cleanly to fdedd88 (v8.72: switch all 54 Nav Cards & Alaa Bizikrillahi Footer Ayah to 05. Muhaqqaq-style stately classical calligraphy (offline Amiri & Amiri Quran))"
+    "v8.74: set Alaa Bizikrillahi footer ayah font-size to 0.8em"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */

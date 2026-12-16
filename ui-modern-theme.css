@@ -10728,8 +10728,8 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
 }
 /* === AW_MUHAQQAQ_NAVCARDS_AYAH_V872_END === */
 
-/* === AW_FOOTER_AYAH_FONT_07EM_V876_START === */
-/* V8.76: Balanced 0.7em Font-Size for Alaa Bizikrillahi Footer Ayah (Nav Cards & all prior updates untouched) */
+/* === AW_FOOTER_AYAH_FONT_08EM_V877_START === */
+/* V8.77: Set Alaa Bizikrillahi Footer Ayah font-size to exact 0.8em (Nav Cards & all prior updates untouched) */
 @media screen {
   html body .aw-nav-ayah-footer.aw-nav-ayah-footer,
   html body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 {
@@ -10739,15 +10739,15 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
 
   html body .aw-nav-ayah-footer.aw-nav-ayah-footer .aw-nav-ayah-text,
   html body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-text {
-    font-size: 0.7em !important;
-    line-height: 1.58 !important;
+    font-size: 0.8em !important;
+    line-height: 1.6 !important;
   }
 
   html body .aw-nav-ayah-footer.aw-nav-ayah-footer .aw-nav-ayah-flourish,
   html body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-flourish {
-    width: min(158px, 47%) !important;
+    width: min(170px, 50%) !important;
     height: 12px !important;
     margin: 2px auto 0 auto !important;
   }
 }
-/* === AW_FOOTER_AYAH_FONT_07EM_V876_END === */
+/* === AW_FOOTER_AYAH_FONT_08EM_V877_END === */
