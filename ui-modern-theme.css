@@ -10362,10 +10362,138 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
 }
 /* === AW_ADD_BOOKMARK_V870_END === */
 
-/* === AW_FOOTER_AYAH_ONLY_V878_START === */
-/* Alaa Bizikrillahi Footer Ayah Only (0.8em Muhaqqaq) — Nav Cards 100% from Commit de4f8a0 */
+/* === AW_NAVCARD_NASKH_OVERLAY_V881_START === */
+/* =========================================================================
+   V8.81: NAV CARDS — EXACT de4f8a0 FRAMES & MADINA/ARTWORK + 02. NASKH TEXT
+          + ALAA BIZIKRILLAHI FOOTER AYAH AT 0.9em
+   ========================================================================= */
 @media screen {
-  html body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872,
+  :root {
+    --aw-nc-dark-top: rgba(12, 8, 12, 0.34);
+    --aw-nc-dark-bot: rgba(12, 8, 12, 0.34);
+    --aw-nc-light-top: transparent;
+    --aw-nc-light-bot: transparent;
+  }
+
+  /* 1. Punch out ONLY the center baked-in text window (x=206..728, y=28..225 of 960x253),
+        preserving 100% of outer/inner double gold frame, left arrow+number & right Madina/Quran/Rehal/Tree/Quill */
+  html body a.aw-img-card-v847.aw-nc-naskh-v881 .aw-nc-img {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 253' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' fill='%23fff' d='M0 0H960V253H0ZM206 28H728V225H206Z'/%3E%3C/svg%3E") !important;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 253' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' fill='%23fff' d='M0 0H960V253H0ZM206 28H728V225H206Z'/%3E%3C/svg%3E") !important;
+    -webkit-mask-size: 100% 100% !important;
+    mask-size: 100% 100% !important;
+    -webkit-mask-repeat: no-repeat !important;
+    mask-repeat: no-repeat !important;
+    -webkit-mask-position: center center !important;
+    mask-position: center center !important;
+  }
+
+  /* 2. Center 02. Naskh Live Typography Stage aligned pixel-for-pixel with cutout window */
+  html body a.aw-img-card-v847.aw-nc-naskh-v881 > .aw-nc-naskh-stage {
+    position: absolute !important;
+    left: 21.4583% !important;
+    width: 54.375% !important;
+    top: 11.0672% !important;
+    height: 77.8656% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1px !important;
+    padding: 0 4px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+    z-index: 2 !important;
+    background: linear-gradient(180deg, var(--aw-nc-light-top, transparent) 0%, var(--aw-nc-light-bot, transparent) 100%) !important;
+  }
+
+  html.dark-mode body a.aw-img-card-v847.aw-nc-naskh-v881 > .aw-nc-naskh-stage,
+  body.dark-mode a.aw-img-card-v847.aw-nc-naskh-v881 > .aw-nc-naskh-stage {
+    background: linear-gradient(180deg, var(--aw-nc-dark-top, rgba(12, 8, 12, 0.34)) 0%, var(--aw-nc-dark-bot, rgba(12, 8, 12, 0.34)) 100%) !important;
+  }
+
+  /* 3. Pure 02. Naskh Calligraphy Title ('Scheherazade New', 'Noto Naskh Arabic', 'Amiri') */
+  html body a.aw-img-card-v847.aw-nc-naskh-v881 .aw-nc-naskh-title {
+    display: block !important;
+    width: 100% !important;
+    font-family: 'Scheherazade New', 'Noto Naskh Arabic', 'Amiri', serif !important;
+    font-size: clamp(19px, 5.15vw, 24.5px) !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    line-height: 1.28 !important;
+    letter-spacing: 0 !important;
+    word-spacing: 0.05em !important;
+    color: #181F25 !important;
+    text-shadow: none !important;
+    text-align: center !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+    overflow-wrap: break-word !important;
+    font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1 !important;
+  }
+
+  html body a.aw-img-card-v847.aw-nc-naskh-v881 .aw-nc-naskh-title.is-long {
+    font-size: clamp(16.5px, 4.35vw, 21px) !important;
+    line-height: 1.24 !important;
+  }
+
+  html body a.aw-img-card-v847.aw-nc-naskh-v881 .aw-nc-naskh-title.is-xlong {
+    font-size: clamp(13.8px, 3.55vw, 17.5px) !important;
+    line-height: 1.22 !important;
+  }
+
+  html body a.aw-img-card-v847.aw-nc-naskh-v881 .aw-nc-naskh-title.is-single {
+    font-size: clamp(18.5px, 4.9vw, 23.5px) !important;
+    line-height: 1.35 !important;
+  }
+
+  html body a.aw-img-card-v847.aw-nc-naskh-v881 .aw-nc-naskh-title.is-single-long {
+    font-size: clamp(15.5px, 4.05vw, 19.5px) !important;
+    line-height: 1.28 !important;
+  }
+
+  html.dark-mode body a.aw-img-card-v847.aw-nc-naskh-v881 .aw-nc-naskh-title,
+  body.dark-mode a.aw-img-card-v847.aw-nc-naskh-v881 .aw-nc-naskh-title {
+    color: #FBF3E0 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.72) !important;
+  }
+
+  /* 4. Naskh Urdu Subtitle */
+  html body a.aw-img-card-v847.aw-nc-naskh-v881 .aw-nc-naskh-sub {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: 'Scheherazade New', 'Noto Naskh Arabic', 'Amiri', serif !important;
+    font-size: clamp(12.2px, 3.3vw, 15.2px) !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    line-height: 1.32 !important;
+    color: #6B4A14 !important;
+    text-shadow: none !important;
+    text-align: center !important;
+    opacity: 0.96 !important;
+  }
+
+  html body a.aw-img-card-v847.aw-nc-naskh-v881 .aw-nc-naskh-sub.is-latin-sub {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+    font-size: clamp(10.5px, 2.7vw, 12.5px) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.25px !important;
+  }
+
+  html.dark-mode body a.aw-img-card-v847.aw-nc-naskh-v881 .aw-nc-naskh-sub,
+  body.dark-mode a.aw-img-card-v847.aw-nc-naskh-v881 .aw-nc-naskh-sub {
+    color: #DEC489 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65) !important;
+  }
+
+  /* =========================================================================
+     5. ALAA BIZIKRILLAHI FOOTER AYAH — EXACT 0.9em
+     ========================================================================= */
+  html body .aw-nav-ayah-footer.aw-ayah-v881,
   html body .aw-nav-ayah-footer {
     display: flex !important;
     flex-direction: column !important;
@@ -10373,7 +10501,7 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
     justify-content: center !important;
     width: 100% !important;
     max-width: 620px !important;
-    margin: 10px auto 6px auto !important;
+    margin: 10px auto 12px auto !important;
     padding: 4px 12px 2px 12px !important;
     box-sizing: border-box !important;
     overflow: visible !important;
@@ -10386,24 +10514,24 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
     color: #6B4A14 !important;
   }
 
-  html.dark-mode body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872,
-  body.dark-mode .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872,
+  html.dark-mode body .aw-nav-ayah-footer.aw-ayah-v881,
+  body.dark-mode .aw-nav-ayah-footer.aw-ayah-v881,
   html.dark-mode body .aw-nav-ayah-footer,
   body.dark-mode .aw-nav-ayah-footer {
     color: #E5C87E !important;
   }
 
-  html body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-text,
+  html body .aw-nav-ayah-footer.aw-ayah-v881 .aw-nav-ayah-text,
   html body .aw-nav-ayah-footer .aw-nav-ayah-text {
     display: inline-block !important;
     max-width: 100% !important;
     padding: 2px 2px !important;
     font-family: 'Amiri Quran', 'Amiri', serif !important;
-    font-size: 0.8em !important;
+    font-size: 0.9em !important;
     font-weight: 400 !important;
     font-synthesis: none !important;
     font-style: normal !important;
-    line-height: 1.6 !important;
+    line-height: 1.62 !important;
     letter-spacing: 0 !important;
     word-spacing: 0.11em !important;
     transform: scaleY(1.11) !important;
@@ -10415,26 +10543,26 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
     font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1, "calt" 1 !important;
   }
 
-  html.dark-mode body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-text,
-  body.dark-mode .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-text,
+  html.dark-mode body .aw-nav-ayah-footer.aw-ayah-v881 .aw-nav-ayah-text,
+  body.dark-mode .aw-nav-ayah-footer.aw-ayah-v881 .aw-nav-ayah-text,
   html.dark-mode body .aw-nav-ayah-footer .aw-nav-ayah-text,
   body.dark-mode .aw-nav-ayah-footer .aw-nav-ayah-text {
     color: #E8CC82 !important;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72) !important;
   }
 
-  html body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-flourish,
+  html body .aw-nav-ayah-footer.aw-ayah-v881 .aw-nav-ayah-flourish,
   html body .aw-nav-ayah-footer .aw-nav-ayah-flourish {
     display: block !important;
-    width: min(170px, 50%) !important;
-    height: 12px !important;
+    width: min(182px, 53%) !important;
+    height: 13px !important;
     margin: 2px auto 0 auto !important;
     color: #8B6523 !important;
     opacity: 0.88 !important;
   }
 
-  html.dark-mode body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-flourish,
-  body.dark-mode .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-flourish,
+  html.dark-mode body .aw-nav-ayah-footer.aw-ayah-v881 .aw-nav-ayah-flourish,
+  body.dark-mode .aw-nav-ayah-footer.aw-ayah-v881 .aw-nav-ayah-flourish,
   html.dark-mode body .aw-nav-ayah-footer .aw-nav-ayah-flourish,
   body.dark-mode .aw-nav-ayah-footer .aw-nav-ayah-flourish {
     color: #DEC278 !important;
@@ -10447,4 +10575,4 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
     display: none !important;
   }
 }
-/* === AW_FOOTER_AYAH_ONLY_V878_END === */
+/* === AW_NAVCARD_NASKH_OVERLAY_V881_END === */

@@ -8737,11 +8737,11 @@ function getSequencePaletteIndex(now) {
 })();
 /* === AW_SUBHEADER_HOME_STRIP_V868_END === */
 
-/* === AW_FOOTER_AYAH_ONLY_V878_START === */
+/* === AW_NAVCARD_NASKH_OVERLAY_V881_START === */
 (function () {
   'use strict';
-  if (window.__AW_FOOTER_AYAH_ONLY_V878__) return;
-  window.__AW_FOOTER_AYAH_ONLY_V878__ = true;
+  if (window.__AW_NAVCARD_NASKH_OVERLAY_V881__) return;
+  window.__AW_NAVCARD_NASKH_OVERLAY_V881__ = true;
 
   var AYAH_FLOURISH_SVG =
     '<svg class="aw-nav-ayah-flourish" viewBox="0 0 320 20" fill="none" aria-hidden="true">' +
@@ -8758,15 +8758,149 @@ function getSequencePaletteIndex(now) {
   // Exact Surah Ar-Ra'd 13:28 Ayah with locked Khada Zabar (U+0651 U+0670) on Jalalah
   var FOOTER_AYAH_AR = 'أَلَا بِذِكْرِ اللّٰهِ تَطْمَئِنُّ الْقُلُوبُ';
 
-  function mountFooterAyahOnly() {
+  var sampledModes = { dark: false, light: false };
+
+  function pickBgSample(ctx, xs, y, isDark) {
+    var best = null;
+    for (var i = 0; i < xs.length; i++) {
+      var d = ctx.getImageData(xs[i], y, 1, 1).data;
+      var r = d[0], g = d[1], b = d[2], a = d[3];
+      var lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      if (isDark) {
+        // Dark cards: interior background is darker than gold border or ivory text
+        var scoreD = (a === 0 ? 0 : lum);
+        if (!best || scoreD < best.score) best = { r: r, g: g, b: b, a: a, score: scoreD };
+      } else {
+        // Light cards: interior background is lighter or more transparent than dark ink text
+        var scoreL = (a < 180) ? (500 + (255 - a)) : lum;
+        if (!best || scoreL > best.score) best = { r: r, g: g, b: b, a: a, score: scoreL };
+      }
+    }
+    if (!best || best.a <= 2) return 'transparent';
+    return 'rgba(' + best.r + ',' + best.g + ',' + best.b + ',' + (best.a / 255).toFixed(3) + ')';
+  }
+
+  function sampleCardInteriorWash(imgEl, mode) {
+    if (!imgEl || sampledModes[mode]) return;
+    function runSample() {
+      if (sampledModes[mode]) return;
+      try {
+        var w = imgEl.naturalWidth || 960;
+        var h = imgEl.naturalHeight || 253;
+        if (w < 100 || h < 40) return;
+        var c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        var ctx = c.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return;
+        ctx.drawImage(imgEl, 0, 0, w, h);
+        var xs = [
+          Math.round(w * 0.222),
+          Math.round(w * 0.240),
+          Math.round(w * 0.265),
+          Math.round(w * 0.720),
+          Math.round(w * 0.742),
+          Math.round(w * 0.752)
+        ];
+        var yTop = Math.round(h * 0.125);
+        var yBot = Math.round(h * 0.875);
+        var isDark = (mode === 'dark');
+        var topCol = pickBgSample(ctx, xs, yTop, isDark);
+        var botCol = pickBgSample(ctx, xs, yBot, isDark);
+        document.documentElement.style.setProperty('--aw-nc-' + mode + '-top', topCol);
+        document.documentElement.style.setProperty('--aw-nc-' + mode + '-bot', botCol);
+        sampledModes[mode] = true;
+      } catch (e) {
+        // Graceful fallback to CSS defaults if cross-origin/file://
+        sampledModes[mode] = true;
+      }
+    }
+    if (imgEl.complete && imgEl.naturalWidth > 0) runSample();
+    else imgEl.addEventListener('load', runSample, { once: true });
+  }
+
+  function countBaseChars(str) {
+    return String(str || '').replace(/[ؐ-ًؚ-ٰٟۖ-ۭ]/g, '').length;
+  }
+
+  function extractOriginalCardTexts(card) {
+    var subEl = card.querySelector('.urdu-sub');
+    var subText = subEl ? (subEl.textContent || '').replace(/s+/g, ' ').trim() : '';
+
+    var clone = card.cloneNode(true);
+    clone.querySelectorAll('.urdu-sub, .aw-nc-img, .aw-nc-naskh-stage, svg, img').forEach(function (n) {
+      if (n.parentNode) n.parentNode.removeChild(n);
+    });
+    var mainText = (clone.textContent || '').replace(/s+/g, ' ').trim();
+    return { main: mainText, sub: subText };
+  }
+
+  function mountNaskhOverlayAndAyah() {
+    var cards = document.querySelectorAll('a.aw-img-card-v847');
+    cards.forEach(function (card) {
+      if (!sampledModes.dark) {
+        var dImg = card.querySelector('img.aw-nc-dark');
+        if (dImg) sampleCardInteriorWash(dImg, 'dark');
+      }
+      if (!sampledModes.light) {
+        var lImg = card.querySelector('img.aw-nc-light');
+        if (lImg) sampleCardInteriorWash(lImg, 'light');
+      }
+
+      if (card.dataset.awNcNaskhV881 === '1') return;
+
+      var texts = extractOriginalCardTexts(card);
+      if (!texts.main) return;
+
+      card.dataset.awNcNaskhV881 = '1';
+      card.classList.add('aw-nc-naskh-v881', 'no-tajweed');
+
+      var baseLen = countBaseChars(texts.main);
+      var isSingle = !texts.sub;
+      var isLatinSub = texts.sub && !/[؀-ۿ]/.test(texts.sub);
+
+      var sizeCls = '';
+      if (isSingle) {
+        sizeCls = baseLen > 24 ? ' is-single-long' : ' is-single';
+      } else if (baseLen > 30) {
+        sizeCls = ' is-xlong';
+      } else if (baseLen > 20) {
+        sizeCls = ' is-long';
+      }
+
+      var stage = document.createElement('span');
+      stage.className = 'aw-nc-naskh-stage no-tajweed';
+      stage.setAttribute('dir', 'rtl');
+      stage.setAttribute('translate', 'no');
+      stage.setAttribute('aria-hidden', 'true');
+
+      var titleEl = document.createElement('span');
+      titleEl.className = 'aw-nc-naskh-title no-tajweed' + sizeCls;
+      titleEl.setAttribute('dir', 'rtl');
+      titleEl.setAttribute('lang', 'ar');
+      titleEl.textContent = texts.main;
+      stage.appendChild(titleEl);
+
+      if (texts.sub) {
+        var subEl = document.createElement('span');
+        subEl.className = 'aw-nc-naskh-sub no-tajweed' + (isLatinSub ? ' is-latin-sub' : '');
+        subEl.setAttribute('dir', isLatinSub ? 'ltr' : 'rtl');
+        subEl.textContent = texts.sub;
+        stage.appendChild(subEl);
+      }
+
+      card.appendChild(stage);
+    });
+
+    // Mount Alaa Bizikrillahi Footer Ayah cleanly below every Nav Cards grid
     var grids = document.querySelectorAll('.index-nav-grid, .shijra-grid, .bashair-default-grid');
     grids.forEach(function (grid) {
-      var cards = grid.querySelectorAll('a.nav-card, a.sub-nav-card, a.bashair-nav-card');
-      if (cards.length > 0 && grid.parentNode) {
+      var gridCards = grid.querySelectorAll('a.nav-card, a.sub-nav-card, a.bashair-nav-card');
+      if (gridCards.length > 0 && grid.parentNode) {
         var nextEl = grid.nextElementSibling;
         if (!nextEl || !nextEl.classList.contains('aw-nav-ayah-footer')) {
           var ayahBox = document.createElement('div');
-          ayahBox.className = 'aw-nav-ayah-footer aw-ayah-muhaqqaq-v872 no-tajweed print-none';
+          ayahBox.className = 'aw-nav-ayah-footer aw-ayah-v881 no-tajweed print-none';
           ayahBox.setAttribute('dir', 'rtl');
           ayahBox.setAttribute('lang', 'ar');
           ayahBox.setAttribute('translate', 'no');
@@ -8785,26 +8919,27 @@ function getSequencePaletteIndex(now) {
     });
   }
 
-  function bootAyahOnly() {
-    mountFooterAyahOnly();
-    setTimeout(mountFooterAyahOnly, 180);
-    setTimeout(mountFooterAyahOnly, 600);
+  function bootV881() {
+    mountNaskhOverlayAndAyah();
+    setTimeout(mountNaskhOverlayAndAyah, 140);
+    setTimeout(mountNaskhOverlayAndAyah, 450);
+    setTimeout(mountNaskhOverlayAndAyah, 900);
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootAyahOnly);
+    document.addEventListener('DOMContentLoaded', bootV881);
   } else {
-    bootAyahOnly();
+    bootV881();
   }
 })();
-/* === AW_FOOTER_AYAH_ONLY_V878_END === */
+/* === AW_NAVCARD_NASKH_OVERLAY_V881_END === */
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.80",
-  "revision": 588,
+  "version": "v8.81",
+  "revision": 589,
   "updatedAt": "16 Dec 2026",
-  "sourceHash": "415f2586c73bf711",
+  "sourceHash": "8eea5ad4561f8c29",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8874,11 +9009,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.81: switch Nav Cards center text to 02. Naskh while keeping original Madina/artwork frames intact & set Alaa Bizikrillahi footer ayah to 0.9em",
     "v8.80: restore Nav Cards images byte-for-byte to Commit de4f8a0 (clean CSS) while keeping Hide Bar, Add to Bookmark & Footer Ayah untouched",
     "v8.77: set Alaa Bizikrillahi footer ayah font-size to 0.8em",
     "v8.76: set Alaa Bizikrillahi footer ayah font-size to balanced 0.7em",
-    "v8.75: set Alaa Bizikrillahi footer ayah font-size to compact 0.55em",
-    "v8.74: set Alaa Bizikrillahi footer ayah font-size to 0.8em"
+    "v8.75: set Alaa Bizikrillahi footer ayah font-size to compact 0.55em"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
