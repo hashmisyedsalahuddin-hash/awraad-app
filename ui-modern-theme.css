@@ -10362,306 +10362,19 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
 }
 /* === AW_ADD_BOOKMARK_V870_END === */
 
-/* === AW_MUHAQQAQ_NAVCARDS_AYAH_V872_START === */
-/* =========================================================================
-   V8.72: ALL 54 NAV CARDS + FOOTER AYAH IN 05. MUHAQQAQ CALLIGRAPHY STYLE
-   Majestic, Tall, Stately Classical Calligraphy (Offline Amiri + Amiri Quran + Mirza)
-   100% Theme-Adaptive across all 98 Dark & Light palettes + Custom BG/Text safe
-   ========================================================================= */
+/* === AW_FOOTER_AYAH_ONLY_V878_START === */
+/* Alaa Bizikrillahi Footer Ayah Only (0.8em Muhaqqaq) — Nav Cards 100% from Commit de4f8a0 */
 @media screen {
-  html body .index-nav-grid,
-  html body .shijra-grid,
-  html body .bashair-default-grid {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 10px !important;
-    margin-top: 8px !important;
-  }
-
-  /* 1. Royal Double-Framed Muhaqqaq Nav Card Shell */
-  html body a.nav-card.aw-muhaqqaq-card-v872,
-  html body a.sub-nav-card.aw-muhaqqaq-card-v872,
-  html body a.bashair-nav-card.aw-muhaqqaq-card-v872,
-  html body.awraad-modern-ui a.nav-card.aw-muhaqqaq-card-v872,
-  html body.awraad-modern-ui a.sub-nav-card.aw-muhaqqaq-card-v872,
-  html body.awraad-modern-ui a.bashair-nav-card.aw-muhaqqaq-card-v872 {
-    grid-column: 1 / -1 !important;
-    position: relative !important;
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 10px !important;
-    direction: ltr !important;
-    width: 100% !important;
-    max-width: 620px !important;
-    min-height: 80px !important;
-    height: auto !important;
-    margin: 0 auto !important;
-    padding: 12px 13px !important;
-    box-sizing: border-box !important;
-    border-radius: 15px !important;
-    border: 1.4px solid rgba(148, 112, 46, 0.72) !important;
-    border-image: none !important;
-    border-image-source: none !important;
-    background: linear-gradient(180deg, rgba(255, 253, 248, 0.94) 0%, rgba(249, 243, 230, 0.92) 100%) !important;
-    box-shadow: 0 2px 9px rgba(45, 32, 10, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.78) !important;
-    text-decoration: none !important;
-    overflow: hidden !important;
-    isolation: isolate !important;
-    transition: transform 0.13s ease, box-shadow 0.16s ease, border-color 0.16s ease !important;
-    -webkit-tap-highlight-color: transparent !important;
-  }
-
-  /* Inner Ornamental Hairline Frame */
-  html body a.aw-muhaqqaq-card-v872::before {
-    content: "" !important;
-    position: absolute !important;
-    inset: 3.5px !important;
-    border-radius: 11.5px !important;
-    border: 1px solid rgba(148, 112, 46, 0.34) !important;
-    pointer-events: none !important;
-    z-index: 0 !important;
-  }
-
-  html body a.aw-muhaqqaq-card-v872::after {
-    content: none !important;
-    display: none !important;
-  }
-
-  html body a.aw-muhaqqaq-card-v872[hidden] {
-    display: none !important;
-  }
-
-  /* Dark Mode Card Surface (All 98 Dark Themes) */
-  html.dark-mode body a.nav-card.aw-muhaqqaq-card-v872,
-  html.dark-mode body a.sub-nav-card.aw-muhaqqaq-card-v872,
-  html.dark-mode body a.bashair-nav-card.aw-muhaqqaq-card-v872,
-  body.dark-mode a.nav-card.aw-muhaqqaq-card-v872,
-  body.dark-mode a.sub-nav-card.aw-muhaqqaq-card-v872,
-  body.dark-mode a.bashair-nav-card.aw-muhaqqaq-card-v872 {
-    border: 1.4px solid rgba(218, 189, 118, 0.74) !important;
-    background: linear-gradient(180deg, rgba(14, 24, 34, 0.76) 0%, rgba(8, 15, 22, 0.84) 100%) !important;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(242, 211, 132, 0.14) !important;
-  }
-
-  /* Royal Emerald Signature Surface on default Dark Emerald palette */
-  html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body a.nav-card.aw-muhaqqaq-card-v872,
-  html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body a.sub-nav-card.aw-muhaqqaq-card-v872,
-  html[data-aw-palette="royal-emerald-antique-gold"].dark-mode body a.bashair-nav-card.aw-muhaqqaq-card-v872 {
-    background: linear-gradient(180deg, rgba(10, 38, 30, 0.84) 0%, rgba(5, 22, 17, 0.90) 100%) !important;
-    border-color: rgba(220, 192, 122, 0.78) !important;
-  }
-
-  html.dark-mode body a.aw-muhaqqaq-card-v872::before,
-  body.dark-mode a.aw-muhaqqaq-card-v872::before {
-    border-color: rgba(218, 189, 118, 0.34) !important;
-  }
-
-  html body a.aw-muhaqqaq-card-v872:active {
-    transform: scale(0.985) !important;
-  }
-
-  html body a.aw-muhaqqaq-card-v872 > * {
-    position: relative !important;
-    z-index: 1 !important;
-    pointer-events: none !important;
-  }
-
-  /* 2. Left Cluster: Circular Arrow + Ordinal Number Pill */
-  html body a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-left {
-    flex: 0 0 auto !important;
-    display: flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-  }
-
-  html body a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-arrow {
-    width: 26px !important;
-    height: 26px !important;
-    border-radius: 50% !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    border: 1.15px solid rgba(138, 102, 40, 0.62) !important;
-    background: rgba(138, 102, 40, 0.08) !important;
-    color: #6B4A14 !important;
-    box-sizing: border-box !important;
-  }
-
-  html.dark-mode body a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-arrow,
-  body.dark-mode a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-arrow {
-    border-color: rgba(220, 192, 122, 0.68) !important;
-    background: rgba(0, 0, 0, 0.28) !important;
-    color: #E2C57B !important;
-  }
-
-  html body a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-num {
-    min-width: 22px !important;
-    height: 22px !important;
-    padding: 0 4px !important;
-    border-radius: 999px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    border: 1px solid rgba(138, 102, 40, 0.46) !important;
-    background: rgba(138, 102, 40, 0.06) !important;
-    color: #5C4114 !important;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 10px !important;
-    font-weight: 700 !important;
-    font-variant-numeric: tabular-nums !important;
-    line-height: 1 !important;
-    box-sizing: border-box !important;
-  }
-
-  html.dark-mode body a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-num,
-  body.dark-mode a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-num {
-    border-color: rgba(220, 192, 122, 0.52) !important;
-    background: rgba(220, 192, 122, 0.08) !important;
-    color: #DEC37E !important;
-  }
-
-  /* 3. Center Typography Column — 05. MUHAQQAQ Stately Tall Classical Calligraphy */
-  html body a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-body {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    gap: 3px !important;
-    padding: 4px 4px !important;
-    overflow: visible !important;
-  }
-
-  html body a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-title {
-    display: inline-block !important;
-    max-width: 100% !important;
-    font-family: 'Amiri', 'Mirza', 'Noto Naskh Arabic', serif !important;
-    font-size: clamp(21.5px, 5.7vw, 27px) !important;
-    font-weight: 700 !important;
-    font-style: normal !important;
-    line-height: 1.56 !important;
-    letter-spacing: 0 !important;
-    word-spacing: 0.09em !important;
-    transform: scaleY(1.09) !important;
-    transform-origin: center center !important;
-    color: #181E24 !important;
-    text-shadow: none !important;
-    text-align: center !important;
-    white-space: normal !important;
-    word-break: keep-all !important;
-    overflow-wrap: break-word !important;
-    font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1, "calt" 1 !important;
-  }
-
-  html body a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-title.is-long-title {
-    font-size: clamp(18px, 4.7vw, 22.5px) !important;
-    line-height: 1.52 !important;
-    transform: scaleY(1.06) !important;
-  }
-
-  html.dark-mode body a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-title,
-  body.dark-mode a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-title {
-    color: #F8F0DC !important;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.72) !important;
-  }
-
-  html body a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-sub.urdu-sub {
-    display: inline-block !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    font-family: 'Mirza', 'Amiri', 'Noto Naskh Arabic', serif !important;
-    font-size: clamp(14px, 3.7vw, 16.5px) !important;
-    font-weight: 400 !important;
-    font-style: normal !important;
-    line-height: 1.44 !important;
-    word-spacing: 0.05em !important;
-    color: #6B4A14 !important;
-    text-shadow: none !important;
-    text-align: center !important;
-    opacity: 0.96 !important;
-  }
-
-  html body a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-sub.is-latin-sub {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 12.5px !important;
-    font-weight: 600 !important;
-    letter-spacing: 0.3px !important;
-  }
-
-  html.dark-mode body a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-sub.urdu-sub,
-  body.dark-mode a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-sub.urdu-sub {
-    color: #D7C18B !important;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65) !important;
-  }
-
-  /* 4. Right Artwork Medallion Bay */
-  html body a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-art {
-    flex: 0 0 50px !important;
-    width: 50px !important;
-    height: 50px !important;
-    border-radius: 12px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 3px !important;
-    box-sizing: border-box !important;
-    background: radial-gradient(circle at 50% 45%, rgba(16, 62, 48, 0.14) 0%, rgba(138, 102, 40, 0.08) 100%) !important;
-    border: 1px solid rgba(148, 112, 46, 0.36) !important;
-    overflow: hidden !important;
-  }
-
-  html.dark-mode body a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-art,
-  body.dark-mode a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-art {
-    background: radial-gradient(circle at 50% 45%, rgba(220, 192, 122, 0.14) 0%, rgba(0, 0, 0, 0.28) 100%) !important;
-    border-color: rgba(220, 192, 122, 0.36) !important;
-  }
-
-  html body a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-art-img {
-    width: 44px !important;
-    height: 44px !important;
-    object-fit: contain !important;
-    display: block !important;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28)) !important;
-    user-select: none !important;
-    -webkit-user-select: none !important;
-  }
-
-  html.dark-mode body a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-art-img,
-  body.dark-mode a.aw-muhaqqaq-card-v872 .aw-muhaqqaq-art-img {
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.60)) !important;
-  }
-
-  /* Tablet / Wide Screen 2-Column Grid */
-  @media (min-width: 768px) {
-    html body .index-nav-grid,
-    html body .shijra-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 12px !important;
-    }
-    html body a.nav-card.aw-muhaqqaq-card-v872,
-    html body a.sub-nav-card.aw-muhaqqaq-card-v872 {
-      grid-column: auto !important;
-      max-width: none !important;
-    }
-  }
-
-  /* =========================================================================
-     5. NAV CARDS FOOTER AYAH — 05. MUHAQQAQ STATELY CALLIGRAPHY + FLOURISH
-     ========================================================================= */
-  html body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 {
+  html body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872,
+  html body .aw-nav-ayah-footer {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
     width: 100% !important;
     max-width: 620px !important;
-    margin: 16px auto 10px auto !important;
-    padding: 10px 12px 4px 12px !important;
+    margin: 10px auto 6px auto !important;
+    padding: 4px 12px 2px 12px !important;
     box-sizing: border-box !important;
     overflow: visible !important;
     background: transparent !important;
@@ -10674,20 +10387,23 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
   }
 
   html.dark-mode body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872,
-  body.dark-mode .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 {
+  body.dark-mode .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872,
+  html.dark-mode body .aw-nav-ayah-footer,
+  body.dark-mode .aw-nav-ayah-footer {
     color: #E5C87E !important;
   }
 
-  html body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-text {
+  html body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-text,
+  html body .aw-nav-ayah-footer .aw-nav-ayah-text {
     display: inline-block !important;
     max-width: 100% !important;
-    padding: 4px 2px !important;
+    padding: 2px 2px !important;
     font-family: 'Amiri Quran', 'Amiri', serif !important;
-    font-size: clamp(24px, 6.5vw, 32px) !important;
+    font-size: 0.8em !important;
     font-weight: 400 !important;
     font-synthesis: none !important;
     font-style: normal !important;
-    line-height: 1.72 !important;
+    line-height: 1.6 !important;
     letter-spacing: 0 !important;
     word-spacing: 0.11em !important;
     transform: scaleY(1.11) !important;
@@ -10700,22 +10416,27 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
   }
 
   html.dark-mode body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-text,
-  body.dark-mode .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-text {
+  body.dark-mode .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-text,
+  html.dark-mode body .aw-nav-ayah-footer .aw-nav-ayah-text,
+  body.dark-mode .aw-nav-ayah-footer .aw-nav-ayah-text {
     color: #E8CC82 !important;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72) !important;
   }
 
-  html body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-flourish {
+  html body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-flourish,
+  html body .aw-nav-ayah-footer .aw-nav-ayah-flourish {
     display: block !important;
-    width: min(250px, 74%) !important;
-    height: 16px !important;
-    margin: 4px auto 0 auto !important;
+    width: min(170px, 50%) !important;
+    height: 12px !important;
+    margin: 2px auto 0 auto !important;
     color: #8B6523 !important;
     opacity: 0.88 !important;
   }
 
   html.dark-mode body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-flourish,
-  body.dark-mode .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-flourish {
+  body.dark-mode .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-flourish,
+  html.dark-mode body .aw-nav-ayah-footer .aw-nav-ayah-flourish,
+  body.dark-mode .aw-nav-ayah-footer .aw-nav-ayah-flourish {
     color: #DEC278 !important;
     opacity: 0.86 !important;
   }
@@ -10726,28 +10447,4 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
     display: none !important;
   }
 }
-/* === AW_MUHAQQAQ_NAVCARDS_AYAH_V872_END === */
-
-/* === AW_FOOTER_AYAH_FONT_08EM_V877_START === */
-/* V8.77: Set Alaa Bizikrillahi Footer Ayah font-size to exact 0.8em (Nav Cards & all prior updates untouched) */
-@media screen {
-  html body .aw-nav-ayah-footer.aw-nav-ayah-footer,
-  html body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 {
-    margin: 10px auto 6px auto !important;
-    padding: 4px 12px 2px 12px !important;
-  }
-
-  html body .aw-nav-ayah-footer.aw-nav-ayah-footer .aw-nav-ayah-text,
-  html body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-text {
-    font-size: 0.8em !important;
-    line-height: 1.6 !important;
-  }
-
-  html body .aw-nav-ayah-footer.aw-nav-ayah-footer .aw-nav-ayah-flourish,
-  html body .aw-nav-ayah-footer.aw-ayah-muhaqqaq-v872 .aw-nav-ayah-flourish {
-    width: min(170px, 50%) !important;
-    height: 12px !important;
-    margin: 2px auto 0 auto !important;
-  }
-}
-/* === AW_FOOTER_AYAH_FONT_08EM_V877_END === */
+/* === AW_FOOTER_AYAH_ONLY_V878_END === */
