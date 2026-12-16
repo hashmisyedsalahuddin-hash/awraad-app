@@ -8826,10 +8826,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.72",
-  "revision": 580,
+  "version": "v8.74",
+  "revision": 583,
   "updatedAt": "16 Dec 2026",
-  "sourceHash": "4914e1e45f4322bd",
+  "sourceHash": "e6e588e7ec3754a0",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8899,11 +8899,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
-    "v8.72: switch all 54 Nav Cards & Alaa Bizikrillahi Footer Ayah to 05. Muhaqqaq-style stately classical calligraphy (offline Amiri & Amiri Quran)",
+    "v8.74: set Alaa Bizikrillahi footer ayah font-size to 0.8em",
+    "rollback: restore 3-way app state cleanly to fdedd88 (v8.72: switch all 54 Nav Cards & Alaa Bizikrillahi Footer Ayah to 05. Muhaqqaq-style stately classical calligraphy (offline Amiri & Amiri Quran))",
     "v8.71: switch all 54 Nav Cards to 02. Naskh calligraphy with Royal Double Frame & add 02. Naskh Alaa Bizikrillahi Footer Ayah below Nav Card grids",
-    "v8.70: add Add to Bookmark option to Menu Bar (Side Drawer) and Hide Bar (Shortcut Rail) with live saved-state sync",
-    "v8.69: declutter Hide Bar (remove Dockbar duplicates, Live & Menu) and add Dalail, Bashair, Usboo & Shajara (4 Silsilas/Asnad) with scrollable flyouts",
-    "v8.68: remove unused Search button from Shortcut Rail & add Option-2 Sub-Header Home Strip with breadcrumb (0px banner resize)"
+    "v8.72: switch all 54 Nav Cards & Alaa Bizikrillahi Footer Ayah to 05. Muhaqqaq-style stately classical calligraphy (offline Amiri & Amiri Quran)",
+    "v8.71: switch all 54 Nav Cards to 02. Naskh calligraphy with Royal Double Frame & add 02. Naskh Alaa Bizikrillahi Footer Ayah below Nav Card grids"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */
