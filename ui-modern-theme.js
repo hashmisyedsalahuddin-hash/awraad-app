@@ -8936,10 +8936,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.81",
-  "revision": 589,
+  "version": "v8.82",
+  "revision": 590,
   "updatedAt": "16 Dec 2026",
-  "sourceHash": "8eea5ad4561f8c29",
+  "sourceHash": "6ac584d4034780c3",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -9009,11 +9009,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.82: add Naskh, Muhaqqaq, Thuluth/Mirza, Ruqaa, Kufi, Nastaliq & Maghribi calligraphy fonts to Arabic Font dropdown (100% offline)",
     "v8.81: switch Nav Cards center text to 02. Naskh while keeping original Madina/artwork frames intact & set Alaa Bizikrillahi footer ayah to 0.9em",
     "v8.80: restore Nav Cards images byte-for-byte to Commit de4f8a0 (clean CSS) while keeping Hide Bar, Add to Bookmark & Footer Ayah untouched",
     "v8.77: set Alaa Bizikrillahi footer ayah font-size to 0.8em",
-    "v8.76: set Alaa Bizikrillahi footer ayah font-size to balanced 0.7em",
-    "v8.75: set Alaa Bizikrillahi footer ayah font-size to compact 0.55em"
+    "v8.76: set Alaa Bizikrillahi footer ayah font-size to balanced 0.7em"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */

@@ -4669,12 +4669,41 @@
         'urdu-style-nafees'
     ];
 
+    /* === AW_ARABIC_CALLIGRAPHY_FONTS_V882_LIST_START === */
+    const ARABIC_STYLE_CLASSES = [
+        'arabic-style-naskh',
+        'arabic-style-muhaqqaq',
+        'arabic-style-thuluth',
+        'arabic-style-ruqaa',
+        'arabic-style-kufi',
+        'arabic-style-nastaliq'
+    ];
+
     const ALLOWED_ARABIC_FONTS = new Set([
         "'Amiri', serif",
         "'Amiri Quran', serif",
+        "'Noto Naskh Arabic', serif",
         "'Scheherazade New', serif",
+        "'Amiri Quran', 'Mirza', serif",
+        "'Mirza', serif",
+        "'Aref Ruqaa', serif",
+        "'Reem Kufi', serif",
+        "'Gulzar', serif",
+        "'Harmattan', serif",
         "'Lateef', serif"
     ]);
+
+    function getArabicStyleClass(fontVal) {
+        if (!fontVal) return '';
+        if (fontVal === "'Amiri Quran', 'Mirza', serif") return 'arabic-style-muhaqqaq';
+        if (fontVal === "'Noto Naskh Arabic', serif") return 'arabic-style-naskh';
+        if (fontVal === "'Mirza', serif") return 'arabic-style-thuluth';
+        if (fontVal === "'Aref Ruqaa', serif") return 'arabic-style-ruqaa';
+        if (fontVal === "'Reem Kufi', serif") return 'arabic-style-kufi';
+        if (fontVal === "'Gulzar', serif") return 'arabic-style-nastaliq';
+        return '';
+    }
+    /* === AW_ARABIC_CALLIGRAPHY_FONTS_V882_LIST_END === */
 
     function normalizeArabicFontValue(fontVal) {
         if (!fontVal || !ALLOWED_ARABIC_FONTS.has(fontVal)) return null;
@@ -5034,6 +5063,17 @@
             body.classList.remove('custom-arabic-font-active');
             root.classList.remove('custom-arabic-font-active');
         }
+        /* === AW_ARABIC_STYLE_APPLY_V882_START === */
+        ARABIC_STYLE_CLASSES.forEach((cls) => {
+            body.classList.remove(cls);
+            root.classList.remove(cls);
+        });
+        const arStyleCls = getArabicStyleClass(savedArabicFont);
+        if (arStyleCls) {
+            body.classList.add(arStyleCls);
+            root.classList.add(arStyleCls);
+        }
+        /* === AW_ARABIC_STYLE_APPLY_V882_END === */
         /* AW_SYNC_ARABIC_MARKS_HOOK_V1 */
         if (typeof window.awSyncArabicMarkOffsets === 'function') {
             window.awSyncArabicMarkOffsets(savedArabicFont);
@@ -5089,9 +5129,16 @@
 
         const arabicFontOptionsHTML = `
             <option value="'Amiri', serif">Amiri (Default)</option>
-            <option value="'Amiri Quran', serif">Amiri Quran</option>
-            <option value="'Scheherazade New', serif">Scheherazade New</option>
-            <option value="'Lateef', serif">Lateef (Indo-Pak)</option>
+            <option value="'Amiri Quran', serif">Amiri Quran (Mushaf)</option>
+            <option value="'Noto Naskh Arabic', serif">Naskh (Noto Naskh Arabic)</option>
+            <option value="'Scheherazade New', serif">Naskh Classic (Scheherazade New)</option>
+            <option value="'Amiri Quran', 'Mirza', serif">Muhaqqaq (Calligraphy Style)</option>
+            <option value="'Mirza', serif">Thuluth / Classical (Mirza)</option>
+            <option value="'Aref Ruqaa', serif">Ruqaa (Aref Ruqaa Calligraphy)</option>
+            <option value="'Reem Kufi', serif">Kufi (Reem Kufi Calligraphy)</option>
+            <option value="'Gulzar', serif">Nastaliq (Gulzar Calligraphy)</option>
+            <option value="'Harmattan', serif">Maghribi Naskh (Harmattan)</option>
+            <option value="'Lateef', serif">Lateef (Indo-Pak Naskh)</option>
         `;
 
         const urduFontOptionsHTML = `
@@ -5491,6 +5538,11 @@
             previewBox.style.setProperty('--preview-border', border);
             previewBox.style.fontSize = arabicSize + 'px';
             previewBox.style.fontFamily = arabicFont;
+            /* === AW_ARABIC_STYLE_PREVIEW_V882_START === */
+            ARABIC_STYLE_CLASSES.forEach((cls) => previewBox.classList.remove(cls));
+            const previewArCls = getArabicStyleClass(arabicFont);
+            if (previewArCls) previewBox.classList.add(previewArCls);
+            /* === AW_ARABIC_STYLE_PREVIEW_V882_END === */
             const lhPreview = localStorage.getItem('app_line_height');
             previewBox.querySelectorAll('.preview-arabic-line').forEach((ln) => {
                 ln.style.lineHeight = lhPreview ? String(Math.min(3.4, parseFloat(lhPreview))) : '';

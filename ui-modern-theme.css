@@ -10576,3 +10576,71 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
   }
 }
 /* === AW_NAVCARD_NASKH_OVERLAY_V881_END === */
+
+/* === AW_ARABIC_CALLIGRAPHY_FONTS_V882_START === */
+/* =========================================================================
+   V8.82: ARABIC CALLIGRAPHY FONT PRESETS (NASKH, MUHAQQAQ, THULUTH, RUQAA, KUFI, NASTALIQ)
+   100% Offline Bundled Fonts • Zero ligature breaks • Live Preview & Reading Parity
+   ========================================================================= */
+/* 1. Muhaqqaq Calligraphy Style (Stately OpenType Quranic Reed Proportions) */
+html.arabic-style-muhaqqaq .dua-entry,
+html.arabic-style-muhaqqaq .ruled-text,
+html.arabic-style-muhaqqaq .bashair-text,
+#settingsPreviewBox.arabic-style-muhaqqaq .preview-arabic-line {
+  font-weight: 400 !important;
+  font-synthesis: none !important;
+  word-spacing: 0.14em !important;
+  font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1, "calt" 1 !important;
+}
+
+/* 2. Naskh (Noto Naskh Arabic) — Crisp Balanced Quranic Book Clarity */
+html.arabic-style-naskh .dua-entry,
+html.arabic-style-naskh .ruled-text,
+html.arabic-style-naskh .bashair-text,
+#settingsPreviewBox.arabic-style-naskh .preview-arabic-line {
+  font-weight: 500 !important;
+  word-spacing: 0.06em !important;
+  font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1 !important;
+}
+
+/* 3. Thuluth / Classical (Mirza) — Bold Monumental Reed Strokes */
+html.arabic-style-thuluth .dua-entry,
+html.arabic-style-thuluth .ruled-text,
+html.arabic-style-thuluth .bashair-text,
+#settingsPreviewBox.arabic-style-thuluth .preview-arabic-line {
+  font-weight: 700 !important;
+  word-spacing: 0.08em !important;
+  font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1, "calt" 1 !important;
+}
+
+/* 4. Ruqaa Calligraphy (Aref Ruqaa) — Flowing Classical Hand-Lettered Script */
+html.arabic-style-ruqaa .dua-entry,
+html.arabic-style-ruqaa .ruled-text,
+html.arabic-style-ruqaa .bashair-text,
+#settingsPreviewBox.arabic-style-ruqaa .preview-arabic-line {
+  font-weight: 400 !important;
+  word-spacing: 0.10em !important;
+  font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1, "calt" 1 !important;
+}
+
+/* 5. Kufi Calligraphy (Reem Kufi) — Historic Geometric Architectural Script */
+html.arabic-style-kufi .dua-entry,
+html.arabic-style-kufi .ruled-text,
+html.arabic-style-kufi .bashair-text,
+#settingsPreviewBox.arabic-style-kufi .preview-arabic-line {
+  font-weight: 500 !important;
+  word-spacing: 0.12em !important;
+  font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1 !important;
+}
+
+/* 6. Nastaliq Calligraphy (Gulzar) — Graceful Sweeping Indo-Persian Calligraphy */
+html.arabic-style-nastaliq .dua-entry,
+html.arabic-style-nastaliq .ruled-text,
+html.arabic-style-nastaliq .bashair-text,
+#settingsPreviewBox.arabic-style-nastaliq .preview-arabic-line {
+  font-weight: 400 !important;
+  font-synthesis: none !important;
+  word-spacing: 0.10em !important;
+  font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1, "calt" 1 !important;
+}
+/* === AW_ARABIC_CALLIGRAPHY_FONTS_V882_END === */

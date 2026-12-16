@@ -353,3 +353,24 @@
   } catch (e) {}
 })();
 /* === AW_ROYAL_SPLASH_BOOT_V844_END === */
+
+/* === AW_ARABIC_CALLIGRAPHY_BOOT_V882_START === */
+(function () {
+  try {
+    var ls = window.localStorage;
+    if (!ls) return;
+    var af = ls.getItem('app_arabic_font') || ls.getItem('app_content_font') || '';
+    var d = document.documentElement;
+    var map = {
+      "'Amiri Quran', 'Mirza', serif": 'arabic-style-muhaqqaq',
+      "'Noto Naskh Arabic', serif": 'arabic-style-naskh',
+      "'Mirza', serif": 'arabic-style-thuluth',
+      "'Aref Ruqaa', serif": 'arabic-style-ruqaa',
+      "'Reem Kufi', serif": 'arabic-style-kufi',
+      "'Gulzar', serif": 'arabic-style-nastaliq'
+    };
+    var cls = map[af];
+    if (cls) d.classList.add(cls);
+  } catch (e) {}
+})();
+/* === AW_ARABIC_CALLIGRAPHY_BOOT_V882_END === */
