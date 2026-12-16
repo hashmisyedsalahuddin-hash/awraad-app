@@ -35,7 +35,8 @@
         pinSm: svg('<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>', 'svg-ic-sm'),
         scrollSm: svg('<path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/>', 'svg-ic-sm'),
         refreshSm: svg('<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>', 'svg-ic-sm'),
-        trashSm: svg('<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/>', 'svg-ic-sm')
+        trashSm: svg('<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/>', 'svg-ic-sm'),
+        bookmarkPlus: svg('<path class="bm-ribbon" d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><line class="bm-plus" x1="12" y1="7" x2="12" y2="13"/><line class="bm-plus" x1="9" y1="10" x2="15" y2="10"/>')
     };
 })();
 
@@ -2659,6 +2660,10 @@
                     <span class="drawer-item-icon">${I.search}</span>
                     <span class="drawer-item-label">Quick Search</span>
                 </a>
+                <a href="#" id="addCurrentBookmarkBtn" class="drawer-item">
+                    <span class="drawer-item-icon">${I.bookmarkPlus}</span>
+                    <span class="drawer-item-label">Add to Bookmark</span>
+                </a>
                 <a href="#" id="openBookmarksBtn" class="drawer-item">
                     <span class="drawer-item-icon">${I.star}</span>
                     <span class="drawer-item-label">Bookmarks &amp; Favorites</span>
@@ -2995,7 +3000,7 @@
         // UNIVERSAL GLOBAL LINK INTERCEPTOR
         const ignoredLinkIds = new Set([
             'openTasbeehBtn', 'openPrayerTimesBtn', 'openSettingsBtn',
-            'openLiveSessionBtn', 'openEventsCalendarBtn', 'openBookmarksBtn',
+            'openLiveSessionBtn', 'openEventsCalendarBtn', 'openBookmarksBtn', 'addCurrentBookmarkBtn',
             'openQuickSearchDrawerBtn', 'openAutoScrollBtn', 'langToggleBtn'
         ]);
         document.body.addEventListener('click', function(e) {
@@ -4520,7 +4525,7 @@
         var href = anchor.getAttribute('href');
         if (!href || href === '#' || href.startsWith('javascript:')) return;
 
-        if (anchor.id === 'openTasbeehBtn' || anchor.id === 'openPrayerTimesBtn' || anchor.id === 'openSettingsBtn' || anchor.id === 'openLiveSessionBtn' || anchor.id === 'openEventsCalendarBtn' || anchor.id === 'openBookmarksBtn' || anchor.id === 'openQuickSearchDrawerBtn' || anchor.id === 'openAutoScrollBtn' || anchor.id === 'langToggleBtn') return;
+        if (anchor.id === 'openTasbeehBtn' || anchor.id === 'openPrayerTimesBtn' || anchor.id === 'openSettingsBtn' || anchor.id === 'openLiveSessionBtn' || anchor.id === 'openEventsCalendarBtn' || anchor.id === 'openBookmarksBtn' || anchor.id === 'addCurrentBookmarkBtn' || anchor.id === 'openQuickSearchDrawerBtn' || anchor.id === 'openAutoScrollBtn' || anchor.id === 'langToggleBtn') return;
 
         if (window.isTasbeehSessionLive ? window.isTasbeehSessionLive() : window.tasbeehSessionActive) {
             e.preventDefault();
@@ -11073,6 +11078,42 @@
             const sp = btn.querySelector('span');
             if (sp) sp.textContent = isSaved ? 'Bookmarked' : 'Bookmark';
         });
+
+        /* AW_ADD_BOOKMARK_V870 */
+        const isCurSaved = list.some((b) => b.id === getCurrentPageBookmarkId());
+        const tFn = (typeof window.awT === 'function') ? window.awT : (s) => s;
+        const drAddBtn = document.getElementById('addCurrentBookmarkBtn');
+        if (drAddBtn) {
+            drAddBtn.classList.toggle('is-bookmarked', isCurSaved);
+            const drLbl = drAddBtn.querySelector('.drawer-item-label');
+            const drOrig = isCurSaved ? 'Bookmarked' : 'Add to Bookmark';
+            if (drLbl) {
+                drLbl.setAttribute('data-i18n-orig', drOrig);
+                drLbl.textContent = tFn(drOrig);
+            }
+            drAddBtn.title = tFn(isCurSaved ? 'Remove Bookmark' : 'Add to Bookmark');
+        }
+        const railAddBtn = document.getElementById('railAddBookmarkBtn');
+        if (railAddBtn) {
+            railAddBtn.classList.toggle('is-bookmarked', isCurSaved);
+            const rLbl = railAddBtn.querySelector('.shortcut-rail-lbl');
+            const rOrig = isCurSaved ? 'Bookmarked' : 'Bookmark';
+            if (rLbl) {
+                rLbl.setAttribute('data-i18n-orig', rOrig);
+                rLbl.textContent = tFn(rOrig);
+            }
+            railAddBtn.title = tFn(isCurSaved ? 'Remove Bookmark' : 'Add to Bookmark');
+        }
+        const railBadgeEl = document.getElementById('railBookmarkBadge');
+        if (railBadgeEl) {
+            if (list.length > 0) {
+                railBadgeEl.textContent = list.length > 99 ? '99+' : String(list.length);
+                railBadgeEl.classList.add('has-count');
+            } else {
+                railBadgeEl.textContent = '';
+                railBadgeEl.classList.remove('has-count');
+            }
+        }
     }
     window.awraadRefreshBookmarkBadge = refreshBookmarkIndicators;
 
@@ -11097,6 +11138,27 @@
             saveBookmarks(list);
             showQuickToast('★ Page Bookmark ho gaya!');
         }
+    }
+
+    window.awraadToggleCurrentPageBookmark = toggleCurrentPageBookmark;
+    if (!window.__AW_ADD_BMK_WIRED_V870__) {
+        window.__AW_ADD_BMK_WIRED_V870__ = true;
+        document.addEventListener('click', function (e) {
+            const addBtn = e.target && e.target.closest ? e.target.closest('#addCurrentBookmarkBtn') : null;
+            if (!addBtn) return;
+            e.preventDefault();
+            e.stopPropagation();
+            if (typeof window.awraadCloseDrawer === 'function') window.awraadCloseDrawer();
+            if (typeof window.awraadCloseShortcutRail === 'function') window.awraadCloseShortcutRail();
+            const mm = document.getElementById('main-menu');
+            const onHomeRoot = Boolean(mm && (mm.classList.contains('active') || window.getComputedStyle(mm).display !== 'none'));
+            if (onHomeRoot) {
+                const msg = (typeof window.awT === 'function') ? window.awT('Pehle koi Awraad, Hizb ya Qaseeda page kholein') : 'Pehle koi Awraad, Hizb ya Qaseeda page kholein';
+                showQuickToast(msg);
+                return;
+            }
+            toggleCurrentPageBookmark();
+        });
     }
 
     function toggleMalfoozBookmark(malfoozId, arabicNum, plainText) {
@@ -11160,7 +11222,7 @@
                 <div class="bookmark-empty-state">
                     <div style="margin-bottom:8px; color:var(--aw-accent-gold, #D6BA73);">${I.star}</div>
                     Abhi koi Bookmark save nahi hai.<br>
-                    Kisi bhi Dua, Hizb ya Shajara page par upar <strong>★ Star</strong> icon tap karke save kar sakte hain.
+                    Kisi bhi Dua, Hizb, Shajara ya Qaseeda page par Menu ya Hide Bar se <strong>Add to Bookmark</strong> tap karke save kar sakte hain.
                 </div>
             `;
             return;
@@ -12390,6 +12452,9 @@
                 <a href="${indexPath}" class="shortcut-rail-btn" data-rail-nav="home" title="Home" aria-label="Home">
                     ${I.home}<span class="shortcut-rail-lbl">Home</span>
                 </a>
+                <button type="button" id="railAddBookmarkBtn" class="shortcut-rail-btn" data-rail-trigger="addCurrentBookmarkBtn" title="Add to Bookmark" aria-label="Add to Bookmark">
+                    ${I.bookmarkPlus}<span class="shortcut-rail-lbl">Bookmark</span>
+                </button>
                 <button type="button" class="shortcut-rail-btn" data-rail-trigger="openBookmarksBtn" title="Bookmarks & Favorites" aria-label="Bookmarks">
                     ${I.star}<span id="railBookmarkBadge" class="shortcut-rail-badge"></span><span class="shortcut-rail-lbl">Saved</span>
                 </button>

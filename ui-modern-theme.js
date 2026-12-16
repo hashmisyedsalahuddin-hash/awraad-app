@@ -3529,6 +3529,9 @@ function getSequencePaletteIndex(now) {
     ["YES","YES","HAAN","ہاں","അതെ","हाँ"],
     ["NO","NO","NAHI","نہیں","ഇല്ല","नहीं"],
     ["Quick Search","Quick Search","Quick Search","فوری تلاش","വേഗത്തിലുള്ള തിരയൽ","त्वरित खोज"],
+    ["Add to Bookmark","Add to Bookmark","Bookmark mein Add karein","بک مارک میں شامل کریں","ബുക്ക്മാർക്കിൽ ചേർക്കുക","बुकमार्क में जोड़ें"],
+    ["Remove Bookmark","Remove Bookmark","Bookmark Hatayein","بک مارک ہٹائیں","ബുക്ക്മാർക്ക് നീക്കം ചെയ്യുക","बुकमार्क हटाएं"],
+    ["Pehle koi Awraad, Hizb ya Qaseeda page kholein","Open an Awraad, Hizb or Qaseeda page first","Pehle koi Awraad, Hizb ya Qaseeda page kholein","پہلے کوئی اوراد، حزب یا قصیدہ صفحہ کھولیں","ആദ്യം ഏതെങ്കിലും ഔറാദ്, ഹിസ്ബ് അല്ലെങ്കിൽ ഖസീദ പേജ് തുറക്കുക","पहले कोई औराद, हिज़्ब या क़सीदा पृष्ठ खोलें"],
     ["Bookmarks & Favorites","Bookmarks & Favorites","Bookmarks aur Favorites","بک مارکس اور پسندیدہ","ബുക്ക്മാർക്കുകളും പ്രിയപ്പെട്ടവയും","बुकमार्क और पसंदीदा"],
     ["Bookmarks","Bookmarks","Bookmarks","بک مارکس","ബുക്ക്മാർക്കുകൾ","बुकमार्क"],
     ["Shajara & Awraad","Shajara & Awraad","Shajara aur Awraad","شجرہ اور اوراد","ശജറയും ഔറാദും","शजरा और औराद"],
@@ -8736,10 +8739,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.69",
-  "revision": 577,
+  "version": "v8.70",
+  "revision": 578,
   "updatedAt": "16 Dec 2026",
-  "sourceHash": "8756b050c6ab7b89",
+  "sourceHash": "5b3201633db9b6d4",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -8809,10 +8812,10 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.70: add Add to Bookmark option to Menu Bar (Side Drawer) and Hide Bar (Shortcut Rail) with live saved-state sync",
     "v8.69: declutter Hide Bar (remove Dockbar duplicates, Live & Menu) and add Dalail, Bashair, Usboo & Shajara (4 Silsilas/Asnad) with scrollable flyouts",
     "v8.68: remove unused Search button from Shortcut Rail & add Option-2 Sub-Header Home Strip with breadcrumb (0px banner resize)",
     "v8.67: apply Khada Zabar before Yaa-e-Zaaed in non-Wasl contexts (67 in Qaseeda Burda + 1 in Sunday Hizb) while preserving Zabar in Wasl",
-    "v8.66: apply full Tajweed_rules.js on Qaseeda section (Burda & Ghousia) excluding Madd-e-Muttasil, Madd-e-Munfasil & Madd-e-Laazim",
     "v8.66: apply full Tajweed_rules.js on Qaseeda section (Burda & Ghousia) excluding Madd-e-Muttasil, Madd-e-Munfasil & Madd-e-Laazim"
   ]
 };

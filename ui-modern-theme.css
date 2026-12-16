@@ -10309,3 +10309,55 @@ html:not(.dark-mode):not(.custom-bg-active) body.awraad-modern-ui:not(.dark-mode
   }
 }
 /* === AW_HIDEBAR_CUSTOM_V869_END === */
+
+/* === AW_ADD_BOOKMARK_V870_START === */
+/* V8.70: Add to Bookmark active/saved highlight in Menu Bar (#awraadSideDrawer) & Hide Bar (#awraadShortcutRail) */
+@media screen {
+  html body #awraadSideDrawer #addCurrentBookmarkBtn.is-bookmarked {
+    background: rgba(180, 138, 44, 0.16) !important;
+    border-color: rgba(180, 138, 44, 0.48) !important;
+  }
+
+  html.dark-mode body #awraadSideDrawer #addCurrentBookmarkBtn.is-bookmarked,
+  body.dark-mode #awraadSideDrawer #addCurrentBookmarkBtn.is-bookmarked {
+    background: rgba(242, 211, 132, 0.15) !important;
+    border-color: rgba(242, 211, 132, 0.42) !important;
+  }
+
+  html body #awraadSideDrawer #addCurrentBookmarkBtn.is-bookmarked .drawer-item-icon,
+  html body #awraadSideDrawer #addCurrentBookmarkBtn.is-bookmarked .drawer-item-label {
+    color: #8A5D12 !important;
+    font-weight: 700 !important;
+  }
+
+  html.dark-mode body #awraadSideDrawer #addCurrentBookmarkBtn.is-bookmarked .drawer-item-icon,
+  html.dark-mode body #awraadSideDrawer #addCurrentBookmarkBtn.is-bookmarked .drawer-item-label,
+  body.dark-mode #awraadSideDrawer #addCurrentBookmarkBtn.is-bookmarked .drawer-item-icon,
+  body.dark-mode #awraadSideDrawer #addCurrentBookmarkBtn.is-bookmarked .drawer-item-label {
+    color: #F2D384 !important;
+  }
+
+  html body #awraadSideDrawer #addCurrentBookmarkBtn.is-bookmarked svg .bm-ribbon,
+  html body #awraadShortcutRail #railAddBookmarkBtn.is-bookmarked svg .bm-ribbon {
+    fill: currentColor !important;
+  }
+
+  html body #awraadSideDrawer #addCurrentBookmarkBtn.is-bookmarked svg .bm-plus,
+  html body #awraadShortcutRail #railAddBookmarkBtn.is-bookmarked svg .bm-plus {
+    opacity: 0 !important;
+  }
+
+  html body #awraadShortcutRail #railAddBookmarkBtn.is-bookmarked {
+    background: rgba(180, 138, 44, 0.18) !important;
+    border-color: rgba(164, 122, 36, 0.62) !important;
+    color: #7A4F0B !important;
+  }
+
+  html.dark-mode body #awraadShortcutRail #railAddBookmarkBtn.is-bookmarked,
+  body.dark-mode #awraadShortcutRail #railAddBookmarkBtn.is-bookmarked {
+    background: rgba(242, 211, 132, 0.20) !important;
+    border-color: rgba(242, 211, 132, 0.68) !important;
+    color: #F2D384 !important;
+  }
+}
+/* === AW_ADD_BOOKMARK_V870_END === */
