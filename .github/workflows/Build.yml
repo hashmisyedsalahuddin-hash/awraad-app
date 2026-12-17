@@ -513,16 +513,13 @@ jobs:
           </shape>
           EOF
 
-          mkdir -p android/app/src/main/res/drawable-nodpi
-          if [ -f "www/assets/splash-rail.webp" ] && [ -f "www/assets/splash-mid.webp" ] && [ -f "www/assets/splash-top.webp" ] && [ -f "www/assets/splash-bot.webp" ]; then
-            convert \
-              \( www/assets/splash-rail.webp -resize 1080x2400! \) \
-              \( www/assets/splash-mid.webp -resize 1080x1200! \) -geometry +0+564 -compose Over -composite \
-              \( www/assets/splash-top.webp -resize 1080x336! \) -geometry +0+0 -compose Over -composite \
-              \( www/assets/splash-bot.webp -resize 1080x317! \) -geometry +0+2083 -compose Over -composite \
-              -strip android/app/src/main/res/drawable-nodpi/launch_splash_art.png
-          elif [ -f "www/assets/splash-screen.webp" ]; then
-            convert www/assets/splash-screen.webp -resize 1080x2400^ -gravity center -extent 1080x2400 -strip android/app/src/main/res/drawable-nodpi/launch_splash_art.png
+          mkdir -p android/app/src/main/res/drawable-nodpi android/app/src/main/res/drawable-port-nodpi android/app/src/main/res/drawable-land-nodpi
+          if [ -f "www/assets/splash-screen.webp" ]; then
+            convert www/assets/splash-screen.webp -strip android/app/src/main/res/drawable-nodpi/launch_splash_art.png
+            cp -f android/app/src/main/res/drawable-nodpi/launch_splash_art.png android/app/src/main/res/drawable-port-nodpi/launch_splash_art.png
+          fi
+          if [ -f "www/assets/splash-screen-land.webp" ]; then
+            convert www/assets/splash-screen-land.webp -strip android/app/src/main/res/drawable-land-nodpi/launch_splash_art.png
           fi
 
           if [ -s "android/app/src/main/res/drawable-nodpi/launch_splash_art.png" ]; then
@@ -4298,14 +4295,16 @@ jobs:
             ${{ runner.os }}-gradle-
 
       # === AW_NATIVE_SPLASH_STEP_V844_START ===
-      - name: Install Native 0ms 10-Second Full-Screen Splash Overlay
+      - name: Install Native 0ms 10-Second Full-Screen Canvas Splash Overlay (Mobile, Tablet & Android TV)
         run: |
           mkdir -p android/app/src/main/res/drawable-nodpi
-          for LAYER in top mid bot rail; do
-            if [ -f "www/assets/splash-${LAYER}.webp" ]; then
-              convert "www/assets/splash-${LAYER}.webp" -strip "android/app/src/main/res/drawable-nodpi/splash_native_${LAYER}.png"
-            fi
-          done
+          # AW_NATIVE_SPLASH_V884_FIT_CANVAS_V1
+          [ -f "www/assets/splash-fit-c-tl.webp" ] && convert "www/assets/splash-fit-c-tl.webp" -strip "android/app/src/main/res/drawable-nodpi/splash_fit_c_tl.png"
+          [ -f "www/assets/splash-fit-c-tr.webp" ] && convert "www/assets/splash-fit-c-tr.webp" -strip "android/app/src/main/res/drawable-nodpi/splash_fit_c_tr.png"
+          [ -f "www/assets/splash-fit-c-bl.webp" ] && convert "www/assets/splash-fit-c-bl.webp" -strip "android/app/src/main/res/drawable-nodpi/splash_fit_c_bl.png"
+          [ -f "www/assets/splash-fit-c-br.webp" ] && convert "www/assets/splash-fit-c-br.webp" -strip "android/app/src/main/res/drawable-nodpi/splash_fit_c_br.png"
+          [ -f "www/assets/splash-fit-powered.webp" ] && convert "www/assets/splash-fit-powered.webp" -strip "android/app/src/main/res/drawable-nodpi/splash_fit_powered.png"
+          [ -f "www/assets/splash-fit-center.webp" ] && convert "www/assets/splash-fit-center.webp" -strip "android/app/src/main/res/drawable-nodpi/splash_fit_center.png"
 
           cat << 'NAT_SPLASH_EOF' > /tmp/install_native_splash.js
           const fs = require("fs");
@@ -4327,7 +4326,7 @@ jobs:
             } else {
               const onCreateRe = /super\.onCreate\s*\(\s*savedInstanceState\s*\)\s*;/;
               if (!onCreateRe.test(java)) { console.error("❌ onCreate anchor missing"); process.exit(1); }
-              java = java.replace(onCreateRe, "      - name: Compile Android APK\n        installNativeFullScreenSplash();");
+              java = java.replace(onCreateRe, "super.onCreate(savedInstanceState);\n        installNativeFullScreenSplash();");
             }
             const methodCode = [
               "",
@@ -4350,57 +4349,88 @@ jobs:
               "            }",
               "            final android.view.ViewGroup root = (android.view.ViewGroup) findViewById(android.R.id.content);",
               "            if (root == null) return;",
-              "            int idRail = getResources().getIdentifier(\"splash_native_rail\", \"drawable\", getPackageName());",
-              "            int idTop  = getResources().getIdentifier(\"splash_native_top\",  \"drawable\", getPackageName());",
-              "            int idMid  = getResources().getIdentifier(\"splash_native_mid\",  \"drawable\", getPackageName());",
-              "            int idBot  = getResources().getIdentifier(\"splash_native_bot\",  \"drawable\", getPackageName());",
-              "            if (idRail == 0 || idTop == 0 || idMid == 0 || idBot == 0) return;",
-              "            final android.widget.FrameLayout overlay = new android.widget.FrameLayout(this);",
-              "            overlay.setBackgroundColor(android.graphics.Color.parseColor(\"#052316\"));",
+              "            final android.content.res.Resources res = getResources();",
+              "            final String pkg = getPackageName();",
+              "            final int idTL  = res.getIdentifier(\"splash_fit_c_tl\", \"drawable\", pkg);",
+              "            final int idTR  = res.getIdentifier(\"splash_fit_c_tr\", \"drawable\", pkg);",
+              "            final int idBL  = res.getIdentifier(\"splash_fit_c_bl\", \"drawable\", pkg);",
+              "            final int idBR  = res.getIdentifier(\"splash_fit_c_br\", \"drawable\", pkg);",
+              "            final int idPow = res.getIdentifier(\"splash_fit_powered\", \"drawable\", pkg);",
+              "            final int idCen = res.getIdentifier(\"splash_fit_center\", \"drawable\", pkg);",
+              "            if (idCen == 0 || idTL == 0) return;",
+              "            final android.graphics.Bitmap bmpTL  = android.graphics.BitmapFactory.decodeResource(res, idTL);",
+              "            final android.graphics.Bitmap bmpTR  = (idTR != 0) ? android.graphics.BitmapFactory.decodeResource(res, idTR) : null;",
+              "            final android.graphics.Bitmap bmpBL  = (idBL != 0) ? android.graphics.BitmapFactory.decodeResource(res, idBL) : null;",
+              "            final android.graphics.Bitmap bmpBR  = (idBR != 0) ? android.graphics.BitmapFactory.decodeResource(res, idBR) : null;",
+              "            final android.graphics.Bitmap bmpPow = (idPow != 0) ? android.graphics.BitmapFactory.decodeResource(res, idPow) : null;",
+              "            final android.graphics.Bitmap bmpCen = android.graphics.BitmapFactory.decodeResource(res, idCen);",
+              "            if (bmpCen == null || bmpTL == null) return;",
+              "            final android.view.View overlay = new android.view.View(this) {",
+              "                private final android.graphics.Paint bgPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);",
+              "                private final android.graphics.Paint railPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);",
+              "                private final android.graphics.Paint bmpPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG | android.graphics.Paint.FILTER_BITMAP_FLAG);",
+              "                private final android.graphics.Rect dst = new android.graphics.Rect();",
+              "                private int lastW = 0, lastH = 0;",
+              "                {",
+              "                    railPaint.setColor(android.graphics.Color.parseColor(\"#DAC07E\"));",
+              "                    railPaint.setStyle(android.graphics.Paint.Style.FILL);",
+              "                }",
+              "                @Override",
+              "                protected void onDraw(android.graphics.Canvas canvas) {",
+              "                    int w = getWidth();",
+              "                    int h = getHeight();",
+              "                    if (w <= 0 || h <= 0) return;",
+              "                    if (w != lastW || h != lastH) {",
+              "                        lastW = w;",
+              "                        lastH = h;",
+              "                        bgPaint.setShader(new android.graphics.RadialGradient(w * 0.5f, h * 0.48f, Math.max(w, h) * 0.68f, new int[]{android.graphics.Color.parseColor(\"#133D25\"), android.graphics.Color.parseColor(\"#072617\"), android.graphics.Color.parseColor(\"#041B10\")}, new float[]{0f, 0.58f, 1f}, android.graphics.Shader.TileMode.CLAMP));",
+              "                    }",
+              "                    canvas.drawRect(0, 0, w, h, bgPaint);",
+              "                    int m = Math.min(w, h);",
+              "                    int cornerPx = Math.round(m * 0.19f);",
+              "                    int railInset = Math.round(cornerPx * 0.15745f);",
+              "                    int railW = Math.max(2, Math.round(m * 0.0036f));",
+              "                    int trim = Math.round(cornerPx * 0.96f);",
+              "                    int halfR = railW / 2;",
+              "                    canvas.drawRect(trim, railInset - halfR, w - trim, railInset - halfR + railW, railPaint);",
+              "                    canvas.drawRect(trim, h - railInset - halfR, w - trim, h - railInset - halfR + railW, railPaint);",
+              "                    canvas.drawRect(railInset - halfR, trim, railInset - halfR + railW, h - trim, railPaint);",
+              "                    canvas.drawRect(w - railInset - halfR, trim, w - railInset - halfR + railW, h - trim, railPaint);",
+              "                    dst.set(0, 0, cornerPx, cornerPx); canvas.drawBitmap(bmpTL, null, dst, bmpPaint);",
+              "                    if (bmpTR != null) { dst.set(w - cornerPx, 0, w, cornerPx); canvas.drawBitmap(bmpTR, null, dst, bmpPaint); }",
+              "                    if (bmpBL != null) { dst.set(0, h - cornerPx, cornerPx, h); canvas.drawBitmap(bmpBL, null, dst, bmpPaint); }",
+              "                    if (bmpBR != null) { dst.set(w - cornerPx, h - cornerPx, w, h); canvas.drawBitmap(bmpBR, null, dst, bmpPaint); }",
+              "                    int footH = Math.min(Math.round(h * 0.075f), Math.round(w * 0.135f));",
+              "                    int footY = h - railInset - footH - Math.round(h * 0.022f);",
+              "                    if (bmpPow != null && bmpPow.getHeight() > 0) {",
+              "                        int fw = Math.round(footH * ((float) bmpPow.getWidth() / (float) bmpPow.getHeight()));",
+              "                        int maxFw = Math.max(1, w - 2 * cornerPx - 20);",
+              "                        if (fw > maxFw) { fw = maxFw; footH = Math.round(fw * ((float) bmpPow.getHeight() / (float) bmpPow.getWidth())); footY = h - railInset - footH - Math.round(h * 0.022f); }",
+              "                        int fx = (w - fw) / 2;",
+              "                        dst.set(fx, footY, fx + fw, footY + footH);",
+              "                        canvas.drawBitmap(bmpPow, null, dst, bmpPaint);",
+              "                    }",
+              "                    int topSafe = Math.max(railInset + Math.round(m * 0.055f), Math.round(h * 0.075f));",
+              "                    int botSafe = footY - Math.round(h * 0.042f);",
+              "                    int availH = Math.max(1, botSafe - topSafe);",
+              "                    int availW = Math.max(1, w - 2 * (railInset + Math.round(m * 0.06f)));",
+              "                    float targetH = (h > w * 1.45f) ? (availH * 0.72f) : (availH * 0.94f);",
+              "                    float sc = Math.min(availW / (float) bmpCen.getWidth(), targetH / (float) bmpCen.getHeight());",
+              "                    int cw = Math.max(1, Math.round(bmpCen.getWidth() * sc));",
+              "                    int ch = Math.max(1, Math.round(bmpCen.getHeight() * sc));",
+              "                    int cx = (w - cw) / 2;",
+              "                    int cy = topSafe + (availH - ch) / 2;",
+              "                    dst.set(cx, cy, cx + cw, cy + ch);",
+              "                    canvas.drawBitmap(bmpCen, null, dst, bmpPaint);",
+              "                }",
+              "            };",
               "            overlay.setClickable(true);",
               "            overlay.setFocusable(true);",
+              "            overlay.setFocusableInTouchMode(true);",
               "            overlay.setFitsSystemWindows(false);",
               "            overlay.setElevation(9999f);",
-              "            android.util.DisplayMetrics dm = getResources().getDisplayMetrics();",
-              "            boolean isWide = dm.widthPixels > (int) (dm.heightPixels * 0.60f);",
-              "            int stageW = isWide ? (int) (dm.heightPixels * 0.5625f) : android.view.ViewGroup.LayoutParams.MATCH_PARENT;",
-              "            android.widget.FrameLayout stage = new android.widget.FrameLayout(this);",
-              "            android.widget.FrameLayout.LayoutParams stageLp = new android.widget.FrameLayout.LayoutParams(",
-              "                stageW, android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.Gravity.CENTER",
-              "            );",
-              "            android.widget.ImageView ivRail = new android.widget.ImageView(this);",
-              "            ivRail.setImageResource(idRail);",
-              "            ivRail.setScaleType(android.widget.ImageView.ScaleType.FIT_XY);",
-              "            stage.addView(ivRail, new android.widget.FrameLayout.LayoutParams(",
-              "                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT",
-              "            ));",
-              "            android.widget.ImageView ivMid = new android.widget.ImageView(this);",
-              "            ivMid.setImageResource(idMid);",
-              "            ivMid.setAdjustViewBounds(true);",
-              "            ivMid.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);",
-              "            stage.addView(ivMid, new android.widget.FrameLayout.LayoutParams(",
-              "                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.CENTER",
-              "            ));",
-              "            android.widget.ImageView ivTop = new android.widget.ImageView(this);",
-              "            ivTop.setImageResource(idTop);",
-              "            ivTop.setAdjustViewBounds(true);",
-              "            ivTop.setScaleType(android.widget.ImageView.ScaleType.FIT_START);",
-              "            stage.addView(ivTop, new android.widget.FrameLayout.LayoutParams(",
-              "                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.TOP",
-              "            ));",
-              "            android.widget.ImageView ivBot = new android.widget.ImageView(this);",
-              "            ivBot.setImageResource(idBot);",
-              "            ivBot.setAdjustViewBounds(true);",
-              "            ivBot.setScaleType(android.widget.ImageView.ScaleType.FIT_END);",
-              "            stage.addView(ivBot, new android.widget.FrameLayout.LayoutParams(",
-              "                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.BOTTOM",
-              "            ));",
-              "            overlay.addView(stage, stageLp);",
-              "            root.addView(overlay, new android.widget.FrameLayout.LayoutParams(",
-              "                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT",
-              "            ));",
-              "            final boolean[] dismissed = new boolean[] { false };",
-              "            final android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());",
+              "            final boolean[] dismissed = new boolean[]{false};",
+              "            final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());",
               "            final Runnable dismissTask = new Runnable() {",
               "                @Override",
               "                public void run() {",
@@ -4417,11 +4447,24 @@ jobs:
               "            overlay.setOnClickListener(new android.view.View.OnClickListener() {",
               "                @Override",
               "                public void onClick(android.view.View v) {",
-              "                    h.removeCallbacks(dismissTask);",
+              "                    handler.removeCallbacks(dismissTask);",
               "                    dismissTask.run();",
               "                }",
               "            });",
-              "            h.postDelayed(dismissTask, 10000L);",
+              "            overlay.setOnKeyListener(new android.view.View.OnKeyListener() {",
+              "                @Override",
+              "                public boolean onKey(android.view.View v, int keyCode, android.view.KeyEvent ev) {",
+              "                    if (ev != null && ev.getAction() == android.view.KeyEvent.ACTION_UP && (keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER || keyCode == android.view.KeyEvent.KEYCODE_ENTER || keyCode == android.view.KeyEvent.KEYCODE_BACK)) {",
+              "                        handler.removeCallbacks(dismissTask);",
+              "                        dismissTask.run();",
+              "                        return true;",
+              "                    }",
+              "                    return false;",
+              "                }",
+              "            });",
+              "            root.addView(overlay, new android.widget.FrameLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT));",
+              "            overlay.requestFocus();",
+              "            handler.postDelayed(dismissTask, 10000L);",
               "        } catch (Exception ignored) {}",
               "    }",
               ""
@@ -4430,7 +4473,7 @@ jobs:
             if (lastBrace === -1) { console.error("❌ Invalid MainActivity.java"); process.exit(1); }
             java = java.slice(0, lastBrace) + methodCode + java.slice(lastBrace);
             fs.writeFileSync(mainActPath, java, "utf8");
-            console.log("✅ Native 0ms 10-second 4-layer splash injected into", mainActPath);
+            console.log("✅ Direct Canvas.onDraw() Responsive v8.84 Splash (Mobile, Tablet & Android TV) injected into", mainActPath);
           }
           NAT_SPLASH_EOF
           node /tmp/install_native_splash.js
