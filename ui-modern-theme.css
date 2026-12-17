@@ -8515,7 +8515,7 @@ html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer hr.drawe
 /* === AW_NAV_MADINA_DIAMOND_V827_END === */
 
 /* === AW_ROYAL_SPLASH_V840_START === */
-/* V8.40: Edge-to-Edge Full-Screen Adaptive Splash Fallback (Sub-Pages) */
+/* V8.85: Original v8.84 Royal Splash Fit-to-Screen Fallback (Mobile, Tablet & Android TV) */
 @media screen {
   html.awraad-splash-open,
   html.awraad-splash-open body {
@@ -8524,6 +8524,9 @@ html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer hr.drawe
 
   html.awraad-splash-pending::before,
   html body #awraadSplashScreen.aw-royal-splash-v840 {
+    --sp-c: clamp(58px, 19vmin, 220px);
+    --sp-r: calc(var(--sp-c) * 0.15745);
+    --sp-rw: max(2px, 0.36vmin);
     content: "";
     position: fixed;
     inset: 0;
@@ -8532,23 +8535,44 @@ html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer hr.drawe
     height: 100dvh;
     margin: 0;
     padding: 0;
-    background-color: #0a281a;
+    background-color: #052316;
     background-image:
-      url("./assets/splash-top.webp?v=840"),
-      url("./assets/splash-bot.webp?v=840"),
-      url("./assets/splash-mid.webp?v=840"),
-      url("./assets/splash-rail.webp?v=840");
+      url("./assets/splash-fit-c-tl.webp?v=885"),
+      url("./assets/splash-fit-c-tr.webp?v=885"),
+      url("./assets/splash-fit-c-bl.webp?v=885"),
+      url("./assets/splash-fit-c-br.webp?v=885"),
+      linear-gradient(#dac07e, #dac07e),
+      linear-gradient(#dac07e, #dac07e),
+      linear-gradient(#dac07e, #dac07e),
+      linear-gradient(#dac07e, #dac07e),
+      url("./assets/splash-fit-powered.webp?v=885"),
+      url("./assets/splash-fit-center.webp?v=885"),
+      radial-gradient(ellipse 68% 58% at 50% 48%, #133d25 0%, #072617 58%, #041b10 100%);
     background-position:
-      center top,
-      center bottom,
-      center 47%,
+      left top,
+      right top,
+      left bottom,
+      right bottom,
+      center var(--sp-r),
+      center calc(100% - var(--sp-r)),
+      var(--sp-r) center,
+      calc(100% - var(--sp-r)) center,
+      center calc(100% - var(--sp-r) - 2.2vh),
+      center 45%,
       center center;
     background-size:
-      100% auto,
-      100% auto,
-      100% auto,
+      var(--sp-c) var(--sp-c),
+      var(--sp-c) var(--sp-c),
+      var(--sp-c) var(--sp-c),
+      var(--sp-c) var(--sp-c),
+      calc(100% - var(--sp-c) * 1.92) var(--sp-rw),
+      calc(100% - var(--sp-c) * 1.92) var(--sp-rw),
+      var(--sp-rw) calc(100% - var(--sp-c) * 1.92),
+      var(--sp-rw) calc(100% - var(--sp-c) * 1.92),
+      min(54vw, 32.28vh) auto,
+      min(78vw, 43.20vh) auto,
       100% 100%;
-    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+    background-repeat: no-repeat;
   }
 
   html body #awraadSplashScreen.aw-royal-splash-v840 {
@@ -8565,14 +8589,33 @@ html.dark-mode body.awraad-modern-ui #awraadSideDrawer#awraadSideDrawer hr.drawe
     pointer-events: none;
   }
 
-  @media (min-aspect-ratio: 9/16) {
+  @media (min-aspect-ratio: 7/10) {
     html.awraad-splash-pending::before,
     html body #awraadSplashScreen.aw-royal-splash-v840 {
+      background-position:
+        left top,
+        right top,
+        left bottom,
+        right bottom,
+        center var(--sp-r),
+        center calc(100% - var(--sp-r)),
+        var(--sp-r) center,
+        calc(100% - var(--sp-r)) center,
+        center calc(100% - var(--sp-r) - 2.2vh),
+        center 42%,
+        center center;
       background-size:
-        auto 17.5%,
-        auto 16.5%,
-        auto 62.5%,
-        calc(100dvh * 0.5625) 100%;
+        var(--sp-c) var(--sp-c),
+        var(--sp-c) var(--sp-c),
+        var(--sp-c) var(--sp-c),
+        var(--sp-c) var(--sp-c),
+        calc(100% - var(--sp-c) * 1.92) var(--sp-rw),
+        calc(100% - var(--sp-c) * 1.92) var(--sp-rw),
+        var(--sp-rw) calc(100% - var(--sp-c) * 1.92),
+        var(--sp-rw) calc(100% - var(--sp-c) * 1.92),
+        min(52vw, 33.60vh) auto,
+        min(74vw, 56.00vh) auto,
+        100% 100%;
     }
   }
 }
