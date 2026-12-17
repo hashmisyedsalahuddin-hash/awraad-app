@@ -13296,10 +13296,7 @@
         } else if (WAQF_SYM_RE.test(stxt)) {
           sym.classList.add('aw-sym-waqf');
           sym.classList.remove('aw-sym-star', 'aw-sym-end');
-          if (prevT) {
-            prevT.nodeValue = prevT.nodeValue.replace(/[\s\u00A0\u2060]+$/, ' ');
-            if (!/ $/.test(prevT.nodeValue)) prevT.nodeValue += ' ';
-          }
+          lockEndSymbolWithPrevWord(sym, container);
           if (nextT && nextT.nodeValue.trim().length > 0) {
             nextT.nodeValue = nextT.nodeValue.replace(/^[\s\u00A0\u2060]+/, ' ');
             if (!/^ /.test(nextT.nodeValue)) nextT.nodeValue = ' ' + nextT.nodeValue;
@@ -13405,10 +13402,7 @@
         } else if (WAQF_SYM_RE.test(stxt)) {
           sym.classList.add('aw-sym-waqf');
           sym.classList.remove('aw-sym-star', 'aw-sym-end');
-          if (prevT) {
-            prevT.nodeValue = prevT.nodeValue.replace(/[\s\u00A0\u2060]+$/, ' ');
-            if (!/ $/.test(prevT.nodeValue)) prevT.nodeValue += ' ';
-          }
+          lockEndSymbolWithPrevWord(sym, boundary);
           if (nextT && nextT.nodeValue.trim().length > 0) {
             nextT.nodeValue = nextT.nodeValue.replace(/^[\s\u00A0\u2060]+/, ' ');
             if (!/^ /.test(nextT.nodeValue)) nextT.nodeValue = ' ' + nextT.nodeValue;
@@ -14662,3 +14656,206 @@
   window.addEventListener('pagehide', resetAllRepeatPauseState);
 })();
 /* === AW_SMART_REPEAT_AUTOPAUSE_V2_END === */
+
+/* === AW_UNIVERSAL_SYMBOLS_WAQF_LOCK_V883_START === */
+(function () {
+  'use strict';
+  if (window.__AW_UNIVERSAL_SYMBOLS_WAQF_LOCK_V883__) return;
+  window.__AW_UNIVERSAL_SYMBOLS_WAQF_LOCK_V883__ = true;
+
+  var REF_BRACKET_RE = /(\[[^\]]*[\u0660-\u06690-9]+[^\]]*:[^\]]*\])/g;
+  var REF_TEST_RE = /\[[^\]]*[\u0660-\u06690-9]+[^\]]*:[^\]]*\]/;
+  var RUB_CHAR_RE = /(\u06DE)/g;
+
+  function isLockStopEl(el) {
+    if (!el || el.nodeType !== 1) return false;
+    var tag = el.tagName;
+    if (tag === 'BR' || tag === 'DIV' || tag === 'P' || tag === 'HR' || tag === 'TABLE') return true;
+    var cl = el.classList;
+    if (!cl) return false;
+    return (
+      cl.contains('ayat-sym') ||
+      cl.contains('aw-end-lock') ||
+      cl.contains('aw-waqf-lock') ||
+      cl.contains('rub-el-hizb') ||
+      cl.contains('rub-hizb-stack') ||
+      cl.contains('waqf-mark') ||
+      cl.contains('bashair-ref')
+    );
+  }
+
+  function glueSymbolToPrecedingWord(sym) {
+    if (!sym || !sym.parentNode) return;
+    if (sym.closest && sym.closest('.aw-end-lock, .aw-waqf-lock')) {
+      var existing = sym.closest('.aw-end-lock, .aw-waqf-lock');
+      if (existing) existing.classList.add('aw-waqf-lock');
+      return;
+    }
+    var parent = sym.parentNode;
+    if (!parent || parent.nodeType !== 1) return;
+
+    // 1. Remove trailing spaces immediately before sym (never stretchable under justify)
+    var prev = sym.previousSibling;
+    while (prev && prev.nodeType === 3 && /^[\s\u00A0\u2060]*$/.test(prev.nodeValue || '')) {
+      var toRm = prev;
+      prev = prev.previousSibling;
+      if (toRm.parentNode) toRm.parentNode.removeChild(toRm);
+    }
+    if (prev && prev.nodeType === 3 && prev.nodeValue) {
+      prev.nodeValue = prev.nodeValue.replace(/[\s\u00A0\u2060]+$/, '');
+    }
+
+    // 2. Collect all nodes forming the single complete word immediately before sym
+    var wordNodes = [];
+    var cur = sym.previousSibling;
+    while (cur) {
+      if (cur.nodeType === 3) {
+        var val = cur.nodeValue || '';
+        if (!val) { cur = cur.previousSibling; continue; }
+        var mSpace = val.match(/[\s\u00A0]([^\s\u00A0]*)$/);
+        if (mSpace) {
+          var tail = mSpace[1];
+          var cutIdx = val.length - tail.length;
+          cur.nodeValue = val.slice(0, cutIdx);
+          if (tail.length > 0) {
+            var tailNode = document.createTextNode(tail);
+            parent.insertBefore(tailNode, cur.nextSibling);
+            wordNodes.unshift(tailNode);
+          }
+          break;
+        } else {
+          wordNodes.unshift(cur);
+          cur = cur.previousSibling;
+        }
+      } else if (cur.nodeType === 1) {
+        if (isLockStopEl(cur)) break;
+        var elTxt = (cur.textContent || '').replace(/\u2060/g, '').replace(/\u00A0/g, ' ');
+        if (!elTxt.trim() || /\s/.test(elTxt.trim())) break;
+        wordNodes.unshift(cur);
+        cur = cur.previousSibling;
+      } else {
+        break;
+      }
+    }
+
+    if (!wordNodes.length) return;
+
+    // 3. Wrap [completePrecedingWord + sym] atomically so sym NEVER wraps alone or drifts
+    var lockSpan = document.createElement('span');
+    lockSpan.className = 'aw-end-lock aw-waqf-lock';
+    parent.insertBefore(lockSpan, wordNodes[0]);
+    for (var i = 0; i < wordNodes.length; i++) {
+      lockSpan.appendChild(wordNodes[i]);
+    }
+    lockSpan.appendChild(sym);
+
+    // 4. Ensure a clean single breakable space AFTER the locked group if followed by more text
+    var nxt = lockSpan.nextSibling;
+    if (nxt) {
+      if (nxt.nodeType === 3) {
+        if (nxt.nodeValue && nxt.nodeValue.trim().length > 0 && !/^\s/.test(nxt.nodeValue)) {
+          nxt.nodeValue = ' ' + nxt.nodeValue;
+        }
+      } else if (nxt.nodeType === 1 && nxt.tagName !== 'BR') {
+        parent.insertBefore(document.createTextNode(' '), nxt);
+      }
+    }
+  }
+
+  function wrapBareRefsAndRub(root) {
+    if (!root || !document.createTreeWalker) return;
+    var scopes = root.querySelectorAll('.dua-entry, .ruled-text, .quran-ayat, .azkaar-text');
+    for (var s = 0; s < scopes.length; s++) {
+      var scope = scopes[s];
+      var tw = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, null);
+      var refHits = [];
+      var rubHits = [];
+      var tn;
+      while ((tn = tw.nextNode())) {
+        var v = tn.nodeValue;
+        if (!v) continue;
+        var pe = tn.parentElement;
+        if (pe && pe.closest && pe.closest('script, style, textarea, input, select, option, button')) continue;
+        if (v.indexOf('[') !== -1 && REF_TEST_RE.test(v)) {
+          if (!pe || !pe.closest || !pe.closest('.bashair-ref, .ayah-ref, .quran-ref, .surah-ref')) {
+            refHits.push(tn);
+          }
+        }
+        if (v.indexOf('\u06DE') !== -1) {
+          if (!pe || !pe.closest || !pe.closest('.rub-el-hizb, .rub-hizb-stack')) {
+            rubHits.push(tn);
+          }
+        }
+      }
+      for (var r = 0; r < refHits.length; r++) {
+        var rn = refHits[r];
+        if (!rn.parentNode) continue;
+        var parts = rn.nodeValue.split(REF_BRACKET_RE);
+        if (parts.length < 2) continue;
+        var frag = document.createDocumentFragment();
+        for (var j = 0; j < parts.length; j++) {
+          var seg = parts[j];
+          if (!seg) continue;
+          if (REF_TEST_RE.test(seg)) {
+            var sp = document.createElement('span');
+            sp.className = 'bashair-ref no-tajweed';
+            sp.textContent = seg;
+            frag.appendChild(sp);
+          } else {
+            frag.appendChild(document.createTextNode(seg));
+          }
+        }
+        rn.parentNode.replaceChild(frag, rn);
+      }
+      for (var u = 0; u < rubHits.length; u++) {
+        var un = rubHits[u];
+        if (!un.parentNode) continue;
+        var uParts = un.nodeValue.split(RUB_CHAR_RE);
+        if (uParts.length < 2) continue;
+        var uFrag = document.createDocumentFragment();
+        for (var k = 0; k < uParts.length; k++) {
+          var uSeg = uParts[k];
+          if (!uSeg) continue;
+          if (uSeg === '\u06DE') {
+            var rsp = document.createElement('span');
+            rsp.className = 'rub-el-hizb no-tajweed';
+            rsp.setAttribute('data-lock-color', 'silver');
+            rsp.textContent = '\u06DE';
+            uFrag.appendChild(rsp);
+          } else {
+            uFrag.appendChild(document.createTextNode(uSeg));
+          }
+        }
+        un.parentNode.replaceChild(uFrag, un);
+      }
+    }
+  }
+
+  function runUniversalSymbolWaqfLock() {
+    var root = document.querySelector('.continuous-inner') || document.body;
+    if (!root) return;
+
+    wrapBareRefsAndRub(root);
+
+    // Glue ALL inline waqf marks (.aw-sym-waqf, .waqf-mark) & stacked waqf+Rub-ul-Hizb (.rub-hizb-stack) to their preceding word
+    var marks = root.querySelectorAll('.ayat-sym.aw-sym-waqf, .waqf-mark, .rub-hizb-stack');
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i];
+      if (m.classList.contains('rub-waqf-top')) continue;
+      glueSymbolToPrecedingWord(m);
+    }
+  }
+
+  function bootV883() {
+    runUniversalSymbolWaqfLock();
+    setTimeout(runUniversalSymbolWaqfLock, 160);
+    setTimeout(runUniversalSymbolWaqfLock, 600);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootV883);
+  } else {
+    bootV883();
+  }
+})();
+/* === AW_UNIVERSAL_SYMBOLS_WAQF_LOCK_V883_END === */

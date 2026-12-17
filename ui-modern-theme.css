@@ -10644,3 +10644,240 @@ html.arabic-style-nastaliq .bashair-text,
   font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1, "calt" 1 !important;
 }
 /* === AW_ARABIC_CALLIGRAPHY_FONTS_V882_END === */
+
+/* === AW_UNIVERSAL_SYMBOLS_WAQF_LOCK_V883_START === */
+/* =========================================================================
+   V8.83: UNIVERSAL FUTURE-PROOF TYPOGRAPHY LOCK (SCREEN & PRINT)
+   - Aayat Symbols (۝ / *): 0.60em (Faatihatul Awraad Tasmiya benchmark)
+   - Rub-ul-Hizb (۞):       0.60em (locked Scheherazade New geometric mark)
+   - Aayat References:      0.60em (locked Noto Naskh Arabic clarity)
+   - Rumooz-e-Auqaaf:       baseline-locked + word-glued (zero drift/wrap)
+   Immune to ANY current or future Arabic/Urdu font, font-size, or line-height
+   ========================================================================= */
+
+/* 0. Word + Symbol / Waqf Non-Breaking Glue Wrapper */
+html body .aw-end-lock,
+html body .aw-waqf-lock,
+html body .dua-entry .aw-end-lock,
+html body .dua-entry .aw-waqf-lock,
+html body .dua-entry.bashair-text .ruled-text .aw-end-lock,
+html body .dua-entry.bashair-text .ruled-text .aw-waqf-lock {
+  display: inline !important;
+  white-space: nowrap !important;
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: 0 !important;
+}
+
+/* 1. ALL AAYAT SYMBOLS (۝ / ❀ / *) — Exact 0.60em Faatihatul Awraad Tasmiya Size */
+html body .ayat-sym.ayat-sym:not(.aw-sym-waqf):not(.rub-waqf-top),
+html body.awraad-modern-ui .ayat-sym.ayat-sym:not(.aw-sym-waqf):not(.rub-waqf-top),
+html[class*="custom-"] body .ayat-sym.ayat-sym:not(.aw-sym-waqf):not(.rub-waqf-top),
+html[class*="arabic-style-"] body .ayat-sym.ayat-sym:not(.aw-sym-waqf):not(.rub-waqf-top),
+html body .dua-entry .ruled-text .ayat-sym.ayat-sym:not(.aw-sym-waqf):not(.rub-waqf-top),
+html body .dua-entry.bashair-text .ruled-text .ayat-sym.ayat-sym:not(.aw-sym-waqf):not(.rub-waqf-top),
+html body .dua-entry.bashair-text .ruled-text .ayat-sym.aw-sym-end.no-tajweed,
+html body .shijra-table .ayat-sym.ayat-sym:not(.aw-sym-waqf):not(.rub-waqf-top) {
+  display: inline !important;
+  font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
+  font-size: 0.60em !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+  vertical-align: baseline !important;
+  white-space: nowrap !important;
+  font-feature-settings: "kern" 1, "liga" 1 !important;
+}
+
+html body .ayat-sym.aw-sym-end.aw-sym-end,
+html body .dua-entry.bashair-text .ruled-text .ayat-sym.aw-sym-end.no-tajweed {
+  margin: 0 !important;
+  margin-inline-start: 0.16em !important;
+  margin-inline-end: 0 !important;
+  padding: 0 !important;
+}
+
+html body .ayat-sym.aw-sym-star.aw-sym-star {
+  margin: 0 0.14em !important;
+  padding: 0 !important;
+}
+
+/* 2. RUB-UL-HIZB (۞) STANDALONE & STACKED — Exact 0.60em (Same as Tasmiya Aayat Symbol) */
+html body .rub-el-hizb.rub-el-hizb,
+html body.awraad-modern-ui .rub-el-hizb.rub-el-hizb,
+html[class*="custom-"] body .rub-el-hizb.rub-el-hizb,
+html[class*="arabic-style-"] body .rub-el-hizb.rub-el-hizb,
+html body .dua-entry.bashair-text .ruled-text .rub-el-hizb.no-tajweed {
+  display: inline !important;
+  font-family: 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
+  font-size: 0.60em !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+  vertical-align: baseline !important;
+  margin: 0 0.22em !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  opacity: 1 !important;
+}
+
+/* 3. STACKED WAQF ABOVE RUB-UL-HIZB (.rub-hizb-stack) — Sealed Atomic inline-block Box
+      Height = 0.60em (line-height: 1), 100% isolated from parent line-height & font-family! */
+html body .rub-hizb-stack.rub-hizb-stack,
+html body.awraad-modern-ui .rub-hizb-stack.rub-hizb-stack,
+html[class*="custom-"] body .rub-hizb-stack.rub-hizb-stack,
+html[class*="arabic-style-"] body .rub-hizb-stack.rub-hizb-stack,
+html body .dua-entry.bashair-text .ruled-text .rub-hizb-stack.no-tajweed {
+  display: inline-block !important;
+  position: relative !important;
+  font-family: 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
+  font-size: 0.60em !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+  vertical-align: baseline !important;
+  margin: 0 !important;
+  margin-inline-start: 0.28em !important;
+  margin-inline-end: 0.10em !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+
+html body .rub-hizb-stack.rub-hizb-stack > .rub-el-hizb,
+html body.awraad-modern-ui .rub-hizb-stack.rub-hizb-stack > .rub-el-hizb,
+html[class*="custom-"] body .rub-hizb-stack.rub-hizb-stack > .rub-el-hizb,
+html[class*="arabic-style-"] body .rub-hizb-stack.rub-hizb-stack > .rub-el-hizb,
+html body .dua-entry.bashair-text .ruled-text .rub-hizb-stack.no-tajweed > .rub-el-hizb.no-tajweed {
+  display: inline-block !important;
+  font-family: 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
+  font-size: 1em !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 1 !important;
+  vertical-align: baseline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
+
+html body .rub-hizb-stack.rub-hizb-stack > .rub-waqf-top,
+html body.awraad-modern-ui .rub-hizb-stack.rub-hizb-stack > .rub-waqf-top,
+html[class*="custom-"] body .rub-hizb-stack.rub-hizb-stack > .rub-waqf-top,
+html[class*="arabic-style-"] body .rub-hizb-stack.rub-hizb-stack > .rub-waqf-top,
+html body .dua-entry.bashair-text .ruled-text .rub-hizb-stack.no-tajweed > .rub-waqf-top.ayat-sym.no-tajweed {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: 0.82em !important;
+  transform: translateX(-50%) !important;
+  display: inline-block !important;
+  font-family: 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
+  font-size: 0.90em !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+}
+
+/* 4. INLINE RUMOOZ-E-AUQAAF (.ayat-sym.aw-sym-waqf — ؕ ۙ ۚ ۖ ۫)
+      Baseline-locked inline-block glued to preceding word (zero drift under justify!) */
+html body .ayat-sym.aw-sym-waqf.aw-sym-waqf,
+html body.awraad-modern-ui .ayat-sym.aw-sym-waqf.aw-sym-waqf,
+html[class*="custom-"] body .ayat-sym.aw-sym-waqf.aw-sym-waqf,
+html[class*="arabic-style-"] body .ayat-sym.aw-sym-waqf.aw-sym-waqf,
+html body .dua-entry .ruled-text .ayat-sym.aw-sym-waqf.aw-sym-waqf,
+html body .dua-entry.bashair-text .ruled-text .ayat-sym.aw-sym-waqf.no-tajweed,
+html body .shijra-table .ayat-sym.aw-sym-waqf.aw-sym-waqf {
+  display: inline-block !important;
+  min-width: 0.85em !important;
+  text-align: center !important;
+  font-family: 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
+  font-size: 0.58em !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+  vertical-align: baseline !important;
+  margin: 0 !important;
+  margin-inline-start: 0.16em !important;
+  margin-inline-end: 0.04em !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* 5. STANDALONE LETTER WAQF MARKS (.waqf-mark — ط / ق)
+      Baseline-anchored relative raise (never alters line-box height or ruled lines!) */
+html body .waqf-mark.waqf-mark,
+html body.awraad-modern-ui .waqf-mark.waqf-mark,
+html[class*="custom-"] body .waqf-mark.waqf-mark,
+html[class*="arabic-style-"] body .waqf-mark.waqf-mark,
+html body .dua-entry .ruled-text .waqf-mark.waqf-mark,
+html body .dua-entry .waqf-mark.no-tajweed {
+  display: inline-block !important;
+  position: relative !important;
+  top: -0.34em !important;
+  min-width: 0.80em !important;
+  text-align: center !important;
+  font-family: 'Scheherazade New', 'Noto Naskh Arabic', serif !important;
+  font-size: 0.56em !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+  vertical-align: baseline !important;
+  margin: 0 !important;
+  margin-inline-start: 0.16em !important;
+  margin-inline-end: 0.04em !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* 6. QURANIC AAYAT REFERENCES (.bashair-ref / .ayah-ref / .quran-ref / .surah-ref)
+      Exact 0.60em (same as Aayat symbol & Rub-ul-Hizb), locked clean Naskh font */
+html body .bashair-ref.bashair-ref,
+html body.awraad-modern-ui .bashair-ref.bashair-ref,
+html[class*="custom-"] body .bashair-ref.bashair-ref,
+html[class*="arabic-style-"] body .bashair-ref.bashair-ref,
+html body .dua-entry.bashair-text .ruled-text .bashair-ref.no-tajweed,
+html body .dua-entry .ruled-text .bashair-ref.bashair-ref,
+html body .ayah-ref.ayah-ref,
+html body .quran-ref.quran-ref,
+html body .surah-ref.surah-ref {
+  display: inline !important;
+  font-family: 'Noto Naskh Arabic', 'Amiri', 'Scheherazade New', serif !important;
+  font-size: 0.60em !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  word-spacing: normal !important;
+  vertical-align: baseline !important;
+  margin: 0 !important;
+  margin-inline-start: 0.28em !important;
+  padding: 0 !important;
+}
+/* === AW_UNIVERSAL_SYMBOLS_WAQF_LOCK_V883_END === */
