@@ -3517,6 +3517,11 @@ function getSequencePaletteIndex(now) {
     ["Bashair","Bashair","Bashair","بشائر","ബഷാഇർ","बशाइर"],
     ["Usboo","Usboo","Usboo","اسبوع","ഉസ്ബൂഅ്","उस्बू"],
     ["Shajara","Shajara","Shajara","شجرہ","ശജറ","शजरा"],
+    /* AW_HIDEBAR_QASEEDA_V884_I18N */
+    ["Qaseeda","Qaseeda","Qaseeda","قصیدہ","ഖസീദ","क़सीदा"],
+    ["Qaseeda Shareef","Qaseeda Shareef","Qaseeda Shareef","قصیدہ شریف","ഖസീദ ശരീഫ്","क़सीदा शरीफ़"],
+    ["Qaseeda-e-Burda Shareef","Qaseeda-e-Burda Shareef","Qaseeda-e-Burda Shareef","قصیدہ بردہ شریف","ഖസീദത്തുൽ ബുർദ ശരീഫ്","क़सीदा-ए-बुरदा शरीफ़"],
+    ["Qaseeda-e-Ghousia Shareef","Qaseeda-e-Ghousia Shareef","Qaseeda-e-Ghousia Shareef","قصیدہ غوثیہ شریف","ഖസീദത്തുൽ ഗൗസിയ്യ ശരീഫ്","क़सीदा-ए-ग़ौसिया शरीफ़"],
     ["Awraad","Awraad","Awraad","اوراد","ഔറാദ്","औराद"],
     ["Urs","Urs","Urs","عرس","ഉറൂസ്","उर्स"],
     ["Scroll","Scroll","Scroll","اسکرول","സ്ക്രോൾ","स्क्रॉल"],
@@ -8936,10 +8941,10 @@ function getSequencePaletteIndex(now) {
 
 /* === AW_AUTO_ABOUT_DATA_START === */
 window.AWRAAD_AUTO_ABOUT = {
-  "version": "v8.83",
-  "revision": 591,
-  "updatedAt": "17 Dec 2026",
-  "sourceHash": "4f11499db3c20232",
+  "version": "v8.84",
+  "revision": 592,
+  "updatedAt": "18 Dec 2026",
+  "sourceHash": "233108f1e4412173",
   "stats": {
     "themes": 98,
     "pages": 24,
@@ -9009,11 +9014,11 @@ window.AWRAAD_AUTO_ABOUT = {
     }
   ],
   "recentUpdates": [
+    "v8.84: add Qaseeda Shareef (Burda & Ghousia) flyout shortcut to Hide Bar rail",
     "v8.83: lock Aayat symbols, Rub-ul-Hizb & Quranic references to uniform 0.60em and fix Rumooz-e-Auqaaf placement permanently across all fonts & line-heights",
     "v8.82: add Naskh, Muhaqqaq, Thuluth/Mirza, Ruqaa, Kufi, Nastaliq & Maghribi calligraphy fonts to Arabic Font dropdown (100% offline)",
     "v8.81: switch Nav Cards center text to 02. Naskh while keeping original Madina/artwork frames intact & set Alaa Bizikrillahi footer ayah to 0.9em",
-    "v8.80: restore Nav Cards images byte-for-byte to Commit de4f8a0 (clean CSS) while keeping Hide Bar, Add to Bookmark & Footer Ayah untouched",
-    "v8.77: set Alaa Bizikrillahi footer ayah font-size to 0.8em"
+    "v8.80: restore Nav Cards images byte-for-byte to Commit de4f8a0 (clean CSS) while keeping Hide Bar, Add to Bookmark & Footer Ayah untouched"
   ]
 };
 /* === AW_AUTO_ABOUT_DATA_END === */

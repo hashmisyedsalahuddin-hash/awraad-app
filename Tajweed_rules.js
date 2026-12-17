@@ -12397,6 +12397,14 @@
                     { label: 'Silsila e Akbariya', href: shajaraBase + '#akbariya' },
                     { label: 'Asnad e Dalail-ul-Khairat', href: shajaraBase + '#asnaad' }
                 ]
+            },
+            /* AW_HIDEBAR_QASEEDA_V884_GROUP */
+            qaseeda: {
+                title: 'Qaseeda Shareef',
+                items: [
+                    { label: 'Qaseeda-e-Burda Shareef', href: './Qaseeda_e_Burda.html' },
+                    { label: 'Qaseeda-e-Ghousia Shareef', href: './Qaseeda_e_Ghousia.html' }
+                ]
             }
         };
     }
@@ -12497,6 +12505,7 @@
         const bashairHref = isBashair ? '#bashair-salaat' : './Bashair_ul_Khairaat.html#bashair-salaat';
         const I = window.AWRAAD_SVG;
         const bashairSvg = '<svg class="svg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4H12v16H4.5A2.5 2.5 0 0 0 2 22V6.5z"/><path d="M22 6.5A2.5 2.5 0 0 0 19.5 4H12v16h7.5A2.5 2.5 0 0 1 22 22V6.5z"/></svg>';
+        const qaseedaSvg = '<svg class="svg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>';
 
         const html = `
             <div id="awraadShortcutBackdrop" class="shortcut-rail-backdrop print-none"></div>
@@ -12522,6 +12531,9 @@
                 </button>
                 <button type="button" class="shortcut-rail-btn" data-rail-flyout="shajara" title="Shajara-e-Shareef" aria-label="Shajara-e-Shareef">
                     <span class="shortcut-rail-sub-dot">▸</span>${I.scroll}<span class="shortcut-rail-lbl">Shajara</span>
+                </button>
+                <button type="button" class="shortcut-rail-btn" data-rail-flyout="qaseeda" title="Qaseeda Shareef" aria-label="Qaseeda Shareef">
+                    <span class="shortcut-rail-sub-dot">▸</span>${qaseedaSvg}<span class="shortcut-rail-lbl">Qaseeda</span>
                 </button>
                 <div class="shortcut-rail-sep"></div>
                 <button type="button" class="shortcut-rail-btn" data-rail-trigger="openAutoScrollBtn" title="Auto-Scroll Reading" aria-label="Auto-Scroll">
