@@ -1,4 +1,4 @@
-const CACHE_NAME = "awraad-live-v447";
+const CACHE_NAME = "awraad-live-v448";
 const CORE_ASSETS = [
   "./",
   "./Asma_Un_Nabi.html",
@@ -137,16 +137,8 @@ const CORE_ASSETS = [
   "./assets/navcards/card-42-dark.webp",
   "./assets/navcards/card-42-light.webp",
   "./assets/splash-bot.webp",
-  "./assets/splash-c-bl.webp",
-  "./assets/splash-c-br.webp",
-  "./assets/splash-c-tl.webp",
-  "./assets/splash-c-tr.webp",
-  "./assets/splash-landscape-hero.webp",
   "./assets/splash-mid.webp",
-  "./assets/splash-portrait-hero.webp",
-  "./assets/splash-powered.webp",
   "./assets/splash-rail.webp",
-  "./assets/splash-screen-land.webp",
   "./assets/splash-screen.webp",
   "./assets/splash-top.webp",
   "./aw-theme-boot.js",
